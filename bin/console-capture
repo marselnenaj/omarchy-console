@@ -1,0 +1,202 @@
+#!/usr/bin/env python3
+"""Console: play a console or any HDMI device through a capture card on Omarchy.
+
+  console-capture status              one JSON line for the bar panel
+  console-capture play                open the player (focuses it when it already runs)
+  console-capture open                start the player in the background, or focus it
+  console-capture quit | reconnect    close the player / reconnect picture and sound
+  console-capture set KEY VALUE       upscaler artcnn|artcnn-strong|fsr|off, antialias on|off,
+                                      framegen on|off|toggle, framegenTarget 60|120, gameFps 30|60,
+                                      fullscreen on|off, autoOpen on|off, lagGuard on|off,
+                                      card ID, monitor NAME
+  console-capture console ID          label the current card's device (playstation-5, xbox-series, ...)
+  console-capture launcher on|off     add or remove the app launcher entry
+  console-capture setup-framegen      build the frame generation player in a terminal
+"""
+import fcntl
+import time
+import json
+import os
+import shutil
+import subprocess
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "lib"))
+
+from consolecap import audio, devices, player, settings as settings_mod  # noqa: E402
+
+DESKTOP = os.path.join(os.environ.get("XDG_DATA_HOME") or os.path.expanduser("~/.local/share"),
+                       "applications", "console-capture.desktop")
+
+
+def running():
+    path = os.path.join(player.runtime_dir(), "lock")
+    try:
+        with open(path, "a") as handle:
+            fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            fcntl.flock(handle, fcntl.LOCK_UN)
+            return False
+    except OSError:
+        return True
+
+
+def mvtools_present():
+    candidates = ["/usr/lib/vapoursynth/libmvtools.so",
+                  os.path.expanduser("~/.local/lib/vapoursynth/libmvtools.so"),
+                  os.path.expanduser("~/.local/lib/vapoursynth/mvtools.so")]
+    return any(os.path.exists(p) for p in candidates)
+
+
+def live_stats():
+    def get(name):
+        reply = player.ipc(["get_property", name])
+        return reply.get("data") if reply and reply.get("error") == "success" else None
+    pts = get("time-pos")
+    age = None
+    if isinstance(pts, (int, float)):
+        age = round((time.clock_gettime(time.CLOCK_MONOTONIC) - pts) * 1000)
+        if age < 0 or age > 5000:
+            age = None  # timestamps not on the monotonic clock
+    return {
+        "fps": round(get("estimated-vf-fps") or 0, 2),
+        "dropped": get("frame-drop-count") or 0,
+        "ageMs": age,
+        "fullscreen": bool(get("fullscreen")),
+        "framegen": bool(get("vf")),
+    }
+
+
+def status():
+    s = settings_mod.load()
+    cards = devices.scan()
+    card = devices.choose_card(cards, s["card"])
+    mode = None
+    source = ""
+    warnings = []
+    if card:
+        mode = devices.pick_mode(devices.parse_formats(devices.list_formats(card["node"])))
+        source = audio.match_source(audio.list_sources(), card["usbPath"]) or ""
+        if 0 < card["usbSpeed"] < 5000:
+            warnings.append("usb2")
+        if not source:
+            warnings.append("no-sound")
+    is_running = running()
+    return {
+        "version": 1,
+        "cards": [{k: c[k] for k in ("id", "name", "node", "usbSpeed", "capture")} for c in cards],
+        "card": {k: card[k] for k in ("id", "name", "node", "usbSpeed")} if card else None,
+        "mode": mode,
+        "audio": source,
+        "console": s["consoles"].get(card["id"], "") if card else "",
+        "running": is_running,
+        "live": live_stats() if is_running else None,
+        "settings": {k: v for k, v in s.items() if k not in ("consoles", "pauseUnits")},
+        "pausedUnits": len(s["pauseUnits"]),
+        "framegen": {"player": player.framegen_mpv() is not None, "mvtools": mvtools_present()},
+        "launcher": os.path.exists(DESKTOP),
+        "warnings": warnings,
+    }
+
+
+def start_detached():
+    if running():
+        player.focus()
+        return
+    subprocess.Popen([os.path.realpath(__file__), "play"], start_new_session=True,
+                     stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
+def set_value(key, value):
+    s = settings_mod.load()
+    if key == "framegen" and value == "toggle":
+        value = "off" if s["framegen"] else "on"
+    if not settings_mod.set_value(s, key, value):
+        print("refused: %s %s" % (key, value), file=sys.stderr)
+        return 2
+    settings_mod.save(s)
+    if running():
+        if key in ("framegen", "framegenTarget", "gameFps", "card", "monitor"):
+            player.ipc(["quit", "12"])
+        elif key == "upscaler":
+            player.ipc(["script-message-to", "console", "set-upscaler", value])
+        elif key == "antialias":
+            player.ipc(["script-message-to", "console", "set-antialias", value])
+        elif key == "fullscreen":
+            player.ipc(["set_property", "fullscreen", value == "on"])
+    return 0
+
+
+def set_console(console_id):
+    if console_id not in settings_mod.CONSOLES and console_id != "":
+        return 2
+    s = settings_mod.load()
+    card = devices.choose_card(devices.scan(), s["card"])
+    if not card:
+        return 1
+    if console_id:
+        s["consoles"][card["id"]] = console_id
+    else:
+        s["consoles"].pop(card["id"], None)
+    settings_mod.save(s)
+    return 0
+
+
+def launcher(on):
+    if not on:
+        if os.path.exists(DESKTOP):
+            os.remove(DESKTOP)
+        return 0
+    os.makedirs(os.path.dirname(DESKTOP), exist_ok=True)
+    with open(DESKTOP, "w", encoding="utf-8") as handle:
+        handle.write("\n".join([
+            "[Desktop Entry]", "Type=Application", "Name=Console",
+            "Comment=Play a console or any HDMI device through a capture card",
+            "Exec=%s play" % os.path.realpath(__file__),
+            "Icon=%s" % os.path.join(ROOT, "assets", "console-capture.svg"),
+            "Terminal=false", "Categories=Game;", "StartupWMClass=console-capture", ""]))
+    return 0
+
+
+def setup_framegen():
+    script = os.path.join(ROOT, "bin", "console-capture-framegen-setup")
+    for launcher_cmd in (["omarchy-launch-floating-terminal-with-presentation", script],
+                         ["xdg-terminal-exec", script]):
+        if shutil.which(launcher_cmd[0]):
+            subprocess.Popen(launcher_cmd, start_new_session=True)
+            return 0
+    return subprocess.call([script])
+
+
+def main(argv):
+    cmd = argv[1] if len(argv) > 1 else "status"
+    if cmd == "status":
+        print(json.dumps(status(), separators=(",", ":")))
+        return 0
+    if cmd == "play":
+        return player.play()
+    if cmd == "open":
+        start_detached()
+        return 0
+    if cmd == "quit":
+        if running():
+            player.ipc(["quit", "10"])
+        return 0
+    if cmd == "reconnect":
+        if running():
+            player.ipc(["quit", "11"])
+        return 0
+    if cmd == "set" and len(argv) == 4:
+        return set_value(argv[2], argv[3])
+    if cmd == "console" and len(argv) == 3:
+        return set_console(argv[2])
+    if cmd == "launcher" and len(argv) == 3 and argv[2] in ("on", "off"):
+        return launcher(argv[2] == "on")
+    if cmd == "setup-framegen":
+        return setup_framegen()
+    print(__doc__.strip(), file=sys.stderr)
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

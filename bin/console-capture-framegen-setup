@@ -1,0 +1,86 @@
+#!/usr/bin/env bash
+# Builds the player that frame generation needs: mpv 0.41.0 with VapourSynth
+# and a small patch (framegen/mpv-live.patch) that stops mpv from holding
+# every frame back by one before the filter. Installs into
+# ~/.local/opt/console-capture/mpv; your system mpv stays untouched.
+#
+# Packages (asks before installing): vapoursynth, vapoursynth-plugin-mvtools,
+# meson, ninja, vulkan-headers, git, plus mpv's own build dependencies.
+set -euo pipefail
+
+root="$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)"
+prefix="$HOME/.local/opt/console-capture/mpv"
+src="${XDG_CACHE_HOME:-$HOME/.cache}/console-capture/mpv-src"
+tag="v0.41.0"
+
+say() { printf '\n\033[1m%s\033[0m\n' "$*"; }
+finish() { printf '\nPress Enter to close.'; read -r _ || true; }
+trap finish EXIT
+
+say "Frame generation setup"
+echo "This builds mpv $tag with VapourSynth into $prefix."
+
+need=()
+for pkg in vapoursynth vapoursynth-plugin-mvtools meson ninja vulkan-headers git; do
+  pacman -Q "$pkg" >/dev/null 2>&1 || need+=("$pkg")
+done
+if ((${#need[@]})); then
+  say "Missing packages: ${need[*]}"
+  read -r -p "Install them with pacman now? [y/N] " answer
+  [[ "$answer" =~ ^[Yy]$ ]] || { echo "Nothing changed."; exit 1; }
+  sudo pacman -S --needed "${need[@]}"
+fi
+deps=$(pacman -Si mpv 2>/dev/null | awk -F': ' '/^Make Depends/{print $2}')
+if [[ -n "$deps" ]]; then
+  missing=$(for d in $deps; do pacman -Q "${d%%[<>=]*}" >/dev/null 2>&1 || echo "${d%%[<>=]*}"; done | xargs)
+  if [[ -n "$missing" ]]; then
+    say "mpv build dependencies missing: $missing"
+    read -r -p "Install them with pacman now? [y/N] " answer
+    [[ "$answer" =~ ^[Yy]$ ]] && sudo pacman -S --needed $missing
+  fi
+fi
+
+# VapourSynth R80 ships no vapoursynth-script.pc; mpv's build looks for it.
+pcdir="${XDG_CACHE_HOME:-$HOME/.cache}/console-capture/pkgconfig"
+mkdir -p "$pcdir"
+if ! pkg-config --exists vapoursynth-script; then
+  cat >"$pcdir/vapoursynth-script.pc" <<'EOF'
+prefix=/usr
+includedir=${prefix}/include
+libdir=${prefix}/lib
+
+Name: vapoursynth-script
+Description: VapourSynth script library (shim, R80 ships no .pc)
+Version: 80
+Requires: vapoursynth
+Libs: -L${libdir} -lvapoursynth-script
+Cflags: -I${includedir}/vapoursynth
+EOF
+fi
+export PKG_CONFIG_PATH="$pcdir${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
+
+say "Getting mpv $tag"
+if [[ -d "$src/.git" ]]; then
+  git -C "$src" fetch --depth 1 origin tag "$tag"
+  git -C "$src" checkout -f "$tag"
+  git -C "$src" clean -fdq
+else
+  mkdir -p "$(dirname "$src")"
+  git clone --depth 1 --branch "$tag" https://github.com/mpv-player/mpv.git "$src"
+fi
+git -C "$src" apply "$root/framegen/mpv-live.patch"
+
+say "Building (a few minutes)"
+rm -rf "$src/build"
+meson setup "$src/build" "$src" -Dbuildtype=release -Dprefix="$prefix" -Dvapoursynth=enabled \
+  -Dvulkan=enabled -Dlibmpv=false -Dmanpage-build=disabled -Dhtml-build=disabled -Dpdf-build=disabled \
+  -Dcdda=disabled -Ddvdnav=disabled -Dlibbluray=disabled
+ninja -C "$src/build"
+ninja -C "$src/build" install
+
+if "$prefix/bin/mpv" --vf=help 2>/dev/null | grep -q vapoursynth; then
+  say "Done. Turn on frame generation in the Console panel or press g in the player."
+else
+  say "The build finished but has no VapourSynth filter. See the meson output above."
+  exit 1
+fi

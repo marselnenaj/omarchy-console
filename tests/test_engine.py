@@ -1,0 +1,168 @@
+"""Engine tests on recorded dumps; no hardware needed."""
+import json
+import os
+import sys
+import tempfile
+import unittest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "lib"))
+
+from consolecap import audio, devices, player, settings  # noqa: E402
+
+FIX = os.path.join(ROOT, "tests", "fixtures")
+
+
+def fixture(name):
+    with open(os.path.join(FIX, name), encoding="utf-8") as handle:
+        return handle.read()
+
+
+# Format lists written from the vendors' published mode tables; only the Cam
+# Link dump is recorded from real hardware.
+MS2109 = """ioctl: VIDIOC_ENUM_FMT
+	Type: Video Capture
+
+	[0]: 'MJPG' (Motion-JPEG, compressed)
+		Size: Discrete 1920x1080
+			Interval: Discrete 0.033s (30.000 fps)
+		Size: Discrete 1280x720
+			Interval: Discrete 0.017s (60.000 fps)
+	[1]: 'YUYV' (YUYV 4:2:2)
+		Size: Discrete 1920x1080
+			Interval: Discrete 0.200s (5.000 fps)
+		Size: Discrete 1280x720
+			Interval: Discrete 0.100s (10.000 fps)
+"""
+CAMLINK_4K_INPUT = """ioctl: VIDIOC_ENUM_FMT
+	Type: Video Capture
+
+	[0]: 'YUYV' (YUYV 4:2:2)
+		Size: Discrete 3840x2160
+			Interval: Discrete 0.033s (29.970 fps)
+		Size: Discrete 1920x1080
+			Interval: Discrete 0.017s (59.940 fps)
+	[1]: 'NV12' (Y/UV 4:2:0)
+		Size: Discrete 3840x2160
+			Interval: Discrete 0.033s (29.970 fps)
+"""
+
+
+class Modes(unittest.TestCase):
+    def test_camlink_recorded(self):
+        modes = devices.parse_formats(fixture("camlink4k-formats.txt"))
+        self.assertEqual(len(modes), 2)
+        self.assertEqual(devices.pick_mode(modes), {"format": "YUYV", "width": 1920, "height": 1080, "fps": 59.94})
+
+    def test_60fps_beats_4k30(self):
+        mode = devices.pick_mode(devices.parse_formats(CAMLINK_4K_INPUT))
+        self.assertEqual((mode["height"], mode["fps"]), (1080, 59.94))
+
+    def test_cheap_card_takes_720p60_mjpeg(self):
+        mode = devices.pick_mode(devices.parse_formats(MS2109))
+        self.assertEqual((mode["format"], mode["height"], mode["fps"]), ("MJPG", 720, 60.0))
+
+    def test_nothing_usable(self):
+        self.assertIsNone(devices.pick_mode([]))
+
+
+class Classify(unittest.TestCase):
+    def test_capture_cards(self):
+        self.assertGreater(devices.classify("Cam Link 4K: Cam Link 4K", "0fd9"), 0)
+        self.assertGreater(devices.classify("USB3 Video: USB3 Video", "345f"), 0)
+        self.assertGreater(devices.classify("Live Gamer Ultra", "07ca"), 0)
+
+    def test_webcams(self):
+        self.assertLess(devices.classify("Elgato Facecam", "0fd9"), 1)
+        self.assertLess(devices.classify("HD Pro Webcam C920", "046d"), 1)
+        self.assertLess(devices.classify("Integrated Camera", "04f2"), 1)
+
+    def test_clean_name(self):
+        self.assertEqual(devices.clean_name("Cam Link 4K: Cam Link 4K", "Elgato"), "Elgato Cam Link 4K")
+
+    def test_stable_id(self):
+        self.assertEqual(devices.stable_id("0fd9", "007b", "S1", "p"), "0fd9:007b:S1")
+        self.assertEqual(devices.stable_id("534d", "2109", "", "pci-0:4"), "534d:2109:pci-0:4")
+
+
+class Scan(unittest.TestCase):
+    def test_sysfs_tree(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            usb = os.path.join(tmp, "devices", "usb2", "2-4")
+            iface = os.path.join(usb, "2-4:1.0")
+            os.makedirs(iface)
+            for name, value in {"idVendor": "0fd9", "idProduct": "007b", "serial": "S1", "speed": "5000",
+                                "manufacturer": "Elgato", "product": "Cam Link 4K"}.items():
+                with open(os.path.join(usb, name), "w") as handle:
+                    handle.write(value + "\n")
+            v4l = os.path.join(tmp, "v4l")
+            udev = os.path.join(tmp, "udev")
+            os.makedirs(udev)
+            for node, minor, caps in (("video0", "0", ":capture:"), ("video1", "1", ":")):
+                os.makedirs(os.path.join(v4l, node))
+                os.symlink(iface, os.path.join(v4l, node, "device"))
+                for name, value in {"name": "Cam Link 4K: Cam Link 4K", "dev": "81:" + minor,
+                                    "index": minor}.items():
+                    with open(os.path.join(v4l, node, name), "w") as handle:
+                        handle.write(value + "\n")
+                with open(os.path.join(udev, "c81:" + minor), "w") as handle:
+                    handle.write("E:ID_V4L_CAPABILITIES=%s\n" % caps)
+            cards = devices.scan(v4l, udev)
+            self.assertEqual([c["node"] for c in cards], ["/dev/video0"])
+            self.assertEqual(cards[0]["id"], "0fd9:007b:S1")
+            self.assertEqual(cards[0]["usbSpeed"], 5000)
+            self.assertEqual(devices.choose_card(cards)["name"], "Elgato Cam Link 4K")
+
+
+class Audio(unittest.TestCase):
+    def test_pairs_by_usb_device(self):
+        sources = json.loads(fixture("pactl-sources.json"))
+        name = audio.match_source(sources, "/sys/devices/pci0000:00/0000:00:14.0/usb2/2-4")
+        self.assertEqual(name, "alsa_input.usb-Elgato_Cam_Link_4K_A00000000000000-02.analog-stereo")
+
+    def test_other_port_has_no_sound(self):
+        sources = json.loads(fixture("pactl-sources.json"))
+        self.assertIsNone(audio.match_source(sources, "/sys/devices/pci0000:00/0000:00:14.0/usb2/2-41"))
+
+
+class Settings(unittest.TestCase):
+    def test_clean_rejects_junk(self):
+        s = settings.clean({"upscaler": "rm -rf", "framegenTarget": 144, "pauseUnits": ["a.service", "../x", 3],
+                            "consoles": {"card": "playstation-5", "other": "bogus"}})
+        self.assertEqual(s["upscaler"], "fsr")
+        self.assertEqual(s["framegenTarget"], 60)
+        self.assertEqual(s["pauseUnits"], ["a.service"])
+        self.assertEqual(s["consoles"], {"card": "playstation-5"})
+
+    def test_set_value(self):
+        s = dict(settings.DEFAULTS)
+        self.assertTrue(settings.set_value(s, "framegenTarget", "120"))
+        self.assertEqual(s["framegenTarget"], 120)
+        self.assertFalse(settings.set_value(s, "framegenTarget", "144"))
+        self.assertFalse(settings.set_value(s, "helper", "x"))
+
+
+class Framegen(unittest.TestCase):
+    def test_plans(self):
+        plan = lambda fps, target: player.framegen_plan({"gameFps": fps, "framegenTarget": target})
+        self.assertEqual(plan(30, 60), (2, 2))
+        self.assertEqual(plan(30, 120), (2, 4))
+        self.assertEqual(plan(60, 120), (1, 2))
+        self.assertIsNone(plan(60, 60))
+
+    def test_mpv_command(self):
+        s = dict(settings.DEFAULTS, framegen=True, framegenTarget=120)
+        card = {"node": "/dev/video0", "name": "x"}
+        mode = {"format": "YUYV", "width": 1920, "height": 1080, "fps": 59.94}
+        cmd, on = player.mpv_command(card, mode, s, "/tmp/s.json", True)
+        joined = " ".join(cmd)
+        self.assertIn("input_format=yuyv422", joined)
+        if on:
+            self.assertIn("user-data=[cadence=2;factor=4;", joined)
+            self.assertNotIn("--untimed", cmd)
+        else:
+            self.assertIn("--untimed", cmd)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,328 @@
+"""The player: mpv on the capture node, the card's audio as a normal client, restarts.
+
+mpv exit codes used by the bundled scripts:
+  10 quit (q or the window closed)
+  11 reconnect picture and sound (r, or the lag guard)
+  12 restart with the current settings (framegen or target changed)
+"""
+import fcntl
+import json
+import os
+import shutil
+import signal
+import subprocess
+import threading
+import time
+
+from . import audio, devices, settings as settings_mod
+from .i18n import Strings
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+APP_ID = "console-capture"
+SHADERS = {
+    "artcnn": "ArtCNN_C4F16_DS.glsl",
+    "artcnn-strong": "ArtCNN_C4F32_DS.glsl",
+    "fsr": "FSR.glsl",
+}
+
+
+def runtime_dir():
+    path = os.path.join(os.environ.get("XDG_RUNTIME_DIR") or "/tmp", APP_ID)
+    os.makedirs(path, mode=0o700, exist_ok=True)
+    return path
+
+
+def state_dir():
+    path = os.path.join(os.environ.get("XDG_STATE_HOME") or os.path.expanduser("~/.local/state"), APP_ID)
+    os.makedirs(path, exist_ok=True)
+    return path
+
+
+def socket_path():
+    return os.path.join(runtime_dir(), "mpv.sock")
+
+
+def framegen_mpv():
+    """An mpv with the vapoursynth filter and the live option, or None."""
+    for path in (os.path.join(os.path.expanduser("~/.local/opt"), APP_ID, "mpv", "bin", "mpv"),
+                 os.path.expanduser("~/.local/opt/mpv-vs/bin/mpv")):
+        if os.access(path, os.X_OK):
+            return path
+    return None
+
+
+def framegen_plan(s):
+    """(cadence, factor) for the chosen game fps and screen target, or None."""
+    cadence = 2 if s["gameFps"] == 30 else 1  # capture runs at 60 Hz
+    factor = s["framegenTarget"] // s["gameFps"]
+    if factor not in (2, 4):
+        return None
+    return cadence, factor
+
+
+def notify(text):
+    try:
+        subprocess.run(["notify-send", "-a", "Console", "-i", "input-gaming", "Console", text],
+                       timeout=3, check=False, capture_output=True)
+    except (OSError, subprocess.TimeoutExpired):
+        print(text, flush=True)
+
+
+class Units:
+    """User services to freeze while playing (GPU jobs that would back up the picture)."""
+
+    def __init__(self, names):
+        self.names = names
+        self.frozen = set()
+        self.stop = threading.Event()
+        self.thread = None
+
+    def _freeze_running(self):
+        for unit in self.names:
+            if unit in self.frozen:
+                continue
+            state = subprocess.run(["systemctl", "--user", "is-active", unit],
+                                   capture_output=True, text=True, check=False).stdout.strip()
+            if state == "active" and subprocess.run(["systemctl", "--user", "freeze", unit],
+                                                    capture_output=True, check=False).returncode == 0:
+                self.frozen.add(unit)
+
+    def start(self):
+        if not self.names:
+            return
+        self._freeze_running()
+
+        def loop():
+            while not self.stop.wait(30):
+                self._freeze_running()
+        self.thread = threading.Thread(target=loop, daemon=True)
+        self.thread.start()
+
+    def release(self):
+        self.stop.set()
+        for unit in sorted(self.frozen):
+            subprocess.run(["systemctl", "--user", "thaw", unit], capture_output=True, check=False)
+        self.frozen.clear()
+
+
+class Sound:
+    """parec | pacat: a normal client stream, which screen-share apps such as Discord pick up."""
+
+    def __init__(self, source):
+        self.source = source
+        self.procs = []
+
+    def start(self):
+        if not self.source or not shutil.which("parec") or not shutil.which("pacat"):
+            return
+        subprocess.run(["pactl", "set-source-mute", self.source, "0"], capture_output=True, check=False)
+        rec = subprocess.Popen(["parec", "-d", self.source, "--raw", "--latency-msec=5",
+                                "--process-time-msec=5", "--client-name=Console"],
+                               stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+        play = subprocess.Popen(["pacat", "--raw", "--latency-msec=15", "--process-time-msec=5",
+                                 "--client-name=Console", "--property=media.name=Console",
+                                 "--property=application.icon_name=input-gaming"],
+                                stdin=rec.stdout, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        rec.stdout.close()
+        self.procs = [rec, play]
+
+    def stop(self):
+        for proc in self.procs:
+            proc.terminate()
+        for proc in self.procs:
+            try:
+                proc.wait(timeout=2)
+            except subprocess.TimeoutExpired:
+                proc.kill()
+        self.procs = []
+
+    def reset(self):
+        """Toggle the card's audio profile: some cards go silent after many video restarts."""
+        self.stop()
+        try:
+            cards = json.loads(subprocess.run(["pactl", "-f", "json", "list", "cards"], capture_output=True,
+                                              text=True, timeout=3).stdout or "[]")
+        except (OSError, ValueError, subprocess.TimeoutExpired):
+            cards = []
+        prefix = (self.source or "").replace("alsa_input.", "alsa_card.").rsplit(".", 1)[0]
+        for card in cards:
+            if prefix and card.get("name") == prefix and card.get("active_profile"):
+                subprocess.run(["pactl", "set-card-profile", card["name"], "off"], capture_output=True, check=False)
+                time.sleep(0.5)
+                subprocess.run(["pactl", "set-card-profile", card["name"], card["active_profile"]],
+                               capture_output=True, check=False)
+                time.sleep(0.5)
+        self.start()
+
+
+def write_session(card, mode, source, s, strings):
+    shaders = {key: os.path.join(ROOT, "shaders", name) for key, name in SHADERS.items()}
+    session = {
+        "helper": os.path.join(ROOT, "bin", "console-capture"),
+        "shaders": shaders,
+        "fxaa": os.path.join(ROOT, "shaders", "FXAA.glsl"),
+        "upscaler": s["upscaler"],
+        "antialias": s["antialias"],
+        "audioSource": source or "",
+        "card": card["name"],
+        "mode": mode,
+        "guardFile": os.path.join(runtime_dir(), "lagguard-last"),
+        "strings": {key: strings.t(key) for key in (
+            "osd.upscaler", "osd.upscaler.artcnn", "osd.upscaler.artcnn-strong", "osd.upscaler.fsr",
+            "osd.upscaler.off", "osd.antialias.on", "osd.antialias.off", "osd.sound", "osd.lighten",
+            "osd.reconnect")},
+    }
+    path = os.path.join(runtime_dir(), "session.json")
+    with open(path, "w", encoding="utf-8") as handle:
+        json.dump(session, handle)
+    return path
+
+
+def mpv_command(card, mode, s, session_path, use_framegen):
+    plan = framegen_plan(s) if use_framegen else None
+    binary = framegen_mpv() if plan else "mpv"
+    fmt = mode["format"] if mode else ""
+    cmd = [binary or "mpv", "av://v4l2:" + card["node"],
+           "--profile=low-latency", "--no-cache", "--demuxer-readahead-secs=0",
+           "--swapchain-depth=1", "--wayland-content-type=game", "--vulkan-swap-mode=mailbox",
+           "--no-audio", "--vo=gpu-next", "--gpu-api=vulkan",
+           "--scale=ewa_lanczossharp", "--cscale=ewa_lanczossharp",
+           "--wayland-app-id=" + APP_ID, "--title=Console", "--force-window=immediate", "--keep-open=no",
+           "--osc=no", "--cursor-autohide=500", "--fullscreen=" + ("yes" if s["fullscreen"] else "no"),
+           "--input-conf=" + os.path.join(ROOT, "mpv", "input.conf"),
+           "--script=" + os.path.join(ROOT, "mpv", "console.lua"),
+           "--script-opts=console-session=" + session_path,
+           "--input-ipc-server=" + socket_path(), "--msg-level=all=error"]
+    if mode:
+        lavf = "video_size=%dx%d,framerate=%s" % (mode["width"], mode["height"], mode["fps"])
+        if fmt in ("MJPG", "JPEG"):
+            lavf += ",input_format=mjpeg"
+        elif fmt == "NV12":
+            lavf += ",input_format=nv12"
+        elif fmt == "YUYV":
+            lavf += ",input_format=yuyv422"
+        cmd.append("--demuxer-lavf-o=" + lavf)
+    if s["lagGuard"]:
+        cmd.append("--script=" + os.path.join(ROOT, "mpv", "lagguard.lua"))
+    if s["monitor"]:
+        cmd += ["--screen-name=" + s["monitor"], "--fs-screen-name=" + s["monitor"]]
+    if s["antialias"]:
+        cmd.append("--glsl-shaders-append=" + os.path.join(ROOT, "shaders", "FXAA.glsl"))
+    if s["upscaler"] in SHADERS:
+        cmd.append("--glsl-shaders-append=" + os.path.join(ROOT, "shaders", SHADERS[s["upscaler"]]))
+    if plan and binary:
+        cadence, factor = plan
+        user_data = "cadence=%d;factor=%d;strips=8;margin=48" % (cadence, factor)
+        cmd.append("--vf=format=yuv420p,vapoursynth=file=%s:buffered-frames=4:concurrent-frames=3:live=yes:user-data=[%s]"
+                   % (os.path.join(ROOT, "framegen", "framegen.vpy"), user_data))
+        if factor // cadence > 1:
+            # More output frames than capture frames: let mpv pace them by timestamp.
+            cmd.append("--video-sync=display-desync")
+        else:
+            cmd += ["--untimed", "--video-sync=desync"]
+    else:
+        cmd += ["--untimed", "--video-sync=desync"]
+    return cmd, bool(plan and binary)
+
+
+def play():
+    strings = Strings()
+    lock = open(os.path.join(runtime_dir(), "lock"), "w")
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        focus()
+        return 0
+
+    s = settings_mod.load()
+    card = devices.choose_card(devices.scan(), s["card"])
+    if not card:
+        notify(strings.t("notify.noCard"))
+        return 1
+    source = audio.match_source(audio.list_sources(), card["usbPath"])
+    if not source:
+        notify(strings.t("notify.noSound"))
+    sound = Sound(source)
+    units = Units(s["pauseUnits"])
+    sound.start()
+    units.start()
+    proc = None
+
+    def finish(*_):
+        if proc and proc.poll() is None:
+            proc.terminate()
+        raise SystemExit(0)
+    signal.signal(signal.SIGTERM, finish)
+    signal.signal(signal.SIGINT, finish)
+
+    shader_fallback = False
+    try:
+        while True:
+            s = settings_mod.load()
+            if shader_fallback:
+                s["upscaler"], s["antialias"] = "off", False
+            mode = devices.pick_mode(devices.parse_formats(devices.list_formats(card["node"])))
+            session = write_session(card, mode, source, s, strings)
+            cmd, framegen_on = mpv_command(card, mode, s, session, s["framegen"])
+            if s["framegen"] and not framegen_on:
+                notify(strings.t("notify.framegenMissing"))
+            started = time.monotonic()
+            with open(os.path.join(state_dir(), "mpv.log"), "w") as log:
+                proc = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=log)
+                rc = proc.wait()
+            proc = None
+            quick = time.monotonic() - started < 3
+            if rc == 10:
+                return 0
+            if rc == 11:
+                sound.reset()
+                continue
+            if rc == 12:
+                continue
+            if quick and framegen_on:
+                s = settings_mod.load()
+                s["framegen"] = False
+                settings_mod.save(s)
+                notify(strings.t("notify.framegenFailed"))
+                continue
+            if quick and not shader_fallback and (s["upscaler"] != "off" or s["antialias"]):
+                shader_fallback = True
+                notify(strings.t("notify.shaderFailed"))
+                continue
+            if not os.path.exists(card["node"]):
+                notify(strings.t("notify.cardGone"))
+                return 1
+            time.sleep(1)  # signal dropped (resolution change, console off): start again
+    finally:
+        sound.stop()
+        units.release()
+
+
+def focus():
+    # Hyprland with the Lua config first, then the classic dispatcher.
+    for args in (['hl.dsp.focus({ window = "class:%s" })' % APP_ID], ["focuswindow", "class:" + APP_ID]):
+        out = subprocess.run(["hyprctl", "dispatch"] + args, capture_output=True, text=True, check=False)
+        if out.returncode == 0 and "error" not in (out.stdout or "").lower():
+            return
+
+
+def ipc(command, timeout=1.0):
+    import socket
+    try:
+        with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as sock:
+            sock.settimeout(timeout)
+            sock.connect(socket_path())
+            sock.sendall((json.dumps({"command": command}) + "\n").encode())
+            data = b""
+            while not data.endswith(b"\n"):
+                chunk = sock.recv(65536)
+                if not chunk:
+                    break
+                data += chunk
+        for line in data.decode("utf-8", "replace").splitlines():
+            reply = json.loads(line)
+            if "error" in reply:
+                return reply
+    except (OSError, ValueError):
+        return None
+    return None

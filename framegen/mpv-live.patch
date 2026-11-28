@@ -1,0 +1,59 @@
+diff --git i/video/filter/vf_vapoursynth.c w/video/filter/vf_vapoursynth.c
+index d2ab916..bd649b9 100644
+--- i/video/filter/vf_vapoursynth.c
++++ w/video/filter/vf_vapoursynth.c
+@@ -47,6 +47,7 @@ struct vapoursynth_opts {
+     int maxbuffer;
+     int maxrequests;
+     char *user_data;
++    bool live;
+ 
+     const struct script_driver *drv;
+ };
+@@ -509,7 +510,12 @@ static const VSFrame *VS_CC infiltGetFrame(int frameno, int activationReason,
+             struct mp_image vsframe = map_vs_frame(p, ret, true, NULL);
+             mp_image_copy(&vsframe, img);
+             int res = 1e6;
+-            int dur = img->pkt_duration * res + 0.5;
++            double pkt_dur = img->pkt_duration;
++            // live=yes: frames arrive without the one-frame duration
++            // lookahead, so take the duration from the nominal rate.
++            if (pkt_dur < 0 && p->opts->live)
++                pkt_dur = img->nominal_fps > 0 ? 1.0 / img->nominal_fps : 1001.0 / 60000;
++            int dur = pkt_dur * res + 0.5;
+             set_vs_frame_props(p, ret, img, dur, res);
+             mp_mutex_lock(&p->lock);
+             break;
+@@ -772,13 +778,18 @@ static struct mp_filter *vf_vapoursynth_create(struct mp_filter *parent,
+             mp_autoconvert_add_imgfmt(conv, imgfmt, 0);
+     }
+ 
+-    struct mp_filter *dur = mp_compute_frame_duration_create(f);
+-    if (!dur)
+-        goto error;
+-
+     mp_pin_connect(conv->f->pins[0], f->ppins[0]);
+-    mp_pin_connect(dur->pins[0], conv->f->pins[1]);
+-    p->in_pin = dur->pins[1];
++    if (p->opts->live) {
++        // Live capture: skip the frame-duration filter, which holds every
++        // frame back until the next one arrives (one frame of latency).
++        p->in_pin = conv->f->pins[1];
++    } else {
++        struct mp_filter *dur = mp_compute_frame_duration_create(f);
++        if (!dur)
++            goto error;
++        mp_pin_connect(dur->pins[0], conv->f->pins[1]);
++        p->in_pin = dur->pins[1];
++    }
+ 
+     if (p->drv->init(p) < 0)
+         goto error;
+@@ -798,6 +809,7 @@ static const m_option_t vf_opts_fields[] = {
+         OPTDEF_INT(4)},
+     {"concurrent-frames", OPT_CHOICE(maxrequests, {"auto", -1}),
+         M_RANGE(1, 99), OPTDEF_INT(-1)},
++    {"live", OPT_BOOL(live)},
+     {"user-data", OPT_STRING(user_data), OPTDEF_STR("")},
+     {0}
+ };

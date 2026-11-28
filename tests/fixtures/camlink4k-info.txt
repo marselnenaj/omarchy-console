@@ -1,0 +1,33 @@
+Driver Info:
+	Driver name      : uvcvideo
+	Card type        : Cam Link 4K: Cam Link 4K
+	Bus info         : usb-0000:00:14.0-4
+	Driver version   : 7.2.11
+	Capabilities     : 0x84a00001
+		Video Capture
+		Metadata Capture
+		Streaming
+		Extended Pix Format
+		Device Capabilities
+	Device Caps      : 0x04200001
+		Video Capture
+		Streaming
+		Extended Pix Format
+Media Driver Info:
+	Driver name      : uvcvideo
+	Model            : Cam Link 4K: Cam Link 4K
+	Serial           : A00000000000000
+	Bus info         : usb-0000:00:14.0-4
+	Media version    : 7.2.11
+	Hardware revision: 0x00000100 (256)
+	Driver version   : 7.2.11
+Interface Info:
+	ID               : 0x03000002
+	Type             : V4L Video
+Entity Info:
+	ID               : 0x00000001 (1)
+	Name             : Cam Link 4K: Cam Link 4K
+	Function         : V4L2 I/O
+	Flags            : default
+	Pad 0x01000007   : 0: Sink
+	  Link 0x02000010: from remote pad 0x100000a of entity 'Extension 3' (Video Pixel Formatter): Data, Enabled, Immutable
