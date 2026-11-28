@@ -145,5 +145,9 @@
   "ui.startingMvtools": "Počinje traženje pokreta. Slika se uskoro vraća.",
   "ui.dismiss": "bilo koja tipka ovo skriva",
   "key.menu": "brzi izbornik",
-  "key.volume": "stišaj, pojačaj"
+  "key.volume": "stišaj, pojačaj",
+  "hdr": "HDR",
+  "hdr.detail.real": "HDR10 s kartice. Zaslon se na cijelom zaslonu prebacuje na HDR",
+  "hdr.detail.auto": "Kartica šalje SDR: Console ga proširuje u HDR, kao Auto HDR. Najbolje na HDR zaslonu na cijelom zaslonu",
+  "notify.framegenHdr": "Generiranje kadrova je isključeno dok je slika HDR"
 }

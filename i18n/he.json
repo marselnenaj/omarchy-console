@@ -145,5 +145,9 @@
   "ui.startingMvtools": "חיפוש התנועה מתחיל. התמונה חוזרת עוד רגע.",
   "ui.dismiss": "כל מקש מסתיר את זה",
   "key.menu": "תפריט מהיר",
-  "key.volume": "הנמכת עוצמה, הגברה"
+  "key.volume": "הנמכת עוצמה, הגברה",
+  "hdr": "HDR",
+  "hdr.detail.real": "HDR10 מהכרטיס. המסך עובר ל-HDR במסך מלא",
+  "hdr.detail.auto": "הכרטיס שולח SDR: Console מרחיב אותו ל-HDR, כמו Auto HDR. הכי טוב על מסך HDR במסך מלא",
+  "notify.framegenHdr": "יצירת פריימים כבויה כל עוד התמונה ב-HDR"
 }

@@ -17,7 +17,7 @@ about 20 ms behind the console. No more switching the monitor's input.
   to touch.
 
 [Install](#install) · [Your console](#your-console-and-card) · [Delay](#how-much-delay) ·
-[Frame generation](#frame-generation) · [DLSS 5](#dlss-5-on-nvidia) · [Settings](#settings) ·
+[Frame generation](#frame-generation) · [DLSS 5](#dlss-5-on-nvidia) · [HDR](#hdr) · [Settings](#settings) ·
 [Troubleshooting](#when-something-is-off) · [Questions](#questions)
 
 ## Install
@@ -157,6 +157,20 @@ I have an AMD card and could not test this path. DLSSNR is experimental and not 
 NVIDIA; reports are welcome. On AMD and Intel cards, ArtCNN (AI upscaling) and RIFE (AI frame
 generation) are the equivalents that run everywhere.
 
+## HDR
+
+Turn on **HDR** in the panel. What you get depends on the card:
+
+- **The card sends HDR** (10-bit P010, such as the Elgato 4K X or 4K S): Console plays it as HDR10
+  (BT.2020, PQ). Frame generation is off while the picture is HDR. I have not had such a card yet,
+  so please report how it goes.
+- **The card sends SDR** (the Cam Link 4K and most cards): Console expands the picture to HDR,
+  like Auto HDR on Windows.
+
+The screen has to run in HDR for this. In Hyprland, give the monitor `bitdepth = 10` and
+`cm = "hdr"` in its `hl.monitor` rule (or in your monitor tool's profile, which otherwise
+resets it). On an SDR screen leave HDR off: Hyprland would only map the picture back to SDR.
+
 ## Settings
 
 The panel covers the everyday ones. All of them live in `~/.config/console-capture/settings.json`:
@@ -175,6 +189,7 @@ The panel covers the everyday ones. All of them live in `~/.config/console-captu
 | `pauseUnits` | `["my-gpu-job.service"]` | user services frozen while you play |
 | `lagGuard` | `true`, `false` | clear backed-up frames by itself |
 | `replay` | `true`, `false` | keep the last 30 seconds while playing |
+| `hdr` | `true`, `false` | HDR10 from the card, or SDR expanded to HDR |
 
 ## When something is off
 
@@ -194,7 +209,7 @@ The panel covers the everyday ones. All of them live in `~/.config/console-captu
 **Does the game react faster with frame generation?** No. The console still runs the game at its
 own frame rate; frame generation makes motion smoother on your screen and adds delay.
 
-**HDR?** Not yet. Most USB capture cards, the Cam Link 4K included, pass SDR only.
+**HDR?** Yes, with the **HDR** switch in the panel, see [HDR](#hdr).
 
 **Can I record or stream while playing?** Yes, three ways:
 

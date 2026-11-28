@@ -145,5 +145,9 @@
   "ui.startingMvtools": "Sākas kustības meklēšana. Attēls drīz atgriezīsies.",
   "ui.dismiss": "jebkurš taustiņš to paslēpj",
   "key.menu": "ātrā izvēlne",
-  "key.volume": "klusāk, skaļāk"
+  "key.volume": "klusāk, skaļāk",
+  "hdr": "HDR",
+  "hdr.detail.real": "HDR10 no kartes. Pilnekrāna režīmā ekrāns pārslēdzas uz HDR",
+  "hdr.detail.auto": "Karte sūta SDR: Console to paplašina līdz HDR, kā Auto HDR. Vislabāk HDR ekrānā pilnekrāna režīmā",
+  "notify.framegenHdr": "Kadru ģenerēšana ir izslēgta, kamēr attēls ir HDR"
 }

@@ -144,5 +144,9 @@
   "ui.startingMvtools": "Hreyfileitin byrjar. Myndin kemur aftur eftir smástund.",
   "ui.dismiss": "hvaða lykill sem er felur þetta",
   "key.menu": "flýtivalmynd",
-  "key.volume": "hljóð lækka, hækka"
+  "key.volume": "hljóð lækka, hækka",
+  "hdr": "HDR",
+  "hdr.detail.real": "HDR10 frá kortinu. Skjárinn skiptir yfir í HDR á öllum skjánum",
+  "hdr.detail.auto": "Kortið sendir SDR: Console víkkar það út í HDR, eins og Auto HDR. Best á HDR-skjá á öllum skjánum",
+  "notify.framegenHdr": "Rammamyndun er slökkt á meðan myndin er HDR"
 }

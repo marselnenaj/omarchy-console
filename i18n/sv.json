@@ -144,5 +144,9 @@
   "ui.startingMvtools": "Rörelsesökningen startar. Bilden är tillbaka om en stund.",
   "ui.dismiss": "valfri tangent döljer detta",
   "key.menu": "snabbmeny",
-  "key.volume": "volym ner, upp"
+  "key.volume": "volym ner, upp",
+  "hdr": "HDR",
+  "hdr.detail.real": "HDR10 från kortet. Skärmen växlar till HDR i helskärm",
+  "hdr.detail.auto": "Kortet skickar SDR: Console utökar det till HDR, som Auto HDR. Bäst på en HDR-skärm i helskärm",
+  "notify.framegenHdr": "Bildgenerering är av medan bilden är HDR"
 }

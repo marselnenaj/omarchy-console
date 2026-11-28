@@ -144,5 +144,9 @@
   "ui.startingMvtools": "De bewegingszoektocht start. Het beeld is zo terug.",
   "ui.dismiss": "elke toets verbergt dit",
   "key.menu": "snelmenu",
-  "key.volume": "volume lager, hoger"
+  "key.volume": "volume lager, hoger",
+  "hdr": "HDR",
+  "hdr.detail.real": "HDR10 van de kaart. Het scherm schakelt op volledig scherm over naar HDR",
+  "hdr.detail.auto": "De kaart stuurt SDR: Console breidt het uit naar HDR, zoals Auto HDR. Het beste op een HDR-scherm in volledig scherm",
+  "notify.framegenHdr": "Frame-generatie is uit zolang het beeld HDR is"
 }

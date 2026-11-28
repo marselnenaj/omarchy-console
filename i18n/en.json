@@ -144,5 +144,9 @@
   "ui.startingMvtools": "The motion search starts. The picture comes back in a moment.",
   "ui.dismiss": "any key hides this",
   "key.menu": "quick menu",
-  "key.volume": "volume down, up"
+  "key.volume": "volume down, up",
+  "hdr": "HDR",
+  "hdr.detail.real": "HDR10 from the card. The screen switches to HDR in full screen",
+  "hdr.detail.auto": "The card sends SDR: Console expands it to HDR, like Auto HDR. Best on an HDR screen in full screen",
+  "notify.framegenHdr": "Frame generation is off while the picture is HDR"
 }

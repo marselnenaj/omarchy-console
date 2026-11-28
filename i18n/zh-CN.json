@@ -143,5 +143,9 @@
   "ui.startingMvtools": "运动搜索正在启动。画面稍后恢复。",
   "ui.dismiss": "按任意键隐藏此提示",
   "key.menu": "快捷菜单",
-  "key.volume": "音量减小、增大"
+  "key.volume": "音量减小、增大",
+  "hdr": "HDR",
+  "hdr.detail.real": "来自采集卡的 HDR10。全屏时屏幕会切换到 HDR",
+  "hdr.detail.auto": "采集卡输出 SDR：Console 会将其扩展为 HDR，类似 Auto HDR。在 HDR 屏幕上全屏效果最佳",
+  "notify.framegenHdr": "画面为 HDR 时，插帧已关闭"
 }

@@ -143,5 +143,9 @@
   "ui.startingMvtools": "動態搜尋正在啟動。畫面稍後恢復。",
   "ui.dismiss": "按任意鍵隱藏此訊息",
   "key.menu": "快速選單",
-  "key.volume": "音量降低、提高"
+  "key.volume": "音量降低、提高",
+  "hdr": "HDR",
+  "hdr.detail.real": "來自擷取卡的 HDR10。全螢幕時螢幕會切換為 HDR",
+  "hdr.detail.auto": "擷取卡輸出 SDR：Console 會將其擴展為 HDR，類似 Auto HDR。在 HDR 螢幕上全螢幕效果最佳",
+  "notify.framegenHdr": "畫面為 HDR 時，影格生成已關閉"
 }

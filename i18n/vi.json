@@ -143,5 +143,9 @@
   "ui.startingMvtools": "Bắt đầu tìm chuyển động. Hình ảnh sẽ trở lại trong giây lát.",
   "ui.dismiss": "bấm phím bất kỳ để ẩn thông báo này",
   "key.menu": "menu nhanh",
-  "key.volume": "giảm, tăng âm lượng"
+  "key.volume": "giảm, tăng âm lượng",
+  "hdr": "HDR",
+  "hdr.detail.real": "HDR10 từ thẻ. Màn hình chuyển sang HDR ở chế độ toàn màn hình",
+  "hdr.detail.auto": "Thẻ gửi SDR: Console mở rộng nó thành HDR, giống Auto HDR. Tốt nhất trên màn hình HDR ở chế độ toàn màn hình",
+  "notify.framegenHdr": "Tạo khung hình tắt khi hình ảnh là HDR"
 }

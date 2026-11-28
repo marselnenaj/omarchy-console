@@ -144,5 +144,9 @@
   "ui.startingMvtools": "Liikumise otsing käivitub. Pilt tuleb varsti tagasi.",
   "ui.dismiss": "iga klahv peidab selle",
   "key.menu": "kiirmenüü",
-  "key.volume": "vaiksemaks, valjemaks"
+  "key.volume": "vaiksemaks, valjemaks",
+  "hdr": "HDR",
+  "hdr.detail.real": "HDR10 kaardilt. Ekraan lülitub täisekraanil HDR-ile",
+  "hdr.detail.auto": "Kaart saadab SDR-i: Console laiendab selle HDR-iks, nagu Auto HDR. Parim HDR-ekraanil täisekraanil",
+  "notify.framegenHdr": "Kaadrite genereerimine on välja lülitatud, kuni pilt on HDR"
 }

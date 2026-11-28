@@ -158,6 +158,35 @@ class Framegen(unittest.TestCase):
         self.assertEqual(plan(60, 120), (1, 2))
         self.assertIsNone(plan(60, 60))
 
+    def test_hdr_mode_choice(self):
+        modes = [{"format": "YUYV", "width": 1920, "height": 1080, "fps": 59.94},
+                 {"format": "P010", "width": 1920, "height": 1080, "fps": 59.94},
+                 {"format": "P010", "width": 3840, "height": 2160, "fps": 30.0}]
+        self.assertEqual(devices.pick_mode(modes)["format"], "YUYV")           # SDR unless asked
+        self.assertEqual(devices.pick_mode(modes, hdr=True)["format"], "P010")
+        self.assertEqual(devices.pick_mode(modes, hdr=True)["height"], 1080)   # 60 fps still first
+        self.assertTrue(devices.is_hdr(devices.pick_mode(modes, hdr=True)))
+        ids = [m["id"] for m in devices.mode_choices(modes, hdr=True)]
+        self.assertIn("1920x1080@59.94:P010", ids)
+
+    def test_hdr_player_options(self):
+        card = {"node": "/dev/video0", "name": "x"}
+        sdr = {"format": "YUYV", "width": 1920, "height": 1080, "fps": 59.94}
+        hdr = dict(sdr, format="P010")
+        s = dict(settings.DEFAULTS, hdr=True, framegen=True)
+        cmd, on = player.mpv_command(card, hdr, s, "/tmp/s.json", True)
+        self.assertFalse(on)                                   # frame generation pauses for HDR10
+        self.assertIn("--target-trc=pq", cmd)
+        self.assertNotIn("--inverse-tone-mapping=yes", cmd)
+        self.assertNotIn("--vulkan-sdr-8bit", cmd)
+        self.assertTrue(any(c.startswith("--vf-pre=format=") and "gamma=pq" in c for c in cmd))
+        self.assertTrue(any("input_format=p010le" in c for c in cmd))
+        cmd, _ = player.mpv_command(card, sdr, dict(s, framegen=False), "/tmp/s.json", False)
+        self.assertIn("--inverse-tone-mapping=yes", cmd)       # Auto HDR for an SDR card
+        self.assertFalse(any(c.startswith("--vf-pre=") for c in cmd))
+        cmd, _ = player.mpv_command(card, sdr, dict(settings.DEFAULTS), "/tmp/s.json", False)
+        self.assertNotIn("--target-trc=pq", cmd)                # off by default
+
     def test_framegen_without_the_build_plays_plain(self):
         saved = player.framegen_mpv
         player.framegen_mpv = lambda: None

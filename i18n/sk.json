@@ -145,5 +145,9 @@
   "ui.startingMvtools": "Spúšťa sa hľadanie pohybu. Obraz sa o chvíľu vráti.",
   "ui.dismiss": "ľubovoľná klávesa to skryje",
   "key.menu": "rýchla ponuka",
-  "key.volume": "hlasitosť nižšie, vyššie"
+  "key.volume": "hlasitosť nižšie, vyššie",
+  "hdr": "HDR",
+  "hdr.detail.real": "HDR10 z karty. Obrazovka sa na celej obrazovke prepne na HDR",
+  "hdr.detail.auto": "Karta posiela SDR: Console ho rozšíri na HDR, ako Auto HDR. Najlepšie na HDR obrazovke na celej obrazovke",
+  "notify.framegenHdr": "Generovanie snímok je vypnuté, kým je obraz v HDR"
 }

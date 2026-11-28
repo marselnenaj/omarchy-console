@@ -145,5 +145,9 @@
   "ui.startingMvtools": "La ricerca del movimento parte. L'immagine torna tra un attimo.",
   "ui.dismiss": "qualsiasi tasto lo nasconde",
   "key.menu": "menu rapido",
-  "key.volume": "volume giù, su"
+  "key.volume": "volume giù, su",
+  "hdr": "HDR",
+  "hdr.detail.real": "HDR10 dalla scheda. Lo schermo passa a HDR a schermo intero",
+  "hdr.detail.auto": "La scheda invia SDR: Console lo espande in HDR, come Auto HDR. Ideale su uno schermo HDR a schermo intero",
+  "notify.framegenHdr": "La generazione di fotogrammi è disattivata finché l'immagine è HDR"
 }

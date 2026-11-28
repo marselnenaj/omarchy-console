@@ -145,5 +145,9 @@
   "ui.startingMvtools": "Începe căutarea mișcării. Imaginea revine imediat.",
   "ui.dismiss": "orice tastă ascunde asta",
   "key.menu": "meniu rapid",
-  "key.volume": "volum mai încet, mai tare"
+  "key.volume": "volum mai încet, mai tare",
+  "hdr": "HDR",
+  "hdr.detail.real": "HDR10 de la placă. Ecranul trece pe HDR în ecran complet",
+  "hdr.detail.auto": "Placa trimite SDR: Console îl extinde la HDR, ca Auto HDR. Cel mai bine pe un ecran HDR, în ecran complet",
+  "notify.framegenHdr": "Generarea de cadre este oprită cât timp imaginea este HDR"
 }

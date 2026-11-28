@@ -144,5 +144,9 @@
   "ui.startingMvtools": "Liikehaku käynnistyy. Kuva palaa hetken kuluttua.",
   "ui.dismiss": "mikä tahansa näppäin piilottaa tämän",
   "key.menu": "pikavalikko",
-  "key.volume": "äänenvoimakkuus alas, ylös"
+  "key.volume": "äänenvoimakkuus alas, ylös",
+  "hdr": "HDR",
+  "hdr.detail.real": "HDR10 kortilta. Näyttö vaihtuu HDR-tilaan koko näytön tilassa",
+  "hdr.detail.auto": "Kortti lähettää SDR:ää: Console laajentaa sen HDR:ksi, kuten Auto HDR. Parhaiten HDR-näytöllä koko näytön tilassa",
+  "notify.framegenHdr": "Kuvanmuodostus on pois päältä, kun kuva on HDR"
 }

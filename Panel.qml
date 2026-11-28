@@ -143,7 +143,7 @@ Panel {
       var ms = s.modes || []
       for (var j = 0; j < ms.length; j++) list.push("mode:" + ms[j].id)
     }
-    list.push("antialias", "autoOpen", "launcher")
+    list.push("hdr", "antialias", "autoOpen", "launcher")
     if (playing && rec.available) list.push("record", "save", "replay")
     if (playing) list.push("reconnect", "quit")
     return list
@@ -167,6 +167,7 @@ Panel {
     else if (id === "fg:setup") root.act(["setup-framegen"])
     else if (id === "method:rife" && !rifeReady) root.act(["setup-framegen"])
     else if (id.indexOf("method:") === 0) root.act(["set", "framegenMethod", id.slice(7)])
+    else if (id === "hdr") root.act(["set", "hdr", conf.hdr ? "off" : "on"])
     else if (id === "antialias") root.act(["set", "antialias", conf.antialias ? "off" : "on"])
     else if (id === "autoOpen") root.act(["set", "autoOpen", conf.autoOpen ? "off" : "on"])
     else if (id === "launcher") root.act(["launcher", s.launcher ? "off" : "on"])
@@ -930,6 +931,14 @@ Panel {
         // ---------- Switches ----------
         Card {
           visible: root.hasCard
+          SettingRow {
+            target: "hdr"
+            label: root.t("hdr")
+            // What HDR means with this card: real HDR10 from it, or the SDR picture expanded.
+            detail: root.t(root.s.hdrInput ? "hdr.detail.real" : "hdr.detail.auto")
+            showSwitch: true
+            checked: root.conf.hdr === true
+          }
           SettingRow {
             target: "antialias"
             label: root.t("antialias")

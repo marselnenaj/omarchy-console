@@ -143,5 +143,9 @@
   "ui.startingMvtools": "Pencarian gerakan dimulai. Gambar segera kembali.",
   "ui.dismiss": "tombol apa pun menyembunyikan ini",
   "key.menu": "menu cepat",
-  "key.volume": "volume turun, naik"
+  "key.volume": "volume turun, naik",
+  "hdr": "HDR",
+  "hdr.detail.real": "HDR10 dari kartu. Layar beralih ke HDR dalam layar penuh",
+  "hdr.detail.auto": "Kartu mengirim SDR: Console memperluasnya ke HDR, seperti Auto HDR. Terbaik di layar HDR dalam layar penuh",
+  "notify.framegenHdr": "Pembuatan frame nonaktif selama gambar HDR"
 }

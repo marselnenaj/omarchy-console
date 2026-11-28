@@ -148,5 +148,9 @@
   "ui.startingMvtools": "يبدأ البحث عن الحركة. تعود الصورة بعد لحظة.",
   "ui.dismiss": "أي مفتاح يخفي هذا",
   "key.menu": "القائمة السريعة",
-  "key.volume": "خفض الصوت، رفعه"
+  "key.volume": "خفض الصوت، رفعه",
+  "hdr": "HDR",
+  "hdr.detail.real": "HDR10 من البطاقة. تنتقل الشاشة إلى HDR في وضع ملء الشاشة",
+  "hdr.detail.auto": "ترسل البطاقة SDR: يوسّعه Console إلى HDR، مثل Auto HDR. الأفضل على شاشة HDR في وضع ملء الشاشة",
+  "notify.framegenHdr": "توليد الإطارات متوقف ما دامت الصورة HDR"
 }

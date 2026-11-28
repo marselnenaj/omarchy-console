@@ -143,5 +143,9 @@
   "ui.startingMvtools": "モーション検索を開始します。まもなく映像が戻ります。",
   "ui.dismiss": "いずれかのキーでこれを隠す",
   "key.menu": "クイックメニュー",
-  "key.volume": "音量を下げる、上げる"
+  "key.volume": "音量を下げる、上げる",
+  "hdr": "HDR",
+  "hdr.detail.real": "カードからの HDR10。フルスクリーンでは画面が HDR に切り替わります",
+  "hdr.detail.auto": "カードは SDR を送信します。Console が Auto HDR のように HDR へ拡張します。HDR 画面でのフルスクリーンが最適です",
+  "notify.framegenHdr": "画像が HDR の間はフレーム生成がオフになります"
 }

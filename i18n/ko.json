@@ -144,5 +144,9 @@
   "ui.startingMvtools": "모션 탐색을 시작합니다. 잠시 뒤 화면이 돌아옵니다.",
   "ui.dismiss": "아무 키나 누르면 숨겨집니다",
   "key.menu": "빠른 메뉴",
-  "key.volume": "볼륨 낮추기, 높이기"
+  "key.volume": "볼륨 낮추기, 높이기",
+  "hdr": "HDR",
+  "hdr.detail.real": "카드에서 받는 HDR10. 전체 화면에서 화면이 HDR로 전환됩니다",
+  "hdr.detail.auto": "카드가 SDR을 보냅니다. Console이 Auto HDR처럼 HDR로 확장합니다. HDR 화면에서 전체 화면일 때 가장 좋습니다",
+  "notify.framegenHdr": "화면이 HDR인 동안에는 프레임 생성이 꺼집니다"
 }

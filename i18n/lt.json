@@ -145,5 +145,9 @@
   "ui.startingMvtools": "Pradedama judesio paieška. Vaizdas netrukus grįš.",
   "ui.dismiss": "bet kuris klavišas tai paslepia",
   "key.menu": "greitasis meniu",
-  "key.volume": "garsiau, tyliau"
+  "key.volume": "garsiau, tyliau",
+  "hdr": "HDR",
+  "hdr.detail.real": "HDR10 iš plokštės. Visame ekrane ekranas persijungia į HDR",
+  "hdr.detail.auto": "Plokštė siunčia SDR: Console išplečia jį į HDR, kaip Auto HDR. Geriausia HDR ekrane visame ekrane",
+  "notify.framegenHdr": "Kadrų generavimas išjungtas, kol vaizdas yra HDR"
 }

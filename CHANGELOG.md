@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- HDR switch: real HDR10 from cards that send 10-bit P010, otherwise the SDR
+  picture expanded to HDR (inverse tone mapping). Needs the screen in HDR mode.
+
 ## 0.1.0 (2026-11-28)
 
 First release.

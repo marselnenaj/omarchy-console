@@ -144,5 +144,9 @@
   "ui.startingMvtools": "A mozgáskeresés elindul. A kép hamarosan visszatér.",
   "ui.dismiss": "bármelyik billentyű elrejti ezt",
   "key.menu": "gyorsmenü",
-  "key.volume": "hangerő le, fel"
+  "key.volume": "hangerő le, fel",
+  "hdr": "HDR",
+  "hdr.detail.real": "HDR10 a kártyáról. A képernyő teljes képernyőn HDR-re vált",
+  "hdr.detail.auto": "A kártya SDR-t küld: a Console HDR-re bővíti, mint az Auto HDR. HDR-képernyőn, teljes képernyőn a legjobb",
+  "notify.framegenHdr": "A képkockagenerálás ki van kapcsolva, amíg a kép HDR"
 }

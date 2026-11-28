@@ -146,5 +146,9 @@
   "ui.startingMvtools": "Iskanje gibanja se zaganja. Slika se kmalu vrne.",
   "ui.dismiss": "katera koli tipka to skrije",
   "key.menu": "hitri meni",
-  "key.volume": "tišje, glasneje"
+  "key.volume": "tišje, glasneje",
+  "hdr": "HDR",
+  "hdr.detail.real": "HDR10 s kartice. Zaslon se v celozaslonskem načinu preklopi na HDR",
+  "hdr.detail.auto": "Kartica pošilja SDR: Console ga razširi v HDR, kot Auto HDR. Najbolje na HDR zaslonu v celozaslonskem načinu",
+  "notify.framegenHdr": "Ustvarjanje sličic je izklopljeno, dokler je slika v HDR"
 }

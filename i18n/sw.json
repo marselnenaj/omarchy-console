@@ -144,5 +144,9 @@
   "ui.startingMvtools": "Utafutaji wa mwendo unaanza. Picha itarudi baada ya muda mfupi.",
   "ui.dismiss": "kitufe chochote kinaficha hii",
   "key.menu": "menyu ya haraka",
-  "key.volume": "sauti chini, juu"
+  "key.volume": "sauti chini, juu",
+  "hdr": "HDR",
+  "hdr.detail.real": "HDR10 kutoka kwenye kadi. Skrini hubadilika kuwa HDR kwenye skrini nzima",
+  "hdr.detail.auto": "Kadi inatuma SDR: Console huipanua hadi HDR, kama Auto HDR. Bora zaidi kwenye skrini ya HDR katika skrini nzima",
+  "notify.framegenHdr": "Utengenezaji wa fremu umezimwa wakati picha ni HDR"
 }

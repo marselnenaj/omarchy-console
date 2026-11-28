@@ -144,5 +144,9 @@
   "ui.startingMvtools": "Bevegelsessøket starter. Bildet er snart tilbake.",
   "ui.dismiss": "hvilken som helst tast skjuler dette",
   "key.menu": "hurtigmeny",
-  "key.volume": "volum ned, opp"
+  "key.volume": "volum ned, opp",
+  "hdr": "HDR",
+  "hdr.detail.real": "HDR10 fra kortet. Skjermen bytter til HDR i fullskjerm",
+  "hdr.detail.auto": "Kortet sender SDR: Console utvider det til HDR, som Auto HDR. Best på en HDR-skjerm i fullskjerm",
+  "notify.framegenHdr": "Bildegenerering er av mens bildet er HDR"
 }

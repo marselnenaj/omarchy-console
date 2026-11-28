@@ -143,5 +143,9 @@
   "ui.startingMvtools": "Carian gerakan bermula. Gambar kembali sebentar lagi.",
   "ui.dismiss": "sebarang kekunci menyembunyikan ini",
   "key.menu": "menu pantas",
-  "key.volume": "kuatkan, perlahankan bunyi"
+  "key.volume": "kuatkan, perlahankan bunyi",
+  "hdr": "HDR",
+  "hdr.detail.real": "HDR10 daripada kad. Skrin bertukar ke HDR dalam skrin penuh",
+  "hdr.detail.auto": "Kad menghantar SDR: Console mengembangkannya ke HDR, seperti Auto HDR. Terbaik pada skrin HDR dalam skrin penuh",
+  "notify.framegenHdr": "Penjanaan bingkai dimatikan semasa gambar ialah HDR"
 }

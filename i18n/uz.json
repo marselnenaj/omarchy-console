@@ -144,5 +144,9 @@
   "ui.startingMvtools": "Harakat qidiruvi boshlanmoqda. Tasvir birozdan soʻng qaytadi.",
   "ui.dismiss": "istalgan tugma buni yashiradi",
   "key.menu": "tez menyu",
-  "key.volume": "ovozni kamaytirish, koʻpaytirish"
+  "key.volume": "ovozni kamaytirish, koʻpaytirish",
+  "hdr": "HDR",
+  "hdr.detail.real": "Kartadan HDR10. Ekran butun ekranda HDR ga oʻtadi",
+  "hdr.detail.auto": "Karta SDR yuboradi: Console uni Auto HDR kabi HDR ga kengaytiradi. Butun ekranda HDR ekranda eng yaxshi",
+  "notify.framegenHdr": "Tasvir HDR boʻlganda kadr yaratish oʻchiq"
 }

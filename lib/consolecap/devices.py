@@ -145,17 +145,26 @@ def parse_formats(text):
     return modes
 
 
-def pick_mode(modes):
-    """The mode a player wants: 50+ fps first, then resolution, then uncompressed."""
+HDR_FORMATS = {"P010"}  # 10-bit, what HDR-capable UVC cards send (HDR10: BT.2020, PQ)
+
+
+def is_hdr(mode):
+    return bool(mode) and mode.get("format") in HDR_FORMATS
+
+
+def pick_mode(modes, hdr=False):
+    """The mode a player wants: 50+ fps first, then resolution, then uncompressed.
+    With hdr, a 10-bit HDR format wins at the same size and rate; without, it loses."""
     usable = [m for m in modes if m["format"] in RAW_FORMATS | COMPRESSED_FORMATS]
     if not usable:
         return None
 
     def rank(m):
         smooth = 2 if m["fps"] >= 59 else 1 if m["fps"] >= 49 else 0
+        wide = (1 if hdr else -1) if m["format"] in HDR_FORMATS else 0
         raw = 1 if m["format"] in RAW_FORMATS else 0
         packed = 1 if m["format"] in ("YUYV", "UYVY") else 0  # 4:2:2 keeps more colour than NV12
-        return (smooth, min(m["height"], 2160), raw, packed, m["fps"])
+        return (smooth, min(m["height"], 2160), wide, raw, packed, m["fps"])
     return max(usable, key=rank)
 
 
@@ -183,20 +192,20 @@ def mode_id(mode):
     return "%dx%d@%s:%s" % (mode["width"], mode["height"], ("%g" % mode["fps"]), mode["format"])
 
 
-def mode_choices(modes):
+def mode_choices(modes, hdr=False):
     """One entry per size and frame rate, with the format the player would pick for it."""
     best = {}
     for m in modes:
         key = (m["width"], m["height"], m["fps"])
-        if key not in best or pick_mode([best[key], m]) is m:
+        if key not in best or pick_mode([best[key], m], hdr) is m:
             best[key] = m
     chosen = sorted(best.values(), key=lambda m: (-m["height"], -m["fps"]))
-    return [dict(m, id=mode_id(m)) for m in chosen if pick_mode([m])]
+    return [dict(m, id=mode_id(m), hdr=is_hdr(m)) for m in chosen if pick_mode([m], hdr)]
 
 
-def choose_mode(modes, wanted=""):
+def choose_mode(modes, wanted="", hdr=False):
     """The mode the person picked when the card still offers it, else the automatic one."""
     for m in modes:
         if wanted and mode_id(m) == wanted:
             return m
-    return pick_mode(modes)
+    return pick_mode(modes, hdr)

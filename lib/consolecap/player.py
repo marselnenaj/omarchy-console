@@ -308,6 +308,9 @@ def mpv_command(card, mode, s, session_path, use_framegen):
         s = dict(s, framegenTarget=60)  # RIFE keeps up with 30 to 60 fps only (measured on an RX 6800)
         if s["upscaler"] == "artcnn-strong":
             s = dict(s, upscaler="artcnn")  # ArtCNN+ plus RIFE is more GPU time than a frame has
+    hdr_in = s.get("hdr") and devices.is_hdr(mode)
+    if hdr_in:
+        use_framegen = False  # the frame generation chain is 8-bit; HDR input plays without it for now
     own = framegen_mpv()
     # Frame generation needs the bundled mpv build; without it the player runs plain.
     plan = framegen_plan(s) if (use_framegen and own and mpv_features(own)["vapoursynth"]) else None
@@ -330,7 +333,9 @@ def mpv_command(card, mode, s, session_path, use_framegen):
            "--script-opts=console-session=" + session_path,
            "--input-ipc-server=" + socket_path(), "--msg-level=all=error",
            "--screenshot-format=jpg", "--screenshot-jpeg-quality=70"]
-    if features["sdr8"]:
+    if s.get("hdr"):
+        cmd += hdr_options(hdr_in)
+    elif features["sdr8"]:
         # 8-bit swapchain: Hyprland can scan the full-screen window out directly without
         # switching the monitor's bit depth (which caused a black flash).
         cmd.append("--vulkan-sdr-8bit")
@@ -342,6 +347,8 @@ def mpv_command(card, mode, s, session_path, use_framegen):
             lavf += ",input_format=nv12"
         elif fmt == "YUYV":
             lavf += ",input_format=yuyv422"
+        elif fmt == "P010":
+            lavf += ",input_format=p010le"
         cmd.append("--demuxer-lavf-o=" + lavf)
     if s["lagGuard"]:
         cmd.append("--script=" + os.path.join(ROOT, "mpv", "lagguard.lua"))
@@ -374,7 +381,21 @@ def mpv_command(card, mode, s, session_path, use_framegen):
         if features["live"]:
             cmd.append("--vf=@live:live")
         cmd += LIVE_TIMING
+    if hdr_in:
+        # UVC carries no colour description; HDR-capable cards send HDR10 in P010.
+        cmd.append("--vf-pre=format=colormatrix=bt.2020-ncl:colorlevels=limited:primaries=bt.2020:gamma=pq")
     return cmd, bool(plan)
+
+
+def hdr_options(hdr_in):
+    """Hand the screen an HDR picture: real HDR10 from the card, or the SDR picture expanded
+    to HDR (like Auto HDR). The window is tagged BT.2020/PQ, so Hyprland can switch the
+    screen to HDR in full screen (render:cm_auto_hdr) and tone-maps it on SDR screens."""
+    opts = ["--target-colorspace-hint=yes", "--target-prim=bt.2020", "--target-trc=pq",
+            "--hdr-compute-peak=no"]
+    if not hdr_in:
+        opts.append("--inverse-tone-mapping=yes")
+    return opts
 
 
 def _closing_path():
@@ -445,11 +466,13 @@ def play():
             s = settings_mod.load()
             if shader_fallback:
                 s["upscaler"], s["antialias"] = "off", False
-            mode = devices.choose_mode(devices.parse_formats(devices.list_formats(card["node"])), s["mode"])
+            mode = devices.choose_mode(devices.parse_formats(devices.list_formats(card["node"])), s["mode"], s["hdr"])
             session = write_session(card, mode, source, s, strings, show_keys=first_start)
             first_start = False
             cmd, framegen_on = mpv_command(card, mode, s, session, s["framegen"])
-            if s["framegen"] and not framegen_on:
+            if s["framegen"] and s["hdr"] and devices.is_hdr(mode):
+                notify(strings.t("notify.framegenHdr"))
+            elif s["framegen"] and not framegen_on:
                 notify(strings.t("notify.framegenMissing"))
             started = time.monotonic()
             env = dict(os.environ)

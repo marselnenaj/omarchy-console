@@ -79,8 +79,8 @@ def status():
     warnings = []
     if card:
         modes = devices.parse_formats(devices.list_formats(card["node"]))
-        mode = devices.choose_mode(modes, s["mode"])
-        choices = devices.mode_choices(modes)
+        mode = devices.choose_mode(modes, s["mode"], s["hdr"])
+        choices = devices.mode_choices(modes, s["hdr"])
         source = audio.match_source(audio.list_sources(), card["usbPath"]) or ""
         if 0 < card["usbSpeed"] < 5000:
             warnings.append("usb2")
@@ -96,6 +96,7 @@ def status():
         "modeAuto": not s["mode"] or not mode or devices.mode_id(mode) != s["mode"],
         "modes": choices,
         "screen": screen_info(s["monitor"]),
+        "hdrInput": devices.is_hdr(mode),
         "audio": source,
         "console": s["consoles"].get(card["id"], "") if card else "",
         "running": is_running,
@@ -125,7 +126,8 @@ def screen_info(name):
     m = pick[0]
     w, h = m.get("width", 0), m.get("height", 0)
     return {"name": m.get("name", ""), "width": max(w, h), "height": min(w, h),
-            "refresh": round(m.get("refreshRate", 0))}
+            "refresh": round(m.get("refreshRate", 0)),
+            "hdrNow": "hdr" in str(m.get("colorManagementPreset", "")).lower()}
 
 
 def start_detached():
@@ -151,7 +153,7 @@ def set_value(key, value):
         return 2
     settings_mod.save(s)
     if running():
-        if key in ("framegen", "framegenTarget", "framegenMethod", "gameFps", "card", "monitor", "mode") or \
+        if key in ("framegen", "framegenTarget", "framegenMethod", "gameFps", "card", "monitor", "mode", "hdr") or \
                 (key == "upscaler" and "dlss" in (value, before)):  # the layer is set when mpv starts
             player.ipc(["quit", "12"])
         elif key == "upscaler":

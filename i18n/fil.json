@@ -144,5 +144,9 @@
   "ui.startingMvtools": "Nagsisimula ang motion search. Babalik ang larawan sa ilang sandali.",
   "ui.dismiss": "itinatago ito ng anumang key",
   "key.menu": "quick menu",
-  "key.volume": "hinaan, lakasan ang volume"
+  "key.volume": "hinaan, lakasan ang volume",
+  "hdr": "HDR",
+  "hdr.detail.real": "HDR10 mula sa card. Lumilipat ang screen sa HDR sa full screen",
+  "hdr.detail.auto": "SDR ang ipinapadala ng card: pinapalawak ito ng Console sa HDR, tulad ng Auto HDR. Pinakamahusay sa HDR screen sa full screen",
+  "notify.framegenHdr": "Naka-off ang frame generation habang HDR ang larawan"
 }

@@ -144,5 +144,9 @@
   "ui.startingMvtools": "Bevægelsessøgningen starter. Billedet er tilbage om et øjeblik.",
   "ui.dismiss": "en vilkårlig tast skjuler dette",
   "key.menu": "hurtigmenu",
-  "key.volume": "lydstyrke ned, op"
+  "key.volume": "lydstyrke ned, op",
+  "hdr": "HDR",
+  "hdr.detail.real": "HDR10 fra kortet. Skærmen skifter til HDR i fuld skærm",
+  "hdr.detail.auto": "Kortet sender SDR: Console udvider det til HDR, som Auto HDR. Bedst på en HDR-skærm i fuld skærm",
+  "notify.framegenHdr": "Billedgenerering er slået fra, mens billedet er HDR"
 }
