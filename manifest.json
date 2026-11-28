@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "io.github.marselnenaj.console-capture",
+  "name": "Console",
+  "version": "0.1.0",
+  "author": "marselnenaj",
+  "license": "MIT",
+  "description": "Play a console or any HDMI device through a capture card, in a low-latency window with sharpening and frame generation",
+  "kinds": ["bar-widget"],
+  "entryPoints": {"barWidget": "BarWidget.qml"},
+  "barWidget": {
+    "displayName": "Console",
+    "description": "Click to play; the panel shows the live picture, its delay, sharpening and frame generation",
+    "category": "Media",
+    "allowMultiple": false,
+    "defaultSection": "center"
+  }
+}

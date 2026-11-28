@@ -1,0 +1,225 @@
+"""Recording and the replay buffer through gpu-screen-recorder (what Omarchy's own recorder uses).
+
+The picture comes from the screen, not from the capture card (which only one program can
+read): the player's monitor when it is full screen, else the player window's area. The sound
+comes straight from the card's audio input, so a clip holds only the game.
+"""
+import fcntl
+import json
+import os
+import re
+import shutil
+import signal
+import subprocess
+import time
+
+from . import audio
+
+APP_ID = "console-capture"
+
+
+def available():
+    return shutil.which("gpu-screen-recorder") is not None
+
+
+def _runtime():
+    path = os.path.join(os.environ.get("XDG_RUNTIME_DIR") or "/tmp", APP_ID)
+    os.makedirs(path, mode=0o700, exist_ok=True)
+    return path
+
+
+def videos_dir():
+    """XDG Videos/Console."""
+    base = os.path.expanduser("~/Videos")
+    try:
+        with open(os.path.expanduser("~/.config/user-dirs.dirs"), encoding="utf-8") as handle:
+            for line in handle:
+                m = re.match(r'XDG_VIDEOS_DIR="(.+)"', line.strip())
+                if m:
+                    base = m.group(1).replace("$HOME", os.path.expanduser("~"))
+    except OSError:
+        pass
+    path = os.path.join(base, "Console")
+    os.makedirs(path, exist_ok=True)
+    return path
+
+
+def _hypr(what):
+    try:
+        return json.loads(subprocess.run(["hyprctl", what, "-j"], capture_output=True, text=True,
+                                         timeout=2).stdout or "[]")
+    except (OSError, ValueError, subprocess.TimeoutExpired):
+        return []
+
+
+def capture_target():
+    """gpu-screen-recorder -w arguments for the player window, or None when it is not open."""
+    window = next((c for c in _hypr("clients") if c.get("class") == APP_ID), None)
+    if not window:
+        return None
+    if window.get("fullscreen"):
+        monitor = next((m for m in _hypr("monitors") if m.get("id") == window.get("monitor")), None)
+        if monitor:
+            return ["-w", monitor["name"]]
+    (x, y), (w, h) = window.get("at", (0, 0)), window.get("size", (0, 0))
+    if w < 16 or h < 16:
+        return None
+    return ["-w", "region", "-region", "%dx%d+%d+%d" % (w // 2 * 2, h // 2 * 2, x, y)]
+
+
+def _sound(card):
+    source = audio.match_source(audio.list_sources(), card.get("usbPath", "")) if card else None
+    return source or "default_output"
+
+
+def _alive(name):
+    try:
+        with open(os.path.join(_runtime(), name + ".json"), encoding="utf-8") as handle:
+            info = json.load(handle)
+        os.kill(int(info["pid"]), 0)
+        return info
+    except (OSError, ValueError, KeyError):
+        return None
+
+
+def _start(name, args, extra):
+    log = open(os.path.join(_runtime(), name + ".log"), "w")
+    proc = subprocess.Popen(["gpu-screen-recorder"] + args, stdout=log, stderr=log,
+                            stdin=subprocess.DEVNULL, start_new_session=True)
+    info = dict(extra, pid=proc.pid, since=int(time.time()))
+    with open(os.path.join(_runtime(), name + ".json"), "w", encoding="utf-8") as handle:
+        json.dump(info, handle)
+    time.sleep(0.4)
+    if proc.poll() is not None:
+        os.remove(os.path.join(_runtime(), name + ".json"))
+        return None
+    return info
+
+
+def _stop(name, sig=signal.SIGINT):
+    info = _alive(name)
+    if not info:
+        return False
+    os.kill(int(info["pid"]), sig)
+    for _ in range(50):  # the file is finished when the process exits
+        try:
+            os.kill(int(info["pid"]), 0)
+        except OSError:
+            break
+        time.sleep(0.1)
+    try:
+        os.remove(os.path.join(_runtime(), name + ".json"))
+    except OSError:
+        pass
+    return True
+
+
+def record_start(card):
+    if _alive("record") or not available():
+        return _alive("record")
+    target = capture_target()
+    if not target:
+        return None
+    name = time.strftime("Console %Y-%m-%d %H-%M-%S.mp4")
+    path = os.path.join(videos_dir(), name)
+    return _start("record", target + ["-f", "60", "-a", _sound(card), "-q", "very_high", "-c", "mp4",
+                                      "-o", path], {"file": path})
+
+
+def record_stop():
+    info = _alive("record")
+    stopped = _stop("record")
+    if stopped and info:
+        _remember(info.get("file", ""))
+    return stopped
+
+
+class _Lock:
+    """One start or stop at a time: the panel, the window and the player can all ask at once."""
+
+    def __enter__(self):
+        self.handle = open(os.path.join(_runtime(), "recorder.lock"), "w")
+        fcntl.flock(self.handle, fcntl.LOCK_EX)
+        return self
+
+    def __exit__(self, *_):
+        fcntl.flock(self.handle, fcntl.LOCK_UN)
+        self.handle.close()
+
+
+def _stray_replays():
+    """gpu-screen-recorder replay processes this plugin started but no longer tracks."""
+    known = (_alive("replay") or {}).get("pid")
+    out = subprocess.run(["pgrep", "-f", "^gpu-screen-recorder .*-r 30 .*Videos/Console"],
+                         capture_output=True, text=True, check=False).stdout.split()
+    return [int(p) for p in out if p.isdigit() and int(p) != known]
+
+
+def replay_start(card):
+    with _Lock():
+        for pid in _stray_replays():
+            try:
+                os.kill(pid, signal.SIGINT)
+            except OSError:
+                pass
+        return _replay_start(card)
+
+
+def _replay_start(card):
+    if _alive("replay") or not available():
+        return _alive("replay")
+    target = capture_target()
+    if not target:
+        return None
+    return _start("replay", target + ["-f", "60", "-a", _sound(card), "-q", "very_high", "-c", "mp4",
+                                      "-r", "30", "-replay-storage", "ram", "-o", videos_dir()], {})
+
+
+def replay_stop():
+    with _Lock():
+        for pid in _stray_replays():
+            try:
+                os.kill(pid, signal.SIGINT)
+            except OSError:
+                pass
+        return _stop("replay")
+
+
+def replay_save():
+    """Ask the replay buffer to write the last 30 seconds; returns the new file or ""."""
+    info = _alive("replay")
+    if not info:
+        return ""
+    before = set(os.listdir(videos_dir()))
+    os.kill(int(info["pid"]), signal.SIGUSR1)
+    for _ in range(60):
+        time.sleep(0.1)
+        new = [f for f in os.listdir(videos_dir()) if f not in before and f.endswith(".mp4")]
+        if new:
+            path = os.path.join(videos_dir(), sorted(new)[-1])
+            _remember(path)
+            return path
+    return ""
+
+
+def _remember(path):
+    if path:
+        with open(os.path.join(_runtime(), "last-saved"), "w", encoding="utf-8") as handle:
+            handle.write(path)
+
+
+def status():
+    rec = _alive("record")
+    last = ""
+    try:
+        with open(os.path.join(_runtime(), "last-saved"), encoding="utf-8") as handle:
+            last = os.path.basename(handle.read().strip())
+    except OSError:
+        pass
+    return {
+        "available": available(),
+        "recording": bool(rec),
+        "since": rec.get("since", 0) if rec else 0,
+        "replay": bool(_alive("replay")),
+        "lastSaved": last,
+    }

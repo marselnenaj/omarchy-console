@@ -1,0 +1,127 @@
+#!/usr/bin/env bash
+# Builds the player that frame generation needs: mpv 0.42.0 with VapourSynth
+# and a small patch (framegen/mpv-live.patch) that stops mpv from holding
+# every frame back by one before the filter. Installs into
+# ~/.local/opt/console-capture/mpv; your system mpv stays untouched.
+#
+# Packages (asks before installing): vapoursynth, vapoursynth-plugin-mvtools,
+# meson, ninja, vulkan-headers, git, plus mpv's own build dependencies.
+set -euo pipefail
+
+root="$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)"
+prefix="$HOME/.local/opt/console-capture/mpv"
+src="${XDG_CACHE_HOME:-$HOME/.cache}/console-capture/mpv-src"
+tag="v0.42.0"
+commit="b0841e8c4d156b8403dc1876c4cbd9011eb583f3"  # v0.42.0, pinned: the patch is made for exactly this source
+
+say() { printf '\n\033[1m%s\033[0m\n' "$*"; }
+
+# Fetch exactly one reviewed commit of a remote repository into a directory and
+# check it out detached. Refuses anything but a full 40-character commit SHA, so a
+# moved branch or tag can never change what gets built.
+fetch_pinned() {
+  local url="$1" sha="$2" dir="$3"
+  [[ "$sha" =~ ^[0-9a-f]{40}$ ]] || { echo "Not a full commit SHA: $sha"; exit 1; }
+  if [[ ! -d "$dir/.git" ]]; then
+    mkdir -p "$dir"
+    git init -q "$dir"
+    git -C "$dir" remote add origin "$url"
+  fi
+  git -C "$dir" fetch -q --depth 1 origin "$sha"
+  git -C "$dir" checkout -q --detach -f "$sha"
+  git -C "$dir" clean -fdq
+  [[ "$(git -C "$dir" rev-parse HEAD)" == "$sha" ]] || { echo "$dir is not at the pinned commit $sha"; exit 1; }
+}
+finish() { printf '\nPress Enter to close.'; read -r _ || true; }
+trap finish EXIT
+
+say "Frame generation setup"
+echo "This builds mpv $tag with VapourSynth into $prefix."
+
+need=()
+for pkg in vapoursynth vapoursynth-plugin-mvtools meson ninja vulkan-headers git; do
+  pacman -Q "$pkg" >/dev/null 2>&1 || need+=("$pkg")
+done
+if ((${#need[@]})); then
+  say "Missing packages: ${need[*]}"
+  read -r -p "Install them with pacman now? [y/N] " answer
+  [[ "$answer" =~ ^[Yy]$ ]] || { echo "Nothing changed."; exit 1; }
+  sudo pacman -S --needed "${need[@]}"
+fi
+deps=$(pacman -Si mpv 2>/dev/null | awk -F': ' '/^Make Depends/{print $2}')
+if [[ -n "$deps" ]]; then
+  missing=$(for d in $deps; do pacman -Q "${d%%[<>=]*}" >/dev/null 2>&1 || echo "${d%%[<>=]*}"; done | xargs)
+  if [[ -n "$missing" ]]; then
+    say "mpv build dependencies missing: $missing"
+    read -r -p "Install them with pacman now? [y/N] " answer
+    [[ "$answer" =~ ^[Yy]$ ]] && sudo pacman -S --needed $missing
+  fi
+fi
+
+# VapourSynth R80 ships no vapoursynth-script.pc; mpv's build looks for it.
+pcdir="${XDG_CACHE_HOME:-$HOME/.cache}/console-capture/pkgconfig"
+mkdir -p "$pcdir"
+if ! pkg-config --exists vapoursynth-script; then
+  cat >"$pcdir/vapoursynth-script.pc" <<'EOF'
+prefix=/usr
+includedir=${prefix}/include
+libdir=${prefix}/lib
+
+Name: vapoursynth-script
+Description: VapourSynth script library (shim, R80 ships no .pc)
+Version: 80
+Requires: vapoursynth
+Libs: -L${libdir} -lvapoursynth-script
+Cflags: -I${includedir}/vapoursynth
+EOF
+fi
+export PKG_CONFIG_PATH="$pcdir${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
+
+say "Getting mpv $tag"
+fetch_pinned https://github.com/mpv-player/mpv.git "$commit" "$src"
+git -C "$src" apply "$root/framegen/mpv-live.patch"
+# mpv 0.42 needs libplacebo 7.387+. When the system's is older, meson builds
+# the pinned copy from this wrap into mpv; a newer system libplacebo is used as is.
+if ! pkg-config --atleast-version=7.387.0 libplacebo; then
+  mkdir -p "$src/subprojects"
+  cp "$root/framegen/libplacebo.wrap" "$src/subprojects/libplacebo.wrap"
+  echo "Your libplacebo is older than 7.387; building the pinned 7.387.0 into mpv."
+fi
+
+say "Building (a few minutes)"
+rm -rf "$src/build"
+meson setup "$src/build" "$src" -Dbuildtype=release -Dprefix="$prefix" -Dvapoursynth=enabled \
+  -Dvulkan=enabled -Dlibmpv=false -Dmanpage-build=disabled -Dhtml-build=disabled -Dpdf-build=disabled \
+  -Dcdda=disabled -Ddvdnav=disabled -Dlibbluray=disabled
+ninja -C "$src/build"
+ninja -C "$src/build" install
+
+# Read the whole list first: grep -q stops early, and with pipefail mpv's broken pipe counts as failure.
+filters=$("$prefix/bin/mpv" --vf=help 2>/dev/null || true)
+if ! grep -q vapoursynth <<<"$filters"; then
+  say "The build finished but has no VapourSynth filter. See the meson output above."
+  exit 1
+fi
+
+# RIFE: AI in-between frames on the GPU (Vulkan, any vendor). Optional.
+read -r -p "Also build RIFE (AI frame generation on the GPU, a few minutes more)? [Y/n] " answer
+if [[ ! "$answer" =~ ^[Nn]$ ]]; then
+  rife_src="${XDG_CACHE_HOME:-$HOME/.cache}/console-capture/rife-src"
+  rife_commit="c3ec6aabc07c8fa37a4f58d7fed9e2ad1fc1b13f"  # pinned
+  rife_dir="$HOME/.local/lib/vapoursynth/rife"
+  say "Getting RIFE for VapourSynth (ncnn, Vulkan)"
+  fetch_pinned https://github.com/styler00dollar/VapourSynth-RIFE-ncnn-Vulkan.git "$rife_commit" "$rife_src"
+  # Submodules (ncnn and its parts) are pinned by the RIFE commit itself, by SHA.
+  git -C "$rife_src" submodule update --init --recursive --depth 1
+  # VapourSynth R80's pkg-config file has no libdir variable.
+  sed -i "s#vapoursynth_dep.get_variable(pkgconfig: 'libdir') / 'vapoursynth'#get_option('libdir') / 'vapoursynth'#" "$rife_src/meson.build"
+  rm -rf "$rife_src/build"
+  meson setup "$rife_src/build" "$rife_src" --buildtype=release
+  ninja -C "$rife_src/build"
+  mkdir -p "$rife_dir/models"
+  cp "$rife_src/build/librife.so" "$rife_dir/"
+  cp -r "$rife_src/models/rife-v4.22_lite_ensembleFalse" "$rife_dir/models/"
+  say "RIFE is ready: pick it under Frame generation in the panel."
+fi
+
+say "Done. Turn on frame generation in the Console panel or press g in the player."

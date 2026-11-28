@@ -1,0 +1,29 @@
+# Changelog
+
+## 0.1.0 (2026-11-28)
+
+First release.
+
+- Finds the capture card by itself (any UVC card, webcams and virtual cameras
+  left out), picks its best mode (60 fps first, then resolution) and pairs it
+  with the card's own audio input.
+- Low-latency player on mpv: about 11 to 25 ms from the card to the screen,
+  measured on an Elgato Cam Link 4K.
+- Sharpening to the screen's resolution: ArtCNN, ArtCNN+, FSR or off, and an
+  FXAA pass before it.
+- Frame generation for 30 fps games, to 60 or 120 fps, with motion vectors on
+  the CPU or RIFE on the GPU, and an optional one-time build of what it needs.
+- DLSS 5 neural rendering on NVIDIA RTX cards through the DLSSNR layer
+  (experimental, untested by the author).
+- Frame generation setup builds mpv 0.42.0 (and libplacebo 7.387.0 where the
+  system's is older), every source pinned to its commit.
+- Lag guard and a live filter in the bundled mpv patch: frames that back up after
+  a stall are dropped, so the delay comes back within a second.
+- Pauses chosen user services while playing (`pauseUnits`).
+- Recording and a 30 second replay buffer through gpu-screen-recorder, with
+  the card's own sound.
+- Live video of the game in the panel, copied by the compositor on the GPU.
+- Every mode the card offers can be picked; auto prefers 60 fps.
+- Sound as a normal audio client, so Discord and other screen sharing pick it up.
+- Bar icon and panel with the live picture, its delay, frame rate and all
+  settings; 50 languages.

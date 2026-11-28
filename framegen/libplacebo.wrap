@@ -1,0 +1,7 @@
+# mpv 0.42 needs libplacebo 7.387 or newer. Where the system's is older, the
+# frame generation setup builds this pinned copy into mpv (static).
+[wrap-git]
+url = https://github.com/haasn/libplacebo
+revision = 275f7dea27924cdd34ab2e6c20e448b6bc4fab65
+depth = 1
+clone-recursive = true

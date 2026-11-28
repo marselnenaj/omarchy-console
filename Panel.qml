@@ -1,0 +1,1036 @@
+import QtQuick
+import Quickshell.Widgets
+import Quickshell.Wayland
+import qs.Commons
+import qs.Commons as Commons
+import qs.Ui
+
+// The panel: the live picture first, then what changes it (sharpening and
+// frame generation, each with its cost), then what is plugged in. One
+// keyboard cursor runs through every target; hover moves the same cursor.
+Panel {
+  id: root
+  moduleName: "io.github.marselnenaj.console-capture"
+  ipcTarget: "io.github.marselnenaj.console-capture"
+  manageIpc: true
+
+  property var anchorItem: null
+  property var hostWidget: null
+  readonly property var barIdentity: hostWidget || root
+
+  function open() { root.cursor = -1; root.devicesOpen = false; root.modesOpen = false; root.controller.show() }
+  function close() { root.controller.hide() }
+  function toggle() { if (root.opened) close(); else open() }
+  function closeForPopoutSwitch() { close() }
+  function switchPanel(direction) {
+    if (root.bar && typeof root.bar.switchPanelFrom === "function")
+      return root.bar.switchPanelFrom(root.barIdentity, direction)
+    return false
+  }
+  readonly property bool popoutSwitchClosing: false
+  // The player's window, for the live picture.
+  readonly property var playerWindow: {
+    if (!root.playing) return null
+    var list = ToplevelManager.toplevels ? ToplevelManager.toplevels.values : []
+    for (var i = 0; i < list.length; i++)
+      if (list[i] && list[i].appId === "console-capture") return list[i]
+    return null
+  }
+
+  // True while the panel shows the player window live, so the bar stops taking snapshots.
+  readonly property bool liveVideo: liveBox.visible
+
+  readonly property var s: hostWidget ? hostWidget.status : ({})
+  readonly property var rec: s.record || ({})
+  property real now: Date.now()
+  Timer { interval: 1000; repeat: true; running: root.opened && root.rec.recording === true; onTriggered: root.now = Date.now() }
+  function clock(since) {
+    var sec = Math.max(0, Math.floor(root.now / 1000 - since))
+    return Math.floor(sec / 60) + ":" + ("0" + (sec % 60)).slice(-2)
+  }
+  readonly property var conf: s.settings || ({})
+  readonly property var live: s.live || null
+  readonly property bool playing: s.running === true
+  readonly property bool hasCard: s.card !== null && s.card !== undefined
+  readonly property bool framegenReady: s.framegen ? (s.framegen.player === true && (s.framegen.mvtools === true || s.framegen.rife === true)) : false
+  readonly property bool rifeReady: s.framegen ? s.framegen.rife === true : false
+  readonly property bool dlssReady: s.dlss ? s.dlss.ready === true : false
+  readonly property bool dlssMissing: s.dlss ? (s.dlss.nvidia === true && s.dlss.ready !== true) : false
+  readonly property string method: rifeReady && conf.framegenMethod === "rife" ? "rife" : "mvtools"
+  readonly property var upscalers: dlssReady ? ["dlss", "artcnn", "artcnn-strong", "fsr", "off"] : ["artcnn", "artcnn-strong", "fsr", "off"]
+  // 120 fps only where a screen can show it (a 60 Hz screen would just get bursts of frames).
+  readonly property bool fastScreen: s.screen ? (s.screen.refresh || 60) >= 100 : false
+  readonly property var fgOptions: method === "rife" || !fastScreen ? ["fg:off", "fg:60"] : ["fg:off", "fg:60", "fg:120"]
+  readonly property string busy: hostWidget ? hostWidget.busy : ""
+  property bool devicesOpen: false
+
+  readonly property color fg: root.bar ? root.bar.foreground : Commons.Color.foreground
+  readonly property color dim: Qt.darker(fg, 1.25)  // captions stay readable on the cards
+  readonly property string family: root.bar ? root.bar.fontFamily : Style.font.family
+  readonly property color bg: Commons.Color.popups.background
+  readonly property color well: Qt.rgba(fg.r, fg.g, fg.b, 0.06)
+  readonly property color track: Qt.rgba(0, 0, 0, 0.28)
+  readonly property color hoverFill: Style.hoverFillFor(fg, Commons.Color.accent)
+  readonly property color selectedFill: Style.selectedFillFor(fg, Commons.Color.accent)
+
+  function t(key) { return hostWidget ? hostWidget.t(key) : "" }
+  function tn(key, n) { return hostWidget ? hostWidget.tn(key, n) : "" }
+  function act(args) { if (hostWidget) hostWidget.act(args) }
+
+  readonly property var consoleIds: ["playstation-5", "playstation-4", "xbox-series", "xbox-one", "switch-2", "switch",
+    "steam-deck", "pc", "camera", "other"]
+  readonly property var consoleNames: ({"playstation-5": "PlayStation 5", "playstation-4": "PlayStation 4",
+    "xbox-series": "Xbox Series X|S", "xbox-one": "Xbox One", "switch-2": "Nintendo Switch 2",
+    "switch": "Nintendo Switch", "steam-deck": "Steam Deck", "pc": "PC"})
+  function consoleName(id) {
+    if (id === "camera") return t("device.camera")
+    if (id === "other") return t("device.other")
+    return consoleNames[id] || ""
+  }
+  // "1080p60": the usual short form of a video mode.
+  function modeShort(m) { return m ? m.height + "p" + Math.round(m.fps) : "" }
+  function screenShort(sc) {
+    if (!sc || !sc.height) return ""
+    return sc.height >= 2100 ? "4K" : sc.height >= 1400 ? "1440p" : sc.height + "p"
+  }
+  property bool modesOpen: false
+
+  function shortName(id) {
+    var names = {"playstation-5": "PS5", "playstation-4": "PS4", "xbox-series": "Xbox", "xbox-one": "Xbox",
+      "switch-2": "Switch 2", "switch": "Switch", "steam-deck": "Steam Deck", "pc": "PC"}
+    return names[id] || (id === "camera" ? t("device.camera") : t("device.other"))
+  }
+  readonly property string title: {
+    var name = consoleName(s.console || "")
+    if (name !== "" && s.console !== "other") return name
+    return hasCard ? s.card.name : t("title")
+  }
+
+  function duration(since) {
+    var minutes = Math.max(0, Math.floor((Date.now() / 1000 - since) / 60))
+    if (minutes < 1) return t("state.justStarted")
+    var h = Math.floor(minutes / 60)
+    return h > 0 ? t("duration.hours").arg(h).arg(minutes % 60) : t("duration.minutes").arg(minutes)
+  }
+  function fps(value) { return Commons.I18n.formatNumber ? Commons.I18n.formatNumber(value) : String(value) }
+  readonly property string modeLine: s.mode ? t("mode.line").arg(s.mode.width).arg(s.mode.height).arg(fps(s.mode.fps)) : ""
+  readonly property string meta: {
+    if (!hasCard) return t("state.nocard")
+    if (playing && live && live.since) return duration(live.since)
+    if (playing) return t("state.starting")
+    return title === s.card.name ? t("state.ready") : t("state.readyOn").arg(s.card.name)
+  }
+  // The screen the player is on, known while it runs.
+  readonly property string outLabel: {
+    var h = live && live.displayHeight ? live.displayHeight : (s.screen ? s.screen.height : 0)
+    return h >= 2100 ? "4K" : h >= 1400 ? "1440p" : h > 0 ? h + "p" : ""
+  }
+
+  // Every cursor target of the current state, top to bottom.
+  readonly property var targets: {
+    if (!hasCard) return []
+    var list = ["primary"]
+    for (var u = 0; u < upscalers.length; u++) list.push("up:" + upscalers[u])
+    if (framegenReady) {
+      list = list.concat(fgOptions)
+      list.push("method:mvtools", "method:rife")
+    } else list.push("fg:setup")
+    list.push("device")
+    if (devicesOpen) for (var i = 0; i < consoleIds.length; i++) list.push("console:" + consoleIds[i])
+    list.push("mode")
+    if (modesOpen) {
+      list.push("mode:auto")
+      var ms = s.modes || []
+      for (var j = 0; j < ms.length; j++) list.push("mode:" + ms[j].id)
+    }
+    list.push("antialias", "autoOpen", "launcher")
+    if (playing && rec.available) list.push("record", "save", "replay")
+    if (playing) list.push("reconnect", "quit")
+    return list
+  }
+  property int cursor: -1
+  readonly property string current: cursor >= 0 && cursor < targets.length ? targets[cursor] : ""
+  onTargetsChanged: if (cursor >= targets.length) cursor = targets.length - 1
+  function point(id) { root.cursor = root.targets.indexOf(id) }
+  function move(step) {
+    if (root.cursor < 0) { root.cursor = 0; return }
+    root.cursor = Math.max(0, Math.min(root.targets.length - 1, root.cursor + step))
+  }
+
+  function activate(id) {
+    if (id === "primary") root.act(["open"])
+    else if (id === "reconnect") root.act(["reconnect"])
+    else if (id === "quit") root.act(["quit"])
+    else if (id.indexOf("up:") === 0) root.act(["set", "upscaler", id.slice(3)])
+    else if (id === "fg:off") root.act(["set", "framegen", "off"])
+    else if (id === "fg:60" || id === "fg:120") root.act(["set", "framegen", id.slice(3)])
+    else if (id === "fg:setup") root.act(["setup-framegen"])
+    else if (id === "method:rife" && !rifeReady) root.act(["setup-framegen"])
+    else if (id.indexOf("method:") === 0) root.act(["set", "framegenMethod", id.slice(7)])
+    else if (id === "antialias") root.act(["set", "antialias", conf.antialias ? "off" : "on"])
+    else if (id === "autoOpen") root.act(["set", "autoOpen", conf.autoOpen ? "off" : "on"])
+    else if (id === "launcher") root.act(["launcher", s.launcher ? "off" : "on"])
+    else if (id === "record") { root.now = Date.now(); root.act(["record", "toggle"]) }
+    else if (id === "save") { if (rec.replay) root.act(["record", "save"]) }
+    else if (id === "replay") root.act(["set", "replay", conf.replay ? "off" : "on"])
+    else if (id === "device") root.devicesOpen = !root.devicesOpen
+    else if (id === "mode") root.modesOpen = !root.modesOpen
+    else if (id.indexOf("mode:") === 0) { root.act(["set", "mode", id.slice(5)]); root.modesOpen = false }
+    else if (id.indexOf("console:") === 0) { root.act(["console", id.slice(8)]); root.devicesOpen = false }
+  }
+  readonly property string fgValue: !conf.framegen ? "fg:off" : ("fg:" + (conf.framegenTarget || 60))
+
+  component Label: Text {
+    textFormat: Text.PlainText
+    font.family: root.family
+    color: root.fg
+    font.pixelSize: Style.font.body
+    elide: Text.ElideRight
+  }
+
+  component Caption: Label {
+    color: root.dim
+    font.pixelSize: Style.font.caption
+    elide: Text.ElideNone
+    wrapMode: Text.WordWrap
+    lineHeight: 1.2
+  }
+
+  // A group of rows on a soft card.
+  component Card: Rectangle {
+    default property alias content: cardColumn.data
+    width: parent ? parent.width : 0
+    height: cardColumn.implicitHeight + Style.space(12)
+    radius: Style.cornerRadius
+    color: root.well
+    Column {
+      id: cardColumn
+      x: Style.space(4)
+      y: Style.space(6)
+      width: parent.width - Style.space(8)
+      spacing: Style.space(2)
+    }
+  }
+
+  // One choice in a segmented track; a second line carries its cost.
+  component Segment: Item {
+    id: seg
+    property string target: ""
+    property string label: ""
+    property string detail: ""
+    property bool selected: false
+    implicitHeight: segColumn.implicitHeight + Style.space(detail !== "" ? 10 : 14)
+
+    Rectangle {
+      anchors.fill: parent
+      radius: Style.cornerRadius
+      color: seg.selected ? Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 0.18) : "transparent"
+    }
+    CursorSurface {
+      anchors.fill: parent
+      hasCursor: root.current === seg.target
+      current: false
+      foreground: root.fg
+      fill: root.hoverFill
+      currentFill: root.selectedFill
+    }
+    Column {
+      id: segColumn
+      anchors.centerIn: parent
+      width: parent.width - Style.space(4)
+      Label {
+        width: parent.width
+        horizontalAlignment: Text.AlignHCenter
+        text: seg.label
+        color: seg.selected ? Commons.Color.accent : root.fg
+        font.bold: seg.selected
+        font.pixelSize: Style.font.bodySmall
+      }
+      Label {
+        visible: seg.detail !== ""
+        width: parent.width
+        horizontalAlignment: Text.AlignHCenter
+        text: seg.detail
+        color: root.dim
+        font.pixelSize: Style.font.caption
+      }
+    }
+    MouseArea {
+      anchors.fill: parent
+      hoverEnabled: true
+      cursorShape: Qt.PointingHandCursor
+      onContainsMouseChanged: if (containsMouse) root.point(seg.target)
+      onClicked: root.activate(seg.target)
+    }
+  }
+
+  // A row with a label, optional second line and a switch or a value.
+  component SettingRow: CursorSurface {
+    id: row
+    property string target: ""
+    property string label: ""
+    property string detail: ""
+    property string value: ""
+    property bool showSwitch: false
+    property bool checked: false
+
+    width: parent ? parent.width : 0
+    implicitHeight: rowContent.implicitHeight + Style.spacing.rowPaddingX
+    hasCursor: root.current === target
+    current: false
+    foreground: root.fg
+    fill: root.hoverFill
+    currentFill: root.selectedFill
+
+    MouseArea {
+      anchors.fill: parent
+      hoverEnabled: true
+      cursorShape: Qt.PointingHandCursor
+      onContainsMouseChanged: if (containsMouse) root.point(row.target)
+      onClicked: root.activate(row.target)
+    }
+    Item {
+      id: rowContent
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.leftMargin: Style.space(8)
+      anchors.rightMargin: Style.space(8)
+      implicitHeight: Math.max(rowText.implicitHeight, rowSwitch.visible ? rowSwitch.implicitHeight : 0)
+      Column {
+        id: rowText
+        anchors.left: parent.left
+        anchors.right: rowSwitch.visible ? rowSwitch.left : rowValue.left
+        anchors.rightMargin: Style.space(8)
+        anchors.verticalCenter: parent.verticalCenter
+        spacing: Style.space(1)
+        Label { width: parent.width; text: row.label }
+        Caption { width: parent.width; visible: row.detail !== ""; text: row.detail }
+      }
+      Label {
+        id: rowValue
+        visible: !row.showSwitch
+        anchors.right: parent.right
+        anchors.verticalCenter: parent.verticalCenter
+        text: row.value
+        color: Commons.Color.accent
+      }
+      ToggleSwitch {
+        id: rowSwitch
+        visible: row.showSwitch
+        anchors.right: parent.right
+        anchors.verticalCenter: parent.verticalCenter
+        checked: row.checked
+        interactive: false
+        foreground: root.fg
+      }
+    }
+  }
+
+  KeyboardPanel {
+    id: panel
+    anchorItem: root.anchorItem
+    owner: root.barIdentity
+    bar: root.bar
+    open: root.opened
+    centerOnBar: false
+    focusTarget: keyCatcher
+    contentWidth: panel.fittedContentWidth(Style.space(420))
+    contentHeight: panel.fittedContentHeight(column.implicitHeight)
+
+    PanelKeyCatcher {
+      id: keyCatcher
+      anchors.fill: parent
+      onCloseRequested: root.close()
+      onTabRequested: function(direction) { root.switchPanel(direction) }
+      onMoveRequested: function(dx, dy) { root.move(dy !== 0 ? dy : dx) }
+      onActivateRequested: root.activate(root.current !== "" ? root.current : "primary")
+
+      Column {
+        id: column
+        width: parent.width
+        spacing: Style.space(14)
+
+        // ---------- Header: what is playing, and the one action ----------
+        Item {
+          width: parent.width
+          implicitHeight: Math.max(headLabels.implicitHeight, primaryButton.height)
+
+          Rectangle {
+            id: headIcon
+            anchors.left: parent.left
+            anchors.verticalCenter: parent.verticalCenter
+            width: Style.space(40)
+            height: width
+            radius: Style.cornerRadius
+            color: Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, root.playing ? 0.9 : 0.16)
+            Label {
+              anchors.centerIn: parent
+              text: "󰊴"
+              color: root.playing ? root.bg : Commons.Color.accent
+              font.pixelSize: Style.font.display - 2
+            }
+          }
+
+          Column {
+            id: headLabels
+            anchors.left: headIcon.right
+            anchors.leftMargin: Style.space(12)
+            anchors.right: primaryButton.visible ? primaryButton.left : parent.right
+            anchors.rightMargin: Style.space(12)
+            anchors.verticalCenter: parent.verticalCenter
+            spacing: Style.space(2)
+            Label { width: parent.width; text: root.title; font.pixelSize: Style.font.heading; font.bold: true }
+            Label { width: parent.width; text: root.meta; color: root.dim; font.pixelSize: Style.font.bodySmall }
+          }
+
+          Rectangle {
+            id: primaryButton
+            visible: root.hasCard
+            anchors.right: parent.right
+            anchors.verticalCenter: parent.verticalCenter
+            height: primaryText.implicitHeight + Style.space(14)
+            width: primaryText.implicitWidth + Style.space(28)
+            radius: height / 2
+            color: Commons.Color.accent
+            border.width: root.current === "primary" ? 2 : 0
+            border.color: root.fg
+            Label {
+              id: primaryText
+              anchors.centerIn: parent
+              text: root.playing ? root.t("action.show") : root.t("action.play")
+              color: root.bg
+              font.bold: true
+            }
+            MouseArea {
+              anchors.fill: parent
+              hoverEnabled: true
+              cursorShape: Qt.PointingHandCursor
+              onContainsMouseChanged: if (containsMouse) root.point("primary")
+              onClicked: root.activate("primary")
+            }
+          }
+        }
+
+        // ---------- The picture: live while playing, drawn while not ----------
+        ClippingRectangle {
+          width: parent.width
+          height: Math.round(width * 9 / 16)
+          radius: Style.cornerRadius
+          color: root.track
+
+          // The live picture: the player's own window, copied by the compositor on
+          // the GPU while the panel is open. Snapshots below are the fallback.
+          // The window may be any shape (tiled, narrow, full screen); mpv centres the
+          // 16:9 picture inside it. Scale and shift the copy so only the picture shows.
+          Item {
+            id: liveBox
+            anchors.fill: parent
+            clip: true
+            visible: root.playing && liveView.hasContent
+            readonly property real sw: liveView.sourceSize.width > 0 ? liveView.sourceSize.width : 16
+            readonly property real sh: liveView.sourceSize.height > 0 ? liveView.sourceSize.height : 9
+            readonly property real vw: Math.min(sw, sh * 16 / 9)
+            readonly property real vh: vw * 9 / 16
+            readonly property real k: width / vw
+            ScreencopyView {
+              id: liveView
+              x: -(liveBox.sw - liveBox.vw) / 2 * liveBox.k
+              y: -(liveBox.sh - liveBox.vh) / 2 * liveBox.k
+              width: liveBox.sw * liveBox.k
+              height: liveBox.sh * liveBox.k
+              captureSource: root.playerWindow
+              live: root.opened && root.playing && root.playerWindow !== null
+              constraintSize: Qt.size(Math.max(64, width), Math.max(64, height))
+            }
+          }
+
+          // Snapshots, double-buffered: a new snapshot loads into the
+          // hidden image and takes over only once it is ready, so it never flickers.
+          Item {
+            id: shot
+            anchors.fill: parent
+            property int front: 0
+            property bool any: false
+            readonly property string url: root.playing && root.hostWidget && root.hostWidget.snapshot !== ""
+              ? "file://" + root.hostWidget.snapshot + "?" + root.hostWidget.snapshotStamp : ""
+            visible: root.playing && any && !liveBox.visible
+            onUrlChanged: {
+              if (url === "") { any = false; return }
+              var back = front === 0 ? shotB : shotA
+              back.source = url
+            }
+            function ready(index) { front = index; any = true }
+
+            Image {
+              id: shotA
+              anchors.fill: parent
+              cache: false
+              asynchronous: true
+              fillMode: Image.PreserveAspectCrop
+              sourceSize.width: 860
+              opacity: shot.front === 0 ? 1 : 0
+              onStatusChanged: if (status === Image.Ready && source !== "") shot.ready(0)
+            }
+            Image {
+              id: shotB
+              anchors.fill: parent
+              cache: false
+              asynchronous: true
+              fillMode: Image.PreserveAspectCrop
+              sourceSize.width: 860
+              opacity: shot.front === 1 ? 1 : 0
+              onStatusChanged: if (status === Image.Ready && source !== "") shot.ready(1)
+            }
+          }
+
+          // Not playing: the connection, drawn with what is known about it.
+          Column {
+            visible: !shot.visible && !liveBox.visible && root.hasCard
+            anchors.centerIn: parent
+            width: parent.width - Style.space(32)
+            spacing: Style.space(10)
+            ConnectionScene {
+              width: parent.width
+              fg: root.fg
+              dim: root.dim
+              accent: Commons.Color.accent
+              good: root.hostWidget ? root.hostWidget.green : Commons.Color.accent
+              urgent: Commons.Color.urgent
+              screenFill: root.well
+              dark: Qt.darker(root.bg, 1.35)
+              family: root.family
+              kind: root.s.console || ""
+              deviceLabel: root.shortName(root.s.console || "")
+              cardLabel: root.hasCard ? root.s.card.name.replace(/^Elgato /, "") : ""
+              usbSpeed: root.hasCard ? root.s.card.usbSpeed : 0
+              inputLabel: root.modeShort(root.s.mode)
+              modeTop: root.screenShort(root.s.screen)
+              modeBottom: root.s.screen && root.s.screen.refresh ? root.t("scene.hz").arg(root.s.screen.refresh) : ""
+              screenLabel: root.t("scene.screen")
+              sound: (root.s.audio || "") !== ""
+              soundLabel: root.t((root.s.audio || "") !== "" ? "scene.sound" : "scene.noSound")
+              animate: root.opened && !root.playing
+            }
+            Caption {
+              width: parent.width
+              horizontalAlignment: Text.AlignHCenter
+              text: root.playing ? root.t("state.starting") : root.t("idle.body")
+            }
+          }
+
+          // No card: what to plug in where.
+          Column {
+            visible: !root.hasCard
+            anchors.centerIn: parent
+            width: parent.width - Style.space(48)
+            spacing: Style.space(8)
+            Label {
+              anchors.horizontalCenter: parent.horizontalCenter
+              text: "󰡁"  // md-video_input_hdmi
+              color: root.dim
+              font.pixelSize: Style.font.display * 2
+            }
+            Label {
+              width: parent.width
+              horizontalAlignment: Text.AlignHCenter
+              text: root.t("state.nocard")
+              font.pixelSize: Style.font.title
+              font.bold: true
+            }
+            Caption { width: parent.width; horizontalAlignment: Text.AlignHCenter; text: root.t("nocard.body") }
+          }
+
+          // Playing: delay, frames and scale over the picture.
+          Rectangle {
+            visible: root.playing
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.bottom: parent.bottom
+            height: overlay.implicitHeight + Style.space(36)
+            gradient: Gradient {
+              GradientStop { position: 0.0; color: "transparent" }
+              GradientStop { position: 0.65; color: Qt.rgba(0, 0, 0, 0.78) }
+            }
+            Item {
+              id: overlay
+              anchors.left: parent.left
+              anchors.right: parent.right
+              anchors.bottom: parent.bottom
+              anchors.margins: Style.space(12)
+              implicitHeight: Math.max(age.implicitHeight, frames.implicitHeight)
+              Column {
+                id: age
+                anchors.left: parent.left
+                anchors.bottom: parent.bottom
+                Label {
+                  text: root.live && root.live.ageMs !== null && root.live.ageMs !== undefined
+                    ? root.t("latency.value").arg(root.live.ageMs) : root.t("state.starting")
+                  color: "white"
+                  font.pixelSize: Style.font.displayLarge + 8
+                  font.bold: true
+                }
+                Label { text: root.t("latency.caption"); color: Qt.rgba(1, 1, 1, 0.8); font.pixelSize: Style.font.bodySmall }
+              }
+              Column {
+                id: frames
+                anchors.right: parent.right
+                anchors.bottom: parent.bottom
+                Label {
+                  anchors.right: parent.right
+                  text: !root.live ? "" : root.live.dropped > 0
+                    ? root.t("live.fpsDropped").arg(root.fps(root.live.fps)).arg(root.live.dropped)
+                    : root.t("live.fps").arg(root.fps(root.live.fps))
+                  color: root.live && root.live.dropped > 0 ? Commons.Color.urgent : "white"
+                  font.pixelSize: Style.font.bodySmall
+                }
+                Label {
+                  anchors.right: parent.right
+                  text: root.s.mode && root.outLabel !== "" ? root.t("live.scale").arg(root.s.mode.height + "p").arg(root.outLabel) : ""
+                  color: Qt.rgba(1, 1, 1, 0.8)
+                  font.pixelSize: Style.font.bodySmall
+                }
+              }
+            }
+          }
+        }
+
+        // ---------- Problems with the card itself ----------
+        Repeater {
+          model: root.s.warnings || []
+          Caption {
+            required property string modelData
+            width: column.width
+            text: "󰀪  " + root.t(modelData === "usb2" ? "warn.usb2" : "warn.nosound")
+            color: modelData === "usb2" ? Commons.Color.urgent : root.fg
+          }
+        }
+
+        // ---------- What changes the picture, on one card ----------
+        Rectangle {
+          visible: root.hasCard
+          width: parent.width
+          height: pictureCard.implicitHeight + Style.space(24)
+          radius: Style.cornerRadius
+          color: root.well
+          Column {
+            id: pictureCard
+            x: Style.space(12)
+            y: Style.space(12)
+            width: parent.width - Style.space(24)
+            spacing: Style.space(14)
+
+        // ---------- Sharpening ----------
+        Column {
+          width: parent.width
+          spacing: Style.space(6)
+          Item {
+            width: parent.width
+            implicitHeight: upTitle.implicitHeight
+            Label {
+              id: upTitle
+              text: root.outLabel !== "" ? root.t("upscale.title").arg(root.outLabel) : root.t("upscale.titlePlain")
+              font.bold: true
+              font.pixelSize: Style.font.bodySmall
+            }
+            Label {
+              anchors.right: parent.right
+              text: root.t("upscale.hint." + (root.conf.upscaler || "fsr"))
+              color: root.dim
+              font.pixelSize: Style.font.caption
+            }
+          }
+          Rectangle {
+            width: parent.width
+            height: upRow.implicitHeight + Style.space(8)
+            radius: Style.cornerRadius
+            color: root.track
+            Row {
+              id: upRow
+              anchors.fill: parent
+              anchors.margins: Style.space(4)
+              spacing: Style.space(4)
+              Repeater {
+                model: root.upscalers
+                Segment {
+                  required property string modelData
+                  width: (upRow.width - (root.upscalers.length - 1) * upRow.spacing) / root.upscalers.length
+                  target: "up:" + modelData
+                  label: root.t("upscale." + modelData)
+                  selected: (root.conf.upscaler || "fsr") === modelData
+                }
+              }
+            }
+          }
+          Caption {
+            visible: root.dlssMissing
+            width: parent.width
+            text: root.t("dlss.missing")
+          }
+        }
+
+        // ---------- Frame generation ----------
+        Column {
+          width: parent.width
+          spacing: Style.space(6)
+          Item {
+            width: parent.width
+            implicitHeight: fgTitle.implicitHeight
+            Label { id: fgTitle; text: root.t("framegen.title"); font.bold: true; font.pixelSize: Style.font.bodySmall }
+            Label {
+              anchors.right: parent.right
+              text: root.playing && root.framegenReady ? root.t("framegen.restart") : root.t("framegen.for30")
+              color: root.dim
+              font.pixelSize: Style.font.caption
+            }
+          }
+          Rectangle {
+            visible: root.framegenReady
+            width: parent.width
+            height: fgRow.implicitHeight + Style.space(8)
+            radius: Style.cornerRadius
+            color: root.track
+            Row {
+              id: fgRow
+              anchors.fill: parent
+              anchors.margins: Style.space(4)
+              spacing: Style.space(4)
+              Repeater {
+                model: [["fg:off", root.t("framegen.off"), ""],
+                        ["fg:60", root.t("framegen.fps").arg(60), root.method === "mvtools" ? root.t("framegen.cost").arg(36) : ""],
+                        ["fg:120", root.t("framegen.fps").arg(120), ""]].filter(function(o) { return root.fgOptions.indexOf(o[0]) >= 0 })
+                Segment {
+                  required property var modelData
+                  width: (fgRow.width - (root.fgOptions.length - 1) * fgRow.spacing) / root.fgOptions.length
+                  target: modelData[0]
+                  label: modelData[1]
+                  detail: modelData[2]
+                  selected: root.fgValue === modelData[0]
+                }
+              }
+            }
+          }
+          Rectangle {
+            visible: root.framegenReady
+            width: parent.width
+            height: methodRow.implicitHeight + Style.space(8)
+            radius: Style.cornerRadius
+            color: root.track
+            Row {
+              id: methodRow
+              anchors.fill: parent
+              anchors.margins: Style.space(4)
+              spacing: Style.space(4)
+              Repeater {
+                model: ["mvtools", "rife"]
+                Segment {
+                  required property string modelData
+                  width: (methodRow.width - methodRow.spacing) / 2
+                  target: "method:" + modelData
+                  label: root.t("framegen.method." + modelData)
+                  detail: modelData === "rife" && !root.rifeReady ? root.t("framegen.setUp") : root.t("framegen.where." + modelData)
+                  selected: root.method === modelData
+                }
+              }
+            }
+          }
+          Caption {
+            visible: root.framegenReady
+            width: parent.width
+            text: root.t("framegen.hint." + root.method)
+          }
+          SettingRow {
+            visible: !root.framegenReady
+            target: "fg:setup"
+            label: root.t("framegen.setup")
+            detail: root.t("framegen.setupDetail")
+            value: "󰒓"
+          }
+        }
+          }
+        }
+
+
+        // ---------- Recording: the game window with the card's sound ----------
+        Card {
+          visible: root.playing && root.rec.available === true
+          Item {
+            width: parent.width
+            implicitHeight: recTitle.implicitHeight + Style.space(8)
+            Label { id: recTitle; x: Style.space(8); y: Style.space(4); text: root.t("record.title"); font.bold: true; font.pixelSize: Style.font.bodySmall }
+            Label { anchors.right: parent.right; anchors.rightMargin: Style.space(8); y: Style.space(4); text: root.t("record.hint"); color: root.dim; font.pixelSize: Style.font.caption }
+          }
+          Row {
+            id: recButtons
+            x: Style.space(8)
+            width: parent.width - Style.space(16)
+            spacing: Style.space(8)
+            Repeater {
+              model: ["record", "save"]
+              Rectangle {
+                id: recButton
+                required property string modelData
+                readonly property bool recording: modelData === "record" && root.rec.recording === true
+                readonly property bool usable: modelData === "record" || root.rec.replay === true
+                width: (recButtons.width - recButtons.spacing) / 2
+                height: recLabel.implicitHeight + Style.space(18)
+                radius: Style.cornerRadius
+                opacity: usable ? 1 : 0.45
+                color: recording ? Qt.rgba(Commons.Color.urgent.r, Commons.Color.urgent.g, Commons.Color.urgent.b, 0.16)
+                  : root.current === modelData ? root.hoverFill : root.track
+                border.width: 1
+                border.color: recording ? Qt.rgba(Commons.Color.urgent.r, Commons.Color.urgent.g, Commons.Color.urgent.b, 0.5)
+                  : Qt.rgba(root.fg.r, root.fg.g, root.fg.b, 0.12)
+                Row {
+                  anchors.centerIn: parent
+                  spacing: Style.space(8)
+                  Rectangle {
+                    visible: recButton.modelData === "record"
+                    anchors.verticalCenter: parent.verticalCenter
+                    width: Style.space(10); height: width; radius: width / 2
+                    color: Commons.Color.urgent
+                    SequentialAnimation on opacity {
+                      running: recButton.recording && root.opened
+                      loops: Animation.Infinite
+                      NumberAnimation { from: 1; to: 0.3; duration: 700 }
+                      NumberAnimation { from: 0.3; to: 1; duration: 700 }
+                    }
+                  }
+                  Label {
+                    id: recLabel
+                    text: recButton.modelData === "save" ? root.t("record.save")
+                      : recButton.recording ? root.t("record.stop").arg(root.clock(root.rec.since)) : root.t("record.start")
+                    color: recButton.recording ? Commons.Color.urgent : root.fg
+                    font.bold: recButton.modelData === "record"
+                  }
+                }
+                MouseArea {
+                  anchors.fill: parent
+                  hoverEnabled: true
+                  cursorShape: recButton.usable ? Qt.PointingHandCursor : Qt.ArrowCursor
+                  onContainsMouseChanged: if (containsMouse) root.point(recButton.modelData)
+                  onClicked: root.activate(recButton.modelData)
+                }
+              }
+            }
+          }
+          SettingRow {
+            target: "replay"
+            label: root.t("replay.title")
+            detail: root.t("replay.detail")
+            showSwitch: true
+            checked: root.conf.replay === true
+          }
+          Caption {
+            visible: (root.rec.lastSaved || "") !== ""
+            width: parent.width
+            leftPadding: Style.space(8)
+            rightPadding: Style.space(8)
+            bottomPadding: Style.space(4)
+            elide: Text.ElideMiddle
+            wrapMode: Text.NoWrap
+            text: root.t("record.saved").arg(root.rec.lastSaved || "")
+          }
+        }
+
+        // ---------- What is plugged in ----------
+        Card {
+          visible: root.hasCard
+          SettingRow {
+            target: "device"
+            label: root.t("device.title")
+            detail: root.hasCard ? root.s.card.name : ""
+            value: root.consoleName(root.s.console || "") || root.t("device.change")
+          }
+          Flow {
+            visible: root.devicesOpen
+            width: parent.width - Style.space(16)
+            x: Style.space(8)
+            spacing: Style.space(6)
+            Repeater {
+              model: root.consoleIds
+              Rectangle {
+                id: chip
+                required property string modelData
+                readonly property string target: "console:" + modelData
+                width: chipLabel.implicitWidth + Style.space(20)
+                height: chipLabel.implicitHeight + Style.space(10)
+                radius: height / 2
+                color: root.s.console === modelData ? Commons.Color.accent
+                  : root.current === target ? root.hoverFill : root.track
+                Label {
+                  id: chipLabel
+                  anchors.centerIn: parent
+                  text: root.consoleName(chip.modelData)
+                  color: root.s.console === chip.modelData ? root.bg : root.fg
+                  font.pixelSize: Style.font.bodySmall
+                }
+                MouseArea {
+                  anchors.fill: parent
+                  hoverEnabled: true
+                  cursorShape: Qt.PointingHandCursor
+                  onContainsMouseChanged: if (containsMouse) root.point(chip.target)
+                  onClicked: root.activate(chip.target)
+                }
+              }
+            }
+          }
+          SettingRow {
+            target: "mode"
+            label: root.t("mode.title")
+            detail: root.s.modeAuto ? root.t("mode.autoDetail") : ""
+            value: root.modeShort(root.s.mode) + (root.s.modeAuto ? "  " + root.t("mode.auto") : "")
+          }
+          Flow {
+            visible: root.modesOpen
+            x: Style.space(8)
+            width: parent.width - Style.space(16)
+            spacing: Style.space(6)
+            Repeater {
+              model: [{"id": "auto", "label": root.t("mode.auto")}].concat((root.s.modes || []).map(function(m) {
+                return {"id": m.id, "label": root.modeShort(m) + (m.format === "MJPG" ? " MJPG" : "")} }))
+              Rectangle {
+                id: modeChip
+                required property var modelData
+                readonly property string target: "mode:" + modelData.id
+                readonly property bool chosen: modelData.id === "auto" ? root.s.modeAuto === true
+                  : (root.s.modeAuto !== true && root.s.modeId === modelData.id)
+                width: modeLabel.implicitWidth + Style.space(20)
+                height: modeLabel.implicitHeight + Style.space(10)
+                radius: height / 2
+                color: chosen ? Commons.Color.accent : root.current === target ? root.hoverFill : root.track
+                Label {
+                  id: modeLabel
+                  anchors.centerIn: parent
+                  text: modeChip.modelData.label
+                  color: modeChip.chosen ? root.bg : root.fg
+                  font.pixelSize: Style.font.bodySmall
+                }
+                MouseArea {
+                  anchors.fill: parent
+                  hoverEnabled: true
+                  cursorShape: Qt.PointingHandCursor
+                  onContainsMouseChanged: if (containsMouse) root.point(modeChip.target)
+                  onClicked: root.activate(modeChip.target)
+                }
+              }
+            }
+          }
+          Caption {
+            visible: !root.playing
+            width: parent.width
+            leftPadding: Style.space(8)
+            rightPadding: Style.space(8)
+            bottomPadding: Style.space(4)
+            text: root.t((root.s.console === "playstation-5" || root.s.console === "playstation-4")
+              ? "tip.hdcp." + root.s.console : "tip.hdcp.other")
+          }
+        }
+
+        // ---------- Switches ----------
+        Card {
+          visible: root.hasCard
+          SettingRow {
+            target: "antialias"
+            label: root.t("antialias")
+            detail: root.t("antialias.detail")
+            showSwitch: true
+            checked: root.conf.antialias === true
+          }
+          SettingRow {
+            target: "autoOpen"
+            label: root.t("settings.autoOpen")
+            showSwitch: true
+            checked: root.conf.autoOpen === true
+          }
+          SettingRow {
+            target: "launcher"
+            label: root.t("settings.launcher")
+            showSwitch: true
+            checked: root.s.launcher === true
+          }
+          Caption {
+            visible: (root.s.pausedUnits || 0) > 0
+            width: parent.width
+            leftPadding: Style.space(8)
+            bottomPadding: Style.space(4)
+            text: root.tn("pause.detail", root.s.pausedUnits || 0).arg(root.s.pausedUnits || 0)
+          }
+        }
+
+        // ---------- Every key in the window, always visible ----------
+        Card {
+          visible: root.hasCard
+          Label {
+            leftPadding: Style.space(8)
+            topPadding: Style.space(2)
+            text: root.t("keys.title")
+            font.bold: true
+            font.pixelSize: Style.font.bodySmall
+          }
+          Grid {
+            id: keyGrid
+            x: Style.space(8)
+            width: parent.width - Style.space(16)
+            columns: 2
+            columnSpacing: Style.space(12)
+            rowSpacing: Style.space(6)
+            topPadding: Style.space(6)
+            bottomPadding: Style.space(6)
+            Repeater {
+              model: [["f", "key.fullscreen"], ["Esc", "key.window"], ["r", "key.reconnect"], ["u", "key.sharpen"],
+                      ["a", "key.antialias"], ["g", "key.frames"], ["m", "key.sound"], ["i", "key.stats"], ["Ctrl r", "key.record"], ["s", "key.saveReplay"], ["q", "key.quit"]]
+              Row {
+                required property var modelData
+                width: (keyGrid.width - keyGrid.columnSpacing) / 2
+                spacing: Style.space(8)
+                Rectangle {
+                  width: Math.max(capText.implicitWidth + Style.space(10), height)
+                  height: capText.implicitHeight + Style.space(4)
+                  radius: Style.space(4)
+                  color: root.track
+                  border.width: 1
+                  border.color: Qt.rgba(root.fg.r, root.fg.g, root.fg.b, 0.22)
+                  Label { id: capText; anchors.centerIn: parent; text: modelData[0]; font.pixelSize: Style.font.caption; font.bold: true }
+                }
+                Label {
+                  anchors.verticalCenter: parent.verticalCenter
+                  width: parent.width - Style.space(48)
+                  text: root.t(modelData[1])
+                  color: root.dim
+                  font.pixelSize: Style.font.caption
+                }
+              }
+            }
+          }
+        }
+
+        // ---------- Playing: reconnect, quit ----------
+        Row {
+          visible: root.playing
+          anchors.right: parent.right
+          spacing: Style.space(6)
+          Repeater {
+            model: [["reconnect", root.t("action.reconnect")], ["quit", root.t("action.quit")]]
+            Rectangle {
+              id: foot
+              required property var modelData
+              width: footLabel.implicitWidth + Style.space(24)
+              height: footLabel.implicitHeight + Style.space(14)
+              radius: Style.cornerRadius
+              color: root.current === modelData[0] ? root.hoverFill : root.well
+              Label { id: footLabel; anchors.centerIn: parent; text: foot.modelData[1]; font.pixelSize: Style.font.bodySmall }
+              MouseArea {
+                anchors.fill: parent
+                hoverEnabled: true
+                cursorShape: Qt.PointingHandCursor
+                onContainsMouseChanged: if (containsMouse) root.point(foot.modelData[0])
+                onClicked: root.activate(foot.modelData[0])
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

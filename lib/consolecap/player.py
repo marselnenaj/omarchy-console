@@ -1,0 +1,529 @@
+"""The player: mpv on the capture node, the card's audio as a normal client, restarts.
+
+mpv exit codes used by the bundled scripts:
+  10 quit (q or the window closed)
+  11 reconnect picture and sound (r, or the lag guard)
+  12 restart with the current settings (framegen or target changed)
+"""
+import fcntl
+import json
+import os
+import re
+import shutil
+import signal
+import subprocess
+import threading
+import time
+
+from . import audio, devices, recorder, settings as settings_mod
+from .i18n import Strings
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+APP_ID = "console-capture"
+SHADERS = {
+    "artcnn": "ArtCNN_C4F16_DS.glsl",
+    "artcnn-strong": "ArtCNN_C4F32_DS.glsl",
+    "fsr": "FSR.glsl",
+}
+
+
+def runtime_dir():
+    path = os.path.join(os.environ.get("XDG_RUNTIME_DIR") or "/tmp", APP_ID)
+    os.makedirs(path, mode=0o700, exist_ok=True)
+    return path
+
+
+def state_dir():
+    path = os.path.join(os.environ.get("XDG_STATE_HOME") or os.path.expanduser("~/.local/state"), APP_ID)
+    os.makedirs(path, exist_ok=True)
+    return path
+
+
+def socket_path():
+    return os.path.join(runtime_dir(), "mpv.sock")
+
+
+def framegen_mpv():
+    """An mpv with the vapoursynth filter and the live option, or None."""
+    path = os.path.join(os.path.expanduser("~/.local/opt"), APP_ID, "mpv", "bin", "mpv")
+    return path if os.access(path, os.X_OK) else None
+
+
+def rate_fraction(mode):
+    """59.94 -> 60000/1001: the exact NTSC-style rates capture cards report rounded."""
+    fps = mode["fps"] if mode else 59.94
+    for exact in (24, 25, 30, 50, 60, 120):
+        if abs(fps - exact * 1000 / 1001) < 0.01:
+            return "%d/1001" % (exact * 1000)
+    return "%d/1" % round(fps)
+
+
+def rife_plugin():
+    for path in ("/usr/lib/vapoursynth/librife.so", os.path.expanduser("~/.local/lib/vapoursynth/rife/librife.so")):
+        if os.path.exists(path):
+            return path
+    return None
+
+
+def mvtools_plugin():
+    for path in ("/usr/lib/vapoursynth/libmvtools.so", os.path.expanduser("~/.local/lib/vapoursynth/libmvtools.so"),
+                 os.path.expanduser("~/.local/lib/vapoursynth/mvtools.so")):
+        if os.path.exists(path):
+            return path
+    return None
+
+
+def nvidia_gpu():
+    return os.path.exists("/proc/driver/nvidia/version")
+
+
+def dlss_ready():
+    """DLSS 5 through the DLSSNR Vulkan layer: an NVIDIA GPU and its helper installed."""
+    return nvidia_gpu() and shutil.which("dlssnr-helper") is not None
+
+
+def framegen_plan(s):
+    """(cadence, factor) for the chosen game fps and screen target, or None."""
+    cadence = 2 if s["gameFps"] == 30 else 1  # capture runs at 60 Hz
+    factor = s["framegenTarget"] // s["gameFps"]
+    if factor not in (2, 4):
+        return None
+    return cadence, factor
+
+
+def notify(text):
+    try:
+        subprocess.run(["notify-send", "-a", "Console", "-i", "input-gaming", "Console", text],
+                       timeout=3, check=False, capture_output=True)
+    except (OSError, subprocess.TimeoutExpired):
+        print(text, flush=True)
+
+
+class Units:
+    """User services to freeze while playing (GPU jobs that would back up the picture)."""
+
+    def __init__(self, names):
+        self.names = names
+        self.frozen = set()
+        self.stop = threading.Event()
+        self.thread = None
+
+    def _freeze_running(self):
+        for unit in self.names:
+            if unit in self.frozen:
+                continue
+            state = subprocess.run(["systemctl", "--user", "is-active", unit],
+                                   capture_output=True, text=True, check=False).stdout.strip()
+            if state == "active" and subprocess.run(["systemctl", "--user", "freeze", unit],
+                                                    capture_output=True, check=False).returncode == 0:
+                self.frozen.add(unit)
+
+    def start(self):
+        if not self.names:
+            return
+        self._freeze_running()
+
+        def loop():
+            while not self.stop.wait(30):
+                self._freeze_running()
+        self.thread = threading.Thread(target=loop, daemon=True)
+        self.thread.start()
+
+    def release(self):
+        self.stop.set()
+        for unit in sorted(self.frozen):
+            subprocess.run(["systemctl", "--user", "thaw", unit], capture_output=True, check=False)
+        self.frozen.clear()
+
+
+class Sound:
+    """parec | pacat: a normal client stream, which screen-share apps such as Discord pick up."""
+
+    def __init__(self, source):
+        self.source = source
+        self.procs = []
+
+    @staticmethod
+    def _die_with_parent():
+        """Child processes end when the player ends, even if it is killed without cleanup."""
+        try:
+            import ctypes
+            ctypes.CDLL("libc.so.6", use_errno=True).prctl(1, signal.SIGTERM)  # PR_SET_PDEATHSIG
+        except (OSError, AttributeError):
+            pass
+
+    def start(self):
+        if not self.source or not shutil.which("parec") or not shutil.which("pacat"):
+            return
+        subprocess.run(["pactl", "set-source-mute", self.source, "0"], capture_output=True, check=False)
+        rec = subprocess.Popen(["parec", "-d", self.source, "--raw", "--latency-msec=5",
+                                "--process-time-msec=5", "--client-name=Console"],
+                               stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, preexec_fn=self._die_with_parent)
+        play = subprocess.Popen(["pacat", "--raw", "--latency-msec=15", "--process-time-msec=5",
+                                 "--client-name=Console", "--property=media.name=Console",
+                                 "--property=application.icon_name=input-gaming"],
+                                stdin=rec.stdout, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                                preexec_fn=self._die_with_parent)
+        rec.stdout.close()
+        self.procs = [rec, play]
+
+    def stop(self):
+        for proc in reversed(self.procs):  # pacat first: it is the one you hear
+            proc.terminate()
+        for proc in self.procs:
+            try:
+                proc.wait(timeout=2)
+            except subprocess.TimeoutExpired:
+                proc.kill()
+        self.procs = []
+
+    def reset(self):
+        """Toggle the card's audio profile: some cards go silent after many video restarts."""
+        self.stop()
+        try:
+            cards = json.loads(subprocess.run(["pactl", "-f", "json", "list", "cards"], capture_output=True,
+                                              text=True, timeout=3).stdout or "[]")
+        except (OSError, ValueError, subprocess.TimeoutExpired):
+            cards = []
+        prefix = (self.source or "").replace("alsa_input.", "alsa_card.").rsplit(".", 1)[0]
+        for card in cards:
+            if prefix and card.get("name") == prefix and card.get("active_profile"):
+                subprocess.run(["pactl", "set-card-profile", card["name"], "off"], capture_output=True, check=False)
+                time.sleep(0.5)
+                subprocess.run(["pactl", "set-card-profile", card["name"], card["active_profile"]],
+                               capture_output=True, check=False)
+                time.sleep(0.5)
+        self.start()
+
+
+def theme_colours():
+    """The Omarchy theme's colours for the window overlay (same source as the bar)."""
+    base = os.path.join(os.environ.get("XDG_STATE_HOME") or os.path.expanduser("~/.local/state"),
+                        "omarchy", "current", "theme", "colors.toml")
+    colours = {"accent": "#7aa2f7", "foreground": "#c0caf5", "background": "#1a1b26",
+               "urgent": "#f7768e", "good": "#9ece6a", "warn": "#e0af68"}
+    keys = {"accent": "accent", "foreground": "foreground", "background": "background",
+            "red": "urgent", "green": "good", "yellow": "warn",
+            "color1": "urgent", "color2": "good", "color3": "warn"}
+    try:
+        with open(base, encoding="utf-8") as handle:
+            for line in handle:
+                m = re.match(r'\s*([a-z_0-9]+)\s*=\s*"(#[0-9a-fA-F]{6})"', line)
+                if m and m.group(1) in keys:
+                    colours[keys[m.group(1)]] = m.group(2)
+    except OSError:
+        pass
+    return colours
+
+
+UI_STRINGS = (
+    "ui.fullscreen", "ui.window", "ui.sharpen", "ui.frames", "ui.framesOff", "ui.record", "ui.stop",
+    "ui.save", "ui.sound", "ui.muted", "ui.menu", "ui.quit", "ui.menuClose", "ui.menuNav", "ui.allKeys",
+    "ui.keysTitle", "ui.keysClose", "ui.soundFrom", "ui.toastClip", "ui.toastRecording", "ui.openFolder",
+    "ui.nopicKicker", "ui.nopicTitle", "ui.nopicOn", "ui.nopicCable", "ui.reconnect",
+    "ui.starting", "ui.startingFramegen", "ui.startingRife", "ui.startingMvtools", "ui.dismiss",
+    "key.fullscreen", "key.window", "key.reconnect", "key.sharpen", "key.antialias", "key.frames",
+    "key.sound", "key.stats", "key.record", "key.saveReplay", "key.quit", "key.menu", "key.volume",
+    "upscale.artcnn", "upscale.artcnn-strong", "upscale.fsr", "upscale.off", "upscale.dlss", "upscale.titlePlain",
+    "antialias", "framegen.title", "framegen.for30", "framegen.off", "framegen.fps",
+    "framegen.method.mvtools", "framegen.method.rife", "record.title", "record.start", "record.stop",
+    "record.save", "replay.title", "latency.value", "live.fps", "tip.hdcp.playstation-5",
+    "tip.hdcp.playstation-4", "tip.hdcp.other")
+
+
+def write_session(card, mode, source, s, strings, show_keys=False):
+    shaders = {key: os.path.join(ROOT, "shaders", name) for key, name in SHADERS.items()}
+    session = {
+        "helper": os.path.join(ROOT, "bin", "console-capture"),
+        "shaders": shaders,
+        "fxaa": os.path.join(ROOT, "shaders", "FXAA.glsl"),
+        "upscaler": s["upscaler"],
+        "antialias": s["antialias"],
+        "audioSource": source or "",
+        "card": card["name"],
+        "mode": mode,
+        "guardFile": os.path.join(runtime_dir(), "lagguard-last"),
+        "showKeys": show_keys,
+        "colours": theme_colours(),
+        "device": s["consoles"].get(card.get("id", ""), "") if card else "",
+        "framegen": s["framegen"],
+        "framegenMethod": s.get("framegenMethod", "mvtools"),
+        "videos": os.path.join(os.path.expanduser("~/Videos"), "Console"),
+        "ui": {key: strings.t(key) for key in UI_STRINGS},
+        "strings": {key: strings.t(key) for key in (
+            "osd.upscaler", "upscale.artcnn", "upscale.artcnn-strong", "upscale.fsr",
+            "upscale.off", "osd.antialias.on", "osd.antialias.off", "osd.sound", "osd.lighten",
+            "osd.reconnect", "osd.keys", "osd.recording", "osd.recordStopped", "osd.saved", "osd.noReplay")},
+    }
+    path = os.path.join(runtime_dir(), "session.json")
+    with open(path, "w", encoding="utf-8") as handle:
+        json.dump(session, handle)
+    return path
+
+
+# Show every frame the moment it is ready. --video-sync=desync must not be here: with it mpv
+# ignores --untimed and shows every frame at the first frame's delay plus its timestamp, so
+# whatever the start cost (a RIFE model load is about 200 ms) stays as lag for the whole session.
+LIVE_TIMING = ["--untimed", "--video-sync=audio"]
+
+
+def performance_prefix():
+    """Run the player on the performance cores of a hybrid CPU (Intel P-cores): the frame
+    generation threads then keep an even pace (p95 gap 27 to 20 ms in Fable's measurements)."""
+    cores = ""
+    try:
+        with open("/sys/devices/cpu_core/cpus", encoding="utf-8") as handle:
+            cores = handle.read().strip()
+    except OSError:
+        pass
+    if cores and shutil.which("taskset"):
+        return ["taskset", "-c", cores]
+    return []
+
+
+_FEATURES = {}
+
+
+def mpv_features(binary):
+    """What this mpv offers beyond stock: the live filter and the 8-bit SDR swapchain
+    (both from framegen/mpv-live.patch). Checked once per binary."""
+    if binary in _FEATURES:
+        return _FEATURES[binary]
+    found = {"live": False, "sdr8": False, "vapoursynth": False}
+    try:
+        filters = subprocess.run([binary, "--vf=help"], capture_output=True, text=True, timeout=5).stdout
+        options = subprocess.run([binary, "--list-options"], capture_output=True, text=True, timeout=5).stdout
+        found["live"] = bool(re.search(r"^\s*live\s", filters, re.M))
+        found["vapoursynth"] = bool(re.search(r"^\s*vapoursynth\s", filters, re.M))
+        found["sdr8"] = "--vulkan-sdr-8bit" in options
+    except (OSError, subprocess.TimeoutExpired):
+        pass
+    _FEATURES[binary] = found
+    return found
+
+
+def mpv_command(card, mode, s, session_path, use_framegen):
+    rife = s.get("framegenMethod") == "rife" and rife_plugin() is not None and use_framegen
+    if rife:
+        s = dict(s, framegenTarget=60)  # RIFE keeps up with 30 to 60 fps only (measured on an RX 6800)
+        if s["upscaler"] == "artcnn-strong":
+            s = dict(s, upscaler="artcnn")  # ArtCNN+ plus RIFE is more GPU time than a frame has
+    own = framegen_mpv()
+    # Frame generation needs the bundled mpv build; without it the player runs plain.
+    plan = framegen_plan(s) if (use_framegen and own and mpv_features(own)["vapoursynth"]) else None
+    binary = own if own and (plan or mpv_features(own)["live"]) else "mpv"
+    features = mpv_features(binary) if binary != "mpv" else {"live": False, "sdr8": False, "vapoursynth": False}
+    fmt = mode["format"] if mode else ""
+    upscaling = s["upscaler"] in SHADERS
+    cmd = performance_prefix() + [binary or "mpv", "av://v4l2:" + card["node"],
+           "--profile=low-latency", "--no-cache", "--demuxer-readahead-secs=0",
+           "--swapchain-depth=1", "--wayland-content-type=game", "--vulkan-swap-mode=mailbox",
+           "--no-audio", "--vo=gpu-next", "--gpu-api=vulkan",
+           # With an upscaler shader mpv's own luma scaler is unused; a cheaper chroma
+           # scaler saves about 0.8 ms of GPU per frame at 4K.
+           "--scale=ewa_lanczossharp", "--cscale=" + ("catmull_rom" if upscaling else "ewa_lanczossharp"),
+           "--wayland-app-id=" + APP_ID, "--title=Console", "--force-window=immediate", "--keep-open=no",
+           "--osc=no", "--cursor-autohide=500", "--fullscreen=" + ("yes" if s["fullscreen"] else "no"),
+           "--input-conf=" + os.path.join(ROOT, "mpv", "input.conf"),
+           "--script=" + os.path.join(ROOT, "mpv", "console.lua"),
+           "--script=" + os.path.join(ROOT, "mpv", "ui.lua"),
+           "--script-opts=console-session=" + session_path,
+           "--input-ipc-server=" + socket_path(), "--msg-level=all=error",
+           "--screenshot-format=jpg", "--screenshot-jpeg-quality=70"]
+    if features["sdr8"]:
+        # 8-bit swapchain: Hyprland can scan the full-screen window out directly without
+        # switching the monitor's bit depth (which caused a black flash).
+        cmd.append("--vulkan-sdr-8bit")
+    if mode:
+        lavf = "video_size=%dx%d,framerate=%s" % (mode["width"], mode["height"], mode["fps"])
+        if fmt in ("MJPG", "JPEG"):
+            lavf += ",input_format=mjpeg"
+        elif fmt == "NV12":
+            lavf += ",input_format=nv12"
+        elif fmt == "YUYV":
+            lavf += ",input_format=yuyv422"
+        cmd.append("--demuxer-lavf-o=" + lavf)
+    if s["lagGuard"]:
+        cmd.append("--script=" + os.path.join(ROOT, "mpv", "lagguard.lua"))
+    if s["monitor"]:
+        cmd += ["--screen-name=" + s["monitor"], "--fs-screen-name=" + s["monitor"]]
+    if s["antialias"]:
+        cmd.append("--glsl-shaders-append=" + os.path.join(ROOT, "shaders", "FXAA.glsl"))
+    if upscaling:  # dlss: no shader, the DLSSNR layer works on the presented frame
+        cmd.append("--glsl-shaders-append=" + os.path.join(ROOT, "shaders", SHADERS[s["upscaler"]]))
+    # The live filter drops frames that queued up after a stall and publishes picture
+    # statistics (vf-metadata/live) for the no-signal check, at no cost.
+    live = ""
+    if plan:
+        cadence, factor = plan
+        method = "rife" if rife else "mvtools"
+        if features["live"]:
+            live = "@live:live=multiple=%d:cadence=%d," % (cadence, cadence) if cadence > 1 else "@live:live,"
+        # RIFE makes its frames at 40 % size with the normal gate (35 ms instead of 52, Fable's
+        # measurements); motion vectors search a little further (reach 6) for very fast pans.
+        user_data = "cadence=%d;factor=%d;strips=2;margin=128;reach=6;gate=0;rate=%s;method=%s;model=65;scale=%d" % (
+            cadence, factor, rate_fraction(mode), method, 40 if rife else 50)
+        cmd.append("--vf=%sformat=yuv420p,vapoursynth=file=%s:buffered-frames=4:concurrent-frames=3:live=yes:user-data=[%s]"
+                   % (live, os.path.join(ROOT, "framegen", "framegen.vpy"), user_data))
+        if factor // cadence > 1:
+            # More output frames than capture frames: let mpv pace them by timestamp.
+            cmd.append("--video-sync=display-desync")
+        else:
+            cmd += LIVE_TIMING
+    else:
+        if features["live"]:
+            cmd.append("--vf=@live:live")
+        cmd += LIVE_TIMING
+    return cmd, bool(plan)
+
+
+def _closing_path():
+    return os.path.join(runtime_dir(), "closing")
+
+
+def _set_closing(on):
+    try:
+        if on:
+            open(_closing_path(), "w").close()
+        else:
+            os.remove(_closing_path())
+    except OSError:
+        pass
+
+
+def closing():
+    """True while a player that was asked to quit still finishes its recordings."""
+    return os.path.exists(_closing_path())
+
+
+def play():
+    strings = Strings()
+    lock = open(os.path.join(runtime_dir(), "lock"), "w")
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        if not closing():
+            focus()
+            return 0
+        # The last player is still finishing its recordings: start once it is done.
+        deadline = time.monotonic() + 15
+        while True:
+            try:
+                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                break
+            except OSError:
+                if time.monotonic() > deadline:
+                    return 1
+                time.sleep(0.1)
+    _set_closing(False)  # a player that was killed may have left the mark behind
+
+    s = settings_mod.load()
+    card = devices.choose_card(devices.scan(), s["card"])
+    if not card:
+        notify(strings.t("notify.noCard"))
+        return 1
+    source = audio.match_source(audio.list_sources(), card["usbPath"])
+    if not source:
+        notify(strings.t("notify.noSound"))
+    sound = Sound(source)
+    units = Units(s["pauseUnits"])
+    sound.start()
+    units.start()
+    proc = None
+
+    def finish(*_):
+        if proc and proc.poll() is None:
+            proc.terminate()
+        raise SystemExit(0)
+    signal.signal(signal.SIGTERM, finish)
+    signal.signal(signal.SIGINT, finish)
+
+    shader_fallback = False
+    first_start = True
+    try:
+        while True:
+            s = settings_mod.load()
+            if shader_fallback:
+                s["upscaler"], s["antialias"] = "off", False
+            mode = devices.choose_mode(devices.parse_formats(devices.list_formats(card["node"])), s["mode"])
+            session = write_session(card, mode, source, s, strings, show_keys=first_start)
+            first_start = False
+            cmd, framegen_on = mpv_command(card, mode, s, session, s["framegen"])
+            if s["framegen"] and not framegen_on:
+                notify(strings.t("notify.framegenMissing"))
+            started = time.monotonic()
+            env = dict(os.environ)
+            if s["upscaler"] == "dlss" and dlss_ready():
+                env["VKLayer_DLSS5"] = "1"  # the DLSSNR implicit layer picks up mpv's Vulkan swapchain
+            with open(os.path.join(state_dir(), "mpv.log"), "w") as log:
+                proc = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=log, env=env)
+                if s["replay"]:
+                    # The replay buffer records the player window, so it starts once the window is up.
+                    threading.Timer(2.5, lambda: recorder.replay_start(card)).start()
+                rc = proc.wait()
+            proc = None
+            if rc == 10:
+                return 0  # quit: the sound stops before the recorders finish (finally below)
+            recorder.replay_stop()  # the window is gone; a restart opens a new one
+            quick = time.monotonic() - started < 3
+            if rc == 11:
+                sound.reset()
+                continue
+            if rc == 12:
+                continue
+            if quick and rc not in (10, 11, 12):
+                # Keep what mpv said about the failed start; the next start overwrites mpv.log.
+                shutil.copy(os.path.join(state_dir(), "mpv.log"), os.path.join(state_dir(), "mpv-failed.log"))
+            if quick and framegen_on:
+                s = settings_mod.load()
+                s["framegen"] = False
+                settings_mod.save(s)
+                notify(strings.t("notify.framegenFailed"))
+                continue
+            if quick and not shader_fallback and (s["upscaler"] != "off" or s["antialias"]):
+                shader_fallback = True
+                notify(strings.t("notify.shaderFailed"))
+                continue
+            if not os.path.exists(card["node"]):
+                notify(strings.t("notify.cardGone"))
+                return 1
+            time.sleep(1)  # signal dropped (resolution change, console off): start again
+    finally:
+        _set_closing(True)
+        # Sound first: finishing a recording or the replay buffer can take seconds,
+        # and the game's sound must not play on after the window is gone.
+        sound.stop()
+        recorder.record_stop()
+        recorder.replay_stop()
+        units.release()
+        _set_closing(False)
+
+
+def focus():
+    # Hyprland with the Lua config first, then the classic dispatcher.
+    for args in (['hl.dsp.focus({ window = "class:%s" })' % APP_ID], ["focuswindow", "class:" + APP_ID]):
+        out = subprocess.run(["hyprctl", "dispatch"] + args, capture_output=True, text=True, check=False)
+        if out.returncode == 0 and "error" not in (out.stdout or "").lower():
+            return
+
+
+def ipc(command, timeout=1.0):
+    import socket
+    try:
+        with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as sock:
+            sock.settimeout(timeout)
+            sock.connect(socket_path())
+            sock.sendall((json.dumps({"command": command}) + "\n").encode())
+            data = b""
+            while not data.endswith(b"\n"):
+                chunk = sock.recv(65536)
+                if not chunk:
+                    break
+                data += chunk
+        for line in data.decode("utf-8", "replace").splitlines():
+            reply = json.loads(line)
+            if "error" in reply:
+                return reply
+    except (OSError, ValueError):
+        return None
+    return None
