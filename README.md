@@ -25,7 +25,7 @@ frame generation setup downloads mpv's source.
 ## Install
 
 ```sh
-omarchy plugin add https://github.com/marselnenaj/omarchy-console-capture --enable
+omarchy plugin add https://github.com/marselnenaj/omarchy-console --enable
 ```
 
 Then:
