@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Anti-aliasing is a choice now: SMAA (new default, sharp edges and text), FXAA
+  (softer) or off. Settings from 0.1 move over by themselves.
+- Frame generation: motion vectors search with 32 px blocks (far fewer artifacts on
+  shelves, grids and other repeating patterns, and faster), and a guard shows the
+  real frame again where motion cannot be followed. It switches inside the running
+  window, and the player gets CPU priority over background jobs.
 - HDR switch: real HDR10 from cards that send 10-bit P010, otherwise the SDR
   picture expanded to HDR (inverse tone mapping). The player's screen switches to
   HDR only while playing and back afterwards (monitor daemons paused meanwhile).

@@ -38,7 +38,7 @@
   "framegen.setupDetail": "Vieną kartą terminale sukuria grotuvą su VapourSynth",
   "framegen.restart": "Vaizdas trumpam persikraus",
   "antialias": "Anti-aliasing",
-  "antialias.detail": "Išlygina dantytus kraštus prieš paryškinimą",
+  "antialias.detail": "SMAA išlaiko ryškius kraštus",
   "pause.detail": {
     "one": "%1 užduotis sustabdyta, kol žaidžiate",
     "few": "%1 užduotys sustabdytos, kol žaidžiate",

@@ -38,7 +38,7 @@
   "framegen.setupDetail": "Baut einmalig einen Player mit VapourSynth, in einem Terminal",
   "framegen.restart": "Das Bild startet kurz neu",
   "antialias": "Anti-Aliasing",
-  "antialias.detail": "Glättet gezackte Kanten vor dem Schärfen",
+  "antialias.detail": "SMAA hält Kanten scharf",
   "pause.detail": {
     "one": "%1 Aufgabe ist pausiert, solange du spielst",
     "other": "%1 Aufgaben sind pausiert, solange du spielst"

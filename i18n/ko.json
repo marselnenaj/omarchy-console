@@ -38,7 +38,7 @@
   "framegen.setupDetail": "터미널에서 VapourSynth 플레이어를 한 번 빌드합니다",
   "framegen.restart": "화면이 잠시 다시 시작됩니다",
   "antialias": "안티앨리어싱",
-  "antialias.detail": "선명하게 하기 전에 거친 가장자리를 부드럽게 합니다",
+  "antialias.detail": "SMAA는 가장자리를 선명하게 유지합니다",
   "pause.detail": {
     "one": "플레이하는 동안 작업 %1개가 일시 중지됩니다",
     "other": "플레이하는 동안 작업 %1개가 일시 중지됩니다"

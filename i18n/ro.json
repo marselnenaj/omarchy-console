@@ -38,7 +38,7 @@
   "framegen.setupDetail": "Construiește o singură dată un player cu VapourSynth, într-un terminal",
   "framegen.restart": "Imaginea repornește pentru o clipă",
   "antialias": "Anti-aliasing",
-  "antialias.detail": "Netezește marginile zimțate înainte de claritate",
+  "antialias.detail": "SMAA păstrează marginile clare",
   "pause.detail": {
     "one": "%1 sarcină este în pauză cât joci",
     "few": "%1 sarcini sunt în pauză cât joci",

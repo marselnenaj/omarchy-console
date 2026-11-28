@@ -38,7 +38,7 @@
   "framegen.setupDetail": "在终端中一次性构建带 VapourSynth 的播放器",
   "framegen.restart": "画面会短暂重启",
   "antialias": "抗锯齿",
-  "antialias.detail": "在锐化前平滑锯齿边缘",
+  "antialias.detail": "SMAA 能保持边缘锐利",
   "pause.detail": {
     "other": "玩的时候有 %1 个任务被暂停"
   },

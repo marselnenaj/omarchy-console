@@ -38,7 +38,7 @@
   "framegen.setupDetail": "Membangun pemutar dengan VapourSynth sekali, di terminal",
   "framegen.restart": "Gambar dimulai ulang sebentar",
   "antialias": "Anti-aliasing",
-  "antialias.detail": "Menghaluskan tepi bergerigi sebelum mempertajam",
+  "antialias.detail": "SMAA menjaga tepi tetap tajam",
   "pause.detail": {
     "other": "%1 tugas dijeda selama Anda bermain"
   },

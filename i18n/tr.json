@@ -38,7 +38,7 @@
   "framegen.setupDetail": "Terminalde VapourSynth ile bir oynatıcıyı bir kez oluşturur",
   "framegen.restart": "Görüntü kısa süre yeniden başlar",
   "antialias": "Kenar yumuşatma",
-  "antialias.detail": "Keskinleştirmeden önce pürüzlü kenarları yumuşatır",
+  "antialias.detail": "SMAA kenarları keskin tutar",
   "pause.detail": {
     "one": "Oynarken %1 iş duraklatıldı",
     "other": "Oynarken %1 iş duraklatıldı"

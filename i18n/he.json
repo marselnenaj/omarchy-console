@@ -38,7 +38,7 @@
   "framegen.setupDetail": "בונה נגן עם VapourSynth פעם אחת, בטרמינל",
   "framegen.restart": "התמונה תתחיל מחדש לרגע",
   "antialias": "Anti-Aliasing",
-  "antialias.detail": "מחליק קצוות משוננים לפני החדדה",
+  "antialias.detail": "SMAA שומר על קצוות חדים",
   "pause.detail": {
     "one": "משימה %1 מושהית בזמן המשחק",
     "two": "%1 משימות מושהות בזמן המשחק",

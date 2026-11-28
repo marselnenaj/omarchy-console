@@ -38,7 +38,7 @@
   "framegen.setupDetail": "Δημιουργεί μία φορά έναν player με VapourSynth, σε τερματικό",
   "framegen.restart": "Η εικόνα επανεκκινείται για λίγο",
   "antialias": "Anti-Aliasing",
-  "antialias.detail": "Εξομαλύνει τις οδοντωτές άκρες πριν από την όξυνση",
+  "antialias.detail": "Το SMAA κρατά τις άκρες καθαρές",
   "pause.detail": {
     "one": "%1 εργασία είναι σε παύση όσο παίζετε",
     "other": "%1 εργασίες είναι σε παύση όσο παίζετε"

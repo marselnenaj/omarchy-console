@@ -205,6 +205,28 @@ class Framegen(unittest.TestCase):
         self.assertEqual(legacy, "desc:LG Electronics LG ULTRAFINE 411NTEP7C060,3840x2160@60.00,6000x0,1,"
                                  "transform,0,vrr,0,bitdepth,8,cm,srgb")
 
+    def test_antialias_choice(self):
+        self.assertEqual(settings.DEFAULTS["antialias"], "smaa")
+        import tempfile, json as _json
+        for old, new in ((True, "smaa"), (False, "off"), ("fxaa", "fxaa"), ("bogus", "smaa")):
+            with tempfile.TemporaryDirectory() as d:
+                os.environ["XDG_CONFIG_HOME"] = d
+                os.makedirs(os.path.join(d, "console-capture"))
+                with open(os.path.join(d, "console-capture", "settings.json"), "w") as f:
+                    _json.dump({"antialias": old}, f)
+                self.assertEqual(settings.load()["antialias"], new, old)
+        os.environ.pop("XDG_CONFIG_HOME", None)
+        s = dict(settings.DEFAULTS)
+        self.assertTrue(settings.set_value(s, "antialias", "on")) and None
+        self.assertEqual(s["antialias"], "smaa")
+        self.assertFalse(settings.set_value(s, "antialias", "msaa"))
+        card = {"node": "/dev/video0", "name": "x"}
+        mode = {"format": "YUYV", "width": 1920, "height": 1080, "fps": 59.94}
+        cmd, _ = player.mpv_command(card, mode, dict(settings.DEFAULTS), "/tmp/s.json", False)
+        self.assertTrue(any(c.endswith("SMAA.glsl") for c in cmd))
+        cmd, _ = player.mpv_command(card, mode, dict(settings.DEFAULTS, antialias="off"), "/tmp/s.json", False)
+        self.assertFalse(any("SMAA" in c or "FXAA" in c for c in cmd))
+
     def test_framegen_without_the_build_plays_plain(self):
         saved = player.framegen_mpv
         player.framegen_mpv = lambda: None

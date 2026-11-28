@@ -38,7 +38,7 @@
   "framegen.setupDetail": "Builds a player with VapourSynth once, in a terminal",
   "framegen.restart": "The picture restarts for a moment",
   "antialias": "Anti-aliasing",
-  "antialias.detail": "Smooths jagged edges before sharpening",
+  "antialias.detail": "SMAA keeps edges sharp",
   "pause.detail": {
     "one": "%1 job is paused while you play",
     "other": "%1 jobs are paused while you play"

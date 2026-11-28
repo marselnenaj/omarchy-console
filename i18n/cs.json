@@ -38,7 +38,7 @@
   "framegen.setupDetail": "Jednorázově sestaví přehrávač s VapourSynth v terminálu",
   "framegen.restart": "Obraz se na chvíli restartuje",
   "antialias": "Anti-aliasing",
-  "antialias.detail": "Vyhlazuje zubaté hrany před zostřením",
+  "antialias.detail": "SMAA udrží hrany ostré",
   "pause.detail": {
     "one": "%1 úloha je pozastavena, dokud hraješ",
     "few": "%1 úlohy jsou pozastaveny, dokud hraješ",

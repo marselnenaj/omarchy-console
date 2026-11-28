@@ -38,7 +38,7 @@
   "framegen.setupDetail": "Vienreiz terminālī uzbūvē atskaņotāju ar VapourSynth",
   "framegen.restart": "Attēls uz brīdi restartēsies",
   "antialias": "Anti-aliasing",
-  "antialias.detail": "Izlīdzina robainas malas pirms asuma",
+  "antialias.detail": "SMAA saglabā asas malas",
   "pause.detail": {
     "zero": "%1 uzdevumu ir apturēts, kamēr spēlē",
     "one": "%1 uzdevums ir apturēts, kamēr spēlē",

@@ -38,7 +38,7 @@
   "framegen.setupDetail": "สร้างเครื่องเล่นด้วย VapourSynth ครั้งเดียวในเทอร์มินัล",
   "framegen.restart": "ภาพจะเริ่มใหม่ชั่วครู่",
   "antialias": "Anti-aliasing",
-  "antialias.detail": "ทำให้ขอบหยักเรียบขึ้นก่อนเพิ่มความคมชัด",
+  "antialias.detail": "SMAA ช่วยให้ขอบคงความคมชัด",
   "pause.detail": {
     "other": "มี %1 งานที่หยุดชั่วคราวระหว่างเล่น"
   },

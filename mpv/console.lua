@@ -26,11 +26,15 @@ end
 
 local order = { "artcnn", "artcnn-strong", "fsr", "off" }
 local upscaler = session.upscaler or "fsr"
-local antialias = session.antialias ~= false
+-- off, fxaa or smaa (older sessions said true or false)
+local antialias = session.antialias
+if antialias == true then antialias = "smaa" elseif antialias == false or antialias == nil then antialias = "off" end
+local aaOrder = { "smaa", "fxaa", "off" }
 
 local function apply()
   local list = {}
-  if antialias and session.fxaa then list[#list + 1] = session.fxaa end
+  local aa = (session.aaShaders or {})[antialias]
+  if aa then list[#list + 1] = aa end
   local shader = (session.shaders or {})[upscaler]
   if shader then list[#list + 1] = shader end
   mp.set_property_native("glsl-shaders", list)
@@ -46,10 +50,12 @@ mp.add_key_binding(nil, "cycle-upscaler", function()
 end)
 
 mp.add_key_binding(nil, "toggle-antialias", function()
-  antialias = not antialias
+  local idx = #aaOrder
+  for i, name in ipairs(aaOrder) do if name == antialias then idx = i end end
+  antialias = aaOrder[idx % #aaOrder + 1]
   apply()
-  helper("set", "antialias", antialias and "on" or "off")
-  mp.osd_message(t(antialias and "osd.antialias.on" or "osd.antialias.off"))
+  helper("set", "antialias", antialias)
+  mp.osd_message(antialias == "off" and t("osd.antialias.off") or (t("osd.antialias.on") .. ": " .. antialias:upper()))
 end)
 
 mp.add_key_binding(nil, "toggle-sound", function()
@@ -82,8 +88,10 @@ mp.register_script_message("set-upscaler", function(name)
   end
 end)
 mp.register_script_message("set-antialias", function(value)
-  antialias = value == "on"
-  apply()
+  if value == "on" then value = "smaa" end
+  for _, known in ipairs(aaOrder) do
+    if known == value then antialias = value; apply() end
+  end
 end)
 
 -- Remember window or fullscreen for the next start.

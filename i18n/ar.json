@@ -38,7 +38,7 @@
   "framegen.setupDetail": "يبني مشغّلًا مع VapourSynth مرة واحدة، في الطرفية",
   "framegen.restart": "تُعاد الصورة للحظة",
   "antialias": "Anti-Aliasing",
-  "antialias.detail": "يُنعّم الحواف المسننة قبل تحسين الحدة",
+  "antialias.detail": "يحافظ SMAA على حدة الحواف",
   "pause.detail": {
     "zero": "%1 مهمة متوقفة مؤقتًا أثناء اللعب",
     "one": "%1 مهمة متوقفة مؤقتًا أثناء اللعب",

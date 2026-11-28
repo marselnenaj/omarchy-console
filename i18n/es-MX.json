@@ -38,7 +38,7 @@
   "framegen.setupDetail": "Compila una vez un reproductor con VapourSynth, en una terminal",
   "framegen.restart": "La imagen se reinicia un momento",
   "antialias": "Antialiasing",
-  "antialias.detail": "Suaviza los bordes dentados antes de la nitidez",
+  "antialias.detail": "SMAA mantiene los bordes nítidos",
   "pause.detail": {
     "one": "%1 tarea está en pausa mientras juegas",
     "many": "%1 de tareas están en pausa mientras juegas",

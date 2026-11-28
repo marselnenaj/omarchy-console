@@ -38,7 +38,7 @@
   "framegen.setupDetail": "Bygger en spelare med VapourSynth en gång, i en terminal",
   "framegen.restart": "Bilden startar om en kort stund",
   "antialias": "Kantutjämning",
-  "antialias.detail": "Jämnar ut hackiga kanter före skärpning",
+  "antialias.detail": "SMAA behåller skarpa kanter",
   "pause.detail": {
     "one": "%1 jobb är pausat medan du spelar",
     "other": "%1 jobb är pausade medan du spelar"

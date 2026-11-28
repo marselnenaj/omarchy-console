@@ -38,7 +38,7 @@
   "framegen.setupDetail": "Egyszer felépít egy lejátszót VapourSynth-tel, terminálban",
   "framegen.restart": "A kép egy pillanatra újraindul",
   "antialias": "Élsimítás",
-  "antialias.detail": "Kisimítja a recés éleket élesítés előtt",
+  "antialias.detail": "Az SMAA élesen tartja az éleket",
   "pause.detail": {
     "one": "%1 feladat szünetel játék közben",
     "other": "%1 feladat szünetel játék közben"

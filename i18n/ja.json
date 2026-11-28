@@ -38,7 +38,7 @@
   "framegen.setupDetail": "ターミナルで VapourSynth 入りのプレイヤーを一度だけビルドします",
   "framegen.restart": "映像が一瞬再起動します",
   "antialias": "アンチエイリアス",
-  "antialias.detail": "シャープ化の前にギザギザのエッジを滑らかにします",
+  "antialias.detail": "SMAA はエッジをシャープに保ちます",
   "pause.detail": {
     "other": "プレイ中は %1 件のジョブが一時停止されます"
   },

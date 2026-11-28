@@ -58,6 +58,9 @@ Panel {
   readonly property bool dlssMissing: s.dlss ? (s.dlss.nvidia === true && s.dlss.ready !== true) : false
   readonly property string method: rifeReady && conf.framegenMethod === "rife" ? "rife" : "mvtools"
   readonly property var upscalers: dlssReady ? ["dlss", "artcnn", "artcnn-strong", "fsr", "off"] : ["artcnn", "artcnn-strong", "fsr", "off"]
+  readonly property var aaModes: ["off", "fxaa", "smaa"]
+  // Settings from before 0.2 said true or false.
+  readonly property string aaMode: conf.antialias === true ? "smaa" : (conf.antialias === false || !conf.antialias) ? "off" : conf.antialias
   // 120 fps only where a screen can show it (a 60 Hz screen would just get bursts of frames).
   readonly property bool fastScreen: s.screen ? (s.screen.refresh || 60) >= 100 : false
   readonly property var fgOptions: method === "rife" || !fastScreen ? ["fg:off", "fg:60"] : ["fg:off", "fg:60", "fg:120"]
@@ -131,6 +134,7 @@ Panel {
     if (!hasCard) return []
     var list = ["primary"]
     for (var u = 0; u < upscalers.length; u++) list.push("up:" + upscalers[u])
+    for (var a = 0; a < aaModes.length; a++) list.push("aa:" + aaModes[a])
     if (framegenReady) {
       list = list.concat(fgOptions)
       list.push("method:mvtools", "method:rife")
@@ -143,7 +147,7 @@ Panel {
       var ms = s.modes || []
       for (var j = 0; j < ms.length; j++) list.push("mode:" + ms[j].id)
     }
-    list.push("hdr", "antialias", "autoOpen", "launcher")
+    list.push("hdr", "autoOpen", "launcher")
     if (playing && rec.available) list.push("record", "save", "replay")
     if (playing) list.push("reconnect", "quit")
     return list
@@ -168,7 +172,7 @@ Panel {
     else if (id === "method:rife" && !rifeReady) root.act(["setup-framegen"])
     else if (id.indexOf("method:") === 0) root.act(["set", "framegenMethod", id.slice(7)])
     else if (id === "hdr") root.act(["set", "hdr", conf.hdr ? "off" : "on"])
-    else if (id === "antialias") root.act(["set", "antialias", conf.antialias ? "off" : "on"])
+    else if (id.indexOf("aa:") === 0) root.act(["set", "antialias", id.slice(3)])
     else if (id === "autoOpen") root.act(["set", "autoOpen", conf.autoOpen ? "off" : "on"])
     else if (id === "launcher") root.act(["launcher", s.launcher ? "off" : "on"])
     else if (id === "record") { root.now = Date.now(); root.act(["record", "toggle"]) }
@@ -668,6 +672,43 @@ Panel {
             width: parent.width
             text: root.t("dlss.missing")
           }
+          // Anti-aliasing on the 1080p picture, before sharpening: off, FXAA (soft) or SMAA (sharp edges).
+          Item {
+            width: parent.width
+            implicitHeight: aaTitle.implicitHeight
+            Label { id: aaTitle; text: root.t("antialias"); font.bold: true; font.pixelSize: Style.font.bodySmall }
+            Label {
+              anchors.right: parent.right
+              text: root.t("antialias.detail")
+              color: root.dim
+              font.pixelSize: Style.font.caption
+              elide: Text.ElideRight
+              width: Math.min(implicitWidth, parent.width - aaTitle.implicitWidth - Style.space(12))
+              horizontalAlignment: Text.AlignRight
+            }
+          }
+          Rectangle {
+            width: parent.width
+            height: aaRow.implicitHeight + Style.space(8)
+            radius: Style.cornerRadius
+            color: root.track
+            Row {
+              id: aaRow
+              anchors.fill: parent
+              anchors.margins: Style.space(4)
+              spacing: Style.space(4)
+              Repeater {
+                model: root.aaModes
+                Segment {
+                  required property string modelData
+                  width: (aaRow.width - (root.aaModes.length - 1) * aaRow.spacing) / root.aaModes.length
+                  target: "aa:" + modelData
+                  label: modelData === "off" ? root.t("upscale.off") : modelData.toUpperCase()
+                  selected: root.aaMode === modelData
+                }
+              }
+            }
+          }
         }
 
         // ---------- Frame generation ----------
@@ -938,13 +979,6 @@ Panel {
             detail: root.t(root.s.hdrInput ? "hdr.detail.real" : "hdr.detail.auto")
             showSwitch: true
             checked: root.conf.hdr === true
-          }
-          SettingRow {
-            target: "antialias"
-            label: root.t("antialias")
-            detail: root.t("antialias.detail")
-            showSwitch: true
-            checked: root.conf.antialias === true
           }
           SettingRow {
             target: "autoOpen"

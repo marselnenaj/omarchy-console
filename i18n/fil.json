@@ -38,7 +38,7 @@
   "framegen.setupDetail": "Gagawa ng player gamit ang VapourSynth nang isang beses, sa terminal",
   "framegen.restart": "Saglit na magre-restart ang larawan",
   "antialias": "Anti-aliasing",
-  "antialias.detail": "Pinapakinis ang magaspang na gilid bago mag-sharpen",
+  "antialias.detail": "Pinapanatiling matalim ng SMAA ang mga gilid",
   "pause.detail": {
     "one": "%1 job ang naka-pause habang naglalaro",
     "other": "%1 job ang naka-pause habang naglalaro"

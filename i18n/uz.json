@@ -38,7 +38,7 @@
   "framegen.setupDetail": "Terminalda VapourSynth bilan pleyerni bir marta yaratadi",
   "framegen.restart": "Tasvir bir lahzaga qayta ishga tushadi",
   "antialias": "Anti-aliasing",
-  "antialias.detail": "Keskinlashtirishdan oldin tishsimon qirralarni silliqlaydi",
+  "antialias.detail": "SMAA qirralarni keskin saqlaydi",
   "pause.detail": {
     "one": "Oʻynash paytida %1 ta vazifa pauzada",
     "other": "Oʻynash paytida %1 ta vazifa pauzada"

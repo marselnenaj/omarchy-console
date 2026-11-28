@@ -38,7 +38,7 @@
   "framegen.setupDetail": "Bouwt eenmalig een speler met VapourSynth, in een terminal",
   "framegen.restart": "Het beeld start even opnieuw",
   "antialias": "Anti-aliasing",
-  "antialias.detail": "Maakt gekartelde randen glad vóór het verscherpen",
+  "antialias.detail": "SMAA houdt randen scherp",
   "pause.detail": {
     "one": "%1 taak is gepauzeerd terwijl je speelt",
     "other": "%1 taken zijn gepauzeerd terwijl je speelt"

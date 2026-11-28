@@ -38,7 +38,7 @@
   "framegen.setupDetail": "Tógann sé seinnteoir le VapourSynth uair amháin, i dteirminéal",
   "framegen.restart": "Atosóidh an pictiúr ar feadh nóiméid",
   "antialias": "Anti-aliasing",
-  "antialias.detail": "Mínítear imill chreagacha roimh ghéarú",
+  "antialias.detail": "Coimeádann SMAA imill géar",
   "pause.detail": {
     "one": "Tá %1 tasc ar sos agus tú ag súgradh",
     "two": "Tá %1 thasc ar sos agus tú ag súgradh",

@@ -38,7 +38,7 @@
   "framegen.setupDetail": "Enkrat v terminalu zgradi predvajalnik z VapourSynth",
   "framegen.restart": "Slika se za trenutek znova zažene",
   "antialias": "Anti-aliasing",
-  "antialias.detail": "Zgladi nazobčane robove pred ostrenjem",
+  "antialias.detail": "SMAA ohrani ostre robove",
   "pause.detail": {
     "one": "%1 opravilo je začasno ustavljeno, medtem ko igraš",
     "two": "%1 opravili sta začasno ustavljeni, medtem ko igraš",

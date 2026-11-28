@@ -180,7 +180,7 @@ The panel covers the everyday ones. All of them live in `~/.config/console-captu
 | --- | --- | --- |
 | `mode` | `""` for auto, or like `"3840x2160@59.94:NV12"` | the card's mode |
 | `upscaler` | `artcnn`, `artcnn-strong`, `fsr`, `dlss`, `off` | sharpening |
-| `antialias` | `true`, `false` | FXAA before sharpening |
+| `antialias` | `smaa`, `fxaa`, `off` | anti-aliasing before sharpening: SMAA keeps edges and text sharp, FXAA is softer |
 | `framegen` | `true`, `false` | frame generation |
 | `framegenMethod` | `mvtools`, `rife` | how in-between frames are made |
 | `framegenTarget` | `60`, `120` | frames per second it makes |

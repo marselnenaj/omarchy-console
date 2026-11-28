@@ -38,7 +38,7 @@
   "framegen.setupDetail": "ටර්මිනලයේ VapourSynth සමඟ ප්ලේයරයක් එක් වරක් තනයි",
   "framegen.restart": "පින්තූරය ටික වේලාවකට නැවත ආරම්භ වේ",
   "antialias": "Anti-aliasing",
-  "antialias.detail": "තියුණු කිරීමට පෙර දැති සහිත දාර සුමට කරයි",
+  "antialias.detail": "SMAA දාර තියුණුව තබයි",
   "pause.detail": {
     "one": "සෙල්ලම් කරන විට කාර්යයක් %1ක් විරාම කර ඇත",
     "other": "සෙල්ලම් කරන විට කාර්ය %1ක් විරාම කර ඇත"

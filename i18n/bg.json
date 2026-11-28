@@ -38,7 +38,7 @@
   "framegen.setupDetail": "Веднъж изгражда плейър с VapourSynth, в терминал",
   "framegen.restart": "Картината се рестартира за момент",
   "antialias": "Anti-Aliasing",
-  "antialias.detail": "Изглажда назъбените ръбове преди изостряне",
+  "antialias.detail": "SMAA запазва ръбовете остри",
   "pause.detail": {
     "one": "%1 задача е на пауза, докато играеш",
     "other": "%1 задачи са на пауза, докато играеш"

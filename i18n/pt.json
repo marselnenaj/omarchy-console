@@ -38,7 +38,7 @@
   "framegen.setupDetail": "Cria uma vez um leitor com VapourSynth, num terminal",
   "framegen.restart": "A imagem reinicia por um momento",
   "antialias": "Anti-aliasing",
-  "antialias.detail": "Suaviza as arestas irregulares antes da nitidez",
+  "antialias.detail": "O SMAA mantém as arestas nítidas",
   "pause.detail": {
     "one": "%1 tarefa está em pausa durante o jogo",
     "many": "%1 de tarefas estão em pausa durante o jogo",

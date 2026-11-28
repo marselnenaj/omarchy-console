@@ -38,7 +38,7 @@
   "framegen.setupDetail": "Dựng một trình phát với VapourSynth một lần, trong terminal",
   "framegen.restart": "Hình ảnh khởi động lại trong giây lát",
   "antialias": "Khử răng cưa",
-  "antialias.detail": "Làm mịn các cạnh răng cưa trước khi làm nét",
+  "antialias.detail": "SMAA giữ cạnh sắc nét",
   "pause.detail": {
     "other": "%1 tác vụ bị tạm dừng khi đang chơi"
   },

@@ -38,7 +38,7 @@
   "framegen.setupDetail": "Bygger én gang en afspiller med VapourSynth i en terminal",
   "framegen.restart": "Billedet genstarter et øjeblik",
   "antialias": "Anti-aliasing",
-  "antialias.detail": "Udjævner takkede kanter før skærpning",
+  "antialias.detail": "SMAA holder kanterne skarpe",
   "pause.detail": {
     "one": "%1 job er sat på pause, mens der spilles",
     "other": "%1 job er sat på pause, mens der spilles"

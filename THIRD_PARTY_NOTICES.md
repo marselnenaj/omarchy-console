@@ -6,6 +6,7 @@ keep their own licences and notices.
 | Part | Source | Licence |
 | --- | --- | --- |
 | `shaders/ArtCNN_C4F16_DS.glsl`, `shaders/ArtCNN_C4F32_DS.glsl` | ArtCNN by Joao Chrisostomo and Kacper Michajlow, https://github.com/Artoriuz/ArtCNN | MIT, notice in each file |
+| `shaders/SMAA.glsl`, `tools/make_smaa.py` | SMAA by Jorge Jimenez, Jose I. Echevarria, Belen Masia, Fernando Navarro and Diego Gutierrez, https://github.com/iryoku/smaa (commit 71c806a), ported to an mpv user shader for Console | MIT, notice in the file |
 | `shaders/FSR.glsl` | AMD FidelityFX Super Resolution 1.0.2, ported to mpv by agyild, with optimizations credited to atyuwen | MIT, AMD's notice in the file |
 | `i18n/locales.json` | Omarchy's language registry, https://github.com/basecamp/omarchy | MIT |
 | `framegen/mpv-live.patch` | Changes to mpv 0.42.0 (`vf_vapoursynth.c`, a new `live` filter, the Vulkan and Wayland output), https://github.com/mpv-player/mpv | Applies to mpv under mpv's own licence (LGPL-2.1-or-later for these files); the patch itself is offered under the same terms |

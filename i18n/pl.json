@@ -38,7 +38,7 @@
   "framegen.setupDetail": "Jednorazowo buduje odtwarzacz z VapourSynth w terminalu",
   "framegen.restart": "Obraz na chwilę się zrestartuje",
   "antialias": "Antyaliasing",
-  "antialias.detail": "Wygładza poszarpane krawędzie przed wyostrzaniem",
+  "antialias.detail": "SMAA zachowuje ostre krawędzie",
   "pause.detail": {
     "one": "%1 zadanie jest wstrzymane na czas gry",
     "few": "%1 zadania są wstrzymane na czas gry",

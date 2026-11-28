@@ -4,6 +4,7 @@ import os
 import tempfile
 
 UPSCALERS = ("artcnn", "artcnn-strong", "fsr", "dlss", "off")
+ANTIALIAS = ("off", "fxaa", "smaa")  # SMAA keeps edges and text sharp; FXAA is softer
 FRAMEGEN_METHODS = ("mvtools", "rife")
 CONSOLES = ("playstation-5", "playstation-4", "xbox-series", "xbox-one", "switch-2", "switch",
             "steam-deck", "pc", "camera", "other")
@@ -18,7 +19,7 @@ DEFAULTS = {
     "mode": "",
     "consoles": {},
     "upscaler": "fsr",
-    "antialias": True,
+    "antialias": "smaa",
     "framegen": False,
     "framegenTarget": 60,
     "framegenMethod": "mvtools",
@@ -53,9 +54,14 @@ def clean(raw):
         s["consoles"] = {str(k)[:200]: v for k, v in raw["consoles"].items() if v in CONSOLES}
     if raw.get("upscaler") in UPSCALERS:
         s["upscaler"] = raw["upscaler"]
-    for key in ("antialias", "framegen", "fullscreen", "autoOpen", "lagGuard", "replay", "hdr"):
+    for key in ("framegen", "fullscreen", "autoOpen", "lagGuard", "replay", "hdr"):
         if isinstance(raw.get(key), bool):
             s[key] = raw[key]
+    aa = raw.get("antialias")
+    if aa in ANTIALIAS:
+        s["antialias"] = aa
+    elif isinstance(aa, bool):  # before 0.2: on meant FXAA; SMAA is the better default now
+        s["antialias"] = "smaa" if aa else "off"
     if raw.get("framegenMethod") in FRAMEGEN_METHODS:
         s["framegenMethod"] = raw["framegenMethod"]
     if raw.get("framegenTarget") in (60, 120):
@@ -91,7 +97,9 @@ def set_value(settings, key, value):
     """Apply one `set key value` from the panel; returns False when refused."""
     if key == "upscaler" and value in UPSCALERS:
         settings[key] = value
-    elif key in ("antialias", "framegen", "fullscreen", "autoOpen", "lagGuard", "replay", "hdr") and value in ("on", "off"):
+    elif key == "antialias" and value in ANTIALIAS + ("on",):
+        settings[key] = "smaa" if value == "on" else value
+    elif key in ("framegen", "fullscreen", "autoOpen", "lagGuard", "replay", "hdr") and value in ("on", "off"):
         settings[key] = value == "on"
     elif key == "framegenMethod" and value in FRAMEGEN_METHODS:
         settings[key] = value

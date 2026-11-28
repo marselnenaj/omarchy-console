@@ -38,7 +38,7 @@
   "framegen.setupDetail": "Membina pemain dengan VapourSynth sekali, dalam terminal",
   "framegen.restart": "Gambar dimulakan semula seketika",
   "antialias": "Anti-aliasing",
-  "antialias.detail": "Melicinkan tepi bergerigi sebelum menajamkan",
+  "antialias.detail": "SMAA mengekalkan tepi tajam",
   "pause.detail": {
     "other": "%1 tugas dijeda semasa anda bermain"
   },

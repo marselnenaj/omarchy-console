@@ -29,7 +29,7 @@ import vapoursynth as vs
 core = vs.core
 
 opts = {"cadence": 2, "factor": 2, "strips": 8, "margin": 48, "rate": "60000/1001", "method": "mvtools", "model": 65, "scale": 50,
-        "reach": 8, "gate": 0}
+        "reach": 8, "gate": 0, "guard": 1, "gth1": 400, "gth2": 60}
 for item in str(globals().get("user_data", "")).split(";"):
     key, _, value = item.partition("=")
     key, value = key.strip(), value.strip()
@@ -70,6 +70,35 @@ fps_num, fps_den = int(fps_num), int(fps_den or 1)
 
 # The real game frames: drop the repeats of a 30 fps game in a 60 Hz signal.
 game = core.std.SelectEvery(src, cycle=CADENCE, offsets=0) if CADENCE > 1 else src
+
+# Guard: can the motion between two game frames be followed at all? A quarter-size copy of the
+# picture is searched for motion. When too many blocks find no good match (a cut, or a move too
+# fast or too chaotic to track) the in-between frame would be garbage, so the real frame is shown
+# again: one short judder instead. gth1 is the block error that counts as "no match", gth2 how
+# many of 255 parts of the picture must fail. Costs about 1 ms on the CPU, for both methods.
+flag = None
+if opts["guard"]:
+    if not hasattr(core, "mv"):
+        for path in ("/usr/lib/vapoursynth/libmvtools.so",
+                     os.path.expanduser("~/.local/lib/vapoursynth/libmvtools.so"),
+                     os.path.expanduser("~/.local/lib/vapoursynth/mvtools.so")):
+            if os.path.exists(path):
+                core.std.LoadPlugin(path)
+                break
+    if hasattr(core, "mv"):
+        small = core.resize.Bilinear(game, game.width // 4 // 16 * 16, game.height // 4 // 16 * 16, format=vs.GRAY8)
+        gsup = core.mv.Super(small, pel=1, hpad=16, vpad=16, chroma=False)
+        gbv = core.mv.Analyse(gsup, isb=True, blksize=16, overlap=8, search=3, searchparam=4, chroma=False, truemotion=True)
+        flag = core.mv.SCDetection(small, gbv, thscd1=opts["gth1"], thscd2=min(255, opts["gth2"]))
+
+
+def guarded(mids, real):
+    """The real frame instead of a made one wherever the guard says the motion cannot be followed."""
+    if flag is None:
+        return mids
+    return [core.std.FrameEval(m, (lambda n, f, m=m: real if f.props.get("_SceneChangeNext", 0) else m), prop_src=flag)
+            for m in mids]
+
 if opts["method"] == "rife":
     # RIFE: a neural network estimates the motion on the GPU (Vulkan, any
     # vendor). It needs only the two game frames around each new frame, so
@@ -84,7 +113,7 @@ if opts["method"] == "rife":
     rgb = core.rife.RIFE(rgb, model=opts["model"], factor_num=FACTOR, factor_den=1, sc=True, gpu_thread=4)
     made = core.resize.Bicubic(rgb, game.width, game.height, format=vs.YUV420P8, matrix_s="709")
     mids = [core.std.SelectEvery(made, cycle=FACTOR, offsets=k) for k in range(1, FACTOR)]
-    out = core.std.Interleave([game] + mids)
+    out = core.std.Interleave([game] + guarded(mids, game))
 else:
     # FlowFPS with mask=1 reads only game frames m and m+1. (FlowInter also reads the vectors of
     # m-1 and m+2 for an extra occlusion mask; fed with repeated frames that mask was empty and
@@ -96,7 +125,12 @@ else:
         sup = core.mv.Super(clip, pel=1, hpad=16, vpad=16)
         # searchparam is the search radius on every pyramid level. A strip is too low for many
         # levels, so the default radius of 2 finds at most about 60 px per game frame.
-        find = dict(blksize=16, overlap=8, search=3, searchparam=max(2, min(16, opts["reach"])), truemotion=True)
+        # Blocks of 32 px with weak smoothing of the vector field (lambda) and no penalty scaling
+        # between pyramid levels (plevel=0): a 16 px block inside a row of equal boxes or a wire
+        # mesh matches the wrong repeat; a 32 px block sees more than one period. Measured on a
+        # shelf wall: error 6.2 to 0.6 at 40 px per game frame, 8.7 to 3.5 at 120, and faster.
+        find = dict(blksize=32, overlap=16, search=3, searchparam=max(2, min(16, opts["reach"])), truemotion=True,
+                    plevel=0, **{"lambda": 1000})
         bv = core.mv.Analyse(sup, isb=True, **find)
         fv = core.mv.Analyse(sup, isb=False, **find)
         # thscd: do not morph across cuts (camera changes, menus)
@@ -116,7 +150,7 @@ else:
             strips[k].append(core.std.Crop(frames, top=y0 - top, bottom=bot - y1) if (y0 > top or bot > y1) else frames)
     mids = [core.std.AssumeFPS(core.std.StackVertical(parts) if len(parts) > 1 else parts[0],
                                fpsnum=fps_num, fpsden=fps_den * CADENCE) for parts in strips]
-    out = core.std.Interleave([timed] + mids)
+    out = core.std.Interleave([timed] + guarded(mids, timed))
 
 # Pacing gate: output n waits for capture frame n*CADENCE/FACTOR + CADENCE. gate=3 waits one
 # capture frame longer: a whole game frame of compute time for slower settings, 17 ms later.

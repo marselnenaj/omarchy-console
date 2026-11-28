@@ -5,7 +5,7 @@
   console-capture play                open the player (focuses it when it already runs)
   console-capture open                start the player in the background, or focus it
   console-capture quit | reconnect    close the player / reconnect picture and sound
-  console-capture set KEY VALUE       upscaler artcnn|artcnn-strong|fsr|dlss|off, antialias on|off,
+  console-capture set KEY VALUE       upscaler artcnn|artcnn-strong|fsr|dlss|off, antialias off|fxaa|smaa,
                                       framegen on|off|toggle|60|120, framegenTarget 60|120,
                                       framegenMethod mvtools|rife, gameFps 30|60,
                                       fullscreen on|off, autoOpen on|off, lagGuard on|off, replay on|off,

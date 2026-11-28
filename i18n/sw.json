@@ -38,7 +38,7 @@
   "framegen.setupDetail": "Hujenga kicheza chenye VapourSynth mara moja, kwenye terminal",
   "framegen.restart": "Picha itaanza upya kwa muda mfupi",
   "antialias": "Anti-aliasing",
-  "antialias.detail": "Hulainisha kingo zenye meno kabla ya kukolea",
+  "antialias.detail": "SMAA huweka kingo kali",
   "pause.detail": {
     "one": "Kazi %1 imesitishwa wakati unacheza",
     "other": "Kazi %1 zimesitishwa wakati unacheza"

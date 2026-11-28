@@ -38,7 +38,7 @@
   "framegen.setupDetail": "یک‌بار در ترمینال پخش‌کننده‌ای با VapourSynth می‌سازد",
   "framegen.restart": "تصویر برای لحظه‌ای دوباره شروع می‌شود",
   "antialias": "Anti-Aliasing",
-  "antialias.detail": "لبه‌های دندانه‌دار را پیش از واضح‌سازی نرم می‌کند",
+  "antialias.detail": "SMAA لبه‌ها را واضح نگه می‌دارد",
   "pause.detail": {
     "one": "%1 کار در حین بازی متوقف است",
     "other": "%1 کار در حین بازی متوقف است"

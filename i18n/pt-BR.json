@@ -38,7 +38,7 @@
   "framegen.setupDetail": "Cria um player com VapourSynth uma vez, em um terminal",
   "framegen.restart": "A imagem reinicia por um instante",
   "antialias": "Anti-aliasing",
-  "antialias.detail": "Suaviza bordas serrilhadas antes da nitidez",
+  "antialias.detail": "O SMAA mantém as bordas nítidas",
   "pause.detail": {
     "one": "%1 tarefa está pausada enquanto você joga",
     "many": "%1 de tarefas estão pausadas enquanto você joga",

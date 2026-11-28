@@ -38,7 +38,7 @@
   "framegen.setupDetail": "Ehitab ühe korra terminalis VapourSynthiga mängija",
   "framegen.restart": "Pilt taaskäivitub hetkeks",
   "antialias": "Antialiasing",
-  "antialias.detail": "Silub sakilised servad enne teravdamist",
+  "antialias.detail": "SMAA hoiab servad teravad",
   "pause.detail": {
     "one": "%1 ülesanne on mängimise ajaks peatatud",
     "other": "%1 ülesannet on mängimise ajaks peatatud"

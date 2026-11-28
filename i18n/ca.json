@@ -38,7 +38,7 @@
   "framegen.setupDetail": "Construeix un reproductor amb VapourSynth una vegada, en un terminal",
   "framegen.restart": "La imatge es reinicia un moment",
   "antialias": "Antialiàsing",
-  "antialias.detail": "Suavitza les vores dentades abans de la nitidesa",
+  "antialias.detail": "SMAA manté les vores nítides",
   "pause.detail": {
     "one": "%1 tasca està en pausa mentre jugues",
     "many": "%1 de tasques estan en pausa mentre jugues",

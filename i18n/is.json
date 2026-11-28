@@ -38,7 +38,7 @@
   "framegen.setupDetail": "Smíðar spilara með VapourSynth einu sinni, í skel",
   "framegen.restart": "Myndin endurræsist í smástund",
   "antialias": "Anti-aliasing",
-  "antialias.detail": "Jafnar út skörðóttar brúnir fyrir skerpingu",
+  "antialias.detail": "SMAA heldur brúnum skörpum",
   "pause.detail": {
     "one": "%1 verk er í bið meðan spilað er",
     "other": "%1 verk eru í bið meðan spilað er"

@@ -38,7 +38,7 @@
   "framegen.setupDetail": "Rakentaa soittimen VapourSynthillä kerran, päätteessä",
   "framegen.restart": "Kuva käynnistyy hetkeksi uudelleen",
   "antialias": "Reunanpehmennys",
-  "antialias.detail": "Pehmentää rosoiset reunat ennen terävöitystä",
+  "antialias.detail": "SMAA pitää reunat terävinä",
   "pause.detail": {
     "one": "%1 työ on tauolla pelaamisen ajan",
     "other": "%1 työtä on tauolla pelaamisen ajan"

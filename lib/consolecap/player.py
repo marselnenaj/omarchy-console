@@ -25,6 +25,7 @@ SHADERS = {
     "artcnn-strong": "ArtCNN_C4F32_DS.glsl",
     "fsr": "FSR.glsl",
 }
+AA_SHADERS = {"fxaa": "FXAA.glsl", "smaa": "SMAA.glsl"}
 
 
 def runtime_dir():
@@ -236,7 +237,7 @@ def write_session(card, mode, source, s, strings, show_keys=False):
     session = {
         "helper": os.path.join(ROOT, "bin", "console-capture"),
         "shaders": shaders,
-        "fxaa": os.path.join(ROOT, "shaders", "FXAA.glsl"),
+        "aaShaders": {key: os.path.join(ROOT, "shaders", name) for key, name in AA_SHADERS.items()},
         "upscaler": s["upscaler"],
         "antialias": s["antialias"],
         "audioSource": source or "",
@@ -354,8 +355,8 @@ def mpv_command(card, mode, s, session_path, use_framegen):
         cmd.append("--script=" + os.path.join(ROOT, "mpv", "lagguard.lua"))
     if s["monitor"]:
         cmd += ["--screen-name=" + s["monitor"], "--fs-screen-name=" + s["monitor"]]
-    if s["antialias"]:
-        cmd.append("--glsl-shaders-append=" + os.path.join(ROOT, "shaders", "FXAA.glsl"))
+    if s["antialias"] in AA_SHADERS:  # on the 1080p picture, before the upscaler
+        cmd.append("--glsl-shaders-append=" + os.path.join(ROOT, "shaders", AA_SHADERS[s["antialias"]]))
     if upscaling:  # dlss: no shader, the DLSSNR layer works on the presented frame
         cmd.append("--glsl-shaders-append=" + os.path.join(ROOT, "shaders", SHADERS[s["upscaler"]]))
     # The live filter drops frames that queued up after a stall and publishes picture
@@ -472,7 +473,7 @@ def play():
             else:
                 screenhdr.restore(runtime_dir())
             if shader_fallback:
-                s["upscaler"], s["antialias"] = "off", False
+                s["upscaler"], s["antialias"] = "off", "off"
             mode = devices.choose_mode(devices.parse_formats(devices.list_formats(card["node"])), s["mode"], s["hdr"])
             session = write_session(card, mode, source, s, strings, show_keys=first_start)
             first_start = False
@@ -510,7 +511,7 @@ def play():
                 settings_mod.save(s)
                 notify(strings.t("notify.framegenFailed"))
                 continue
-            if quick and not shader_fallback and (s["upscaler"] != "off" or s["antialias"]):
+            if quick and not shader_fallback and (s["upscaler"] != "off" or s["antialias"] != "off"):
                 shader_fallback = True
                 notify(strings.t("notify.shaderFailed"))
                 continue

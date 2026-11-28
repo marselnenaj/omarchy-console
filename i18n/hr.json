@@ -38,7 +38,7 @@
   "framegen.setupDetail": "Jednom u terminalu gradi player s VapourSynthom",
   "framegen.restart": "Slika će se nakratko ponovno pokrenuti",
   "antialias": "Anti-aliasing",
-  "antialias.detail": "Zaglađuje nazubljene rubove prije izoštravanja",
+  "antialias.detail": "SMAA održava rubove oštrima",
   "pause.detail": {
     "one": "%1 zadatak je pauziran dok igraš",
     "few": "%1 zadatka su pauzirana dok igraš",

@@ -294,7 +294,11 @@ local function menu()
   segmented(x, y + 32, w - 40, { { "artcnn", t("upscale.artcnn") }, { "artcnn-strong", t("upscale.artcnn-strong") },
     { "fsr", t("upscale.fsr") }, { "off", t("upscale.off") } }, c.upscaler or "fsr",
     function(v) act({ "set", "upscaler", v }) end, "up")
-  toggle(x, y + 80, t("antialias"), c.antialias, function() act({ "set", "antialias", c.antialias and "off" or "on" }) end, "aa")
+  local aa = c.antialias
+  if aa == true then aa = "smaa" elseif aa == false or aa == nil then aa = "off" end
+  text(x, y + 92, t("antialias"), 13, WHITE, 4, false)
+  segmented(x + (w - 40) / 2, y + 80, (w - 40) / 2, { { "off", t("upscale.off") }, { "fxaa", "FXAA" }, { "smaa", "SMAA" } },
+    aa, function(v) act({ "set", "antialias", v }) end, "aa")
   y = y + 124
   -- Frame generation
   rect(x0 + 12, y, w - 24, 112, 12, WHITE, alpha(0.05))

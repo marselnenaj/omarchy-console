@@ -38,7 +38,7 @@
   "framegen.setupDetail": "Crea una volta un lettore con VapourSynth, in un terminale",
   "framegen.restart": "L'immagine si riavvia per un attimo",
   "antialias": "Anti-aliasing",
-  "antialias.detail": "Leviga i bordi seghettati prima della nitidezza",
+  "antialias.detail": "SMAA mantiene i bordi nitidi",
   "pause.detail": {
     "one": "%1 attività è in pausa durante il gioco",
     "many": "%1 di attività sono in pausa durante il gioco",

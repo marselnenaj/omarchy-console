@@ -38,7 +38,7 @@
   "framegen.setupDetail": "Construit une fois un lecteur avec VapourSynth, dans un terminal",
   "framegen.restart": "L'image redémarre un instant",
   "antialias": "Anticrénelage",
-  "antialias.detail": "Lisse les bords crénelés avant la netteté",
+  "antialias.detail": "SMAA garde les bords nets",
   "pause.detail": {
     "one": "%1 tâche est en pause pendant le jeu",
     "many": "%1 de tâches sont en pause pendant le jeu",
