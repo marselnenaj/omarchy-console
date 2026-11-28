@@ -44,7 +44,7 @@ Panel {
   property bool devicesOpen: false
 
   readonly property color fg: root.bar ? root.bar.foreground : Commons.Color.foreground
-  readonly property color dim: Qt.darker(fg, 1.4)
+  readonly property color dim: Qt.darker(fg, 1.25)  // captions stay readable on the cards
   readonly property string family: root.bar ? root.bar.fontFamily : Style.font.family
   readonly property color bg: Commons.Color.popups.background
   readonly property color well: Qt.rgba(fg.r, fg.g, fg.b, 0.06)
@@ -394,16 +394,43 @@ Panel {
           radius: Style.cornerRadius
           color: root.track
 
-          Image {
+          // The live picture, double-buffered: a new snapshot loads into the
+          // hidden image and takes over only once it is ready, so it never flickers.
+          Item {
             id: shot
             anchors.fill: parent
-            visible: root.playing && status === Image.Ready
-            source: root.playing && root.hostWidget && root.hostWidget.snapshot !== ""
+            property int front: 0
+            property bool any: false
+            readonly property string url: root.playing && root.hostWidget && root.hostWidget.snapshot !== ""
               ? "file://" + root.hostWidget.snapshot + "?" + root.hostWidget.snapshotStamp : ""
-            cache: false
-            asynchronous: true
-            fillMode: Image.PreserveAspectCrop
-            sourceSize.width: 860
+            visible: root.playing && any
+            onUrlChanged: {
+              if (url === "") { any = false; return }
+              var back = front === 0 ? shotB : shotA
+              back.source = url
+            }
+            function ready(index) { front = index; any = true }
+
+            Image {
+              id: shotA
+              anchors.fill: parent
+              cache: false
+              asynchronous: true
+              fillMode: Image.PreserveAspectCrop
+              sourceSize.width: 860
+              opacity: shot.front === 0 ? 1 : 0
+              onStatusChanged: if (status === Image.Ready && source !== "") shot.ready(0)
+            }
+            Image {
+              id: shotB
+              anchors.fill: parent
+              cache: false
+              asynchronous: true
+              fillMode: Image.PreserveAspectCrop
+              sourceSize.width: 860
+              opacity: shot.front === 1 ? 1 : 0
+              onStatusChanged: if (status === Image.Ready && source !== "") shot.ready(1)
+            }
           }
 
           // Not playing: the connection, drawn with what is known about it.
