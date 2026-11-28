@@ -76,6 +76,17 @@ local function hovered(id)
   return false
 end
 
+-- Break text into lines that fit maxw at this size (monospaced, so this is exact).
+local function wrap(s, size, maxw)
+  local lines, line = {}, ""
+  for word in tostring(s):gmatch("%S+") do
+    local try = line == "" and word or (line .. " " .. word)
+    if width(try, size) > maxw and line ~= "" then lines[#lines + 1] = line; line = word else line = try end
+  end
+  if line ~= "" then lines[#lines + 1] = line end
+  return lines
+end
+
 -- ---------- data ----------
 local function helper(args, done)
   if not session.helper then return end
@@ -196,6 +207,13 @@ local function controlBar()
   local bw, gap, sep = 104, 4, 9
   local total = 16
   for _, b in ipairs(buttons) do total = total + (b and (bw + gap) or sep) end
+  local compact = total > W / S - 24
+  if compact then
+    -- A narrow window: icons only, the label of the hovered button shows above the bar.
+    bw = 54
+    total = 16
+    for _, b in ipairs(buttons) do total = total + (b and (bw + gap) or sep) end
+  end
   local x0 = (W / S - total) / 2
   local y0 = H / S - 28 - 82
   rect(x0, y0, total, 82, 18, BG, alpha(0.86))
@@ -213,8 +231,18 @@ local function controlBar()
       elseif hot then rect(x, y0 + 8, bw, 66, 12, WHITE, alpha(0.08)) end
       local color = danger and URGENT or (on and ACCENT or INK)
       local a = disabled and alpha(0.4) or "&H00&"
-      text(x + bw / 2, y0 + 32, icon, 22, color, 5, false, a)
-      text(x + bw / 2, y0 + 58, label, 12, danger and URGENT or INK, 5, false, a)
+      if compact then
+        text(x + bw / 2, y0 + 41, icon, 22, color, 5, false, a)
+        if hot then
+          local lw = width(label, 12) + 20
+          local lx = math.max(8, math.min(W / S - lw - 8, x + bw / 2 - lw / 2))
+          rect(lx, y0 - 34, lw, 26, 8, BG, alpha(0.92))
+          text(lx + lw / 2, y0 - 21, label, 12, INK, 5)
+        end
+      else
+        text(x + bw / 2, y0 + 32, icon, 22, color, 5, false, a)
+        text(x + bw / 2, y0 + 58, label, 12, danger and URGENT or INK, 5, false, a)
+      end
       x = x + bw + gap
     end
   end
@@ -249,7 +277,8 @@ end
 
 local function menu()
   items = {}
-  local x0, y0, w = W / S - 416, 16, 400
+  local w = math.min(400, W / S - 32)
+  local x0, y0 = W / S - w - 16, 16
   local h = H / S - 32
   rect(0, 0, W / S, H / S, 0, BLACK, alpha(0.35))
   rect(x0, y0, w, h, 18, BG, alpha(0.93))
@@ -329,15 +358,17 @@ local KEYS = { { "f", "key.fullscreen" }, { "Tab", "key.menu" }, { "u", "key.sha
   { "r", "key.reconnect" }, { "i", "key.stats" }, { "q", "key.quit" } }
 local function keysOverlay()
   rect(0, 0, W / S, H / S, 0, BLACK, alpha(0.45))
-  local w, h = 620, 300
-  local x0, y0 = (W / S - w) / 2, (H / S - h) / 2 - 20
+  local w = math.min(620, W / S - 32)
+  local cols = w >= 560 and 2 or 1
+  local h = 90 + math.ceil(#KEYS / cols) * 36
+  local x0, y0 = (W / S - w) / 2, math.max(16, (H / S - h) / 2 - 20)
   rect(x0, y0, w, h, 18, BG, alpha(0.95))
   text(x0 + 24, y0 + 34, t("ui.keysTitle"), 20, WHITE, 4, true)
   text(x0 + w - 24, y0 + 34, t("ui.keysClose"), 12, INK, 6, false, alpha(0.7))
   for i, k in ipairs(KEYS) do
-    local col_ = (i - 1) % 2
-    local row = math.floor((i - 1) / 2)
-    local kx, ky = x0 + 24 + col_ * 300, y0 + 70 + row * 36
+    local col_ = (i - 1) % cols
+    local row = math.floor((i - 1) / cols)
+    local kx, ky = x0 + 24 + col_ * (w / 2), y0 + 70 + row * 36
     local kw = math.max(34, #k[1] * 9 + 14)
     rect(kx, ky - 12, kw, 24, 6, BLACK, alpha(0.35))
     text(kx + kw / 2, ky, k[1], 14, WHITE, 5)
@@ -358,18 +389,29 @@ end
 
 local function centreCard(kicker, title, lines, buttons)
   rect(0, 0, W / S, H / S, 0, BLACK, alpha(0.55))
-  local w = 640
-  local h = 150 + #lines * 30
-  local x0, y0 = (W / S - w) / 2, (H / S - h) / 2
+  local w = math.min(640, W / S - 32)
+  local inner = w - 56
+  local tl = wrap(title, 22, inner)
+  local body = {}
+  for _, l in ipairs(lines) do for _, part in ipairs(wrap(l, 14, inner)) do body[#body + 1] = part end; body[#body + 1] = false end
+  local h = 40 + (kicker and #wrap(kicker, 13, inner) * 20 + 10 or 0) + #tl * 30 + 12 + #body * 11 + (buttons and 60 or 0)
+  for _, l in ipairs(body) do if l then h = h + 11 end end
+  local x0, y0 = (W / S - w) / 2, math.max(16, (H / S - h) / 2)
   rect(x0, y0, w, h, 18, BG, alpha(0.95))
-  local y = y0 + 34
-  if kicker then text(x0 + 28, y, kicker, 13, WARN, 4); y = y + 30 end
-  text(x0 + 28, y, title, 22, WHITE, 4, true)
-  y = y + 38
-  for _, l in ipairs(lines) do text(x0 + 28, y, l, 14, INK, 4); y = y + 30 end
+  local y = y0 + 32
+  if kicker then
+    for _, l in ipairs(wrap(kicker, 13, inner)) do text(x0 + 28, y, l, 13, WARN, 4); y = y + 20 end
+    y = y + 10
+  end
+  for _, l in ipairs(tl) do text(x0 + 28, y, l, 22, WHITE, 4, true); y = y + 30 end
+  y = y + 12
+  for _, l in ipairs(body) do
+    if l then text(x0 + 28, y, l, 14, INK, 4); y = y + 22 else y = y + 11 end
+  end
   local bx = x0 + 28
+  y = y + 8
   for _, b in ipairs(buttons or {}) do
-    local bw = #b[1] * 9 + 36
+    local bw = width(b[1], 14) + 36
     hit(bx, y, bw, 36, b[2], "cc:" .. b[1])
     rect(bx, y, bw, 36, 10, b[3] and ACCENT or WHITE, b[3] and "&H00&" or alpha(0.1))
     text(bx + bw / 2, y + 18, b[1], 14, b[3] and BG or INK, 5, b[3])
@@ -385,7 +427,7 @@ render = function()
     local fg = session.framegen
     centreCard(nil, fg and t("ui.startingFramegen") or t("ui.starting"),
       fg and { session.framegenMethod == "rife" and t("ui.startingRife") or t("ui.startingMvtools") } or {}, nil)
-  elseif st.stalled and not st.dismissed then
+  elseif (st.stalled or st.nosignal) and not st.dismissed then
     local tip = session.device == "playstation-5" and t("tip.hdcp.playstation-5")
       or session.device == "playstation-4" and t("tip.hdcp.playstation-4") or t("tip.hdcp.other")
     centreCard(fill(t("ui.nopicKicker"), device()), fill(t("ui.nopicTitle"), session.card or "card"),
@@ -404,9 +446,52 @@ render = function()
   overlay:update()
 end
 
+-- ---------- no signal: a dark picture that does not change ----------
+-- Cards keep sending frames without a signal (the Cam Link shows its own NO SIGNAL picture),
+-- so the time check below does not catch it. Every 4 s a tiny sample of the picture is taken in
+-- the background (async screenshot, shrunk to 32x18 grey by ffmpeg); three samples in a row
+-- that are dark and identical mean nothing comes in.
+local probeFile = (os.getenv("XDG_RUNTIME_DIR") or "/tmp") .. "/console-capture/probe.jpg"
+local lastSample, sameDark, probing, nextProbe = nil, 0, false, 0
+local function probe()
+  local now = mp.get_time()
+  if probing or now < nextProbe or not st.first or st.menu then return end
+  probing = true
+  mp.command_native_async({ name = "screenshot-to-file", filename = probeFile, flags = "video" }, function(ok)
+    if not ok then probing = false; nextProbe = mp.get_time() + 15; return end
+    mp.command_native_async({ name = "subprocess", playback_only = false, capture_stdout = true,
+      args = { "ffmpeg", "-v", "error", "-i", probeFile, "-vf", "scale=32:18,format=gray", "-f", "rawvideo", "-" } },
+      function(_, r)
+        probing = false
+        local data = r and r.stdout or ""
+        if #data < 576 then nextProbe = mp.get_time() + 15; return end
+        local sum, diff = 0, 0
+        for i = 1, 576 do
+          local v = data:byte(i)
+          sum = sum + v
+          if lastSample then diff = diff + math.abs(v - lastSample:byte(i)) end
+        end
+        -- TV-range black is 16; under 32 the picture is close to black.
+        local dark = sum / 576 < 32
+        local still = lastSample ~= nil and diff / 576 < 1.0
+        lastSample = data
+        local was = st.nosignal
+        if dark and still then sameDark = sameDark + 1 else sameDark = 0 end
+        st.nosignal = sameDark >= 2
+        if was and not st.nosignal then st.dismissed = false end
+        if was ~= st.nosignal then render() end
+        -- A normal game picture is checked rarely; a dark one more often, to notice it soon.
+        nextProbe = mp.get_time() + (dark and 4 or 15)
+      end)
+  end)
+end
+mp.add_periodic_timer(1, probe)
+
 -- ---------- events ----------
 mp.observe_property("osd-dimensions", "native", function(_, d)
-  if d and d.w and d.w > 0 then W, H = d.w, d.h; S = math.min(W / 1280, H / 720); render() end
+  -- Design size at 720p; bigger screens scale up, smaller windows keep the readable design size
+  -- and the layouts below make room instead.
+  if d and d.w and d.w > 0 then W, H = d.w, d.h; S = math.max(1, math.min(W / 1280, H / 720)); render() end
 end)
 
 local function showControls()
@@ -469,7 +554,7 @@ mp.add_key_binding(nil, "keys", function() st.keys = not st.keys; render() end)
 mp.add_key_binding(nil, "escape", function()
   if st.keys then st.keys = false
   elseif st.menu then st.menu = false
-  elseif st.stalled and not st.dismissed then st.dismissed = true
+  elseif (st.stalled or st.nosignal) and not st.dismissed then st.dismissed = true
   else mp.set_property_bool("fullscreen", false) end
   render()
 end)
