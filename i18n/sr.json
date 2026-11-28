@@ -177,7 +177,7 @@
   "remote.installed": "Remote Play клијент је инсталиран",
   "remote.installFailed": "Инсталација није успела",
   "remote.psAway": "PlayStation није на овој мрежи",
-  "remote.footer": "Преко chiaki-ng и Greenlight, отворени код. Са картицом за снимање касни око 20 ms.",
+  "remote.footer": "Користи chiaki-ng за PlayStation и Greenlight за Xbox, оба су отвореног кода.",
   "play.hint": "отвара прозор, f за цео екран",
   "tile.sharpen": "Увећање",
   "tile.edges": "Ивице",

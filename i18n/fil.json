@@ -176,7 +176,7 @@
   "remote.installed": "Na-install ang Remote Play client",
   "remote.installFailed": "Nabigo ang pag-install",
   "remote.psAway": "Wala sa network na ito ang PlayStation",
-  "remote.footer": "Sa pamamagitan ng chiaki-ng at Greenlight, open source. Ang capture card ay mga 20 ms ang delay.",
+  "remote.footer": "Gumagamit ng chiaki-ng para sa PlayStation at Greenlight para sa Xbox, parehong open source.",
   "play.hint": "nagbubukas ng window, f para sa full screen",
   "tile.sharpen": "Upscale",
   "tile.edges": "Gilid",

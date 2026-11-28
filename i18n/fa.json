@@ -176,7 +176,7 @@
   "remote.installed": "کلاینت Remote Play نصب شد",
   "remote.installFailed": "نصب ناموفق بود",
   "remote.psAway": "PlayStation در این شبکه نیست",
-  "remote.footer": "از طریق chiaki-ng و Greenlight، متن‌باز. کارت کپچر حدود ۲۰ ms عقب است.",
+  "remote.footer": "برای PlayStation از chiaki-ng و برای Xbox از Greenlight استفاده می‌کند، هر دو متن‌باز.",
   "play.hint": "پنجره‌ای باز می‌کند، f برای تمام‌صفحه",
   "tile.sharpen": "Upscale",
   "tile.edges": "لبه‌ها",

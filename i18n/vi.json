@@ -175,7 +175,7 @@
   "remote.installed": "Đã cài đặt ứng dụng Remote Play",
   "remote.installFailed": "Cài đặt thất bại",
   "remote.psAway": "PlayStation không có trên mạng này",
-  "remote.footer": "Qua chiaki-ng và Greenlight, mã nguồn mở. Thẻ ghi hình chậm khoảng 20 ms.",
+  "remote.footer": "Dùng chiaki-ng cho PlayStation và Greenlight cho Xbox, cả hai đều là mã nguồn mở.",
   "play.hint": "mở một cửa sổ, f để toàn màn hình",
   "tile.sharpen": "Nâng cấp",
   "tile.edges": "Cạnh",

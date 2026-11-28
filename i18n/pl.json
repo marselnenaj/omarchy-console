@@ -178,7 +178,7 @@
   "remote.installed": "Klient Remote Play zainstalowany",
   "remote.installFailed": "Instalacja nie powiodła się",
   "remote.psAway": "PlayStation nie jest w tej sieci",
-  "remote.footer": "Przez chiaki-ng i Greenlight, open source. Z kartą przechwytującą opóźnienie ok. 20 ms.",
+  "remote.footer": "Używa chiaki-ng dla PlayStation i Greenlight dla Xbox, oba są open source.",
   "play.hint": "otwiera okno, f dla pełnego ekranu",
   "tile.sharpen": "Skalowanie",
   "tile.edges": "Krawędzie",

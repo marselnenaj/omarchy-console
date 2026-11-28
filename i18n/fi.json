@@ -176,7 +176,7 @@
   "remote.installed": "Remote Play -asiakas asennettu",
   "remote.installFailed": "Asennus epäonnistui",
   "remote.psAway": "PlayStation ei ole tässä verkossa",
-  "remote.footer": "chiaki-ngin ja Greenlightin kautta, avointa lähdekoodia. Kaappauskortti on noin 20 ms jäljessä.",
+  "remote.footer": "Käyttää PlayStationille chiaki-ngia ja Xboxille Greenlightia, molemmat avointa lähdekoodia.",
   "play.hint": "avaa ikkunan, f koko näytölle",
   "tile.sharpen": "Upscale",
   "tile.edges": "Reunat",

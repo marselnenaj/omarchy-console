@@ -176,7 +176,7 @@
   "remote.installed": "Remote Play-client geïnstalleerd",
   "remote.installFailed": "Installatie mislukt",
   "remote.psAway": "De PlayStation zit niet op dit netwerk",
-  "remote.footer": "Via chiaki-ng en Greenlight, open source. Met een capturekaart ongeveer 20 ms vertraging.",
+  "remote.footer": "Gebruikt chiaki-ng voor PlayStation en Greenlight voor Xbox, allebei open source.",
   "play.hint": "opent een venster, f voor volledig scherm",
   "tile.sharpen": "Opschalen",
   "tile.edges": "Randen",

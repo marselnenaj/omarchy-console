@@ -176,7 +176,7 @@
   "remote.installed": "Remote Play-klient installert",
   "remote.installFailed": "Installasjonen mislyktes",
   "remote.psAway": "PlayStation er ikke på dette nettverket",
-  "remote.footer": "Via chiaki-ng og Greenlight, åpen kildekode. Med opptakskort er det omtrent 20 ms bak.",
+  "remote.footer": "Bruker chiaki-ng for PlayStation og Greenlight for Xbox, begge med åpen kildekode.",
   "play.hint": "åpner et vindu, f for fullskjerm",
   "tile.sharpen": "Oppskalering",
   "tile.edges": "Kanter",

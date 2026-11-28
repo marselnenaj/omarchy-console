@@ -180,7 +180,7 @@
   "remote.installed": "تم تثبيت عميل Remote Play",
   "remote.installFailed": "فشل التثبيت",
   "remote.psAway": "PlayStation ليست على هذه الشبكة",
-  "remote.footer": "عبر chiaki-ng وGreenlight، مفتوحا المصدر. مع بطاقة التقاط تتأخر الصورة نحو 20 ms.",
+  "remote.footer": "يستخدم chiaki-ng لـ PlayStation وGreenlight لـ Xbox، وكلاهما مفتوح المصدر.",
   "play.hint": "يفتح نافذة، f لملء الشاشة",
   "tile.sharpen": "Upscale",
   "tile.edges": "الحواف",

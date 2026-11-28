@@ -175,7 +175,7 @@
   "remote.installed": "ติดตั้งไคลเอนต์ Remote Play แล้ว",
   "remote.installFailed": "ติดตั้งไม่สำเร็จ",
   "remote.psAway": "PlayStation ไม่อยู่ในเครือข่ายนี้",
-  "remote.footer": "ผ่าน chiaki-ng และ Greenlight เป็นโอเพนซอร์ส การ์ดจับภาพช้ากว่าประมาณ 20 ms",
+  "remote.footer": "ใช้ chiaki-ng สำหรับ PlayStation และ Greenlight สำหรับ Xbox ซึ่งเป็นโอเพนซอร์สทั้งคู่",
   "play.hint": "เปิดหน้าต่าง กด f เพื่อเต็มหน้าจอ",
   "tile.sharpen": "อัปสเกล",
   "tile.edges": "ขอบ",

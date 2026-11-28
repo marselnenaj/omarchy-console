@@ -177,7 +177,7 @@
   "remote.installed": "Clientul Remote Play a fost instalat",
   "remote.installFailed": "Instalarea a eșuat",
   "remote.psAway": "PlayStation nu este în această rețea",
-  "remote.footer": "Prin chiaki-ng și Greenlight, open source. Cu placă de captură, circa 20 ms întârziere.",
+  "remote.footer": "Folosește chiaki-ng pentru PlayStation și Greenlight pentru Xbox, ambele open source.",
   "play.hint": "deschide o fereastră, f pentru ecran complet",
   "tile.sharpen": "Upscaling",
   "tile.edges": "Margini",

@@ -176,7 +176,7 @@
   "remote.installed": "Ο πελάτης Remote Play εγκαταστάθηκε",
   "remote.installFailed": "Η εγκατάσταση απέτυχε",
   "remote.psAway": "Το PlayStation δεν είναι σε αυτό το δίκτυο",
-  "remote.footer": "Μέσω chiaki-ng και Greenlight, ανοιχτού κώδικα. Η κάρτα λήψης καθυστερεί περίπου 20 ms.",
+  "remote.footer": "Χρησιμοποιεί το chiaki-ng για PlayStation και το Greenlight για Xbox, και τα δύο ανοιχτού κώδικα.",
   "play.hint": "ανοίγει παράθυρο, f για πλήρη οθόνη",
   "tile.sharpen": "Upscale",
   "tile.edges": "Άκρες",

@@ -175,7 +175,7 @@
   "remote.installed": "Remote Play クライアントをインストールしました",
   "remote.installFailed": "インストールに失敗しました",
   "remote.psAway": "PlayStation はこのネットワークにありません",
-  "remote.footer": "chiaki-ng と Greenlight 経由、オープンソース。キャプチャカードは約 20 ms 遅れます。",
+  "remote.footer": "PlayStation には chiaki-ng、Xbox には Greenlight を使います。どちらもオープンソースです。",
   "play.hint": "ウィンドウを開く、f でフルスクリーン",
   "tile.sharpen": "アップスケール",
   "tile.edges": "エッジ",

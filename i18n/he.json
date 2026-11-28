@@ -177,7 +177,7 @@
   "remote.installed": "לקוח Remote Play הותקן",
   "remote.installFailed": "ההתקנה נכשלה",
   "remote.psAway": "ה-PlayStation לא ברשת הזו",
-  "remote.footer": "דרך chiaki-ng ו-Greenlight, קוד פתוח. כרטיס לכידה מפגר בכ-20 ms.",
+  "remote.footer": "משתמש ב-chiaki-ng עבור PlayStation וב-Greenlight עבור Xbox, שניהם בקוד פתוח.",
   "play.hint": "פותח חלון, f למסך מלא",
   "tile.sharpen": "Upscale",
   "tile.edges": "קצוות",

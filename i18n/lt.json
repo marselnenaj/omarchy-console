@@ -177,7 +177,7 @@
   "remote.installed": "Remote Play klientas įdiegtas",
   "remote.installFailed": "Diegimas nepavyko",
   "remote.psAway": "PlayStation nėra šiame tinkle",
-  "remote.footer": "Per chiaki-ng ir Greenlight, atvirasis kodas. Su gaudymo plokšte vaizdas vėluoja apie 20 ms.",
+  "remote.footer": "Naudoja chiaki-ng PlayStation ir Greenlight Xbox, abu atviro kodo.",
   "play.hint": "atidaro langą, f visam ekranui",
   "tile.sharpen": "Didinimas",
   "tile.edges": "Kraštai",

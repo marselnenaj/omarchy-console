@@ -176,7 +176,7 @@
   "remote.installed": "Remote Play biðlari uppsettur",
   "remote.installFailed": "Uppsetning mistókst",
   "remote.psAway": "PlayStation er ekki á þessu neti",
-  "remote.footer": "Í gegnum chiaki-ng og Greenlight, opinn hugbúnaður. Upptökukort er um 20 ms á eftir.",
+  "remote.footer": "Notar chiaki-ng fyrir PlayStation og Greenlight fyrir Xbox, hvort tveggja opinn hugbúnaður.",
   "play.hint": "opnar glugga, f fyrir allan skjáinn",
   "tile.sharpen": "Upscale",
   "tile.edges": "Brúnir",

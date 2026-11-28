@@ -177,7 +177,7 @@
   "remote.installed": "Klient Remote Play nainštalovaný",
   "remote.installFailed": "Inštalácia zlyhala",
   "remote.psAway": "PlayStation nie je v tejto sieti",
-  "remote.footer": "Cez chiaki-ng a Greenlight, open source. So záznamovou kartou asi 20 ms oneskorenie.",
+  "remote.footer": "Používa chiaki-ng pre PlayStation a Greenlight pre Xbox, oba sú open source.",
   "play.hint": "otvorí okno, f pre celú obrazovku",
   "tile.sharpen": "Upscaling",
   "tile.edges": "Hrany",

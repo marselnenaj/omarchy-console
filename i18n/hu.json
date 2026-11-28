@@ -176,7 +176,7 @@
   "remote.installed": "A Remote Play kliens telepítve",
   "remote.installFailed": "A telepítés sikertelen",
   "remote.psAway": "A PlayStation nincs ezen a hálózaton",
-  "remote.footer": "A chiaki-ng és a Greenlight révén, nyílt forrású. A rögzítőkártya kb. 20 ms-ot késik.",
+  "remote.footer": "PlayStationhöz a chiaki-ng-t, Xboxhoz a Greenlightot használja, mindkettő nyílt forrású.",
   "play.hint": "ablakot nyit, f a teljes képernyőhöz",
   "tile.sharpen": "Upscale",
   "tile.edges": "Élek",

@@ -178,7 +178,7 @@
   "remote.installed": "Клієнт Remote Play встановлено",
   "remote.installFailed": "Не вдалося встановити",
   "remote.psAway": "PlayStation не в цій мережі",
-  "remote.footer": "Через chiaki-ng і Greenlight, відкритий код. З картою захоплення відставання близько 20 ms.",
+  "remote.footer": "Використовує chiaki-ng для PlayStation і Greenlight для Xbox, обидва з відкритим кодом.",
   "play.hint": "відкриває вікно, f для повного екрана",
   "tile.sharpen": "Масштаб",
   "tile.edges": "Краї",

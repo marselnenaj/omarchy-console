@@ -176,7 +176,7 @@
   "remote.installed": "Клиентът на Remote Play е инсталиран",
   "remote.installFailed": "Инсталацията не успя",
   "remote.psAway": "PlayStation не е в тази мрежа",
-  "remote.footer": "През chiaki-ng и Greenlight, с отворен код. Картата за заснемане закъснява с около 20 ms.",
+  "remote.footer": "Използва chiaki-ng за PlayStation и Greenlight за Xbox, и двете с отворен код.",
   "play.hint": "отваря прозорец, f за цял екран",
   "tile.sharpen": "Upscale",
   "tile.edges": "Ръбове",

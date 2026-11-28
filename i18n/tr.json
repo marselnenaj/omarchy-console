@@ -176,7 +176,7 @@
   "remote.installed": "Remote Play istemcisi kuruldu",
   "remote.installFailed": "Kurulum başarısız",
   "remote.psAway": "PlayStation bu ağda değil",
-  "remote.footer": "chiaki-ng ve Greenlight üzerinden, açık kaynak. Yakalama kartıyla yaklaşık 20 ms geride.",
+  "remote.footer": "PlayStation için chiaki-ng, Xbox için Greenlight kullanır, ikisi de açık kaynaktır.",
   "play.hint": "bir pencere açar, tam ekran için f",
   "tile.sharpen": "Ölçekleme",
   "tile.edges": "Kenarlar",

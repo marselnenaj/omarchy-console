@@ -176,7 +176,7 @@
   "remote.installed": "Remote Play 클라이언트가 설치되었습니다",
   "remote.installFailed": "설치 실패",
   "remote.psAway": "PlayStation이 이 네트워크에 없습니다",
-  "remote.footer": "chiaki-ng와 Greenlight 경유, 오픈 소스. 캡처 카드는 약 20 ms 지연됩니다.",
+  "remote.footer": "PlayStation에는 chiaki-ng, Xbox에는 Greenlight를 사용하며 둘 다 오픈 소스입니다.",
   "play.hint": "창을 엽니다, f는 전체 화면",
   "tile.sharpen": "업스케일",
   "tile.edges": "가장자리",

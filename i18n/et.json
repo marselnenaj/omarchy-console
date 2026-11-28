@@ -176,7 +176,7 @@
   "remote.installed": "Remote Play klient paigaldatud",
   "remote.installFailed": "Paigaldus ebaõnnestus",
   "remote.psAway": "PlayStation pole selles võrgus",
-  "remote.footer": "Chiaki-ng ja Greenlighti kaudu, avatud lähtekood. Salvestuskaart jääb umbes 20 ms maha.",
+  "remote.footer": "Kasutab PlayStationi jaoks chiaki-ngi ja Xboxi jaoks Greenlighti, mõlemad avatud lähtekoodiga.",
   "play.hint": "avab akna, f täisekraanile",
   "tile.sharpen": "Upscale",
   "tile.edges": "Servad",

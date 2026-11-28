@@ -176,7 +176,7 @@
   "remote.installed": "Remote Play क्लाइंट इंस्टॉल हो गया",
   "remote.installFailed": "इंस्टॉल विफल रहा",
   "remote.psAway": "PlayStation इस नेटवर्क पर नहीं है",
-  "remote.footer": "chiaki-ng और Greenlight के ज़रिए, ओपन सोर्स। कैप्चर कार्ड लगभग 20 ms पीछे रहता है।",
+  "remote.footer": "PlayStation के लिए chiaki-ng और Xbox के लिए Greenlight इस्तेमाल करता है, दोनों ओपन सोर्स हैं।",
   "play.hint": "विंडो खोलता है, फ़ुल स्क्रीन के लिए f",
   "tile.sharpen": "अपस्केल",
   "tile.edges": "किनारे",

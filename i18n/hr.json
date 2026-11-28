@@ -177,7 +177,7 @@
   "remote.installed": "Remote Play klijent je instaliran",
   "remote.installFailed": "Instalacija nije uspjela",
   "remote.psAway": "PlayStation nije na ovoj mreži",
-  "remote.footer": "Preko chiaki-nga i Greenlighta, otvoreni kod. Kartica za snimanje kasni oko 20 ms.",
+  "remote.footer": "Koristi chiaki-ng za PlayStation i Greenlight za Xbox, oboje otvorenog koda.",
   "play.hint": "otvara prozor, f za cijeli zaslon",
   "tile.sharpen": "Upscale",
   "tile.edges": "Rubovi",

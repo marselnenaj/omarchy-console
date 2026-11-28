@@ -177,7 +177,7 @@
   "remote.installed": "Client de Remote Play instal·lat",
   "remote.installFailed": "La instal·lació ha fallat",
   "remote.psAway": "La PlayStation no és en aquesta xarxa",
-  "remote.footer": "Amb chiaki-ng i Greenlight, de codi obert. Amb targeta de captura va uns 20 ms endarrerida.",
+  "remote.footer": "Fa servir chiaki-ng per a PlayStation i Greenlight per a Xbox, tots dos de codi obert.",
   "play.hint": "obre una finestra, f per a pantalla completa",
   "tile.sharpen": "Upscale",
   "tile.edges": "Vores",

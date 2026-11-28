@@ -176,7 +176,7 @@
   "remote.installed": "Remote Play ক্লায়েন্ট ইনস্টল হয়েছে",
   "remote.installFailed": "ইনস্টল ব্যর্থ হয়েছে",
   "remote.psAway": "PlayStation এই নেটওয়ার্কে নেই",
-  "remote.footer": "chiaki-ng ও Greenlight দিয়ে, ওপেন সোর্স। ক্যাপচার কার্ডে প্রায় 20 ms পিছিয়ে।",
+  "remote.footer": "PlayStation-এর জন্য chiaki-ng এবং Xbox-এর জন্য Greenlight ব্যবহার করে, দুটিই ওপেন সোর্স।",
   "play.hint": "উইন্ডো খোলে, ফুল স্ক্রিনের জন্য f",
   "tile.sharpen": "আপস্কেল",
   "tile.edges": "প্রান্ত",

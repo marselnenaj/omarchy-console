@@ -175,7 +175,7 @@
   "remote.installed": "Remote Play 用戶端已安裝",
   "remote.installFailed": "安裝失敗",
   "remote.psAway": "PlayStation 不在此網路中",
-  "remote.footer": "透過 chiaki-ng 和 Greenlight，開放原始碼。使用擷取卡約落後 20 ms。",
+  "remote.footer": "PlayStation 使用 chiaki-ng，Xbox 使用 Greenlight，兩者皆為開放原始碼。",
   "play.hint": "開啟視窗，按 f 全螢幕",
   "tile.sharpen": "放大",
   "tile.edges": "邊緣",

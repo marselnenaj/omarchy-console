@@ -178,7 +178,7 @@
   "remote.installed": "Odjemalec Remote Play nameščen",
   "remote.installFailed": "Namestitev ni uspela",
   "remote.psAway": "PlayStation ni v tem omrežju",
-  "remote.footer": "Prek chiaki-ng in Greenlight, odprtokodno. Z zajemalno kartico približno 20 ms zaostanka.",
+  "remote.footer": "Uporablja chiaki-ng za PlayStation in Greenlight za Xbox, oba sta odprtokodna.",
   "play.hint": "odpre okno, f za celoten zaslon",
   "tile.sharpen": "Povečava",
   "tile.edges": "Robovi",

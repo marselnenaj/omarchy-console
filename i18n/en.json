@@ -176,7 +176,7 @@
   "remote.installed": "Remote Play client installed",
   "remote.installFailed": "Install failed",
   "remote.psAway": "The PlayStation is not on this network",
-  "remote.footer": "Through chiaki-ng and Greenlight, open source. A capture card is about 20 ms behind.",
+  "remote.footer": "Uses chiaki-ng for PlayStation and Greenlight for Xbox, both open source.",
   "play.hint": "opens a window, f for full screen",
   "tile.sharpen": "Upscale",
   "tile.edges": "Edges",
