@@ -98,5 +98,19 @@
   "mode.title": "Imagen de la tarjeta",
   "mode.auto": "auto",
   "mode.autoDetail": "primero 60 fps, luego el más nítido",
-  "scene.hz": "%1 Hz"
+  "scene.hz": "%1 Hz",
+  "record.title": "Grabar",
+  "record.hint": "imagen y sonido del juego, en Videos",
+  "record.start": "Grabar",
+  "record.stop": "Detener %1",
+  "record.save": "Guardar últimos 30 s",
+  "record.saved": "Guardado: %1",
+  "replay.title": "Conservar los últimos 30 segundos",
+  "replay.detail": "en memoria, unos 200 MB, solo mientras se juega",
+  "key.record": "grabar",
+  "key.saveReplay": "guardar últimos 30 s",
+  "osd.recording": "Grabando en Videos/Console",
+  "osd.recordStopped": "Grabación guardada",
+  "osd.saved": "Últimos 30 segundos guardados",
+  "osd.noReplay": "Primero activa Conservar los últimos 30 segundos en el panel"
 }

@@ -97,5 +97,19 @@
   "mode.title": "Kartadan tasvir",
   "mode.auto": "avto",
   "mode.autoDetail": "avval 60 fps, keyin eng aniqi",
-  "scene.hz": "%1 Hz"
+  "scene.hz": "%1 Hz",
+  "record.title": "Yozib olish",
+  "record.hint": "oʻyin tasviri va tovushi, Videolar papkasiga",
+  "record.start": "Yozib olish",
+  "record.stop": "Toʻxtatish %1",
+  "record.save": "Oxirgi 30 s ni saqlash",
+  "record.saved": "Saqlandi: %1",
+  "replay.title": "Oxirgi 30 soniyani saqlab turish",
+  "replay.detail": "xotirada, taxminan 200 MB, faqat oʻynash paytida",
+  "key.record": "yozib olish",
+  "key.saveReplay": "oxirgi 30 s ni saqlash",
+  "osd.recording": "Videolar/Console ga yozib olinmoqda",
+  "osd.recordStopped": "Yozuv saqlandi",
+  "osd.saved": "Oxirgi 30 soniya saqlandi",
+  "osd.noReplay": "Avval panelda Oxirgi 30 soniyani saqlab turish ni yoqing"
 }

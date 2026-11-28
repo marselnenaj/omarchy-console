@@ -96,5 +96,19 @@
   "mode.title": "采集卡画面",
   "mode.auto": "自动",
   "mode.autoDetail": "优先 60 fps，其次选最清晰的",
-  "scene.hz": "%1 Hz"
+  "scene.hz": "%1 Hz",
+  "record.title": "录制",
+  "record.hint": "游戏画面和声音，保存到视频文件夹",
+  "record.start": "录制",
+  "record.stop": "停止 %1",
+  "record.save": "保存最近 30 秒",
+  "record.saved": "已保存：%1",
+  "replay.title": "保留最近 30 秒",
+  "replay.detail": "保存在内存中，约 200 MB，仅在玩的时候",
+  "key.record": "录制",
+  "key.saveReplay": "保存最近 30 秒",
+  "osd.recording": "正在录制到 视频/Console",
+  "osd.recordStopped": "录制已保存",
+  "osd.saved": "已保存最近 30 秒",
+  "osd.noReplay": "请先在面板中开启“保留最近 30 秒”"
 }

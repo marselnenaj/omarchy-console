@@ -97,5 +97,19 @@
   "mode.title": "A kártya képe",
   "mode.auto": "auto",
   "mode.autoDetail": "először 60 fps, aztán a legélesebb",
-  "scene.hz": "%1 Hz"
+  "scene.hz": "%1 Hz",
+  "record.title": "Felvétel",
+  "record.hint": "a játék képe és hangja, a Videók mappába",
+  "record.start": "Felvétel",
+  "record.stop": "Leállítás %1",
+  "record.save": "Utolsó 30 mp mentése",
+  "record.saved": "Mentve: %1",
+  "replay.title": "Az utolsó 30 másodperc megtartása",
+  "replay.detail": "a memóriában, kb. 200 MB, csak játék közben",
+  "key.record": "felvétel",
+  "key.saveReplay": "utolsó 30 mp mentése",
+  "osd.recording": "Felvétel a Videók/Console mappába",
+  "osd.recordStopped": "Felvétel mentve",
+  "osd.saved": "Az utolsó 30 másodperc mentve",
+  "osd.noReplay": "Először kapcsold be a panelen: Az utolsó 30 másodperc megtartása"
 }

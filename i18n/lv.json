@@ -98,5 +98,19 @@
   "mode.title": "Attēls no kartes",
   "mode.auto": "auto",
   "mode.autoDetail": "vispirms 60 fps, tad visasākais",
-  "scene.hz": "%1 Hz"
+  "scene.hz": "%1 Hz",
+  "record.title": "Ierakstīt",
+  "record.hint": "spēles attēls un skaņa, mapē Video",
+  "record.start": "Ierakstīt",
+  "record.stop": "Apturēt %1",
+  "record.save": "Saglabāt pēdējās 30 s",
+  "record.saved": "Saglabāts: %1",
+  "replay.title": "Paturēt pēdējās 30 sekundes",
+  "replay.detail": "atmiņā, apmēram 200 MB, tikai spēles laikā",
+  "key.record": "ierakstīt",
+  "key.saveReplay": "saglabāt pēdējās 30 s",
+  "osd.recording": "Ieraksta mapē Video/Console",
+  "osd.recordStopped": "Ieraksts saglabāts",
+  "osd.saved": "Pēdējās 30 sekundes saglabātas",
+  "osd.noReplay": "Vispirms panelī ieslēdz Paturēt pēdējās 30 sekundes"
 }

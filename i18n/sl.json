@@ -99,5 +99,19 @@
   "mode.title": "Slika s kartice",
   "mode.auto": "samodejno",
   "mode.autoDetail": "najprej 60 fps, nato najostrejša",
-  "scene.hz": "%1 Hz"
+  "scene.hz": "%1 Hz",
+  "record.title": "Snemanje",
+  "record.hint": "slika in zvok igre, v Videoposnetke",
+  "record.start": "Snemaj",
+  "record.stop": "Ustavi %1",
+  "record.save": "Shrani zadnjih 30 s",
+  "record.saved": "Shranjeno: %1",
+  "replay.title": "Ohrani zadnjih 30 sekund",
+  "replay.detail": "v pomnilniku, okoli 200 MB, samo med igranjem",
+  "key.record": "snemaj",
+  "key.saveReplay": "shrani zadnjih 30 s",
+  "osd.recording": "Snemanje v Videoposnetke/Console",
+  "osd.recordStopped": "Posnetek shranjen",
+  "osd.saved": "Zadnjih 30 sekund shranjenih",
+  "osd.noReplay": "Najprej v podoknu vklopi Ohrani zadnjih 30 sekund"
 }

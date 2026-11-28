@@ -97,5 +97,19 @@
   "mode.title": "কার্ড থেকে ছবি",
   "mode.auto": "অটো",
   "mode.autoDetail": "আগে 60 fps, তারপর সবচেয়ে ধারালোটি",
-  "scene.hz": "%1 Hz"
+  "scene.hz": "%1 Hz",
+  "record.title": "রেকর্ড",
+  "record.hint": "গেমের ছবি ও শব্দ, ভিডিও ফোল্ডারে",
+  "record.start": "রেকর্ড করুন",
+  "record.stop": "থামান %1",
+  "record.save": "শেষ 30 সে. সংরক্ষণ করুন",
+  "record.saved": "সংরক্ষিত: %1",
+  "replay.title": "শেষ 30 সেকেন্ড রাখুন",
+  "replay.detail": "মেমোরিতে, প্রায় 200 MB, শুধু খেলার সময়",
+  "key.record": "রেকর্ড",
+  "key.saveReplay": "শেষ 30 সে. সংরক্ষণ",
+  "osd.recording": "ভিডিও/Console-এ রেকর্ড হচ্ছে",
+  "osd.recordStopped": "রেকর্ডিং সংরক্ষিত হয়েছে",
+  "osd.saved": "শেষ 30 সেকেন্ড সংরক্ষিত হয়েছে",
+  "osd.noReplay": "আগে প্যানেলে \"শেষ 30 সেকেন্ড রাখুন\" চালু করুন"
 }

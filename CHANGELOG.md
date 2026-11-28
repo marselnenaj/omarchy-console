@@ -15,6 +15,10 @@
   (experimental, untested by the author).
 - Lag guard: clears a backlog of frames when the GPU falls behind.
 - Pauses chosen user services while playing (`pauseUnits`).
+- Recording and a 30 second replay buffer through gpu-screen-recorder, with
+  the card's own sound.
+- Live video of the game in the panel, copied by the compositor on the GPU.
+- Every mode the card offers can be picked; auto prefers 60 fps.
 - Sound as a normal audio client, so Discord and other screen sharing pick it up.
 - Bar icon and panel with the live picture, its delay, frame rate and all
   settings; 50 languages.

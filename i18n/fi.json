@@ -97,5 +97,19 @@
   "mode.title": "Kuva kortilta",
   "mode.auto": "auto",
   "mode.autoDetail": "ensin 60 fps, sitten terävin",
-  "scene.hz": "%1 Hz"
+  "scene.hz": "%1 Hz",
+  "record.title": "Tallenna",
+  "record.hint": "pelin kuva ja ääni, Videot-kansioon",
+  "record.start": "Tallenna",
+  "record.stop": "Lopeta %1",
+  "record.save": "Tallenna viim. 30 s",
+  "record.saved": "Tallennettu: %1",
+  "replay.title": "Säilytä viimeiset 30 sekuntia",
+  "replay.detail": "muistissa, noin 200 MB, vain pelatessa",
+  "key.record": "tallenna",
+  "key.saveReplay": "tallenna viim. 30 s",
+  "osd.recording": "Tallennetaan kansioon Videot/Console",
+  "osd.recordStopped": "Tallenne tallennettu",
+  "osd.saved": "Viimeiset 30 sekuntia tallennettu",
+  "osd.noReplay": "Ota ensin paneelista käyttöön Säilytä viimeiset 30 sekuntia"
 }

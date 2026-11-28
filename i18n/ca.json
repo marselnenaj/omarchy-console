@@ -98,5 +98,19 @@
   "mode.title": "Imatge de la targeta",
   "mode.auto": "auto",
   "mode.autoDetail": "primer 60 fps, després el més nítid",
-  "scene.hz": "%1 Hz"
+  "scene.hz": "%1 Hz",
+  "record.title": "Grava",
+  "record.hint": "imatge i so del joc, a Vídeos",
+  "record.start": "Grava",
+  "record.stop": "Atura %1",
+  "record.save": "Desa els últims 30 s",
+  "record.saved": "Desat: %1",
+  "replay.title": "Conserva els últims 30 segons",
+  "replay.detail": "a la memòria, uns 200 MB, només mentre es juga",
+  "key.record": "grava",
+  "key.saveReplay": "desa els últims 30 s",
+  "osd.recording": "Gravant a Vídeos/Console",
+  "osd.recordStopped": "Gravació desada",
+  "osd.saved": "Últims 30 segons desats",
+  "osd.noReplay": "Activa primer Conserva els últims 30 segons al tauler"
 }

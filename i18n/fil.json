@@ -97,5 +97,19 @@
   "mode.title": "Larawan mula sa card",
   "mode.auto": "auto",
   "mode.autoDetail": "60 fps muna, saka ang pinakamatalas",
-  "scene.hz": "%1 Hz"
+  "scene.hz": "%1 Hz",
+  "record.title": "I-record",
+  "record.hint": "larawan at tunog ng laro, sa Videos",
+  "record.start": "I-record",
+  "record.stop": "Ihinto %1",
+  "record.save": "I-save ang huling 30 s",
+  "record.saved": "Na-save: %1",
+  "replay.title": "Itago ang huling 30 segundo",
+  "replay.detail": "sa memory, mga 200 MB, habang naglalaro lang",
+  "key.record": "i-record",
+  "key.saveReplay": "i-save ang huling 30 s",
+  "osd.recording": "Nagre-record sa Videos/Console",
+  "osd.recordStopped": "Na-save ang recording",
+  "osd.saved": "Na-save ang huling 30 segundo",
+  "osd.noReplay": "I-on muna ang Itago ang huling 30 segundo sa panel"
 }

@@ -41,6 +41,7 @@ Omarchy install. Frame generation needs a one-time build, see [below](#frame-gen
 | **Sharpening** | ArtCNN (an AI upscaler), ArtCNN+ (sharper, about 13 ms of GPU per frame), FSR (fast and clean) or off, with an anti-aliasing pass before it. |
 | **Frame generation** | In-between frames for 30 fps games, from motion vectors on the CPU or from RIFE, a neural network on the GPU. |
 | **DLSS 5 on NVIDIA** | With an RTX card and the DLSSNR helper, DLSS 5 neural rendering on the console picture. |
+| **Recording** | Record button and "save the last 30 seconds" in the panel (or `Ctrl+r` and `s` in the window): the game picture with only the game's sound, into `~/Videos/Console`. |
 | **Sound** | Plays as a normal audio client, so Discord and other screen sharing pick it up. |
 | **Lag guard** | When the GPU falls behind and frames back up, Console switches to a lighter sharpener and, if needed, reconnects. |
 | **Quiet background jobs** | GPU-heavy user services you name are frozen while you play and resumed afterwards. |
@@ -57,6 +58,7 @@ generation setup downloads source code.
 | `r` | reconnect picture and sound | `u` | next sharpener |
 | `a` | anti-aliasing on or off | `g` | frame generation on or off |
 | `m` | sound on or off | `i` / `I` | statistics once / always |
+| `Ctrl+r` | record, again to stop | `s` | save the last 30 seconds |
 | `q` | quit | double click | full screen |
 
 The window shows the main keys for a few seconds when it opens; the panel lists all of them.
@@ -152,6 +154,7 @@ The panel covers the everyday ones. All of them live in `~/.config/console-captu
 | `autoOpen` | `true`, `false` | open when the card is plugged in |
 | `pauseUnits` | `["my-gpu-job.service"]` | user services frozen while you play |
 | `lagGuard` | `true`, `false` | clear backed-up frames by itself |
+| `replay` | `true`, `false` | keep the last 30 seconds while playing |
 
 ## When something is off
 
@@ -171,12 +174,19 @@ own frame rate; frame generation makes motion smoother on your screen and adds d
 
 **HDR?** Not yet. Most USB capture cards, the Cam Link 4K included, pass SDR only.
 
-**Can I record or stream while playing?** Yes. Record the screen or the window with Omarchy's
-own screen recording, a capture plugin or OBS's screen capture: the game is a normal window and
-its sound a normal audio stream called Console. Tested with gpu-screen-recorder (what Omarchy's
-recorder uses) at 4K and 60 fps while playing, with no effect on the delay or frame rate. What does
-not work is a second program opening the capture card itself (OBS's video capture device source)
-while Console runs: Linux lets one program read a capture card at a time.
+**Can I record or stream while playing?** Yes, three ways:
+
+- **In the panel:** Record, and Keep the last 30 seconds with Save last 30 s, like a console's
+  share button. Console records its own window (or its screen in full screen) with the sound
+  straight from the card, so a clip holds only the game, no notifications or voice chat. Files go
+  to `~/Videos/Console`. This uses gpu-screen-recorder, the same recorder as Omarchy's, so the
+  recording indicator in the bar lights up too. The 30 second buffer stays in memory (about
+  200 MB) and runs only while the player is open.
+- **With Omarchy's recorder, a capture plugin or OBS's screen capture:** the game is a normal
+  window and its sound a normal audio stream called Console. Tested with gpu-screen-recorder at
+  4K and 60 fps while playing, with no effect on the delay or frame rate.
+- **Not possible:** a second program opening the capture card itself (OBS's video capture device
+  source) while Console runs; Linux lets one program read a capture card at a time.
 
 **Why 59.94 and not 60 fps?** That is what the console sends: PlayStation and Xbox output the
 59.94 Hz TV rate, and the card passes on exactly what it receives. Making 60.00 from it would mean
@@ -196,7 +206,7 @@ console --HDMI--> capture card --USB--> mpv (v4l2) --> frame generation --> shar
 ```
 
 - `bin/console-capture`: the one helper. `status` (JSON for the panel), `play`, `open`, `quit`,
-  `reconnect`, `set`, `console`, `snapshot`, `launcher`, `setup-framegen`.
+  `reconnect`, `set`, `console`, `record`, `snapshot`, `launcher`, `setup-framegen`.
 - `lib/consolecap/`: finding cards in sysfs and udev, picking the mode from `v4l2-ctl`, pairing the
   sound input through the card's USB device, settings, the player loop.
 - `mpv/console.lua` (keys, live settings), `mpv/lagguard.lua`, `framegen/framegen.vpy`.

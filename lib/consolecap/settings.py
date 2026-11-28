@@ -28,6 +28,7 @@ DEFAULTS = {
     "autoOpen": False,
     "pauseUnits": [],
     "lagGuard": True,
+    "replay": False,
 }
 
 
@@ -51,7 +52,7 @@ def clean(raw):
         s["consoles"] = {str(k)[:200]: v for k, v in raw["consoles"].items() if v in CONSOLES}
     if raw.get("upscaler") in UPSCALERS:
         s["upscaler"] = raw["upscaler"]
-    for key in ("antialias", "framegen", "fullscreen", "autoOpen", "lagGuard"):
+    for key in ("antialias", "framegen", "fullscreen", "autoOpen", "lagGuard", "replay"):
         if isinstance(raw.get(key), bool):
             s[key] = raw[key]
     if raw.get("framegenMethod") in FRAMEGEN_METHODS:
@@ -89,7 +90,7 @@ def set_value(settings, key, value):
     """Apply one `set key value` from the panel; returns False when refused."""
     if key == "upscaler" and value in UPSCALERS:
         settings[key] = value
-    elif key in ("antialias", "framegen", "fullscreen", "autoOpen", "lagGuard") and value in ("on", "off"):
+    elif key in ("antialias", "framegen", "fullscreen", "autoOpen", "lagGuard", "replay") and value in ("on", "off"):
         settings[key] = value == "on"
     elif key == "framegenMethod" and value in FRAMEGEN_METHODS:
         settings[key] = value

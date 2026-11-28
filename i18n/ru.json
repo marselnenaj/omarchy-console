@@ -99,5 +99,19 @@
   "mode.title": "Картинка с карты",
   "mode.auto": "авто",
   "mode.autoDetail": "сначала 60 fps, затем самый чёткий",
-  "scene.hz": "%1 Hz"
+  "scene.hz": "%1 Hz",
+  "record.title": "Запись",
+  "record.hint": "картинка и звук игры, в папку Видео",
+  "record.start": "Записать",
+  "record.stop": "Стоп %1",
+  "record.save": "Сохранить последние 30 с",
+  "record.saved": "Сохранено: %1",
+  "replay.title": "Хранить последние 30 секунд",
+  "replay.detail": "в памяти, около 200 MB, только во время игры",
+  "key.record": "запись",
+  "key.saveReplay": "сохранить последние 30 с",
+  "osd.recording": "Запись в Видео/Console",
+  "osd.recordStopped": "Запись сохранена",
+  "osd.saved": "Последние 30 секунд сохранены",
+  "osd.noReplay": "Сначала включите в панели Хранить последние 30 секунд"
 }

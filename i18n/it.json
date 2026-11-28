@@ -98,5 +98,19 @@
   "mode.title": "Immagine dalla scheda",
   "mode.auto": "auto",
   "mode.autoDetail": "prima 60 fps, poi il più nitido",
-  "scene.hz": "%1 Hz"
+  "scene.hz": "%1 Hz",
+  "record.title": "Registra",
+  "record.hint": "immagine e audio del gioco, in Video",
+  "record.start": "Registra",
+  "record.stop": "Ferma %1",
+  "record.save": "Salva ultimi 30 s",
+  "record.saved": "Salvato: %1",
+  "replay.title": "Conserva gli ultimi 30 secondi",
+  "replay.detail": "in memoria, circa 200 MB, solo durante il gioco",
+  "key.record": "registra",
+  "key.saveReplay": "salva ultimi 30 s",
+  "osd.recording": "Registrazione in Video/Console",
+  "osd.recordStopped": "Registrazione salvata",
+  "osd.saved": "Ultimi 30 secondi salvati",
+  "osd.noReplay": "Attiva prima Conserva gli ultimi 30 secondi nel pannello"
 }

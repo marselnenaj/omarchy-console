@@ -41,6 +41,13 @@ Panel {
   readonly property bool liveVideo: liveBox.visible
 
   readonly property var s: hostWidget ? hostWidget.status : ({})
+  readonly property var rec: s.record || ({})
+  property real now: Date.now()
+  Timer { interval: 1000; repeat: true; running: root.opened && root.rec.recording === true; onTriggered: root.now = Date.now() }
+  function clock(since) {
+    var sec = Math.max(0, Math.floor(root.now / 1000 - since))
+    return Math.floor(sec / 60) + ":" + ("0" + (sec % 60)).slice(-2)
+  }
   readonly property var conf: s.settings || ({})
   readonly property var live: s.live || null
   readonly property bool playing: s.running === true
@@ -135,6 +142,7 @@ Panel {
       for (var j = 0; j < ms.length; j++) list.push("mode:" + ms[j].id)
     }
     list.push("antialias", "autoOpen", "launcher")
+    if (playing && rec.available) list.push("record", "save", "replay")
     if (playing) list.push("reconnect", "quit")
     return list
   }
@@ -160,6 +168,9 @@ Panel {
     else if (id === "antialias") root.act(["set", "antialias", conf.antialias ? "off" : "on"])
     else if (id === "autoOpen") root.act(["set", "autoOpen", conf.autoOpen ? "off" : "on"])
     else if (id === "launcher") root.act(["launcher", s.launcher ? "off" : "on"])
+    else if (id === "record") { root.now = Date.now(); root.act(["record", "toggle"]) }
+    else if (id === "save") { if (rec.replay) root.act(["record", "save"]) }
+    else if (id === "replay") root.act(["set", "replay", conf.replay ? "off" : "on"])
     else if (id === "device") root.devicesOpen = !root.devicesOpen
     else if (id === "mode") root.modesOpen = !root.modesOpen
     else if (id.indexOf("mode:") === 0) { root.act(["set", "mode", id.slice(5)]); root.modesOpen = false }
@@ -738,6 +749,88 @@ Panel {
         }
 
 
+        // ---------- Recording: the game window with the card's sound ----------
+        Card {
+          visible: root.playing && root.rec.available === true
+          Item {
+            width: parent.width
+            implicitHeight: recTitle.implicitHeight + Style.space(8)
+            Label { id: recTitle; x: Style.space(8); y: Style.space(4); text: root.t("record.title"); font.bold: true; font.pixelSize: Style.font.bodySmall }
+            Label { anchors.right: parent.right; anchors.rightMargin: Style.space(8); y: Style.space(4); text: root.t("record.hint"); color: root.dim; font.pixelSize: Style.font.caption }
+          }
+          Row {
+            id: recButtons
+            x: Style.space(8)
+            width: parent.width - Style.space(16)
+            spacing: Style.space(8)
+            Repeater {
+              model: ["record", "save"]
+              Rectangle {
+                id: recButton
+                required property string modelData
+                readonly property bool recording: modelData === "record" && root.rec.recording === true
+                readonly property bool usable: modelData === "record" || root.rec.replay === true
+                width: (recButtons.width - recButtons.spacing) / 2
+                height: recLabel.implicitHeight + Style.space(18)
+                radius: Style.cornerRadius
+                opacity: usable ? 1 : 0.45
+                color: recording ? Qt.rgba(Commons.Color.urgent.r, Commons.Color.urgent.g, Commons.Color.urgent.b, 0.16)
+                  : root.current === modelData ? root.hoverFill : root.track
+                border.width: 1
+                border.color: recording ? Qt.rgba(Commons.Color.urgent.r, Commons.Color.urgent.g, Commons.Color.urgent.b, 0.5)
+                  : Qt.rgba(root.fg.r, root.fg.g, root.fg.b, 0.12)
+                Row {
+                  anchors.centerIn: parent
+                  spacing: Style.space(8)
+                  Rectangle {
+                    visible: recButton.modelData === "record"
+                    anchors.verticalCenter: parent.verticalCenter
+                    width: Style.space(10); height: width; radius: width / 2
+                    color: Commons.Color.urgent
+                    SequentialAnimation on opacity {
+                      running: recButton.recording && root.opened
+                      loops: Animation.Infinite
+                      NumberAnimation { from: 1; to: 0.3; duration: 700 }
+                      NumberAnimation { from: 0.3; to: 1; duration: 700 }
+                    }
+                  }
+                  Label {
+                    id: recLabel
+                    text: recButton.modelData === "save" ? root.t("record.save")
+                      : recButton.recording ? root.t("record.stop").arg(root.clock(root.rec.since)) : root.t("record.start")
+                    color: recButton.recording ? Commons.Color.urgent : root.fg
+                    font.bold: recButton.modelData === "record"
+                  }
+                }
+                MouseArea {
+                  anchors.fill: parent
+                  hoverEnabled: true
+                  cursorShape: recButton.usable ? Qt.PointingHandCursor : Qt.ArrowCursor
+                  onContainsMouseChanged: if (containsMouse) root.point(recButton.modelData)
+                  onClicked: root.activate(recButton.modelData)
+                }
+              }
+            }
+          }
+          SettingRow {
+            target: "replay"
+            label: root.t("replay.title")
+            detail: root.t("replay.detail")
+            showSwitch: true
+            checked: root.conf.replay === true
+          }
+          Caption {
+            visible: (root.rec.lastSaved || "") !== ""
+            width: parent.width
+            leftPadding: Style.space(8)
+            rightPadding: Style.space(8)
+            bottomPadding: Style.space(4)
+            elide: Text.ElideMiddle
+            wrapMode: Text.NoWrap
+            text: root.t("record.saved").arg(root.rec.lastSaved || "")
+          }
+        }
+
         // ---------- What is plugged in ----------
         Card {
           visible: root.hasCard
@@ -884,7 +977,7 @@ Panel {
             bottomPadding: Style.space(6)
             Repeater {
               model: [["f", "key.fullscreen"], ["Esc", "key.window"], ["r", "key.reconnect"], ["u", "key.sharpen"],
-                      ["a", "key.antialias"], ["g", "key.frames"], ["m", "key.sound"], ["i", "key.stats"], ["q", "key.quit"]]
+                      ["a", "key.antialias"], ["g", "key.frames"], ["m", "key.sound"], ["i", "key.stats"], ["Ctrl r", "key.record"], ["s", "key.saveReplay"], ["q", "key.quit"]]
               Row {
                 required property var modelData
                 width: (keyGrid.width - keyGrid.columnSpacing) / 2

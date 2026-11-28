@@ -96,5 +96,19 @@
   "mode.title": "Hình ảnh từ thẻ",
   "mode.auto": "tự động",
   "mode.autoDetail": "ưu tiên 60 fps, sau đó là chế độ nét nhất",
-  "scene.hz": "%1 Hz"
+  "scene.hz": "%1 Hz",
+  "record.title": "Ghi",
+  "record.hint": "hình ảnh và âm thanh của game, vào Video",
+  "record.start": "Ghi",
+  "record.stop": "Dừng %1",
+  "record.save": "Lưu 30 giây gần nhất",
+  "record.saved": "Đã lưu: %1",
+  "replay.title": "Giữ 30 giây gần nhất",
+  "replay.detail": "trong bộ nhớ, khoảng 200 MB, chỉ khi đang chơi",
+  "key.record": "ghi",
+  "key.saveReplay": "lưu 30 giây gần nhất",
+  "osd.recording": "Đang ghi vào Video/Console",
+  "osd.recordStopped": "Đã lưu bản ghi",
+  "osd.saved": "Đã lưu 30 giây gần nhất",
+  "osd.noReplay": "Hãy bật Giữ 30 giây gần nhất trong bảng trước"
 }

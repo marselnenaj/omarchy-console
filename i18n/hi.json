@@ -97,5 +97,19 @@
   "mode.title": "कार्ड से तस्वीर",
   "mode.auto": "ऑटो",
   "mode.autoDetail": "पहले 60 fps, फिर सबसे तेज़ धार वाला",
-  "scene.hz": "%1 Hz"
+  "scene.hz": "%1 Hz",
+  "record.title": "रिकॉर्ड",
+  "record.hint": "गेम की तस्वीर और आवाज़, वीडियो फ़ोल्डर में",
+  "record.start": "रिकॉर्ड करें",
+  "record.stop": "रोकें %1",
+  "record.save": "पिछले 30 से. सहेजें",
+  "record.saved": "सहेजा गया: %1",
+  "replay.title": "पिछले 30 सेकंड रखें",
+  "replay.detail": "मेमोरी में, लगभग 200 MB, सिर्फ़ खेलते समय",
+  "key.record": "रिकॉर्ड",
+  "key.saveReplay": "पिछले 30 से. सहेजें",
+  "osd.recording": "वीडियो/Console में रिकॉर्ड हो रहा है",
+  "osd.recordStopped": "रिकॉर्डिंग सहेजी गई",
+  "osd.saved": "पिछले 30 सेकंड सहेजे गए",
+  "osd.noReplay": "पहले पैनल में \"पिछले 30 सेकंड रखें\" चालू करें"
 }

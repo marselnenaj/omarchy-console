@@ -97,5 +97,19 @@
   "mode.title": "Karttan gelen görüntü",
   "mode.auto": "otomatik",
   "mode.autoDetail": "önce 60 fps, sonra en keskini",
-  "scene.hz": "%1 Hz"
+  "scene.hz": "%1 Hz",
+  "record.title": "Kaydet",
+  "record.hint": "oyun görüntüsü ve sesi, Videolar'a",
+  "record.start": "Kaydet",
+  "record.stop": "Durdur %1",
+  "record.save": "Son 30 sn'yi kaydet",
+  "record.saved": "Kaydedildi: %1",
+  "replay.title": "Son 30 saniyeyi tut",
+  "replay.detail": "bellekte, yaklaşık 200 MB, yalnızca oynarken",
+  "key.record": "kaydet",
+  "key.saveReplay": "son 30 sn'yi kaydet",
+  "osd.recording": "Videolar/Console'a kaydediliyor",
+  "osd.recordStopped": "Kayıt kaydedildi",
+  "osd.saved": "Son 30 saniye kaydedildi",
+  "osd.noReplay": "Önce panelde Son 30 saniyeyi tut seçeneğini aç"
 }

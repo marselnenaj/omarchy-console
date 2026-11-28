@@ -96,5 +96,19 @@
   "mode.title": "カードからの映像",
   "mode.auto": "自動",
   "mode.autoDetail": "まず 60 fps、次に最もシャープなもの",
-  "scene.hz": "%1 Hz"
+  "scene.hz": "%1 Hz",
+  "record.title": "録画",
+  "record.hint": "ゲームの映像と音声を、ビデオフォルダーへ",
+  "record.start": "録画",
+  "record.stop": "停止 %1",
+  "record.save": "直近 30 秒を保存",
+  "record.saved": "保存しました: %1",
+  "replay.title": "直近 30 秒を保持",
+  "replay.detail": "メモリ上に約 200 MB、プレイ中のみ",
+  "key.record": "録画",
+  "key.saveReplay": "直近 30 秒を保存",
+  "osd.recording": "ビデオ/Console に録画中",
+  "osd.recordStopped": "録画を保存しました",
+  "osd.saved": "直近 30 秒を保存しました",
+  "osd.noReplay": "先にパネルで「直近 30 秒を保持」をオンにしてください"
 }

@@ -101,5 +101,19 @@
   "mode.title": "الصورة من البطاقة",
   "mode.auto": "تلقائي",
   "mode.autoDetail": "60 fps أولًا، ثم الأحدّ",
-  "scene.hz": "%1 Hz"
+  "scene.hz": "%1 Hz",
+  "record.title": "تسجيل",
+  "record.hint": "صورة اللعبة وصوتها، إلى مجلد الفيديو",
+  "record.start": "تسجيل",
+  "record.stop": "إيقاف %1",
+  "record.save": "حفظ آخر 30 ث",
+  "record.saved": "تم الحفظ: %1",
+  "replay.title": "الاحتفاظ بآخر 30 ثانية",
+  "replay.detail": "في الذاكرة، نحو 200 MB، أثناء اللعب فقط",
+  "key.record": "تسجيل",
+  "key.saveReplay": "حفظ آخر 30 ث",
+  "osd.recording": "جارٍ التسجيل في الفيديو/Console",
+  "osd.recordStopped": "تم حفظ التسجيل",
+  "osd.saved": "تم حفظ آخر 30 ثانية",
+  "osd.noReplay": "فعّل أولًا الاحتفاظ بآخر 30 ثانية في اللوحة"
 }

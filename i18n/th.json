@@ -96,5 +96,19 @@
   "mode.title": "ภาพจากการ์ด",
   "mode.auto": "อัตโนมัติ",
   "mode.autoDetail": "เลือก 60 fps ก่อน แล้วจึงเลือกแบบที่คมที่สุด",
-  "scene.hz": "%1 Hz"
+  "scene.hz": "%1 Hz",
+  "record.title": "บันทึก",
+  "record.hint": "ภาพและเสียงของเกม ไปที่วิดีโอ",
+  "record.start": "บันทึก",
+  "record.stop": "หยุด %1",
+  "record.save": "บันทึก 30 วิล่าสุด",
+  "record.saved": "บันทึกแล้ว: %1",
+  "replay.title": "เก็บ 30 วินาทีล่าสุด",
+  "replay.detail": "ในหน่วยความจำ ราว 200 MB เฉพาะตอนเล่น",
+  "key.record": "บันทึก",
+  "key.saveReplay": "บันทึก 30 วิล่าสุด",
+  "osd.recording": "กำลังบันทึกลงวิดีโอ/Console",
+  "osd.recordStopped": "บันทึกแล้ว",
+  "osd.saved": "บันทึก 30 วินาทีล่าสุดแล้ว",
+  "osd.noReplay": "เปิด \"เก็บ 30 วินาทีล่าสุด\" ในแผงก่อน"
 }

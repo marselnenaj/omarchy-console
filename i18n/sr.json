@@ -98,5 +98,19 @@
   "mode.title": "Слика са картице",
   "mode.auto": "ауто",
   "mode.autoDetail": "прво 60 fps, затим најоштрија",
-  "scene.hz": "%1 Hz"
+  "scene.hz": "%1 Hz",
+  "record.title": "Снимање",
+  "record.hint": "слика и звук игре, у Видео",
+  "record.start": "Сними",
+  "record.stop": "Заустави %1",
+  "record.save": "Сачувај последњих 30 с",
+  "record.saved": "Сачувано: %1",
+  "replay.title": "Чувај последњих 30 секунди",
+  "replay.detail": "у меморији, око 200 MB, само док играш",
+  "key.record": "снимај",
+  "key.saveReplay": "сачувај последњих 30 с",
+  "osd.recording": "Снимање у Видео/Console",
+  "osd.recordStopped": "Снимак је сачуван",
+  "osd.saved": "Последњих 30 секунди је сачувано",
+  "osd.noReplay": "Прво у панелу укључи Чувај последњих 30 секунди"
 }

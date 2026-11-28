@@ -97,5 +97,19 @@
   "mode.title": "카드에서 받는 화면",
   "mode.auto": "자동",
   "mode.autoDetail": "60 fps 우선, 그다음 가장 선명한 것",
-  "scene.hz": "%1 Hz"
+  "scene.hz": "%1 Hz",
+  "record.title": "녹화",
+  "record.hint": "게임 화면과 소리, 비디오 폴더로",
+  "record.start": "녹화",
+  "record.stop": "중지 %1",
+  "record.save": "최근 30초 저장",
+  "record.saved": "저장됨: %1",
+  "replay.title": "최근 30초 보관",
+  "replay.detail": "메모리에 약 200 MB, 플레이 중에만",
+  "key.record": "녹화",
+  "key.saveReplay": "최근 30초 저장",
+  "osd.recording": "비디오/Console에 녹화 중",
+  "osd.recordStopped": "녹화가 저장되었습니다",
+  "osd.saved": "최근 30초가 저장되었습니다",
+  "osd.noReplay": "먼저 패널에서 최근 30초 보관을 켜세요"
 }

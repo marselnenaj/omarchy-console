@@ -99,3 +99,21 @@ if session.showKeys then
     mp.osd_message(t("osd.keys"), 5)
   end)
 end
+
+-- Recording through the helper (gpu-screen-recorder): Ctrl+r starts or stops, s saves the last 30 s.
+mp.add_key_binding(nil, "toggle-record", function()
+  if not session.helper then return end
+  mp.command_native_async({ name = "subprocess", playback_only = false, capture_stdout = true,
+    args = { session.helper, "record", "toggle" } }, function(_, result)
+      local out = result and result.stdout or ""
+      mp.osd_message(t(out:match("%S") and "osd.recording" or "osd.recordStopped"))
+    end)
+end)
+mp.add_key_binding(nil, "save-replay", function()
+  if not session.helper then return end
+  mp.command_native_async({ name = "subprocess", playback_only = false, capture_stdout = true,
+    args = { session.helper, "record", "save" } }, function(_, result)
+      local out = result and result.stdout or ""
+      mp.osd_message(t(out:match("%S") and "osd.saved" or "osd.noReplay"))
+    end)
+end)

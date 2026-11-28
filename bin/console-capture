@@ -8,9 +8,12 @@
   console-capture set KEY VALUE       upscaler artcnn|artcnn-strong|fsr|dlss|off, antialias on|off,
                                       framegen on|off|toggle|60|120, framegenTarget 60|120,
                                       framegenMethod mvtools|rife, gameFps 30|60,
-                                      fullscreen on|off, autoOpen on|off, lagGuard on|off,
+                                      fullscreen on|off, autoOpen on|off, lagGuard on|off, replay on|off,
                                       card ID, monitor NAME, mode auto|WxH@FPS:FORMAT
   console-capture console ID          label the current card's device (playstation-5, xbox-series, ...)
+  console-capture record start|stop|toggle|save
+                                      record the player window with the card's sound, or save the
+                                      last 30 seconds (needs replay on), into ~/Videos/Console
   console-capture launcher on|off     add or remove the app launcher entry
   console-capture snapshot            save the current picture for the panel, print its path
   console-capture setup-framegen      build the frame generation player in a terminal
@@ -26,7 +29,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "lib"))
 
-from consolecap import audio, devices, player, settings as settings_mod  # noqa: E402
+from consolecap import audio, devices, player, recorder, settings as settings_mod  # noqa: E402
 
 DESKTOP = os.path.join(os.environ.get("XDG_DATA_HOME") or os.path.expanduser("~/.local/share"),
                        "applications", "console-capture.desktop")
@@ -102,6 +105,7 @@ def status():
         "dlss": {"nvidia": player.nvidia_gpu(), "ready": player.dlss_ready()},
         "launcher": os.path.exists(DESKTOP),
         "warnings": warnings,
+        "record": recorder.status(),
     }
 
 
@@ -151,7 +155,41 @@ def set_value(key, value):
             player.ipc(["script-message-to", "console", "set-antialias", value])
         elif key == "fullscreen":
             player.ipc(["set_property", "fullscreen", value == "on"])
+        if key == "fullscreen" and recorder.status()["replay"]:
+            # The window changed shape: point the replay buffer at it again.
+            recorder.replay_stop()
+            time.sleep(0.8)
+            recorder.replay_start(current_card())
+        if key == "replay":
+            if value == "on":
+                recorder.replay_start(current_card())
+            else:
+                recorder.replay_stop()
     return 0
+
+
+def current_card():
+    return devices.choose_card(devices.scan(), settings_mod.load()["card"])
+
+
+def record(action):
+    if action == "toggle":
+        action = "stop" if recorder.status()["recording"] else "start"
+    if action == "start":
+        if not running():
+            return 1
+        info = recorder.record_start(current_card())
+        if info:
+            print(info.get("file", ""))
+        return 0 if info else 1
+    if action == "stop":
+        recorder.record_stop()
+        return 0
+    if action == "save":
+        path = recorder.replay_save()
+        print(path)
+        return 0 if path else 1
+    return 2
 
 
 def set_console(console_id):
@@ -226,6 +264,8 @@ def main(argv):
         return set_value(argv[2], argv[3])
     if cmd == "console" and len(argv) == 3:
         return set_console(argv[2])
+    if cmd == "record" and len(argv) == 3 and argv[2] in ("start", "stop", "toggle", "save"):
+        return record(argv[2])
     if cmd == "launcher" and len(argv) == 3 and argv[2] in ("on", "off"):
         return launcher(argv[2] == "on")
     if cmd == "setup-framegen":

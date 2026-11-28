@@ -98,5 +98,19 @@
   "mode.title": "Imaginea de la placă",
   "mode.auto": "auto",
   "mode.autoDetail": "mai întâi 60 fps, apoi cel mai clar",
-  "scene.hz": "%1 Hz"
+  "scene.hz": "%1 Hz",
+  "record.title": "Înregistrare",
+  "record.hint": "imaginea și sunetul jocului, în Video",
+  "record.start": "Înregistrează",
+  "record.stop": "Oprește %1",
+  "record.save": "Salvează ultimele 30 s",
+  "record.saved": "Salvat: %1",
+  "replay.title": "Păstrează ultimele 30 de secunde",
+  "replay.detail": "în memorie, circa 200 MB, doar cât joci",
+  "key.record": "înregistrare",
+  "key.saveReplay": "salvează ultimele 30 s",
+  "osd.recording": "Se înregistrează în Video/Console",
+  "osd.recordStopped": "Înregistrare salvată",
+  "osd.saved": "Ultimele 30 de secunde au fost salvate",
+  "osd.noReplay": "Mai întâi activează în panou Păstrează ultimele 30 de secunde"
 }

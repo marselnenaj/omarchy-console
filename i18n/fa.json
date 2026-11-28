@@ -97,5 +97,19 @@
   "mode.title": "تصویر از کارت",
   "mode.auto": "خودکار",
   "mode.autoDetail": "اول 60 fps، بعد شفاف‌ترین",
-  "scene.hz": "%1 Hz"
+  "scene.hz": "%1 Hz",
+  "record.title": "ضبط",
+  "record.hint": "تصویر و صدای بازی، در پوشه ویدیوها",
+  "record.start": "ضبط",
+  "record.stop": "توقف %1",
+  "record.save": "ذخیره ۳۰ ثانیه آخر",
+  "record.saved": "ذخیره شد: %1",
+  "replay.title": "نگه‌داشتن ۳۰ ثانیه آخر",
+  "replay.detail": "در حافظه، حدود 200 MB، فقط هنگام بازی",
+  "key.record": "ضبط",
+  "key.saveReplay": "ذخیره ۳۰ ثانیه آخر",
+  "osd.recording": "در حال ضبط در ویدیوها/Console",
+  "osd.recordStopped": "ضبط ذخیره شد",
+  "osd.saved": "۳۰ ثانیه آخر ذخیره شد",
+  "osd.noReplay": "ابتدا در پنل «نگه‌داشتن ۳۰ ثانیه آخر» را روشن کنید"
 }

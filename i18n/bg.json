@@ -97,5 +97,19 @@
   "mode.title": "Картина от картата",
   "mode.auto": "авто",
   "mode.autoDetail": "първо 60 fps, после най-рязката",
-  "scene.hz": "%1 Hz"
+  "scene.hz": "%1 Hz",
+  "record.title": "Запис",
+  "record.hint": "картина и звук от играта, във Видео",
+  "record.start": "Запиши",
+  "record.stop": "Спри %1",
+  "record.save": "Запази последните 30 с",
+  "record.saved": "Запазено: %1",
+  "replay.title": "Пази последните 30 секунди",
+  "replay.detail": "в паметта, около 200 MB, само докато играеш",
+  "key.record": "запис",
+  "key.saveReplay": "запази последните 30 с",
+  "osd.recording": "Записва се във Видео/Console",
+  "osd.recordStopped": "Записът е запазен",
+  "osd.saved": "Последните 30 секунди са запазени",
+  "osd.noReplay": "Първо включи в панела Пази последните 30 секунди"
 }

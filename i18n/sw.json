@@ -97,5 +97,19 @@
   "mode.title": "Picha kutoka kwenye kadi",
   "mode.auto": "otomatiki",
   "mode.autoDetail": "60 fps kwanza, kisha ile kali zaidi",
-  "scene.hz": "%1 Hz"
+  "scene.hz": "%1 Hz",
+  "record.title": "Rekodi",
+  "record.hint": "picha na sauti ya mchezo, kwenda Video",
+  "record.start": "Rekodi",
+  "record.stop": "Simamisha %1",
+  "record.save": "Hifadhi sekunde 30 za mwisho",
+  "record.saved": "Imehifadhiwa: %1",
+  "replay.title": "Weka sekunde 30 za mwisho",
+  "replay.detail": "kwenye kumbukumbu, takriban MB 200, wakati wa kucheza tu",
+  "key.record": "rekodi",
+  "key.saveReplay": "hifadhi sekunde 30 za mwisho",
+  "osd.recording": "Inarekodi kwenda Video/Console",
+  "osd.recordStopped": "Rekodi imehifadhiwa",
+  "osd.saved": "Sekunde 30 za mwisho zimehifadhiwa",
+  "osd.noReplay": "Washa kwanza Weka sekunde 30 za mwisho kwenye paneli"
 }

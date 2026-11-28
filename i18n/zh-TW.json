@@ -96,5 +96,19 @@
   "mode.title": "擷取卡的畫面",
   "mode.auto": "自動",
   "mode.autoDetail": "先選 60 fps，再選最清晰的",
-  "scene.hz": "%1 Hz"
+  "scene.hz": "%1 Hz",
+  "record.title": "錄影",
+  "record.hint": "遊戲畫面與聲音，存到「影片」",
+  "record.start": "錄影",
+  "record.stop": "停止 %1",
+  "record.save": "儲存最後 30 秒",
+  "record.saved": "已儲存：%1",
+  "replay.title": "保留最後 30 秒",
+  "replay.detail": "存於記憶體，約 200 MB，僅限遊玩期間",
+  "key.record": "錄影",
+  "key.saveReplay": "儲存最後 30 秒",
+  "osd.recording": "正在錄影到 影片/Console",
+  "osd.recordStopped": "錄影已儲存",
+  "osd.saved": "已儲存最後 30 秒",
+  "osd.noReplay": "請先在面板中開啟「保留最後 30 秒」"
 }

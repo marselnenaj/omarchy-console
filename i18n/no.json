@@ -97,5 +97,19 @@
   "mode.title": "Bilde fra kortet",
   "mode.auto": "auto",
   "mode.autoDetail": "først 60 fps, så den skarpeste",
-  "scene.hz": "%1 Hz"
+  "scene.hz": "%1 Hz",
+  "record.title": "Ta opp",
+  "record.hint": "spillbilde og lyd, til Videoer",
+  "record.start": "Ta opp",
+  "record.stop": "Stopp %1",
+  "record.save": "Lagre siste 30 s",
+  "record.saved": "Lagret: %1",
+  "replay.title": "Behold de siste 30 sekundene",
+  "replay.detail": "i minnet, rundt 200 MB, bare mens du spiller",
+  "key.record": "ta opp",
+  "key.saveReplay": "lagre siste 30 s",
+  "osd.recording": "Tar opp til Videoer/Console",
+  "osd.recordStopped": "Opptak lagret",
+  "osd.saved": "Siste 30 sekunder lagret",
+  "osd.noReplay": "Slå først på Behold de siste 30 sekundene i panelet"
 }

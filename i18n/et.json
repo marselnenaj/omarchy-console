@@ -97,5 +97,19 @@
   "mode.title": "Pilt kaardilt",
   "mode.auto": "auto",
   "mode.autoDetail": "kõigepealt 60 fps, siis kõige teravam",
-  "scene.hz": "%1 Hz"
+  "scene.hz": "%1 Hz",
+  "record.title": "Salvesta",
+  "record.hint": "mängupilt ja heli, kausta Videod",
+  "record.start": "Salvesta",
+  "record.stop": "Peata %1",
+  "record.save": "Salvesta viimased 30 s",
+  "record.saved": "Salvestatud: %1",
+  "replay.title": "Hoia viimast 30 sekundit",
+  "replay.detail": "mälus, umbes 200 MB, ainult mängimise ajal",
+  "key.record": "salvesta",
+  "key.saveReplay": "salvesta viimased 30 s",
+  "osd.recording": "Salvestamine kausta Videod/Console",
+  "osd.recordStopped": "Salvestus on tehtud",
+  "osd.saved": "Viimased 30 sekundit salvestatud",
+  "osd.noReplay": "Lülita esmalt paneelis sisse Hoia viimast 30 sekundit"
 }

@@ -98,5 +98,19 @@
   "mode.title": "Vaizdas iš plokštės",
   "mode.auto": "auto",
   "mode.autoDetail": "pirmiausia 60 fps, paskui ryškiausias",
-  "scene.hz": "%1 Hz"
+  "scene.hz": "%1 Hz",
+  "record.title": "Įrašymas",
+  "record.hint": "žaidimo vaizdas ir garsas, į aplanką Vaizdo įrašai",
+  "record.start": "Įrašyti",
+  "record.stop": "Stabdyti %1",
+  "record.save": "Išsaugoti paskutines 30 s",
+  "record.saved": "Išsaugota: %1",
+  "replay.title": "Laikyti paskutines 30 sekundžių",
+  "replay.detail": "atmintyje, apie 200 MB, tik žaidžiant",
+  "key.record": "įrašyti",
+  "key.saveReplay": "išsaugoti paskutines 30 s",
+  "osd.recording": "Įrašoma į Vaizdo įrašai/Console",
+  "osd.recordStopped": "Įrašas išsaugotas",
+  "osd.saved": "Paskutinės 30 sekundžių išsaugotos",
+  "osd.noReplay": "Pirmiausia skydelyje įjunkite Laikyti paskutines 30 sekundžių"
 }

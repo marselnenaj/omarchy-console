@@ -96,5 +96,19 @@
   "mode.title": "Gambar dari kartu",
   "mode.auto": "otomatis",
   "mode.autoDetail": "60 fps dulu, lalu yang paling tajam",
-  "scene.hz": "%1 Hz"
+  "scene.hz": "%1 Hz",
+  "record.title": "Rekam",
+  "record.hint": "gambar dan suara game, ke Video",
+  "record.start": "Rekam",
+  "record.stop": "Berhenti %1",
+  "record.save": "Simpan 30 dtk terakhir",
+  "record.saved": "Tersimpan: %1",
+  "replay.title": "Simpan 30 detik terakhir",
+  "replay.detail": "di memori, sekitar 200 MB, hanya saat bermain",
+  "key.record": "rekam",
+  "key.saveReplay": "simpan 30 dtk terakhir",
+  "osd.recording": "Merekam ke Video/Console",
+  "osd.recordStopped": "Rekaman tersimpan",
+  "osd.saved": "30 detik terakhir tersimpan",
+  "osd.noReplay": "Aktifkan dulu Simpan 30 detik terakhir di panel"
 }

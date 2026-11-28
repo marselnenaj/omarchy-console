@@ -14,7 +14,7 @@ import subprocess
 import threading
 import time
 
-from . import audio, devices, settings as settings_mod
+from . import audio, devices, recorder, settings as settings_mod
 from .i18n import Strings
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -204,7 +204,7 @@ def write_session(card, mode, source, s, strings, show_keys=False):
         "strings": {key: strings.t(key) for key in (
             "osd.upscaler", "upscale.artcnn", "upscale.artcnn-strong", "upscale.fsr",
             "upscale.off", "osd.antialias.on", "osd.antialias.off", "osd.sound", "osd.lighten",
-            "osd.reconnect", "osd.keys")},
+            "osd.reconnect", "osd.keys", "osd.recording", "osd.recordStopped", "osd.saved", "osd.noReplay")},
     }
     path = os.path.join(runtime_dir(), "session.json")
     with open(path, "w", encoding="utf-8") as handle:
@@ -315,7 +315,11 @@ def play():
                 env["VKLayer_DLSS5"] = "1"  # the DLSSNR implicit layer picks up mpv's Vulkan swapchain
             with open(os.path.join(state_dir(), "mpv.log"), "w") as log:
                 proc = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=log, env=env)
+                if s["replay"]:
+                    # The replay buffer records the player window, so it starts once the window is up.
+                    threading.Timer(2.5, lambda: recorder.replay_start(card)).start()
                 rc = proc.wait()
+            recorder.replay_stop()  # the window is gone; a restart opens a new one
             proc = None
             quick = time.monotonic() - started < 3
             if rc == 10:
@@ -340,6 +344,8 @@ def play():
                 return 1
             time.sleep(1)  # signal dropped (resolution change, console off): start again
     finally:
+        recorder.record_stop()
+        recorder.replay_stop()
         sound.stop()
         units.release()
 

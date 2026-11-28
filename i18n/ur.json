@@ -97,5 +97,19 @@
   "mode.title": "کارڈ سے تصویر",
   "mode.auto": "آٹو",
   "mode.autoDetail": "پہلے 60 fps، پھر سب سے تیز دھار والا",
-  "scene.hz": "%1 Hz"
+  "scene.hz": "%1 Hz",
+  "record.title": "ریکارڈ",
+  "record.hint": "گیم کی تصویر اور آواز، ویڈیوز میں",
+  "record.start": "ریکارڈ کریں",
+  "record.stop": "روکیں %1",
+  "record.save": "آخری 30 سیکنڈ محفوظ کریں",
+  "record.saved": "محفوظ ہوا: %1",
+  "replay.title": "آخری 30 سیکنڈ رکھیں",
+  "replay.detail": "میموری میں، تقریباً 200 MB، صرف کھیلتے وقت",
+  "key.record": "ریکارڈ",
+  "key.saveReplay": "آخری 30 سیکنڈ محفوظ کریں",
+  "osd.recording": "ویڈیوز/Console میں ریکارڈ ہو رہا ہے",
+  "osd.recordStopped": "ریکارڈنگ محفوظ ہو گئی",
+  "osd.saved": "آخری 30 سیکنڈ محفوظ ہو گئے",
+  "osd.noReplay": "پہلے پینل میں \"آخری 30 سیکنڈ رکھیں\" آن کریں"
 }

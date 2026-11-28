@@ -98,5 +98,19 @@
   "mode.title": "תמונה מהכרטיס",
   "mode.auto": "אוטו'",
   "mode.autoDetail": "קודם 60 fps, אחר כך החד ביותר",
-  "scene.hz": "%1 Hz"
+  "scene.hz": "%1 Hz",
+  "record.title": "הקלטה",
+  "record.hint": "תמונה ושמע של המשחק, אל סרטונים",
+  "record.start": "הקלט",
+  "record.stop": "עצור %1",
+  "record.save": "שמור 30 שניות אחרונות",
+  "record.saved": "נשמר: %1",
+  "replay.title": "שמור את 30 השניות האחרונות",
+  "replay.detail": "בזיכרון, כ-200 MB, רק בזמן משחק",
+  "key.record": "הקלטה",
+  "key.saveReplay": "שמור 30 שניות אחרונות",
+  "osd.recording": "מקליט אל סרטונים/Console",
+  "osd.recordStopped": "ההקלטה נשמרה",
+  "osd.saved": "30 השניות האחרונות נשמרו",
+  "osd.noReplay": "קודם הפעל בלוח את שמור את 30 השניות האחרונות"
 }

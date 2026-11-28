@@ -98,5 +98,19 @@
   "mode.title": "Obraz z karty",
   "mode.auto": "auto",
   "mode.autoDetail": "nejdřív 60 fps, pak nejostřejší",
-  "scene.hz": "%1 Hz"
+  "scene.hz": "%1 Hz",
+  "record.title": "Nahrávání",
+  "record.hint": "obraz a zvuk hry, do složky Videa",
+  "record.start": "Nahrát",
+  "record.stop": "Zastavit %1",
+  "record.save": "Uložit posledních 30 s",
+  "record.saved": "Uloženo: %1",
+  "replay.title": "Uchovat posledních 30 sekund",
+  "replay.detail": "v paměti, asi 200 MB, jen během hraní",
+  "key.record": "nahrávat",
+  "key.saveReplay": "uložit posledních 30 s",
+  "osd.recording": "Nahrávání do Videa/Console",
+  "osd.recordStopped": "Nahrávka uložena",
+  "osd.saved": "Posledních 30 sekund uloženo",
+  "osd.noReplay": "Nejdřív v panelu zapni Uchovat posledních 30 sekund"
 }

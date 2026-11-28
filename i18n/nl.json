@@ -97,5 +97,19 @@
   "mode.title": "Beeld van de kaart",
   "mode.auto": "auto",
   "mode.autoDetail": "eerst 60 fps, dan de scherpste",
-  "scene.hz": "%1 Hz"
+  "scene.hz": "%1 Hz",
+  "record.title": "Opnemen",
+  "record.hint": "spelbeeld en geluid, naar Video's",
+  "record.start": "Opnemen",
+  "record.stop": "Stop %1",
+  "record.save": "Laatste 30 s opslaan",
+  "record.saved": "Opgeslagen: %1",
+  "replay.title": "Laatste 30 seconden bewaren",
+  "replay.detail": "in het geheugen, ongeveer 200 MB, alleen tijdens het spelen",
+  "key.record": "opnemen",
+  "key.saveReplay": "laatste 30 s opslaan",
+  "osd.recording": "Opnemen naar Video's/Console",
+  "osd.recordStopped": "Opname opgeslagen",
+  "osd.saved": "Laatste 30 seconden opgeslagen",
+  "osd.noReplay": "Zet eerst Laatste 30 seconden bewaren aan in het paneel"
 }

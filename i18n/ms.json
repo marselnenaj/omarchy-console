@@ -96,5 +96,19 @@
   "mode.title": "Gambar daripada kad",
   "mode.auto": "auto",
   "mode.autoDetail": "60 fps dahulu, kemudian yang paling tajam",
-  "scene.hz": "%1 Hz"
+  "scene.hz": "%1 Hz",
+  "record.title": "Rakam",
+  "record.hint": "gambar dan bunyi permainan, ke Video",
+  "record.start": "Rakam",
+  "record.stop": "Henti %1",
+  "record.save": "Simpan 30 s terakhir",
+  "record.saved": "Disimpan: %1",
+  "replay.title": "Simpan 30 saat terakhir",
+  "replay.detail": "dalam memori, kira-kira 200 MB, hanya semasa bermain",
+  "key.record": "rakam",
+  "key.saveReplay": "simpan 30 s terakhir",
+  "osd.recording": "Merakam ke Video/Console",
+  "osd.recordStopped": "Rakaman disimpan",
+  "osd.saved": "30 saat terakhir disimpan",
+  "osd.noReplay": "Hidupkan dahulu Simpan 30 saat terakhir dalam panel"
 }

@@ -100,5 +100,19 @@
   "mode.title": "Pictiúr ón gcárta",
   "mode.auto": "uath",
   "mode.autoDetail": "60 fps ar dtús, ansin an ceann is géire",
-  "scene.hz": "%1 Hz"
+  "scene.hz": "%1 Hz",
+  "record.title": "Taifead",
+  "record.hint": "pictiúr agus fuaim an chluiche, go Físeáin",
+  "record.start": "Taifead",
+  "record.stop": "Stop %1",
+  "record.save": "Sábháil na 30 s deireanacha",
+  "record.saved": "Sábháilte: %1",
+  "replay.title": "Coinnigh na 30 soicind deireanacha",
+  "replay.detail": "sa chuimhne, thart ar 200 MB, agus tú ag súgradh amháin",
+  "key.record": "taifead",
+  "key.saveReplay": "sábháil na 30 s deireanacha",
+  "osd.recording": "Ag taifeadadh go Físeáin/Console",
+  "osd.recordStopped": "Taifead sábháilte",
+  "osd.saved": "Sábháladh na 30 soicind deireanacha",
+  "osd.noReplay": "Cas air Coinnigh na 30 soicind deireanacha sa phainéal ar dtús"
 }

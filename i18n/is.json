@@ -97,5 +97,19 @@
   "mode.title": "Mynd frá kortinu",
   "mode.auto": "sjálfv.",
   "mode.autoDetail": "fyrst 60 fps, svo það skarpasta",
-  "scene.hz": "%1 Hz"
+  "scene.hz": "%1 Hz",
+  "record.title": "Taka upp",
+  "record.hint": "mynd og hljóð leiksins, í Myndskeið",
+  "record.start": "Taka upp",
+  "record.stop": "Stöðva %1",
+  "record.save": "Vista síðustu 30 sek.",
+  "record.saved": "Vistað: %1",
+  "replay.title": "Geyma síðustu 30 sekúndurnar",
+  "replay.detail": "í minni, um 200 MB, aðeins meðan spilað er",
+  "key.record": "taka upp",
+  "key.saveReplay": "vista síðustu 30 sek.",
+  "osd.recording": "Tek upp í Myndskeið/Console",
+  "osd.recordStopped": "Upptaka vistuð",
+  "osd.saved": "Síðustu 30 sekúndur vistaðar",
+  "osd.noReplay": "Kveiktu fyrst á Geyma síðustu 30 sekúndurnar í spjaldinu"
 }
