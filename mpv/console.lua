@@ -106,8 +106,7 @@ mp.add_key_binding(nil, "toggle-record", function()
   mp.command_native_async({ name = "subprocess", playback_only = false, capture_stdout = true,
     args = { session.helper, "record", "toggle" } }, function(_, result)
       local out = result and result.stdout or ""
-      if out:match("%S") then mp.osd_message(t("osd.recording"))
-      else mp.commandv("script-message-to", "ui", "toast", "recording") end
+      if out:match("%S") then mp.osd_message(t("osd.recording")) end  -- the helper tells about a stop
     end)
 end)
 mp.add_key_binding(nil, "save-replay", function()
@@ -115,7 +114,6 @@ mp.add_key_binding(nil, "save-replay", function()
   mp.command_native_async({ name = "subprocess", playback_only = false, capture_stdout = true,
     args = { session.helper, "record", "save" } }, function(_, result)
       local out = result and result.stdout or ""
-      if out:match("%S") then mp.commandv("script-message-to", "ui", "toast", "clip")
-      else mp.osd_message(t("osd.noReplay")) end
+      if not out:match("%S") then mp.osd_message(t("osd.noReplay")) end  -- the helper tells about a save
     end)
 end)

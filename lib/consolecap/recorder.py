@@ -4,6 +4,7 @@ The picture comes from the screen, not from the capture card (which only one pro
 read): the player's monitor when it is full screen, else the player window's area. The sound
 comes straight from the card's audio input, so a clip holds only the game.
 """
+import fcntl
 import json
 import os
 import re
@@ -133,7 +134,38 @@ def record_stop():
     return stopped
 
 
+class _Lock:
+    """One start or stop at a time: the panel, the window and the player can all ask at once."""
+
+    def __enter__(self):
+        self.handle = open(os.path.join(_runtime(), "recorder.lock"), "w")
+        fcntl.flock(self.handle, fcntl.LOCK_EX)
+        return self
+
+    def __exit__(self, *_):
+        fcntl.flock(self.handle, fcntl.LOCK_UN)
+        self.handle.close()
+
+
+def _stray_replays():
+    """gpu-screen-recorder replay processes this plugin started but no longer tracks."""
+    known = (_alive("replay") or {}).get("pid")
+    out = subprocess.run(["pgrep", "-f", "^gpu-screen-recorder .*-r 30 .*Videos/Console"],
+                         capture_output=True, text=True, check=False).stdout.split()
+    return [int(p) for p in out if p.isdigit() and int(p) != known]
+
+
 def replay_start(card):
+    with _Lock():
+        for pid in _stray_replays():
+            try:
+                os.kill(pid, signal.SIGINT)
+            except OSError:
+                pass
+        return _replay_start(card)
+
+
+def _replay_start(card):
     if _alive("replay") or not available():
         return _alive("replay")
     target = capture_target()
@@ -144,7 +176,13 @@ def replay_start(card):
 
 
 def replay_stop():
-    return _stop("replay")
+    with _Lock():
+        for pid in _stray_replays():
+            try:
+                os.kill(pid, signal.SIGINT)
+            except OSError:
+                pass
+        return _stop("replay")
 
 
 def replay_save():

@@ -31,6 +31,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "lib"))
 
 from consolecap import audio, devices, player, recorder, settings as settings_mod  # noqa: E402
+from consolecap.i18n import Strings  # noqa: E402
 
 DESKTOP = os.path.join(os.environ.get("XDG_DATA_HOME") or os.path.expanduser("~/.local/share"),
                        "applications", "console-capture.desktop")
@@ -174,6 +175,15 @@ def current_card():
     return devices.choose_card(devices.scan(), settings_mod.load()["card"])
 
 
+def tell(kind):
+    """A saved clip or recording: a toast in the game window and a desktop notification."""
+    strings = Strings()
+    if running():
+        player.ipc(["script-message-to", "ui", "toast", kind])
+    player.notify(strings.t("ui.toastClip" if kind == "clip" else "ui.toastRecording") + ": "
+                  + os.path.basename(recorder.status().get("lastSaved") or ""))
+
+
 def record(action):
     if action == "toggle":
         action = "stop" if recorder.status()["recording"] else "start"
@@ -185,11 +195,18 @@ def record(action):
             print(info.get("file", ""))
         return 0 if info else 1
     if action == "stop":
+        was = recorder.status()["recording"]
         recorder.record_stop()
+        if was:
+            tell("recording")
         return 0
     if action == "save":
         path = recorder.replay_save()
         print(path)
+        if path:
+            tell("clip")
+        else:
+            player.notify(Strings().t("osd.noReplay"))
         return 0 if path else 1
     return 2
 

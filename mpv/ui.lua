@@ -43,11 +43,22 @@ local items = {} -- keyboard order in the menu
 local ev = {}
 local function esc(s) return (tostring(s):gsub("\\", "\\\\"):gsub("{", "\\{"):gsub("}", "\\}")) end
 local function rect(x, y, w, h, r, c, a)
-  x, y, w, h, r = x * S, y * S, w * S, h * S, math.min(r * S, w * S / 2, h * S / 2)
-  local p = string.format("m %d %d l %d %d b %d %d %d %d %d %d l %d %d b %d %d %d %d %d %d l %d %d b %d %d %d %d %d %d l %d %d b %d %d %d %d %d %d",
-    x + r, y, x + w - r, y, x + w, y, x + w, y, x + w, y + r, x + w, y + h - r, x + w, y + h, x + w, y + h, x + w - r, y + h,
-    x + r, y + h, x, y + h, x, y + h, x, y + h - r, x, y + r, x, y, x, y, x + r, y)
+  x, y, w, h = x * S, y * S, w * S, h * S
+  r = math.min(r * S, w / 2, h / 2)
+  local k = r * 0.4477 -- bezier handle for a quarter circle
+  local p = string.format(
+    "m %.1f %.1f l %.1f %.1f b %.1f %.1f %.1f %.1f %.1f %.1f l %.1f %.1f b %.1f %.1f %.1f %.1f %.1f %.1f l %.1f %.1f b %.1f %.1f %.1f %.1f %.1f %.1f l %.1f %.1f b %.1f %.1f %.1f %.1f %.1f %.1f",
+    x + r, y, x + w - r, y, x + w - k, y, x + w, y + k, x + w, y + r,
+    x + w, y + h - r, x + w, y + h - k, x + w - k, y + h, x + w - r, y + h,
+    x + r, y + h, x + k, y + h, x, y + h - k, x, y + h - r,
+    x, y + r, x, y + k, x + k, y, x + r, y)
   ev[#ev + 1] = string.format("{\\an7\\pos(0,0)\\bord0\\shad0\\1c%s\\1a%s\\p1}%s{\\p0}", c, a or "&H00&", p)
+end
+-- JetBrains Mono is monospaced: every character is 0.6 em wide, so widths are exact.
+local function width(s, size)
+  local n = 0
+  for _ in tostring(s):gmatch("[%z\1-\127\194-\244][\128-\191]*") do n = n + 1 end
+  return n * size * 0.6
 end
 local function text(x, y, s, size, c, an, bold, a)
   ev[#ev + 1] = string.format("{\\an%d\\pos(%d,%d)\\fn%s\\fs%d\\b%d\\bord0\\shad0\\1c%s\\1a%s}%s",
@@ -102,16 +113,48 @@ local function device()
 end
 local function upscalerName(u) return t("upscale." .. (u or "fsr")) end
 
+-- Change what the window shows at once, then let the helper save it in the background.
+local function optimistic(args)
+  st.status = st.status or {}
+  st.status.settings = st.status.settings or {}
+  local c = st.status.settings
+  if args[1] == "set" then
+    local key, value = args[2], args[3]
+    if value == "on" then c[key] = true elseif value == "off" then c[key] = false
+    elseif key == "framegen" then c.framegen = true; c.framegenTarget = tonumber(value)
+    else c[key] = tonumber(value) or value end
+    if key == "upscaler" then mp.commandv("script-message-to", "console", "set-upscaler", value) end
+    if key == "antialias" then mp.commandv("script-message-to", "console", "set-antialias", value) end
+  elseif args[1] == "volume" then
+    local v = st.status.volume or { level = 100, muted = false }
+    if args[2] == "mute" then v.muted = not v.muted
+    elseif args[2] == "up" then v.level = math.min(150, (v.level or 100) + 5)
+    elseif args[2] == "down" then v.level = math.max(0, (v.level or 100) - 5)
+    else v.level = tonumber(args[2]) or v.level end
+    st.status.volume = v
+  elseif args[1] == "record" and args[2] == "toggle" then
+    local r = st.status.record or {}
+    r.recording = not r.recording
+    r.since = os.time()
+    st.status.record = r
+  end
+end
+
 local function act(args, after)
+  optimistic(args)
+  render()
+  lastPoll = 0
   helper(args, function() poll(); if after then after() end end)
 end
 
 -- ---------- pieces ----------
 local function statusLine()
-  rect(0, 0, W / S, 64, 0, BLACK, alpha(0.35))
+  for i, a in ipairs({ 0.42, 0.28, 0.16, 0.06 }) do
+    rect(0, (i - 1) * 18, W / S, 18, 0, BLACK, alpha(a))
+  end
   local x = 28
-  text(x, 26, device(), 18, WHITE, 7, true)
-  x = x + 16 + #device() * 11
+  text(x, 35, device(), 18, WHITE, 4, true)
+  x = x + width(device(), 18) + 16
   local live = st.status and st.status.live or {}
   local chips = {}
   if live.ageMs then chips[#chips + 1] = fill(t("latency.value"), live.ageMs) end
@@ -119,18 +162,18 @@ local function statusLine()
   if fps then chips[#chips + 1] = string.format("%.2f fps", fps) end
   chips[#chips + 1] = upscalerName(conf().upscaler)
   for _, c in ipairs(chips) do
-    local w = #c * 8 + 20
+    local w = width(c, 13) + 20
     rect(x, 22, w, 26, 13, WHITE, alpha(0.16))
     text(x + w / 2, 35, c, 13, WHITE, 5)
-    x = x + w + 10
+    x = x + w + 8
   end
   if rec().recording then
     local label = "REC " .. clock(rec().since)
-    local w = #label * 8 + 34
+    local w = width(label, 13) + 40
     local rx = W / S - 28 - w
-    rect(rx, 22, w, 28, 14, URGENT, alpha(0.92))
-    rect(rx + 12, 32, 8, 8, 4, BG)
-    text(rx + 26, 36, label, 13, BG, 4, true)
+    rect(rx, 21, w, 28, 14, URGENT, alpha(0.92))
+    rect(rx + 13, 31, 8, 8, 4, BG)
+    text(rx + 28, 35, label, 13, BG, 4, true)
   end
 end
 
