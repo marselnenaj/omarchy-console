@@ -34,7 +34,7 @@ local st = {
   controls = false, hideAt = 0, menu = false, keys = false,
   toast = nil, toastUntil = 0, mouse = { x = -1, y = -1 },
   focus = 1, first = false, lastPts = nil, lastMove = mp.get_time(), stalled = false, dismissed = false,
-  status = nil, polling = false, recSince = 0,
+  status = nil, polling = false, recSince = 0, kbd = false,
 }
 local hits = {}
 local items = {} -- keyboard order in the menu
@@ -229,10 +229,10 @@ local function segmented(x, y, w, options, current, onPick, ids)
     hit(cx, y + 4, cw, 24, function() onPick(o[1]) end, id)
     items[#items + 1] = { id = id, fn = function() onPick(o[1]) end }
     local sel = tostring(current) == tostring(o[1])
-    local focus = st.menu and items[st.focus] and items[st.focus].id == id
+    local focus = st.kbd and st.menu and items[st.focus] and items[st.focus].id == id
     if sel then rect(cx, y + 4, cw, 24, 8, ACCENT, alpha(0.22))
-    elseif hovered(id) or focus then rect(cx, y + 4, cw, 24, 8, WHITE, alpha(0.08)) end
-    if focus then rect(cx, y + 27, cw, 2, 1, ACCENT) end
+    elseif hovered(id) then rect(cx, y + 4, cw, 24, 8, WHITE, alpha(0.08)) end
+    if focus then rect(cx + 8, y + 25, cw - 16, 2, 1, ACCENT) end
     text(cx + cw / 2, y + 16, o[2], 12, sel and ACCENT or INK, 5, sel)
   end
 end
@@ -240,7 +240,7 @@ end
 local function toggle(x, y, label, on, fn, id)
   hit(x, y - 4, 358, 28, fn, id)
   items[#items + 1] = { id = id, fn = fn }
-  local focus = st.menu and items[st.focus] and items[st.focus].id == id
+  local focus = st.kbd and st.menu and items[st.focus] and items[st.focus].id == id
   if focus or hovered(id) then rect(x - 6, y - 4, 370, 28, 8, WHITE, alpha(0.06)) end
   text(x, y + 10, label, 13, INK, 4)
   rect(x + 324, y + 1, 34, 20, 10, on and ACCENT or WHITE, on and "&H00&" or alpha(0.2))
@@ -260,14 +260,13 @@ local function menu()
   y = y + 40
   local c = conf()
   -- Sharpen
-  rect(x0 + 12, y, w - 24, 92, 12, WHITE, alpha(0.05))
+  rect(x0 + 12, y, w - 24, 112, 12, WHITE, alpha(0.05))
   text(x, y + 18, t("upscale.titlePlain"), 13, WHITE, 4, true)
   segmented(x, y + 32, w - 40, { { "artcnn", t("upscale.artcnn") }, { "artcnn-strong", t("upscale.artcnn-strong") },
     { "fsr", t("upscale.fsr") }, { "off", t("upscale.off") } }, c.upscaler or "fsr",
     function(v) act({ "set", "upscaler", v }) end, "up")
-  y = y + 104
-  toggle(x, y - 6, t("antialias"), c.antialias, function() act({ "set", "antialias", c.antialias and "off" or "on" }) end, "aa")
-  y = y + 30
+  toggle(x, y + 80, t("antialias"), c.antialias, function() act({ "set", "antialias", c.antialias and "off" or "on" }) end, "aa")
+  y = y + 124
   -- Frame generation
   rect(x0 + 12, y, w - 24, 112, 12, WHITE, alpha(0.05))
   text(x, y + 18, t("framegen.title"), 13, WHITE, 4, true)
@@ -296,7 +295,7 @@ local function menu()
   end, "vol")
   items[#items + 1] = { id = "vol", fn = function() act({ "volume", "mute" }) end, left = function() act({ "volume", "down" }) end,
     right = function() act({ "volume", "up" }) end }
-  if st.menu and items[st.focus] and items[st.focus].id == "vol" then rect(sx, sy + 8, sw, 2, 1, ACCENT) end
+  if st.kbd and st.menu and items[st.focus] and items[st.focus].id == "vol" then rect(sx, sy + 8, sw, 2, 1, ACCENT) end
   text(x0 + w - 20, sy, (v.muted and t("ui.muted")) or (tostring(v.level or 100) .. "%"), 12, INK, 6)
   y = y + 78
   -- Record
@@ -312,7 +311,7 @@ local function menu()
   for i, b in ipairs({ { recId, r.recording and fill(t("ui.stop"), clock(r.since)) or t("record.start"), r.recording },
     { saveId, t("record.save"), false, not r.replay } }) do
     local bx = x + (i - 1) * (bw + 8)
-    local focus = items[st.focus] and items[st.focus].id == b[1]
+    local focus = st.kbd and items[st.focus] and items[st.focus].id == b[1]
     rect(bx, y + 32, bw, 36, 10, b[3] and URGENT or BLACK, b[3] and alpha(0.18) or alpha(0.3))
     if focus or hovered(b[1]) then rect(bx, y + 32, bw, 36, 10, WHITE, alpha(0.08)) end
     if i == 1 then rect(bx + bw / 2 - 48, y + 46, 9, 9, 4.5, URGENT) end
@@ -419,6 +418,7 @@ end
 
 mp.observe_property("mouse-pos", "native", function(_, p)
   if not p then return end
+  if st.kbd and (p.x ~= st.mouse.x or p.y ~= st.mouse.y) then st.kbd = false end
   st.mouse = { x = p.x or -1, y = p.y or -1 }
   if p.hover then showControls() else render() end
 end)
@@ -489,7 +489,10 @@ setMenuKeys = function(on)
   if on == menuKeysOn then return end
   menuKeysOn = on
   for name, fn in pairs(menuKeys) do
-    if on then mp.add_forced_key_binding(name, "console-ui-" .. name, function() fn(); render() end, { repeatable = true })
+    if on then mp.add_forced_key_binding(name, "console-ui-" .. name, function()
+      if not st.kbd then st.kbd = true; st.focus = 1; render(); return end
+      fn(); render()
+    end, { repeatable = true })
     else mp.remove_key_binding("console-ui-" .. name) end
   end
 end
