@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Remote Play without a capture card: PlayStation 5 and 4 through chiaki-ng, Xbox
+  and Xbox Cloud Gaming through Greenlight, installed by Console (pinned releases,
+  SHA-256 checked), with a guided link in the panel and wake from rest mode.
 - Anti-aliasing is a choice now: SMAA (new default, sharp edges and text), FXAA
   (softer) or off. Settings from 0.1 move over by themselves.
 - Frame generation: motion vectors search with 32 px blocks (far fewer artifacts on

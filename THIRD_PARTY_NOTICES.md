@@ -13,6 +13,10 @@ keep their own licences and notices.
 | `framegen/libplacebo.wrap` | Points the build at libplacebo 7.387.0, https://github.com/haasn/libplacebo, pinned to its commit | libplacebo is LGPL-2.1-or-later; built into the local mpv only when the system's is older |
 | `assets/console-capture.svg` | The controller outline from Material Design Icons (google-controller), https://pictogrammers.com, as shipped in the Nerd Fonts | Apache-2.0 |
 
+Downloaded on request for Remote Play (not bundled): chiaki-ng 1.10.1
+(AGPL-3.0, https://github.com/streetpea/chiaki-ng) and Greenlight 2.4.2 (MIT,
+https://github.com/unknownskl/greenlight), each checked against its SHA-256.
+
 Not bundled, used at runtime when installed: mpv, VapourSynth, MVTools
 (`vapoursynth-plugin-mvtools`, GPL-2.0), v4l-utils, PipeWire/PulseAudio tools,
 VapourSynth-RIFE-ncnn-Vulkan (MIT, with ncnn, BSD-3-Clause; built by the setup script

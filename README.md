@@ -17,7 +17,7 @@ about 20 ms behind the console. No more switching the monitor's input.
   to touch.
 
 [Install](#install) · [Your console](#your-console-and-card) · [Delay](#how-much-delay) ·
-[Frame generation](#frame-generation) · [DLSS 5](#dlss-5-on-nvidia) · [HDR](#hdr) · [Settings](#settings) ·
+[Frame generation](#frame-generation) · [DLSS 5](#dlss-5-on-nvidia) · [Remote Play](#remote-play-without-a-capture-card) · [HDR](#hdr) · [Settings](#settings) ·
 [Troubleshooting](#when-something-is-off) · [Questions](#questions)
 
 ## Install
@@ -156,6 +156,25 @@ Windows runtime under Wine. Console does not ship it or NVIDIA's files.
 I have an AMD card and could not test this path. DLSSNR is experimental and not certified by
 NVIDIA; reports are welcome. On AMD and Intel cards, ArtCNN (AI upscaling) and RIFE (AI frame
 generation) are the equivalents that run everywhere.
+
+## Remote Play, without a capture card
+
+No card? Console plays your console over the network instead. With no card plugged in, the
+panel shows **Remote Play**; with a card, open it from **Play over your network**.
+
+- **PlayStation 5 and 4** through [chiaki-ng](https://github.com/streetpea/chiaki-ng). Press
+  **Install**, then **Link** and follow the three steps in the panel: turn on Remote Play on the
+  console, choose Link Device, and type its code in the window that opens. After that **Play**
+  wakes the console from rest mode and streams it.
+- **Xbox Series X|S and One** through [Greenlight](https://github.com/unknownskl/greenlight).
+  **Play** opens it on your consoles; the first time, sign in with your Microsoft account.
+- **Xbox Cloud Gaming**: Game Pass games with no console at all, from the same app.
+
+Console installs both clients for you, as fixed releases checked against their SHA-256, into
+`~/.local/opt/console-capture/remote`; a chiaki-ng or Greenlight you installed yourself is used
+as is. Over the network the picture is about 40 to 80 ms behind, depending on your network (a
+cable helps); with a capture card it is about 20 ms. Sharpening, frame generation and recording
+belong to the capture card player.
 
 ## HDR
 

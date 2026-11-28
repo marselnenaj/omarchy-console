@@ -1,0 +1,273 @@
+"""Remote Play without a capture card: PlayStation through chiaki-ng, Xbox (and Xbox Cloud
+Gaming) through Greenlight. Both are open source clients; Console installs a pinned release
+(SHA-256 checked), finds linked and nearby consoles, and starts the stream.
+
+A client the person installed themselves (chiaki-ng or greenlight on PATH) is used as is.
+"""
+import configparser
+import hashlib
+import json
+import os
+import re
+import shutil
+import socket
+import subprocess
+import tempfile
+import time
+import urllib.request
+
+APPS = {
+    "ps": {
+        "name": "chiaki-ng",
+        "version": "1.10.1",
+        "url": "https://github.com/chiaki-ng/chiaki-ng/releases/download/v1.10.1/chiaki-ng.AppImage_x86_64",
+        "sha256": "060a39ad0a3ab6948e7ed280e07532ecfc63a9c5fb806cdeaf2a9bf6c73741d6",
+        "file": "chiaki-ng.AppImage",
+        "path_names": ("chiaki-ng", "chiaki"),
+    },
+    "xbox": {
+        "name": "Greenlight",
+        "version": "2.4.2",
+        "url": "https://github.com/unknownskl/greenlight/releases/download/v2.4.2/Greenlight-2.4.2.AppImage",
+        "sha256": "1ceb56c4b3b348480565f784083e3a4222ad782dd9cb9a0aa8934df070331777",
+        "file": "Greenlight.AppImage",
+        "path_names": ("greenlight",),
+    },
+}
+
+# PlayStation discovery (the protocol chiaki-ng and the official app use): a search on UDP
+# 9302 (PS5) and 987 (PS4); a console answers "200 Ok" when on, "620 Server Standby" in rest mode.
+DISCOVERY_PORTS = (9302, 987)
+SEARCH = b"SRCH * HTTP/1.1\ndevice-discovery-protocol-version:00030010\n"
+
+
+def app_dir():
+    return os.path.expanduser("~/.local/opt/console-capture/remote")
+
+
+def _runtime():
+    path = os.path.join(os.environ.get("XDG_RUNTIME_DIR") or "/tmp", "console-capture")
+    os.makedirs(path, mode=0o700, exist_ok=True)
+    return path
+
+
+def find_app(kind):
+    app = APPS[kind]
+    pinned = os.path.join(app_dir(), app["file"])
+    if os.access(pinned, os.X_OK):
+        return pinned
+    for name in app["path_names"]:
+        found = shutil.which(name)
+        if found:
+            return found
+    return None
+
+
+def _installing_path(kind):
+    return os.path.join(_runtime(), "installing-%s" % kind)
+
+
+def installing(kind):
+    try:
+        with open(_installing_path(kind), encoding="utf-8") as handle:
+            pid = int(handle.read().strip() or 0)
+        os.kill(pid, 0)
+        return True
+    except (OSError, ValueError):
+        return False
+
+
+def install(kind):
+    """Download the pinned release, check its SHA-256 and make it executable. Returns an error
+    text or ''. Runs in the helper, which the panel starts in the background."""
+    app = APPS[kind]
+    os.makedirs(app_dir(), exist_ok=True)
+    with open(_installing_path(kind), "w", encoding="utf-8") as handle:
+        handle.write(str(os.getpid()))
+    try:
+        fd, tmp = tempfile.mkstemp(dir=app_dir(), prefix=".download-")
+        digest = hashlib.sha256()
+        with os.fdopen(fd, "wb") as out, urllib.request.urlopen(app["url"], timeout=60) as response:
+            while True:
+                chunk = response.read(1 << 20)
+                if not chunk:
+                    break
+                digest.update(chunk)
+                out.write(chunk)
+        if digest.hexdigest() != app["sha256"]:
+            os.remove(tmp)
+            return "checksum mismatch for %s %s" % (app["name"], app["version"])
+        os.chmod(tmp, 0o755)
+        os.replace(tmp, os.path.join(app_dir(), app["file"]))
+        return ""
+    except OSError as error:
+        return str(error)
+    finally:
+        try:
+            os.remove(_installing_path(kind))
+        except OSError:
+            pass
+
+
+def ps_linked():
+    """Consoles linked in chiaki-ng: [{nickname, mac, target}] from its settings file."""
+    path = os.path.expanduser("~/.config/Chiaki/Chiaki.conf")
+    parser = configparser.RawConfigParser(strict=False)
+    try:
+        parser.read(path, encoding="utf-8")
+    except (OSError, configparser.Error):
+        return []
+    if not parser.has_section("registered_hosts"):
+        return []
+    hosts = {}
+    for key, value in parser.items("registered_hosts"):
+        m = re.match(r"(\d+)\\(server_nickname|server_mac|target)$", key)
+        if m:
+            hosts.setdefault(m.group(1), {})[m.group(2)] = value.strip('"')
+    return [{"nickname": h.get("server_nickname", ""), "mac": h.get("server_mac", ""),
+             "ps5": "ps5" in h.get("target", "").lower() or h.get("target", "").startswith("1")}
+            for _, h in sorted(hosts.items()) if h.get("server_nickname")]
+
+
+def _known_path():
+    return os.path.join(os.path.expanduser("~/.local/state/console-capture"), "playstations.json")
+
+
+def _targets():
+    """Where to ask: the broadcast address, every neighbour this computer knows on a private
+    network (many firewalls drop answers to a broadcast, but let answers to a direct question
+    through) and every PlayStation found before."""
+    targets = {"255.255.255.255"}
+    out = subprocess.run(["ip", "-4", "neigh"], capture_output=True, text=True, check=False).stdout
+    for line in out.splitlines():
+        parts = line.split()
+        if parts and "lladdr" in parts and re.match(r"(10|192\.168|172\.(1[6-9]|2\d|3[01]))\.", parts[0]):
+            targets.add(parts[0])
+    try:
+        with open(_known_path(), encoding="utf-8") as handle:
+            targets.update(json.load(handle))
+    except (OSError, ValueError):
+        pass
+    return targets
+
+
+def ps_discover(timeout=0.8):
+    """PlayStations answering on this network: [{host, name, type, state}]."""
+    found = {}
+    try:
+        sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        sock.setsockopt(socket.SOL_SOCKET, socket.SO_BROADCAST, 1)
+        sock.settimeout(0.2)
+        for target in _targets():
+            for port in DISCOVERY_PORTS:
+                try:
+                    sock.sendto(SEARCH, (target, port))
+                except OSError:
+                    pass
+        end = time.monotonic() + timeout
+        while time.monotonic() < end:
+            try:
+                data, (addr, _) = sock.recvfrom(2048)
+            except socket.timeout:
+                continue
+            text = data.decode("utf-8", "replace")
+            first = text.split("\n", 1)[0]
+            fields = dict(line.split(":", 1) for line in text.splitlines()[1:] if ":" in line)
+            found[addr] = {"host": addr, "name": fields.get("host-name", "").strip(),
+                           "type": fields.get("host-type", "").strip(),
+                           "state": "on" if " 200 " in first else "standby" if " 620 " in first else "unknown"}
+        sock.close()
+    except OSError:
+        pass
+    if found:
+        try:
+            os.makedirs(os.path.dirname(_known_path()), exist_ok=True)
+            with open(_known_path(), "w", encoding="utf-8") as handle:
+                json.dump(sorted(found), handle)
+        except OSError:
+            pass
+    return list(found.values())
+
+
+def _discover_cached():
+    path = os.path.join(_runtime(), "ps-discovery.json")
+    try:
+        if time.time() - os.path.getmtime(path) < 8:
+            with open(path, encoding="utf-8") as handle:
+                return json.load(handle)
+    except (OSError, ValueError):
+        pass
+    found = ps_discover()
+    with open(path, "w", encoding="utf-8") as handle:
+        json.dump(found, handle)
+    return found
+
+
+def status(discover=True):
+    nearby = _discover_cached() if discover else []
+    linked = ps_linked()
+    for host in linked:
+        match = next((n for n in nearby if n["name"] == host["nickname"]), None)
+        host.update(host=match["host"] if match else "", state=match["state"] if match else "away")
+    return {
+        "ps": {"installed": bool(find_app("ps")), "installing": installing("ps"), "linked": linked,
+               "nearby": nearby, "version": APPS["ps"]["version"]},
+        "xbox": {"installed": bool(find_app("xbox")), "installing": installing("xbox"),
+                 "version": APPS["xbox"]["version"]},
+        "running": running(),
+    }
+
+
+def _launch(args, name):
+    log = open(os.path.join(_runtime(), "remote-%s.log" % name), "w")
+    subprocess.Popen(args, start_new_session=True, stdin=subprocess.DEVNULL, stdout=log, stderr=log)
+
+
+def running():
+    """Which remote client is streaming or open now: 'ps', 'xbox' or ''."""
+    out = subprocess.run(["pgrep", "-af", "chiaki|Greenlight|greenlight"], capture_output=True,
+                         text=True, check=False).stdout
+    if re.search(r"chiaki", out, re.I):
+        return "ps"
+    if re.search(r"greenlight", out, re.I):
+        return "xbox"
+    return ""
+
+
+def link(kind):
+    """Open the client's own window for linking (PlayStation) or signing in (Xbox)."""
+    app = find_app(kind)
+    if not app:
+        return False
+    _launch([app], kind)
+    return True
+
+
+def play_ps(nickname, fullscreen=False):
+    """Wake the linked PlayStation if it rests, then stream it. False when it is not on this network."""
+    app = find_app("ps")
+    host = next((h for h in status()["ps"]["linked"] if h["nickname"] == nickname), None)
+    if not app or not host or not host["host"]:
+        return False
+    if host["state"] == "standby":
+        subprocess.run([app, "wakeup", nickname, host["host"]], capture_output=True, timeout=20, check=False)
+        for _ in range(40):  # a PS5 needs 10 to 30 s to come out of rest mode
+            time.sleep(1)
+            if any(n["host"] == host["host"] and n["state"] == "on" for n in ps_discover()):
+                break
+    args = [app, "--exit-app-on-stream-exit"] + (["--fullscreen"] if fullscreen else []) + ["stream", nickname, host["host"]]
+    _launch(args, "ps")
+    return True
+
+
+def play_xbox(target="", fullscreen=False):
+    """Greenlight: a console id (F000...) streams that Xbox, 'xcloud_<title>' a cloud game, ''
+    opens its home with the consoles and the cloud library."""
+    app = find_app("xbox")
+    if not app:
+        return False
+    args = [app] + (["--fullscreen"] if fullscreen else [])
+    if target:
+        args.append("--connect=" + target)
+    _launch(args, "xbox")
+    return True

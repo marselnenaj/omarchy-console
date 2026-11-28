@@ -227,6 +227,28 @@ class Framegen(unittest.TestCase):
         cmd, _ = player.mpv_command(card, mode, dict(settings.DEFAULTS, antialias="off"), "/tmp/s.json", False)
         self.assertFalse(any("SMAA" in c or "FXAA" in c for c in cmd))
 
+    def test_remote_play(self):
+        from consolecap import remote
+        import tempfile
+        for kind in ("ps", "xbox"):
+            app = remote.APPS[kind]
+            self.assertRegex(app["sha256"], r"^[0-9a-f]{64}$")       # pinned, checked after download
+            self.assertTrue(app["url"].startswith("https://github.com/"))
+            self.assertIn(app["version"], app["url"])
+        with tempfile.TemporaryDirectory() as home:
+            conf = os.path.join(home, ".config", "Chiaki")
+            os.makedirs(conf)
+            with open(os.path.join(conf, "Chiaki.conf"), "w") as f:
+                f.write("[General]\nversion=2\n\n[registered_hosts]\n1\\server_nickname=PS5-680\n"
+                        "1\\server_mac=@ByteArray(abc)\n1\\target=1000100\nsize=1\n")
+            old = os.environ.get("HOME")
+            os.environ["HOME"] = home
+            try:
+                linked = remote.ps_linked()
+            finally:
+                os.environ["HOME"] = old
+        self.assertEqual([h["nickname"] for h in linked], ["PS5-680"])
+
     def test_framegen_without_the_build_plays_plain(self):
         saved = player.framegen_mpv
         player.framegen_mpv = lambda: None

@@ -59,6 +59,12 @@ Panel {
   readonly property string method: rifeReady && conf.framegenMethod === "rife" ? "rife" : "mvtools"
   readonly property var upscalers: dlssReady ? ["dlss", "artcnn", "artcnn-strong", "fsr", "off"] : ["artcnn", "artcnn-strong", "fsr", "off"]
   readonly property var aaModes: ["off", "fxaa", "smaa"]
+  // Remote Play: offered when no capture card is plugged in, or opened from a row.
+  property bool remoteOpen: false
+  readonly property var rp: s.remote || ({ ps: { installed: false, linked: [], nearby: [] }, xbox: { installed: false }, running: "" })
+  readonly property bool showRemote: !hasCard || remoteOpen
+  readonly property var psLinked: rp.ps && rp.ps.linked ? rp.ps.linked : []
+  readonly property var psNearby: rp.ps && rp.ps.nearby ? rp.ps.nearby : []
   // Settings from before 0.2 said true or false.
   readonly property string aaMode: conf.antialias === true ? "smaa" : (conf.antialias === false || !conf.antialias) ? "off" : conf.antialias
   // 120 fps only where a screen can show it (a 60 Hz screen would just get bursts of frames).
@@ -133,6 +139,13 @@ Panel {
   readonly property var targets: {
     if (!hasCard) return []
     var list = ["primary"]
+    if (showRemote) {
+      if (!rp.ps.installed) list.push("rp:ps-install")
+      else if (psLinked.length === 0) list.push("rp:ps-link")
+      else for (var r = 0; r < psLinked.length; r++) list.push("rp:ps-play:" + psLinked[r].nickname)
+      list.push(rp.xbox.installed ? "rp:xbox-play" : "rp:xbox-install")
+      if (rp.xbox.installed) list.push("rp:cloud")
+    }
     for (var u = 0; u < upscalers.length; u++) list.push("up:" + upscalers[u])
     for (var a = 0; a < aaModes.length; a++) list.push("aa:" + aaModes[a])
     if (framegenReady) {
@@ -147,7 +160,7 @@ Panel {
       var ms = s.modes || []
       for (var j = 0; j < ms.length; j++) list.push("mode:" + ms[j].id)
     }
-    list.push("hdr", "autoOpen", "launcher")
+    list.push("hdr", "rp:toggle", "autoOpen", "launcher")
     if (playing && rec.available) list.push("record", "save", "replay")
     if (playing) list.push("reconnect", "quit")
     return list
@@ -163,6 +176,13 @@ Panel {
 
   function activate(id) {
     if (id === "primary") root.act(["open"])
+    else if (id === "rp:toggle") root.remoteOpen = !root.remoteOpen
+    else if (id === "rp:ps-install" && !rp.ps.installing) root.act(["remote", "install", "ps"])
+    else if (id === "rp:ps-link") root.act(["remote", "link", "ps"])
+    else if (id.indexOf("rp:ps-play:") === 0) root.act(["remote", "play", "ps", id.slice(11)])
+    else if (id === "rp:xbox-install" && !rp.xbox.installing) root.act(["remote", "install", "xbox"])
+    else if (id === "rp:xbox-play") root.act(["remote", "play", "xbox"])
+    else if (id === "rp:cloud") root.act(["remote", "cloud"])
     else if (id === "reconnect") root.act(["reconnect"])
     else if (id === "quit") root.act(["quit"])
     else if (id.indexOf("up:") === 0) root.act(["set", "upscaler", id.slice(3)])
@@ -969,6 +989,80 @@ Panel {
           }
         }
 
+        // ---------- Remote Play (no capture card needed) ----------
+        Card {
+          visible: root.showRemote
+          Item {
+            width: parent.width
+            implicitHeight: rpTitle.implicitHeight + Style.space(4)
+            Label { id: rpTitle; x: Style.space(8); y: Style.space(2); text: root.t("remote.title"); font.bold: true; font.pixelSize: Style.font.bodySmall }
+            Label {
+              anchors.right: parent.right
+              anchors.rightMargin: Style.space(8)
+              y: Style.space(2)
+              text: root.rp.running !== "" ? root.t("remote.running") : root.t("remote.delay")
+              color: root.rp.running !== "" ? Commons.Color.accent : root.dim
+              font.pixelSize: Style.font.caption
+            }
+          }
+          // PlayStation: install, then link (with the steps), then one row per linked console.
+          SettingRow {
+            visible: !root.rp.ps.installed
+            target: "rp:ps-install"
+            label: root.t("remote.ps")
+            detail: root.rp.ps.installing ? root.t("remote.installing").arg("chiaki-ng") : root.t("remote.uses").arg("chiaki-ng")
+            value: root.rp.ps.installing ? "" : root.t("remote.install")
+          }
+          SettingRow {
+            visible: root.rp.ps.installed && root.psLinked.length === 0
+            target: "rp:ps-link"
+            label: root.psNearby.length > 0 ? root.psNearby[0].name : root.t("remote.ps")
+            detail: root.psNearby.length > 0 ? root.t("remote.foundNotLinked") : root.t("remote.notLinked")
+            value: root.t("remote.link")
+          }
+          Column {
+            visible: root.rp.ps.installed && root.psLinked.length === 0
+            x: Style.space(8)
+            width: parent.width - Style.space(16)
+            spacing: Style.space(3)
+            bottomPadding: Style.space(4)
+            Repeater {
+              model: ["remote.step1", "remote.step2", "remote.step3"]
+              Caption { required property string modelData; width: parent.width; text: root.t(modelData) }
+            }
+          }
+          Repeater {
+            model: root.rp.ps.installed ? root.psLinked : []
+            SettingRow {
+              required property var modelData
+              target: "rp:ps-play:" + modelData.nickname
+              label: modelData.nickname
+              detail: modelData.state === "on" ? root.t("remote.on") : modelData.state === "standby" ? root.t("remote.standby") : root.t("remote.away")
+              value: modelData.state === "away" ? "" : root.t("remote.play")
+            }
+          }
+          // Xbox: install, then play (Greenlight shows the consoles; the first time it asks to sign in).
+          SettingRow {
+            target: root.rp.xbox.installed ? "rp:xbox-play" : "rp:xbox-install"
+            label: root.t("remote.xbox")
+            detail: !root.rp.xbox.installed ? (root.rp.xbox.installing ? root.t("remote.installing").arg("Greenlight") : root.t("remote.uses").arg("Greenlight")) : root.t("remote.xboxReady")
+            value: root.rp.xbox.installing ? "" : root.rp.xbox.installed ? root.t("remote.play") : root.t("remote.install")
+          }
+          SettingRow {
+            visible: root.rp.xbox.installed
+            target: "rp:cloud"
+            label: root.t("remote.cloud")
+            detail: root.t("remote.cloudDetail")
+            value: root.t("remote.open")
+          }
+          Caption {
+            x: Style.space(8)
+            width: parent.width - Style.space(16)
+            bottomPadding: Style.space(2)
+            text: root.t("remote.footer")
+          }
+        }
+
         // ---------- Switches ----------
         Card {
           visible: root.hasCard
@@ -979,6 +1073,12 @@ Panel {
             detail: root.t(root.s.hdrInput ? "hdr.detail.real" : "hdr.detail.auto")
             showSwitch: true
             checked: root.conf.hdr === true
+          }
+          SettingRow {
+            target: "rp:toggle"
+            label: root.t("remote.show")
+            detail: root.t("remote.delay")
+            value: root.remoteOpen ? root.t("remote.hide") : root.t("remote.open")
           }
           SettingRow {
             target: "autoOpen"

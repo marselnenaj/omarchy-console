@@ -30,7 +30,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "lib"))
 
-from consolecap import audio, devices, player, recorder, screenhdr, settings as settings_mod  # noqa: E402
+from consolecap import audio, devices, player, recorder, remote, screenhdr, settings as settings_mod  # noqa: E402
 from consolecap.i18n import Strings  # noqa: E402
 
 DESKTOP = os.path.join(os.environ.get("XDG_DATA_HOME") or os.path.expanduser("~/.local/share"),
@@ -97,6 +97,9 @@ def status():
         "modes": choices,
         "screen": screen_info(s["monitor"]),
         "hdrInput": devices.is_hdr(mode),
+        # Remote Play is offered when no capture card is plugged in (searching the network costs
+        # under a second, cached for 8 s).
+        "remote": remote.status(discover=card is None),
         "audio": source,
         "console": s["consoles"].get(card["id"], "") if card else "",
         "running": is_running,
@@ -159,6 +162,42 @@ def switch_in_place(s):
     elif not framegen_on or method != "rife":
         player.ipc(["script-message-to", "console", "set-upscaler", s["upscaler"]])
     return True
+
+
+def remote_cmd(args):
+    """remote install ps|xbox, remote link ps|xbox, remote play ps NICKNAME, remote play xbox [TARGET],
+    remote cloud. Long steps (a download, waking a console) run in the background."""
+    what, kind = args[0], (args[1] if len(args) > 1 else "")
+    me = os.path.realpath(__file__)
+    background = lambda *rest: subprocess.Popen([me, "remote"] + list(rest), start_new_session=True,
+                                                stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                                                stderr=subprocess.DEVNULL)
+    s = settings_mod.load()
+    strings = Strings()
+    if what == "install" and kind in remote.APPS:
+        background("_install", kind)
+        return 0
+    if what == "_install" and kind in remote.APPS:
+        error = remote.install(kind)
+        player.notify(strings.t("remote.installed") if not error else strings.t("remote.installFailed") + ": " + error)
+        return 1 if error else 0
+    if what == "link" and kind in remote.APPS:
+        return 0 if remote.link(kind) else 1
+    if what == "play" and kind == "ps" and len(args) > 2:
+        background("_play", "ps", args[2])
+        return 0
+    if what == "_play" and kind == "ps":
+        ok = remote.play_ps(args[2], s["fullscreen"])
+        if not ok:
+            player.notify(strings.t("remote.psAway"))
+        return 0 if ok else 1
+    if what == "play" and kind == "xbox":
+        return 0 if remote.play_xbox(args[2] if len(args) > 2 else "", s["fullscreen"]) else 1
+    if what == "cloud":
+        return 0 if remote.play_xbox("", s["fullscreen"]) else 1
+    print("usage: console-capture remote install|link ps|xbox, play ps NICKNAME, play xbox [TARGET], cloud",
+          file=sys.stderr)
+    return 2
 
 
 def start_detached():
@@ -346,6 +385,8 @@ def main(argv):
         return record(argv[2])
     if cmd == "launcher" and len(argv) == 3 and argv[2] in ("on", "off"):
         return launcher(argv[2] == "on")
+    if cmd == "remote" and len(argv) >= 3:
+        return remote_cmd(argv[2:])
     if cmd == "setup-framegen":
         return setup_framegen()
     print(__doc__.strip(), file=sys.stderr)
