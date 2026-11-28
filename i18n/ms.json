@@ -145,7 +145,7 @@
   "key.menu": "menu pantas",
   "key.volume": "kuatkan, perlahankan bunyi",
   "hdr": "HDR",
-  "hdr.detail.real": "HDR10 daripada kad. Skrin bertukar ke HDR dalam skrin penuh",
-  "hdr.detail.auto": "Kad menghantar SDR: Console mengembangkannya ke HDR, seperti Auto HDR. Terbaik pada skrin HDR dalam skrin penuh",
+  "hdr.detail.real": "HDR10 daripada kad. Skrin anda bertukar ke HDR semasa anda bermain",
+  "hdr.detail.auto": "Kad menghantar SDR: Console mengembangkannya ke HDR, seperti Auto HDR. Skrin anda bertukar ke HDR semasa anda bermain",
   "notify.framegenHdr": "Penjanaan bingkai dimatikan semasa gambar ialah HDR"
 }

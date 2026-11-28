@@ -148,7 +148,7 @@
   "key.menu": "szybkie menu",
   "key.volume": "ciszej, głośniej",
   "hdr": "HDR",
-  "hdr.detail.real": "HDR10 z karty. Ekran przełącza się na HDR w trybie pełnoekranowym",
-  "hdr.detail.auto": "Karta wysyła SDR: Console rozszerza go do HDR, jak Auto HDR. Najlepiej na ekranie HDR w trybie pełnoekranowym",
+  "hdr.detail.real": "HDR10 z karty. Twój ekran przełącza się na HDR podczas gry",
+  "hdr.detail.auto": "Karta wysyła SDR: Console rozszerza go do HDR, jak Auto HDR. Twój ekran przełącza się na HDR podczas gry",
   "notify.framegenHdr": "Generowanie klatek jest wyłączone, gdy obraz jest w HDR"
 }

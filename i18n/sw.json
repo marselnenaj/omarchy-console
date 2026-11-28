@@ -146,7 +146,7 @@
   "key.menu": "menyu ya haraka",
   "key.volume": "sauti chini, juu",
   "hdr": "HDR",
-  "hdr.detail.real": "HDR10 kutoka kwenye kadi. Skrini hubadilika kuwa HDR kwenye skrini nzima",
-  "hdr.detail.auto": "Kadi inatuma SDR: Console huipanua hadi HDR, kama Auto HDR. Bora zaidi kwenye skrini ya HDR katika skrini nzima",
+  "hdr.detail.real": "HDR10 kutoka kwenye kadi. Skrini yako hubadilika kuwa HDR unapocheza",
+  "hdr.detail.auto": "Kadi inatuma SDR: Console huipanua hadi HDR, kama Auto HDR. Skrini yako hubadilika kuwa HDR unapocheza",
   "notify.framegenHdr": "Utengenezaji wa fremu umezimwa wakati picha ni HDR"
 }

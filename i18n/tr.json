@@ -146,7 +146,7 @@
   "key.menu": "hızlı menü",
   "key.volume": "sesi kıs, aç",
   "hdr": "HDR",
-  "hdr.detail.real": "Karttan HDR10. Ekran tam ekranda HDR'ye geçer",
-  "hdr.detail.auto": "Kart SDR gönderir: Console bunu Auto HDR gibi HDR'ye genişletir. En iyisi tam ekranda bir HDR ekranda",
+  "hdr.detail.real": "Karttan HDR10. Oynarken ekranın HDR'ye geçer",
+  "hdr.detail.auto": "Kart SDR gönderir: Console bunu Auto HDR gibi HDR'ye genişletir. Oynarken ekranın HDR'ye geçer",
   "notify.framegenHdr": "Görüntü HDR iken kare üretimi kapalıdır"
 }

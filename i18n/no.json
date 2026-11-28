@@ -146,7 +146,7 @@
   "key.menu": "hurtigmeny",
   "key.volume": "volum ned, opp",
   "hdr": "HDR",
-  "hdr.detail.real": "HDR10 fra kortet. Skjermen bytter til HDR i fullskjerm",
-  "hdr.detail.auto": "Kortet sender SDR: Console utvider det til HDR, som Auto HDR. Best på en HDR-skjerm i fullskjerm",
+  "hdr.detail.real": "HDR10 fra kortet. Skjermen din bytter til HDR mens du spiller",
+  "hdr.detail.auto": "Kortet sender SDR: Console utvider det til HDR, som Auto HDR. Skjermen din bytter til HDR mens du spiller",
   "notify.framegenHdr": "Bildegenerering er av mens bildet er HDR"
 }

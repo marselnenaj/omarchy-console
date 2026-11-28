@@ -146,7 +146,7 @@
   "key.menu": "Schnellmenü",
   "key.volume": "leiser, lauter",
   "hdr": "HDR",
-  "hdr.detail.real": "HDR10 von der Karte. Der Bildschirm schaltet im Vollbild auf HDR",
-  "hdr.detail.auto": "Die Karte liefert SDR: Console erweitert es zu HDR, wie Auto HDR. Am besten auf einem HDR-Bildschirm im Vollbild",
+  "hdr.detail.real": "HDR10 von der Karte. Dein Bildschirm schaltet beim Spielen auf HDR",
+  "hdr.detail.auto": "Die Karte liefert SDR: Console erweitert es zu HDR, wie Auto HDR. Dein Bildschirm schaltet beim Spielen auf HDR",
   "notify.framegenHdr": "Zwischenbilder sind aus, solange das Bild HDR ist"
 }

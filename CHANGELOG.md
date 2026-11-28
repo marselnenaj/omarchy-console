@@ -3,7 +3,8 @@
 ## Unreleased
 
 - HDR switch: real HDR10 from cards that send 10-bit P010, otherwise the SDR
-  picture expanded to HDR (inverse tone mapping). Needs the screen in HDR mode.
+  picture expanded to HDR (inverse tone mapping). The player's screen switches to
+  HDR only while playing and back afterwards (monitor daemons paused meanwhile).
 
 ## 0.1.0 (2026-11-28)
 

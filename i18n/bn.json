@@ -146,7 +146,7 @@
   "key.menu": "কুইক মেনু",
   "key.volume": "আওয়াজ কমান, বাড়ান",
   "hdr": "HDR",
-  "hdr.detail.real": "কার্ড থেকে HDR10। ফুল স্ক্রিনে স্ক্রিন HDR-এ বদলায়",
-  "hdr.detail.auto": "কার্ড SDR পাঠায়: Console সেটিকে HDR-এ বাড়ায়, Auto HDR-এর মতো। ফুল স্ক্রিনে HDR স্ক্রিনে সবচেয়ে ভালো",
+  "hdr.detail.real": "কার্ড থেকে HDR10। খেলার সময় আপনার স্ক্রিন HDR-এ বদলায়",
+  "hdr.detail.auto": "কার্ড SDR পাঠায়: Console সেটিকে HDR-এ বাড়ায়, Auto HDR-এর মতো। খেলার সময় আপনার স্ক্রিন HDR-এ বদলায়",
   "notify.framegenHdr": "ছবি HDR থাকলে ফ্রেম জেনারেশন বন্ধ থাকে"
 }

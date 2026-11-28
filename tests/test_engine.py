@@ -187,6 +187,23 @@ class Framegen(unittest.TestCase):
         cmd, _ = player.mpv_command(card, sdr, dict(settings.DEFAULTS), "/tmp/s.json", False)
         self.assertNotIn("--target-trc=pq", cmd)                # off by default
 
+    def test_screen_hdr_rules(self):
+        from consolecap import screenhdr
+        m = {"name": "DP-3", "description": "LG Electronics LG ULTRAFINE 411NTEP7C060", "width": 3840,
+             "height": 2160, "refreshRate": 60.0, "x": 6000, "y": 0, "scale": 1, "transform": 0,
+             "vrr": False, "sdrMinLuminance": 0.2, "sdrMaxLuminance": 80,
+             "colorManagementPreset": "srgb", "currentFormat": "XRGB8888"}
+        lua = screenhdr.lua_rule(m, "hdr", 10)
+        self.assertIn('output = "desc:LG Electronics LG ULTRAFINE 411NTEP7C060"', lua)
+        self.assertIn('mode = "3840x2160@60.00"', lua)
+        self.assertIn('position = "6000x0"', lua)
+        self.assertIn('cm = "hdr"', lua)
+        self.assertIn("bitdepth = 10", lua)
+        self.assertIn("sdr_max_luminance = 80", lua)
+        legacy = screenhdr.legacy_rule(m, "srgb", 8)
+        self.assertEqual(legacy, "desc:LG Electronics LG ULTRAFINE 411NTEP7C060,3840x2160@60.00,6000x0,1,"
+                                 "transform,0,vrr,0,bitdepth,8,cm,srgb")
+
     def test_framegen_without_the_build_plays_plain(self):
         saved = player.framegen_mpv
         player.framegen_mpv = lambda: None

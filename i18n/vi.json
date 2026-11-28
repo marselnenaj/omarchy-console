@@ -145,7 +145,7 @@
   "key.menu": "menu nhanh",
   "key.volume": "giảm, tăng âm lượng",
   "hdr": "HDR",
-  "hdr.detail.real": "HDR10 từ thẻ. Màn hình chuyển sang HDR ở chế độ toàn màn hình",
-  "hdr.detail.auto": "Thẻ gửi SDR: Console mở rộng nó thành HDR, giống Auto HDR. Tốt nhất trên màn hình HDR ở chế độ toàn màn hình",
+  "hdr.detail.real": "HDR10 từ thẻ. Màn hình của bạn chuyển sang HDR khi bạn chơi",
+  "hdr.detail.auto": "Thẻ gửi SDR: Console mở rộng nó thành HDR, giống Auto HDR. Màn hình của bạn chuyển sang HDR khi bạn chơi",
   "notify.framegenHdr": "Tạo khung hình tắt khi hình ảnh là HDR"
 }

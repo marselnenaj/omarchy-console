@@ -150,7 +150,7 @@
   "key.menu": "القائمة السريعة",
   "key.volume": "خفض الصوت، رفعه",
   "hdr": "HDR",
-  "hdr.detail.real": "HDR10 من البطاقة. تنتقل الشاشة إلى HDR في وضع ملء الشاشة",
-  "hdr.detail.auto": "ترسل البطاقة SDR: يوسّعه Console إلى HDR، مثل Auto HDR. الأفضل على شاشة HDR في وضع ملء الشاشة",
+  "hdr.detail.real": "HDR10 من البطاقة. تنتقل شاشتك إلى HDR أثناء اللعب",
+  "hdr.detail.auto": "ترسل البطاقة SDR: يوسّعه Console إلى HDR، مثل Auto HDR. تنتقل شاشتك إلى HDR أثناء اللعب",
   "notify.framegenHdr": "توليد الإطارات متوقف ما دامت الصورة HDR"
 }

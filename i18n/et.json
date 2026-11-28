@@ -146,7 +146,7 @@
   "key.menu": "kiirmenüü",
   "key.volume": "vaiksemaks, valjemaks",
   "hdr": "HDR",
-  "hdr.detail.real": "HDR10 kaardilt. Ekraan lülitub täisekraanil HDR-ile",
-  "hdr.detail.auto": "Kaart saadab SDR-i: Console laiendab selle HDR-iks, nagu Auto HDR. Parim HDR-ekraanil täisekraanil",
+  "hdr.detail.real": "HDR10 kaardilt. Sinu ekraan lülitub mängimise ajal HDR-ile",
+  "hdr.detail.auto": "Kaart saadab SDR-i: Console laiendab selle HDR-iks, nagu Auto HDR. Sinu ekraan lülitub mängimise ajal HDR-ile",
   "notify.framegenHdr": "Kaadrite genereerimine on välja lülitatud, kuni pilt on HDR"
 }

@@ -167,9 +167,10 @@ Turn on **HDR** in the panel. What you get depends on the card:
 - **The card sends SDR** (the Cam Link 4K and most cards): Console expands the picture to HDR,
   like Auto HDR on Windows.
 
-The screen has to run in HDR for this. In Hyprland, give the monitor `bitdepth = 10` and
-`cm = "hdr"` in its `hl.monitor` rule (or in your monitor tool's profile, which otherwise
-resets it). On an SDR screen leave HDR off: Hyprland would only map the picture back to SDR.
+Your desktop stays SDR: only while you play, Console switches the player's screen to HDR
+(10 bits, Hyprland's `cm = "hdr"`) and puts it back exactly as it was when you quit. Monitor
+daemons that would undo the switch (hyprmoncfg, kanshi, shikane) are paused for that time. The
+screen needs HDR10 support; on an SDR screen leave HDR off.
 
 ## Settings
 

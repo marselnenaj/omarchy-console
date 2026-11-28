@@ -147,7 +147,7 @@
   "key.menu": "greitasis meniu",
   "key.volume": "garsiau, tyliau",
   "hdr": "HDR",
-  "hdr.detail.real": "HDR10 iš plokštės. Visame ekrane ekranas persijungia į HDR",
-  "hdr.detail.auto": "Plokštė siunčia SDR: Console išplečia jį į HDR, kaip Auto HDR. Geriausia HDR ekrane visame ekrane",
+  "hdr.detail.real": "HDR10 iš plokštės. Jūsų ekranas žaidžiant persijungia į HDR",
+  "hdr.detail.auto": "Plokštė siunčia SDR: Console išplečia jį į HDR, kaip Auto HDR. Jūsų ekranas žaidžiant persijungia į HDR",
   "notify.framegenHdr": "Kadrų generavimas išjungtas, kol vaizdas yra HDR"
 }

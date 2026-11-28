@@ -30,7 +30,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "lib"))
 
-from consolecap import audio, devices, player, recorder, settings as settings_mod  # noqa: E402
+from consolecap import audio, devices, player, recorder, screenhdr, settings as settings_mod  # noqa: E402
 from consolecap.i18n import Strings  # noqa: E402
 
 DESKTOP = os.path.join(os.environ.get("XDG_DATA_HOME") or os.path.expanduser("~/.local/share"),
@@ -269,6 +269,8 @@ def main(argv):
     if cmd == "quit":
         if running():
             player.ipc(["quit", "10"])
+        else:
+            screenhdr.restore(player.runtime_dir())  # a killed player may have left HDR on
         return 0
     if cmd == "reconnect":
         if running():

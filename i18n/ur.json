@@ -146,7 +146,7 @@
   "key.menu": "کوئیک مینو",
   "key.volume": "آواز کم، زیادہ",
   "hdr": "HDR",
-  "hdr.detail.real": "کارڈ سے HDR10۔ فل اسکرین میں اسکرین HDR پر چلی جاتی ہے",
-  "hdr.detail.auto": "کارڈ SDR بھیجتا ہے: Console اسے Auto HDR کی طرح HDR میں پھیلاتا ہے۔ فل اسکرین میں HDR اسکرین پر بہترین",
+  "hdr.detail.real": "کارڈ سے HDR10۔ کھیلتے وقت آپ کی اسکرین HDR پر چلی جاتی ہے",
+  "hdr.detail.auto": "کارڈ SDR بھیجتا ہے: Console اسے Auto HDR کی طرح HDR میں پھیلاتا ہے۔ کھیلتے وقت آپ کی اسکرین HDR پر چلی جاتی ہے",
   "notify.framegenHdr": "جب تصویر HDR ہو تو فریم جنریشن بند رہتا ہے"
 }

@@ -149,7 +149,7 @@
   "key.menu": "roghchlár tapa",
   "key.volume": "fuaim síos, suas",
   "hdr": "HDR",
-  "hdr.detail.real": "HDR10 ón gcárta. Aistríonn an scáileán go HDR sa lánscáileán",
-  "hdr.detail.auto": "Seolann an cárta SDR: leathnaíonn Console go HDR é, cosúil le Auto HDR. Is fearr ar scáileán HDR sa lánscáileán",
+  "hdr.detail.real": "HDR10 ón gcárta. Aistríonn do scáileán go HDR agus tú ag imirt",
+  "hdr.detail.auto": "Seolann an cárta SDR: leathnaíonn Console go HDR é, cosúil le Auto HDR. Aistríonn do scáileán go HDR agus tú ag imirt",
   "notify.framegenHdr": "Tá giniúint fráma as cé go bhfuil an pictiúr HDR"
 }

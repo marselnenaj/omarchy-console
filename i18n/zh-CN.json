@@ -145,7 +145,7 @@
   "key.menu": "快捷菜单",
   "key.volume": "音量减小、增大",
   "hdr": "HDR",
-  "hdr.detail.real": "来自采集卡的 HDR10。全屏时屏幕会切换到 HDR",
-  "hdr.detail.auto": "采集卡输出 SDR：Console 会将其扩展为 HDR，类似 Auto HDR。在 HDR 屏幕上全屏效果最佳",
+  "hdr.detail.real": "来自采集卡的 HDR10。游玩时，你的屏幕会切换到 HDR",
+  "hdr.detail.auto": "采集卡输出 SDR：Console 会将其扩展为 HDR，类似 Auto HDR。游玩时，你的屏幕会切换到 HDR",
   "notify.framegenHdr": "画面为 HDR 时，插帧已关闭"
 }

@@ -147,7 +147,7 @@
   "key.menu": "брзи мени",
   "key.volume": "стишај, појачај",
   "hdr": "HDR",
-  "hdr.detail.real": "HDR10 са картице. Екран прелази на HDR на целом екрану",
-  "hdr.detail.auto": "Картица шаље SDR: Console га проширује на HDR, као Auto HDR. Најбоље на HDR екрану на целом екрану",
+  "hdr.detail.real": "HDR10 са картице. Твој екран прелази на HDR док играш",
+  "hdr.detail.auto": "Картица шаље SDR: Console га проширује на HDR, као Auto HDR. Твој екран прелази на HDR док играш",
   "notify.framegenHdr": "Стварање кадрова је искључено док је слика у HDR-у"
 }

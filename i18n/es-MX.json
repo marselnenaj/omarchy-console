@@ -147,7 +147,7 @@
   "key.menu": "menú rápido",
   "key.volume": "volumen menos, más",
   "hdr": "HDR",
-  "hdr.detail.real": "HDR10 desde la tarjeta. La pantalla cambia a HDR en pantalla completa",
-  "hdr.detail.auto": "La tarjeta envía SDR: Console lo amplía a HDR, como Auto HDR. Mejor en una pantalla HDR en pantalla completa",
+  "hdr.detail.real": "HDR10 desde la tarjeta. Tu pantalla cambia a HDR mientras juegas",
+  "hdr.detail.auto": "La tarjeta envía SDR: Console lo amplía a HDR, como Auto HDR. Tu pantalla cambia a HDR mientras juegas",
   "notify.framegenHdr": "La generación de cuadros está desactivada mientras la imagen es HDR"
 }

@@ -146,7 +146,7 @@
   "key.menu": "quick menu",
   "key.volume": "volume down, up",
   "hdr": "HDR",
-  "hdr.detail.real": "HDR10 from the card. The screen switches to HDR in full screen",
-  "hdr.detail.auto": "The card sends SDR: Console expands it to HDR, like Auto HDR. Best on an HDR screen in full screen",
+  "hdr.detail.real": "HDR10 from the card. Your screen switches to HDR while you play",
+  "hdr.detail.auto": "The card sends SDR: Console expands it to HDR, like Auto HDR. Your screen switches to HDR while you play",
   "notify.framegenHdr": "Frame generation is off while the picture is HDR"
 }

@@ -146,7 +146,7 @@
   "key.menu": "क्विक मेन्यू",
   "key.volume": "आवाज़ कम, ज़्यादा",
   "hdr": "HDR",
-  "hdr.detail.real": "कार्ड से HDR10। फ़ुल स्क्रीन में स्क्रीन HDR पर बदल जाती है",
-  "hdr.detail.auto": "कार्ड SDR भेजता है: Console उसे HDR में फैलाता है, Auto HDR की तरह। फ़ुल स्क्रीन में HDR स्क्रीन पर सबसे अच्छा",
+  "hdr.detail.real": "कार्ड से HDR10। खेलते समय आपकी स्क्रीन HDR पर बदल जाती है",
+  "hdr.detail.auto": "कार्ड SDR भेजता है: Console उसे HDR में फैलाता है, Auto HDR की तरह। खेलते समय आपकी स्क्रीन HDR पर बदल जाती है",
   "notify.framegenHdr": "तस्वीर HDR होने पर फ़्रेम जनरेशन बंद रहता है"
 }

@@ -147,7 +147,7 @@
   "key.menu": "menú ràpid",
   "key.volume": "volum menys, més",
   "hdr": "HDR",
-  "hdr.detail.real": "HDR10 de la targeta. La pantalla passa a HDR a pantalla completa",
-  "hdr.detail.auto": "La targeta envia SDR: Console l'amplia a HDR, com Auto HDR. Millor en una pantalla HDR a pantalla completa",
+  "hdr.detail.real": "HDR10 de la targeta. La teva pantalla passa a HDR mentre jugues",
+  "hdr.detail.auto": "La targeta envia SDR: Console l'amplia a HDR, com Auto HDR. La teva pantalla passa a HDR mentre jugues",
   "notify.framegenHdr": "La generació de fotogrames és desactivada mentre la imatge és HDR"
 }

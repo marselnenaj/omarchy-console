@@ -147,7 +147,7 @@
   "key.menu": "rychlá nabídka",
   "key.volume": "hlasitost níž, výš",
   "hdr": "HDR",
-  "hdr.detail.real": "HDR10 z karty. Obrazovka se v celoobrazovkovém režimu přepne na HDR",
-  "hdr.detail.auto": "Karta posílá SDR: Console ho rozšíří na HDR, jako Auto HDR. Nejlepší na HDR obrazovce na celou obrazovku",
+  "hdr.detail.real": "HDR10 z karty. Obrazovka se při hraní přepne na HDR",
+  "hdr.detail.auto": "Karta posílá SDR: Console ho rozšíří na HDR, jako Auto HDR. Obrazovka se při hraní přepne na HDR",
   "notify.framegenHdr": "Generování snímků je vypnuté, dokud je obraz v HDR"
 }

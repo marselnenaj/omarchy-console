@@ -15,7 +15,7 @@ import subprocess
 import threading
 import time
 
-from . import audio, devices, recorder, settings as settings_mod
+from . import audio, devices, recorder, screenhdr, settings as settings_mod
 from .i18n import Strings
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -450,6 +450,10 @@ def play():
     units = Units(s["pauseUnits"])
     sound.start()
     units.start()
+    # HDR only while playing: the player's screen goes to HDR now and back when it quits.
+    screenhdr.restore(runtime_dir())
+    if s["hdr"]:
+        screenhdr.enable(s["monitor"], runtime_dir())
     proc = None
 
     def finish(*_):
@@ -516,6 +520,7 @@ def play():
         # Sound first: finishing a recording or the replay buffer can take seconds,
         # and the game's sound must not play on after the window is gone.
         sound.stop()
+        screenhdr.restore(runtime_dir())
         recorder.record_stop()
         recorder.replay_stop()
         units.release()

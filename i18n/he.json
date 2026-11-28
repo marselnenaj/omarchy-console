@@ -147,7 +147,7 @@
   "key.menu": "תפריט מהיר",
   "key.volume": "הנמכת עוצמה, הגברה",
   "hdr": "HDR",
-  "hdr.detail.real": "HDR10 מהכרטיס. המסך עובר ל-HDR במסך מלא",
-  "hdr.detail.auto": "הכרטיס שולח SDR: Console מרחיב אותו ל-HDR, כמו Auto HDR. הכי טוב על מסך HDR במסך מלא",
+  "hdr.detail.real": "HDR10 מהכרטיס. המסך שלך עובר ל-HDR בזמן המשחק",
+  "hdr.detail.auto": "הכרטיס שולח SDR: Console מרחיב אותו ל-HDR, כמו Auto HDR. המסך שלך עובר ל-HDR בזמן המשחק",
   "notify.framegenHdr": "יצירת פריימים כבויה כל עוד התמונה ב-HDR"
 }

@@ -145,7 +145,7 @@
   "key.menu": "クイックメニュー",
   "key.volume": "音量を下げる、上げる",
   "hdr": "HDR",
-  "hdr.detail.real": "カードからの HDR10。フルスクリーンでは画面が HDR に切り替わります",
-  "hdr.detail.auto": "カードは SDR を送信します。Console が Auto HDR のように HDR へ拡張します。HDR 画面でのフルスクリーンが最適です",
+  "hdr.detail.real": "カードからの HDR10。プレイ中は画面が HDR に切り替わります",
+  "hdr.detail.auto": "カードは SDR を送信します。Console が Auto HDR のように HDR へ拡張します。プレイ中は画面が HDR に切り替わります",
   "notify.framegenHdr": "画像が HDR の間はフレーム生成がオフになります"
 }

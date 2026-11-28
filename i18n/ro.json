@@ -147,7 +147,7 @@
   "key.menu": "meniu rapid",
   "key.volume": "volum mai încet, mai tare",
   "hdr": "HDR",
-  "hdr.detail.real": "HDR10 de la placă. Ecranul trece pe HDR în ecran complet",
-  "hdr.detail.auto": "Placa trimite SDR: Console îl extinde la HDR, ca Auto HDR. Cel mai bine pe un ecran HDR, în ecran complet",
+  "hdr.detail.real": "HDR10 de la placă. Ecranul tău trece pe HDR cât timp joci",
+  "hdr.detail.auto": "Placa trimite SDR: Console îl extinde la HDR, ca Auto HDR. Ecranul tău trece pe HDR cât timp joci",
   "notify.framegenHdr": "Generarea de cadre este oprită cât timp imaginea este HDR"
 }

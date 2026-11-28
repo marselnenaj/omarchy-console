@@ -146,7 +146,7 @@
   "key.menu": "pikavalikko",
   "key.volume": "äänenvoimakkuus alas, ylös",
   "hdr": "HDR",
-  "hdr.detail.real": "HDR10 kortilta. Näyttö vaihtuu HDR-tilaan koko näytön tilassa",
-  "hdr.detail.auto": "Kortti lähettää SDR:ää: Console laajentaa sen HDR:ksi, kuten Auto HDR. Parhaiten HDR-näytöllä koko näytön tilassa",
+  "hdr.detail.real": "HDR10 kortilta. Näyttösi vaihtuu HDR-tilaan pelatessasi",
+  "hdr.detail.auto": "Kortti lähettää SDR:ää: Console laajentaa sen HDR:ksi, kuten Auto HDR. Näyttösi vaihtuu HDR-tilaan pelatessasi",
   "notify.framegenHdr": "Kuvanmuodostus on pois päältä, kun kuva on HDR"
 }

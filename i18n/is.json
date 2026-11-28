@@ -146,7 +146,7 @@
   "key.menu": "flýtivalmynd",
   "key.volume": "hljóð lækka, hækka",
   "hdr": "HDR",
-  "hdr.detail.real": "HDR10 frá kortinu. Skjárinn skiptir yfir í HDR á öllum skjánum",
-  "hdr.detail.auto": "Kortið sendir SDR: Console víkkar það út í HDR, eins og Auto HDR. Best á HDR-skjá á öllum skjánum",
+  "hdr.detail.real": "HDR10 frá kortinu. Skjárinn þinn skiptir yfir í HDR meðan þú spilar",
+  "hdr.detail.auto": "Kortið sendir SDR: Console víkkar það út í HDR, eins og Auto HDR. Skjárinn þinn skiptir yfir í HDR meðan þú spilar",
   "notify.framegenHdr": "Rammamyndun er slökkt á meðan myndin er HDR"
 }

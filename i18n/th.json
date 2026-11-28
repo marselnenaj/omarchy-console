@@ -145,7 +145,7 @@
   "key.menu": "เมนูด่วน",
   "key.volume": "ลดเสียง เพิ่มเสียง",
   "hdr": "HDR",
-  "hdr.detail.real": "HDR10 จากการ์ด หน้าจอจะสลับเป็น HDR เมื่อเต็มหน้าจอ",
-  "hdr.detail.auto": "การ์ดส่ง SDR: Console ขยายเป็น HDR เหมือน Auto HDR เหมาะที่สุดกับหน้าจอ HDR แบบเต็มหน้าจอ",
+  "hdr.detail.real": "HDR10 จากการ์ด หน้าจอของคุณจะสลับเป็น HDR ขณะที่คุณเล่น",
+  "hdr.detail.auto": "การ์ดส่ง SDR: Console ขยายเป็น HDR เหมือน Auto HDR หน้าจอของคุณจะสลับเป็น HDR ขณะที่คุณเล่น",
   "notify.framegenHdr": "การสร้างเฟรมปิดอยู่ขณะที่ภาพเป็น HDR"
 }

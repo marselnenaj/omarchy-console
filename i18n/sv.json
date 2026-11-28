@@ -146,7 +146,7 @@
   "key.menu": "snabbmeny",
   "key.volume": "volym ner, upp",
   "hdr": "HDR",
-  "hdr.detail.real": "HDR10 från kortet. Skärmen växlar till HDR i helskärm",
-  "hdr.detail.auto": "Kortet skickar SDR: Console utökar det till HDR, som Auto HDR. Bäst på en HDR-skärm i helskärm",
+  "hdr.detail.real": "HDR10 från kortet. Din skärm växlar till HDR medan du spelar",
+  "hdr.detail.auto": "Kortet skickar SDR: Console utökar det till HDR, som Auto HDR. Din skärm växlar till HDR medan du spelar",
   "notify.framegenHdr": "Bildgenerering är av medan bilden är HDR"
 }

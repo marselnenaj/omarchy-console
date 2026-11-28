@@ -146,7 +146,7 @@
   "key.menu": "snelmenu",
   "key.volume": "volume lager, hoger",
   "hdr": "HDR",
-  "hdr.detail.real": "HDR10 van de kaart. Het scherm schakelt op volledig scherm over naar HDR",
-  "hdr.detail.auto": "De kaart stuurt SDR: Console breidt het uit naar HDR, zoals Auto HDR. Het beste op een HDR-scherm in volledig scherm",
+  "hdr.detail.real": "HDR10 van de kaart. Je scherm schakelt tijdens het spelen over naar HDR",
+  "hdr.detail.auto": "De kaart stuurt SDR: Console breidt het uit naar HDR, zoals Auto HDR. Je scherm schakelt tijdens het spelen over naar HDR",
   "notify.framegenHdr": "Frame-generatie is uit zolang het beeld HDR is"
 }

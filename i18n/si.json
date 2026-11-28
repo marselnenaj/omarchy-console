@@ -146,7 +146,7 @@
   "key.menu": "ඉක්මන් මෙනුව",
   "key.volume": "හඬ අඩු, වැඩි",
   "hdr": "HDR",
-  "hdr.detail.real": "කාඩ්පතෙන් HDR10. පූර්ණ තිරයේදී තිරය HDR වෙත මාරු වේ",
-  "hdr.detail.auto": "කාඩ්පත SDR යවයි: Console එය Auto HDR මෙන් HDR දක්වා පුළුල් කරයි. පූර්ණ තිරයේ HDR තිරයක හොඳම",
+  "hdr.detail.real": "කාඩ්පතෙන් HDR10. ඔබ සෙල්ලම් කරන අතරතුර ඔබේ තිරය HDR වෙත මාරු වේ",
+  "hdr.detail.auto": "කාඩ්පත SDR යවයි: Console එය Auto HDR මෙන් HDR දක්වා පුළුල් කරයි. ඔබ සෙල්ලම් කරන අතරතුර ඔබේ තිරය HDR වෙත මාරු වේ",
   "notify.framegenHdr": "රූපය HDR වන විට රාමු ජනනය ක්‍රියාවිරහිතයි"
 }
