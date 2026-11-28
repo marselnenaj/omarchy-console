@@ -171,8 +171,17 @@ own frame rate; frame generation makes motion smoother on your screen and adds d
 
 **HDR?** Not yet. Most USB capture cards, the Cam Link 4K included, pass SDR only.
 
-**Can I record or stream?** Console is for playing. For recording, OBS can read the same card
-while Console is closed.
+**Can I record or stream while playing?** Yes. Record the screen or the window with Omarchy's
+own screen recording, a capture plugin or OBS's screen capture: the game is a normal window and
+its sound a normal audio stream called Console. Tested with gpu-screen-recorder (what Omarchy's
+recorder uses) at 4K and 60 fps while playing, with no effect on the delay or frame rate. What does
+not work is a second program opening the capture card itself (OBS's video capture device source)
+while Console runs: Linux lets one program read a capture card at a time.
+
+**Why 59.94 and not 60 fps?** That is what the console sends: PlayStation and Xbox output the
+59.94 Hz TV rate, and the card passes on exactly what it receives. Making 60.00 from it would mean
+inventing or repeating a frame every 17 seconds. On a 60 Hz screen this shows as one repeated frame
+in about 1000; a screen with variable refresh (VRR) avoids even that.
 
 **Does it work without a capture card, over Remote Play?** No, Console reads a capture card.
 
