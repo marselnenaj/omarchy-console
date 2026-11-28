@@ -215,9 +215,20 @@ def _wanted():
         return False
 
 
+def _last_discovery(max_age=300):
+    path = os.path.join(_runtime(), "ps-discovery.json")
+    try:
+        if time.time() - os.path.getmtime(path) < max_age:
+            with open(path, encoding="utf-8") as handle:
+                return json.load(handle)
+    except (OSError, ValueError):
+        pass
+    return []
+
+
 def status(discover=True):
-    discover = discover or _wanted()
-    nearby = _discover_cached() if discover else []
+    discover = discover or _wanted() or bool(ps_linked())  # a linked console is worth a look
+    nearby = _discover_cached() if discover else _last_discovery()
     linked = ps_linked()
     for host in linked:
         match = next((n for n in nearby if n["name"] == host["nickname"]), None)
@@ -247,13 +258,70 @@ def running():
     return ""
 
 
+def _chiaki_conf():
+    return os.path.expanduser("~/.config/Chiaki/Chiaki.conf")
+
+
+def add_manual_hosts(hosts):
+    """Write PlayStations Console found into chiaki-ng's manual host list, so they show up in
+    its window even where a firewall drops answers to chiaki-ng's own broadcast search.
+    Only adds; existing entries and every other setting stay as they are. chiaki-ng must not
+    be running (it writes its settings back when it quits)."""
+    path = _chiaki_conf()
+    try:
+        with open(path, encoding="utf-8") as handle:
+            text = handle.read()
+    except OSError:
+        text = "[General]\nversion=2\n"
+    lines = text.splitlines()
+    start = next((i for i, line in enumerate(lines) if line.strip() == "[manual_hosts]"), None)
+    end = len(lines)
+    if start is not None:
+        end = next((i for i in range(start + 1, len(lines)) if lines[i].startswith("[")), len(lines))
+    section = lines[start + 1:end] if start is not None else []
+    known = {line.split("=", 1)[1].strip() for line in section if re.match(r"\d+\\host=", line)}
+    entries = [line for line in section if not line.startswith("size=") and line.strip()]
+    count = len({line.split("\\", 1)[0] for line in entries if re.match(r"\d+\\", line)})
+    added = 0
+    for host in hosts:
+        if host in known:
+            continue
+        count += 1
+        added += 1
+        entries += ["%d\\host=%s" % (count, host), "%d\\id=%d" % (count, count - 1),
+                    "%d\\registered_mac=@ByteArray()" % count]
+    if not added:
+        return 0
+    block = ["[manual_hosts]"] + entries + ["size=%d" % count]
+    if start is None:
+        lines = lines + [""] + block
+    else:
+        lines = lines[:start] + block + lines[end:]
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as handle:
+        handle.write("\n".join(lines) + "\n")
+    return added
+
+
 def link(kind):
     """Open the client's own window for linking (PlayStation) or signing in (Xbox)."""
     app = find_app(kind)
     if not app:
         return False
+    if running() == kind:
+        _focus(kind)  # already open: bring it forward instead of a second copy
+        return True
+    if kind == "ps":
+        add_manual_hosts([n["host"] for n in ps_discover() if n.get("host")])
     _launch([app], kind)
     return True
+
+
+def _focus(kind):
+    pattern = "chiaki" if kind == "ps" else "greenlight"
+    for args in (['hl.dsp.focus({ window = "class:(?i).*%s.*" })' % pattern], ["focuswindow", "class:(?i).*%s.*" % pattern]):
+        if subprocess.run(["hyprctl", "dispatch"] + args, capture_output=True, text=True, check=False).returncode == 0:
+            return
 
 
 def play_ps(nickname, fullscreen=False):
