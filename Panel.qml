@@ -75,6 +75,34 @@ Panel {
   // lives on pages behind the links at the bottom.
   property string page: "home"     // home, settings, remote, keys
   property string tile: ""         // the open tile on home: sharpen, edges, frames
+  // Linking a PlayStation in the panel (Bogen "Current · Remote Play link flow (v2)").
+  property int linkStep: 1
+  property string pin: ""
+  property real linkStartedAt: 0
+  property string linkHost: ""
+  property string linkName: ""
+  readonly property var linkResult: rp.ps && rp.ps.link ? rp.ps.link : ({})
+  readonly property bool linkFresh: (linkResult.at || 0) > linkStartedAt
+  readonly property bool linkBusy: linkFresh && linkResult.busy === true
+  readonly property bool linkDone: linkFresh && linkResult.step === "code" && linkResult.ok === true
+  readonly property string linkError: linkFresh && linkResult.ok === false && linkResult.busy !== true ? (linkResult.error || "other") : ""
+  readonly property bool accountKnown: rp.ps && rp.ps.accountKnown === true
+  onLinkDoneChanged: if (linkDone) linkStep = 4
+  onAccountKnownChanged: if (accountKnown && linkStep === 2) linkStep = 3
+  onLinkStepChanged: if (linkStep === 3) pinFocus.start()
+  function startLink() {
+    root.linkHost = psNearby.length > 0 ? psNearby[0].host : ""
+    root.linkName = psNearby.length > 0 ? psNearby[0].name : t("remote.ps")
+    root.linkStep = 1; root.pin = ""; root.linkStartedAt = Date.now() / 1000
+    root.go("link")
+  }
+  function submitPin() {
+    if (root.pin.length !== 8 || root.linkHost === "" || root.linkBusy) return
+    root.linkStartedAt = Date.now() / 1000 - 0.5
+    root.act(["remote", "register", root.linkHost, root.pin])
+  }
+  Timer { id: pinFocus; interval: 60; onTriggered: pinInput.forceActiveFocus() }
+
   function go(where) {
     root.page = where; root.tile = ""; root.cursor = -1
     if (where === "remote") root.act(["remote", "scan"])  // look for consoles on the network while it is open
@@ -146,6 +174,13 @@ Panel {
   readonly property var targets: {
     var list = []
     if (page !== "home") list.push("back")
+    if (page === "link") {
+      if (linkStep === 1) list.push("link:next")
+      else if (linkStep === 2) list.push("link:login", "link:paste")
+      else if (linkStep === 3) list.push("link:submit")
+      else list.push("link:play")
+      return list
+    }
     if (showRemote) {
       if (!rp.ps.installed) list.push("rp:ps-install")
       else if (psLinked.length === 0) list.push("rp:ps-link")
@@ -198,11 +233,16 @@ Panel {
 
   function activate(id) {
     if (id === "primary") root.act(["open"])
-    else if (id === "back") root.go("home")
+    else if (id === "back") root.go(root.page === "link" ? "remote" : "home")
     else if (id.indexOf("nav:") === 0) root.go(id.slice(4))
     else if (id.indexOf("tile:") === 0) root.tile = root.tile === id.slice(5) ? "" : id.slice(5)
     else if (id === "rp:ps-install" && !rp.ps.installing) root.act(["remote", "install", "ps"])
-    else if (id === "rp:ps-link") root.act(["remote", "link", "ps"])
+    else if (id === "rp:ps-link") root.startLink()
+    else if (id === "link:next") root.linkStep = root.accountKnown ? 3 : 2
+    else if (id === "link:login") root.act(["remote", "login"])
+    else if (id === "link:paste") { root.linkStartedAt = Date.now() / 1000 - 0.5; root.act(["remote", "paste"]) }
+    else if (id === "link:submit") root.submitPin()
+    else if (id === "link:play") { root.act(["remote", "play", "ps", root.psLinked.length > 0 ? root.psLinked[0].nickname : root.linkName]); root.go("home") }
     else if (id.indexOf("rp:ps-play:") === 0) root.act(["remote", "play", "ps", id.slice(11)])
     else if (id === "rp:xbox-install" && !rp.xbox.installing) root.act(["remote", "install", "xbox"])
     else if (id === "rp:xbox-play") root.act(["remote", "play", "xbox"])
@@ -540,9 +580,19 @@ Panel {
             id: backLabel
             x: Style.space(4)
             anchors.verticalCenter: parent.verticalCenter
-            text: "‹  " + (root.page === "settings" ? root.t("nav.settings") : root.page === "remote" ? root.t("remote.title") : root.t("keys.title"))
+            text: "‹  " + (root.page === "settings" ? root.t("nav.settings") : root.page === "remote" ? root.t("remote.title")
+              : root.page === "link" ? root.t("link.title").arg(root.linkName) : root.t("keys.title"))
             font.pixelSize: Style.font.heading
             font.bold: true
+          }
+          Label {
+            visible: root.page === "link" && root.linkStep < 4
+            anchors.right: parent.right
+            anchors.rightMargin: Style.space(4)
+            anchors.verticalCenter: parent.verticalCenter
+            text: root.t("link.stepOf").arg(Math.min(root.linkStep, 3))
+            color: root.dim
+            font.pixelSize: Style.font.caption
           }
           Label {
             visible: root.page === "remote"
@@ -1217,6 +1267,170 @@ Panel {
             text: root.t((root.s.console === "playstation-5" || root.s.console === "playstation-4")
               ? "tip.hdcp." + root.s.console : "tip.hdcp.other")
           }
+        }
+
+        // ---------- Link page: three steps, then linked ----------
+        Row {
+          id: linkBar
+          visible: root.page === "link" && root.linkStep < 4
+          width: parent.width
+          spacing: Style.space(6)
+          Repeater {
+            model: 3
+            Rectangle {
+              required property int index
+              width: (linkBar.width - linkBar.spacing * 2) / 3
+              height: 4
+              radius: 2
+              color: index < root.linkStep ? Commons.Color.accent : root.track
+            }
+          }
+        }
+        Rectangle {
+          visible: root.page === "link" && root.linkStep === 1
+          width: parent.width
+          height: foundRow.implicitHeight + Style.space(24)
+          radius: Style.cornerRadius + 2
+          color: root.well
+          Row {
+            id: foundRow
+            x: Style.space(12); y: Style.space(12)
+            spacing: Style.space(12)
+            Rectangle {
+              width: Style.space(40); height: width; radius: Style.cornerRadius
+              color: root.track
+              Label { anchors.centerIn: parent; text: "󰐔"; font.pixelSize: Style.font.heading + 4 }
+            }
+            Column {
+              anchors.verticalCenter: parent.verticalCenter
+              spacing: Style.space(2)
+              Label { text: root.linkName; font.bold: true }
+              Label { text: root.linkHost !== "" ? root.t("link.found") : root.t("remote.away"); color: root.dim; font.pixelSize: Style.font.bodySmall }
+            }
+          }
+        }
+        Column {
+          visible: root.page === "link" && root.linkStep < 4
+          width: parent.width
+          spacing: Style.space(8)
+          Label {
+            width: parent.width
+            wrapMode: Text.WordWrap
+            text: root.t(root.linkStep === 1 ? "link.s1title" : root.linkStep === 2 ? "link.s2title" : "link.s3title")
+            font.bold: true
+            font.pixelSize: Style.font.heading + 2
+          }
+          Caption {
+            width: parent.width
+            color: root.fg
+            font.pixelSize: Style.font.bodySmall
+            text: root.t(root.linkStep === 1 ? "link.s1body" : root.linkStep === 2 ? "link.s2body" : "link.s3body")
+          }
+        }
+        // Step 2: sign in once (skipped when the account number is already known)
+        Rectangle {
+          visible: root.page === "link" && root.linkStep === 2
+          width: parent.width
+          height: signSteps.implicitHeight + Style.space(28)
+          radius: Style.cornerRadius + 2
+          color: root.well
+          Column {
+            id: signSteps
+            x: Style.space(14); y: Style.space(14)
+            width: parent.width - Style.space(28)
+            spacing: Style.space(8)
+            Repeater {
+              model: ["link.s2a", "link.s2b", "link.s2c"]
+              Row {
+                required property string modelData
+                required property int index
+                width: signSteps.width
+                spacing: Style.space(10)
+                Label { id: sNo; width: Style.space(56); text: root.t("remote.stepLabel").arg(index + 1); color: Commons.Color.accent; font.bold: true; font.pixelSize: Style.font.bodySmall }
+                Caption { width: parent.width - sNo.width - Style.space(10); text: root.t(modelData); color: root.fg; font.pixelSize: Style.font.bodySmall }
+              }
+            }
+          }
+        }
+        Row {
+          id: signButtons
+          visible: root.page === "link" && root.linkStep === 2
+          width: parent.width
+          spacing: Style.space(8)
+          BigButton { width: (signButtons.width - signButtons.spacing) / 2; target: "link:login"; label: root.t("link.signIn") }
+          BigButton { width: (signButtons.width - signButtons.spacing) / 2; target: "link:paste"; label: root.t("link.paste"); primary: false }
+        }
+        // Step 3: the eight digits, typed straight in
+        Item {
+          visible: root.page === "link" && root.linkStep === 3
+          width: parent.width
+          height: Style.space(60)
+          TextInput {
+            id: pinInput
+            width: 1; height: 1; opacity: 0
+            maximumLength: 8
+            inputMethodHints: Qt.ImhDigitsOnly
+            validator: RegularExpressionValidator { regularExpression: /[0-9]{0,8}/ }
+            onTextChanged: root.pin = text
+            Keys.onReturnPressed: root.submitPin()
+            Keys.onEnterPressed: root.submitPin()
+            Keys.onEscapePressed: root.go("remote")
+          }
+          Row {
+            anchors.centerIn: parent
+            spacing: Style.space(6)
+            Repeater {
+              model: 8
+              Rectangle {
+                required property int index
+                width: Style.space(38); height: Style.space(52)
+                radius: Style.cornerRadius + 2
+                color: root.well
+                border.width: index === root.pin.length && pinInput.activeFocus ? 2 : 0
+                border.color: Commons.Color.accent
+                anchors.verticalCenter: parent.verticalCenter
+                Label { anchors.centerIn: parent; text: root.pin.length > index ? root.pin.charAt(index) : ""; font.bold: true; font.pixelSize: Style.font.heading + 6 }
+              }
+            }
+          }
+          MouseArea { anchors.fill: parent; onClicked: pinInput.forceActiveFocus() }
+        }
+        BigButton {
+          visible: root.page === "link" && root.linkStep === 3
+          width: parent.width
+          target: "link:submit"
+          label: root.linkBusy ? root.t("link.busy") : root.t("link.submit")
+          enabled: root.pin.length === 8 && !root.linkBusy
+        }
+        BigButton {
+          visible: root.page === "link" && root.linkStep === 1
+          width: parent.width
+          target: "link:next"
+          label: root.t("link.s1button")
+          enabled: root.linkHost !== ""
+        }
+        Caption {
+          visible: root.page === "link" && root.linkStep >= 2 && root.linkStep <= 3
+          width: parent.width
+          color: root.linkError !== "" ? Commons.Color.urgent : root.dim
+          text: root.linkError !== "" ? root.t("link.err." + (["wrong_pin", "not_in_link_mode", "timeout", "wrong_account", "network", "no_address"].indexOf(root.linkError) >= 0 ? root.linkError : "other"))
+            : root.linkStep === 3 ? root.t("link.s3note") : root.t("link.s2note")
+        }
+        // Linked
+        Column {
+          visible: root.page === "link" && root.linkStep === 4
+          width: parent.width
+          spacing: Style.space(14)
+          topPadding: Style.space(12)
+          Rectangle {
+            anchors.horizontalCenter: parent.horizontalCenter
+            width: Style.space(72); height: width; radius: width / 2
+            color: Qt.rgba(0.62, 0.81, 0.42, 0.16)
+            Label { anchors.centerIn: parent; text: "󰄬"; color: root.hostWidget ? root.hostWidget.green : Commons.Color.accent; font.pixelSize: Style.font.display + 12 }
+          }
+          Label { anchors.horizontalCenter: parent.horizontalCenter; text: root.t("link.doneTitle").arg(root.linkResult.nickname || root.linkName); font.bold: true; font.pixelSize: Style.font.heading + 4 }
+          Caption { width: parent.width; horizontalAlignment: Text.AlignHCenter; text: root.t("link.doneBody") }
+          BigButton { width: parent.width; target: "link:play"; label: root.t("remote.play") }
         }
 
         // ---------- Remote Play (Bogen "Current · Panel Remote Play page (v2)") ----------

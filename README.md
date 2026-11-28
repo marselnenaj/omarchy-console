@@ -163,9 +163,12 @@ No card? Console plays your console over the network instead. With no card plugg
 panel shows **Remote Play**; with a card, open it from **Play over your network**.
 
 - **PlayStation 5 and 4** through [chiaki-ng](https://github.com/streetpea/chiaki-ng). Press
-  **Install**, then **Link** and follow the three steps in the panel: turn on Remote Play on the
-  console, choose Link Device, and type its code in the window that opens. After that **Play**
-  wakes the console from rest mode and streams it.
+  **Install**, then **Link**: the panel walks you through it. Turn on Remote Play on the
+  console, sign in to PlayStation Network once (skipped when chiaki-ng already knows your
+  account), choose Link Device and type its 8-digit code into the panel. After that **Play**
+  wakes the console from rest mode and streams it. Turn your controller on connected to this
+  computer (USB, or Bluetooth paired with it), not to the console: a controller that connects
+  to the PS5 makes it end Remote Play.
 - **Xbox Series X|S and One** through [Greenlight](https://github.com/unknownskl/greenlight).
   **Play** opens it on your consoles; the first time, sign in with your Microsoft account.
 - **Xbox Cloud Gaming**: Game Pass games with no console at all, from the same app.
@@ -293,6 +296,10 @@ Console is free. If it saves you an input switch every evening,
 [sponsoring me on GitHub](https://github.com/sponsors/marselnenaj) helps me keep improving it.
 
 ## Licence
+
+Console is MIT (`LICENSE`). One part is not: `agpl/psregist.py`, which links a PlayStation, is a
+port of chiaki-ng's code and AGPL-3.0-only (`LICENSES/AGPL-3.0.txt`); Console runs it as a
+separate program.
 
 MIT. Shaders, the mpv patch and the optional RIFE build keep their own licences, see
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Console is not affiliated with Sony, Microsoft,

@@ -13,6 +13,11 @@ keep their own licences and notices.
 | `framegen/libplacebo.wrap` | Points the build at libplacebo 7.387.0, https://github.com/haasn/libplacebo, pinned to its commit | libplacebo is LGPL-2.1-or-later; built into the local mpv only when the system's is older |
 | `assets/console-capture.svg` | The controller outline from Material Design Icons (google-controller), https://pictogrammers.com, as shipped in the Nerd Fonts | Apache-2.0 |
 
+`agpl/psregist.py` links a PlayStation for Remote Play. It is a port of parts of chiaki-ng
+(https://github.com/streetpea/chiaki-ng, commit 43728af) and therefore licensed AGPL-3.0-only
+(`LICENSES/AGPL-3.0.txt`), unlike the rest of Console (MIT). It is a separate program that
+Console runs; its tests are `tests/test_psregist.py` with fixtures in `tests/fixtures/psregist`.
+
 Downloaded on request for Remote Play (not bundled): chiaki-ng 1.10.1
 (AGPL-3.0, https://github.com/streetpea/chiaki-ng) and Greenlight 2.4.2 (MIT,
 https://github.com/unknownskl/greenlight), each checked against its SHA-256.

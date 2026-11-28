@@ -23,6 +23,7 @@ import fcntl
 import time
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -174,6 +175,18 @@ def remote_cmd(args):
                                                 stderr=subprocess.DEVNULL)
     s = settings_mod.load()
     strings = Strings()
+    if what == "login":
+        return 0 if remote.psn_login() else 1
+    if what == "paste":
+        background("_paste", "x")
+        return 0
+    if what == "_paste":
+        return 0 if remote.psn_paste() else 1
+    if what == "register" and len(args) > 2 and re.fullmatch(r"\d{8}", args[2]):
+        background("_register", args[1], args[2])
+        return 0
+    if what == "_register" and len(args) > 2:
+        return 0 if remote.register_ps(args[1], args[2]) else 1
     if what == "fullscreen":
         return 0 if remote.fullscreen() else 1
     if what == "stop":

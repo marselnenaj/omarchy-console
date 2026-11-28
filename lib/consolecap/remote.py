@@ -235,7 +235,8 @@ def status(discover=True):
         host.update(host=match["host"] if match else "", state=match["state"] if match else "away")
     return {
         "ps": {"installed": bool(find_app("ps")), "installing": installing("ps"), "linked": linked,
-               "nearby": nearby, "version": APPS["ps"]["version"]},
+               "nearby": nearby, "version": APPS["ps"]["version"], "accountKnown": account_known(),
+               "link": link_state()},
         "xbox": {"installed": bool(find_app("xbox")), "installing": installing("xbox"),
                  "version": APPS["xbox"]["version"]},
         "running": running(),
@@ -260,6 +261,89 @@ def running():
 
 def _chiaki_conf():
     return os.path.expanduser("~/.config/Chiaki/Chiaki.conf")
+
+
+# Linking without chiaki-ng's window: agpl/psregist.py (a port of chiaki-ng's registration,
+# AGPL-3.0, kept as its own program that this MIT plugin runs).
+PSREGIST = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "agpl", "psregist.py")
+
+
+def _psregist(*args, timeout=30):
+    try:
+        out = subprocess.run(["python3", PSREGIST] + list(args), capture_output=True, text=True, timeout=timeout)
+        data = json.loads(out.stdout or "{}")
+    except (OSError, ValueError, subprocess.TimeoutExpired):
+        data = {"ok": False, "error": "timeout"}
+    if "ok" not in data:
+        data["ok"] = "error" not in data
+    return data
+
+
+def account_known():
+    """Has chiaki-ng (or an earlier link here) stored the PSN account number?"""
+    try:
+        with open(_chiaki_conf(), encoding="utf-8") as handle:
+            return any(line.startswith("psn_account_id=") and len(line.strip()) > len("psn_account_id=")
+                       for line in handle)
+    except OSError:
+        return False
+
+
+def _link_result(data):
+    with open(os.path.join(_runtime(), "ps-link.json"), "w", encoding="utf-8") as handle:
+        json.dump(dict(data, at=time.time()), handle)
+
+
+def link_state():
+    try:
+        with open(os.path.join(_runtime(), "ps-link.json"), encoding="utf-8") as handle:
+            return json.load(handle)
+    except (OSError, ValueError):
+        return {}
+
+
+def psn_login():
+    """Open Sony's sign-in page in the browser; the panel then pastes the address it ends on."""
+    url = _psregist("login-url").get("url", "")
+    if url:
+        subprocess.Popen(["xdg-open", url], start_new_session=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    return bool(url)
+
+
+def psn_paste():
+    """Take the redirect address from the clipboard and store the account number."""
+    text = subprocess.run(["wl-paste", "--no-newline"], capture_output=True, text=True, check=False).stdout.strip()
+    if "code=" not in text:
+        _link_result({"step": "account", "ok": False, "error": "no_address"})
+        return False
+    _stop_chiaki_window()
+    data = _psregist("redirect", text, "--save", _chiaki_conf())
+    _link_result(dict(step="account", ok=bool(data.get("ok")), error=data.get("error", "")))
+    return bool(data.get("ok"))
+
+
+def _stop_chiaki_window():
+    """chiaki-ng writes its settings back when it quits, so its window must not be open while
+    Console stores a link (a running stream is left alone)."""
+    out = subprocess.run(["pgrep", "-af", "chiaki-ng"], capture_output=True, text=True, check=False).stdout
+    for line in out.splitlines():
+        pid, _, cmd = line.partition(" ")
+        if "stream" not in cmd and pid.isdigit():
+            try:
+                os.kill(int(pid), 15)
+            except OSError:
+                pass
+    time.sleep(0.5)
+
+
+def register_ps(host, pin):
+    """Link this computer with the PlayStation at host, using the code it shows."""
+    _link_result({"step": "code", "ok": False, "busy": True})
+    _stop_chiaki_window()
+    data = _psregist("register", host, pin, "--conf", _chiaki_conf(), "--save", _chiaki_conf(), timeout=40)
+    _link_result(dict(step="code", ok=bool(data.get("ok")), error=data.get("error", ""),
+                      nickname=data.get("server_nickname", "")))
+    return bool(data.get("ok"))
 
 
 def add_manual_hosts(hosts):
