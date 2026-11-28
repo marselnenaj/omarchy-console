@@ -4,7 +4,7 @@ Your PlayStation, Xbox or Switch in a window on your Omarchy desktop. Plug the c
 capture card, press **Play** in the bar and play next to your other windows, with the game's sound,
 about 20 ms behind the console. No more switching the monitor's input.
 
-<p align="center"><img src="docs/preview.png" width="420" alt="The Console panel in the Omarchy bar: the PS5 drawn next to the Cam Link and the screen, sharpening and frame generation, what is plugged in, switches and every key"></p>
+<p align="center"><img src="docs/preview.png" width="400" alt="The Console panel in the Omarchy bar: the PS5 drawn next to the Cam Link and the screen, sharpening and frame generation, what is plugged in, switches and every key"></p>
 
 - **Plug in and play.** Console finds the card, its best mode and its sound by itself.
 - **Sharper than the card.** Most cards pass 1080p; Console sharpens it to your 1440p or 4K screen.
