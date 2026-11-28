@@ -177,5 +177,15 @@
   "remote.installed": "Cliente do Remote Play instalado",
   "remote.installFailed": "Falha na instalação",
   "remote.psAway": "A PlayStation não está nesta rede",
-  "remote.footer": "O Remote Play funciona através do chiaki-ng (PlayStation) e do Greenlight (Xbox), ambos de código aberto. Com placa de captura, a imagem fica cerca de 20 ms atrás."
+  "remote.footer": "O Remote Play funciona através do chiaki-ng (PlayStation) e do Greenlight (Xbox), ambos de código aberto. Com placa de captura, a imagem fica cerca de 20 ms atrás.",
+  "play.hint": "abre uma janela, f para ecrã inteiro",
+  "tile.sharpen": "Nitidez",
+  "tile.edges": "Arestas",
+  "tile.frames": "Fotogramas",
+  "tile.sharpenSub": "para %1",
+  "tile.edgesSub": "anti-aliasing",
+  "tile.framesSub": "para jogos a 30 fps",
+  "nav.settings": "Definições",
+  "nav.keys": "Teclas",
+  "reconnect.detail": "Imagem e som de novo, quando a placa bloqueia"
 }

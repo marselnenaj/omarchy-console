@@ -177,5 +177,15 @@
   "remote.installed": "לקוח Remote Play הותקן",
   "remote.installFailed": "ההתקנה נכשלה",
   "remote.psAway": "ה-PlayStation לא ברשת הזו",
-  "remote.footer": "Remote Play פועל דרך chiaki-ng ‏(PlayStation) ו-Greenlight ‏(Xbox), שניהם בקוד פתוח. עם כרטיס לכידה התמונה מפגרת בכ-20 ms."
+  "remote.footer": "Remote Play פועל דרך chiaki-ng ‏(PlayStation) ו-Greenlight ‏(Xbox), שניהם בקוד פתוח. עם כרטיס לכידה התמונה מפגרת בכ-20 ms.",
+  "play.hint": "פותח חלון, f למסך מלא",
+  "tile.sharpen": "חידוד",
+  "tile.edges": "קצוות",
+  "tile.frames": "פריימים",
+  "tile.sharpenSub": "עד %1",
+  "tile.edgesSub": "anti-aliasing",
+  "tile.framesSub": "למשחקי 30 fps",
+  "nav.settings": "הגדרות",
+  "nav.keys": "מקשים",
+  "reconnect.detail": "תמונה וקול מחדש, כשהכרטיס נתקע"
 }

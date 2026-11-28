@@ -176,5 +176,15 @@
   "remote.installed": "Kiteja cha Remote Play kimesakinishwa",
   "remote.installFailed": "Usakinishaji umeshindwa",
   "remote.psAway": "PlayStation haipo kwenye mtandao huu",
-  "remote.footer": "Remote Play hufanya kazi kupitia chiaki-ng (PlayStation) na Greenlight (Xbox), vyote vya chanzo huria. Kwa kadi ya kunasa, picha huchelewa takriban ms 20."
+  "remote.footer": "Remote Play hufanya kazi kupitia chiaki-ng (PlayStation) na Greenlight (Xbox), vyote vya chanzo huria. Kwa kadi ya kunasa, picha huchelewa takriban ms 20.",
+  "play.hint": "hufungua dirisha, f kwa skrini nzima",
+  "tile.sharpen": "Kolea",
+  "tile.edges": "Kingo",
+  "tile.frames": "Fremu",
+  "tile.sharpenSub": "hadi %1",
+  "tile.edgesSub": "anti-aliasing",
+  "tile.framesSub": "kwa michezo ya 30 fps",
+  "nav.settings": "Mipangilio",
+  "nav.keys": "Vitufe",
+  "reconnect.detail": "Picha na sauti upya, kadi inapokwama"
 }

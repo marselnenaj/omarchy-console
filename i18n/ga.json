@@ -179,5 +179,15 @@
   "remote.installed": "Cliant Remote Play suiteáilte",
   "remote.installFailed": "Theip ar an suiteáil",
   "remote.psAway": "Níl an PlayStation ar an líonra seo",
-  "remote.footer": "Ritheann Remote Play trí chiaki-ng (PlayStation) agus Greenlight (Xbox), foinse oscailte araon. Le cárta gabhála tá an pictiúr thart ar 20 ms ar gcúl."
+  "remote.footer": "Ritheann Remote Play trí chiaki-ng (PlayStation) agus Greenlight (Xbox), foinse oscailte araon. Le cárta gabhála tá an pictiúr thart ar 20 ms ar gcúl.",
+  "play.hint": "osclaíonn fuinneog, f don lánscáileán",
+  "tile.sharpen": "Géaraigh",
+  "tile.edges": "Imill",
+  "tile.frames": "Fráma",
+  "tile.sharpenSub": "go %1",
+  "tile.edgesSub": "anti-aliasing",
+  "tile.framesSub": "do chluichí 30 fps",
+  "nav.settings": "Socruithe",
+  "nav.keys": "Eochracha",
+  "reconnect.detail": "Pictiúr agus fuaim arís, nuair a chrochann an cárta"
 }

@@ -18,7 +18,7 @@ Panel {
   property var hostWidget: null
   readonly property var barIdentity: hostWidget || root
 
-  function open() { root.cursor = -1; root.devicesOpen = false; root.modesOpen = false; root.controller.show() }
+  function open() { root.cursor = -1; root.devicesOpen = false; root.modesOpen = false; root.page = "home"; root.tile = ""; root.controller.show() }
   function close() { root.controller.hide() }
   function toggle() { if (root.opened) close(); else open() }
   function closeForPopoutSwitch() { close() }
@@ -59,10 +59,9 @@ Panel {
   readonly property string method: rifeReady && conf.framegenMethod === "rife" ? "rife" : "mvtools"
   readonly property var upscalers: dlssReady ? ["dlss", "artcnn", "artcnn-strong", "fsr", "off"] : ["artcnn", "artcnn-strong", "fsr", "off"]
   readonly property var aaModes: ["off", "fxaa", "smaa"]
-  // Remote Play: offered when no capture card is plugged in, or opened from a row.
-  property bool remoteOpen: false
+  // Remote Play: on its own page, and on home when no capture card is plugged in.
   readonly property var rp: s.remote || ({ ps: { installed: false, linked: [], nearby: [] }, xbox: { installed: false }, running: "" })
-  readonly property bool showRemote: !hasCard || remoteOpen
+  readonly property bool showRemote: page === "remote" || (!hasCard && page === "home")
   readonly property var psLinked: rp.ps && rp.ps.linked ? rp.ps.linked : []
   readonly property var psNearby: rp.ps && rp.ps.nearby ? rp.ps.nearby : []
   // Settings from before 0.2 said true or false.
@@ -72,6 +71,11 @@ Panel {
   readonly property var fgOptions: method === "rife" || !fastScreen ? ["fg:off", "fg:60"] : ["fg:off", "fg:60", "fg:120"]
   readonly property string busy: hostWidget ? hostWidget.busy : ""
   property bool devicesOpen: false
+  // Panel v2 (Bogen "Panel v2 · A"): home shows the picture, Play and three tiles; the rest
+  // lives on pages behind the links at the bottom.
+  property string page: "home"     // home, settings, remote, keys
+  property string tile: ""         // the open tile on home: sharpen, edges, frames
+  function go(where) { root.page = where; root.tile = ""; root.cursor = -1 }
 
   readonly property color fg: root.bar ? root.bar.foreground : Commons.Color.foreground
   readonly property color dim: Qt.darker(fg, 1.25)  // captions stay readable on the cards
@@ -137,8 +141,8 @@ Panel {
 
   // Every cursor target of the current state, top to bottom.
   readonly property var targets: {
-    if (!hasCard) return []
-    var list = ["primary"]
+    var list = []
+    if (page !== "home") list.push("back")
     if (showRemote) {
       if (!rp.ps.installed) list.push("rp:ps-install")
       else if (psLinked.length === 0) list.push("rp:ps-link")
@@ -146,23 +150,37 @@ Panel {
       list.push(rp.xbox.installed ? "rp:xbox-play" : "rp:xbox-install")
       if (rp.xbox.installed) list.push("rp:cloud")
     }
-    for (var u = 0; u < upscalers.length; u++) list.push("up:" + upscalers[u])
-    for (var a = 0; a < aaModes.length; a++) list.push("aa:" + aaModes[a])
-    if (framegenReady) {
-      list = list.concat(fgOptions)
-      list.push("method:mvtools", "method:rife")
-    } else list.push("fg:setup")
-    list.push("device")
-    if (devicesOpen) for (var i = 0; i < consoleIds.length; i++) list.push("console:" + consoleIds[i])
-    list.push("mode")
-    if (modesOpen) {
-      list.push("mode:auto")
-      var ms = s.modes || []
-      for (var j = 0; j < ms.length; j++) list.push("mode:" + ms[j].id)
+    if (page === "home" && hasCard) {
+      list.push("primary")
+      if (playing) {
+        if (rec.available) list.push("record", "save")
+        list.push("quit")
+      }
+      list.push("tile:sharpen", "tile:edges", "tile:frames")
+      if (tile === "sharpen") for (var u = 0; u < upscalers.length; u++) list.push("up:" + upscalers[u])
+      if (tile === "edges") for (var a = 0; a < aaModes.length; a++) list.push("aa:" + aaModes[a])
+      if (tile === "frames") {
+        if (framegenReady) {
+          list = list.concat(fgOptions)
+          list.push("method:mvtools", "method:rife")
+        } else list.push("fg:setup")
+      }
     }
-    list.push("hdr", "rp:toggle", "autoOpen", "launcher")
-    if (playing && rec.available) list.push("record", "save", "replay")
-    if (playing) list.push("reconnect", "quit")
+    if (page === "home") list.push("nav:settings", "nav:remote", "nav:keys")
+    if (page === "settings" && hasCard) {
+      list.push("device")
+      if (devicesOpen) for (var i = 0; i < consoleIds.length; i++) list.push("console:" + consoleIds[i])
+      list.push("mode")
+      if (modesOpen) {
+        list.push("mode:auto")
+        var ms = s.modes || []
+        for (var j = 0; j < ms.length; j++) list.push("mode:" + ms[j].id)
+      }
+      list.push("hdr")
+      if (rec.available) list.push("replay")
+      list.push("autoOpen", "launcher")
+      if (playing) list.push("reconnect")
+    }
     return list
   }
   property int cursor: -1
@@ -176,7 +194,9 @@ Panel {
 
   function activate(id) {
     if (id === "primary") root.act(["open"])
-    else if (id === "rp:toggle") root.remoteOpen = !root.remoteOpen
+    else if (id === "back") root.go("home")
+    else if (id.indexOf("nav:") === 0) root.go(id.slice(4))
+    else if (id.indexOf("tile:") === 0) root.tile = root.tile === id.slice(5) ? "" : id.slice(5)
     else if (id === "rp:ps-install" && !rp.ps.installing) root.act(["remote", "install", "ps"])
     else if (id === "rp:ps-link") root.act(["remote", "link", "ps"])
     else if (id.indexOf("rp:ps-play:") === 0) root.act(["remote", "play", "ps", id.slice(11)])
@@ -366,7 +386,7 @@ Panel {
     PanelKeyCatcher {
       id: keyCatcher
       anchors.fill: parent
-      onCloseRequested: root.close()
+      onCloseRequested: root.page !== "home" ? root.go("home") : root.close()
       onTabRequested: function(direction) { root.switchPanel(direction) }
       onMoveRequested: function(dx, dy) { root.move(dy !== 0 ? dy : dx) }
       onActivateRequested: root.activate(root.current !== "" ? root.current : "primary")
@@ -376,72 +396,46 @@ Panel {
         width: parent.width
         spacing: Style.space(14)
 
-        // ---------- Header: what is playing, and the one action ----------
+        // ---------- Subpages: back to home ----------
         Item {
+          visible: root.page !== "home"
           width: parent.width
-          implicitHeight: Math.max(headLabels.implicitHeight, primaryButton.height)
-
+          implicitHeight: backLabel.implicitHeight + Style.space(8)
           Rectangle {
-            id: headIcon
-            anchors.left: parent.left
-            anchors.verticalCenter: parent.verticalCenter
-            width: Style.space(40)
-            height: width
+            anchors.fill: parent
             radius: Style.cornerRadius
-            color: Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, root.playing ? 0.9 : 0.16)
-            Label {
-              anchors.centerIn: parent
-              text: "󰊴"
-              color: root.playing ? root.bg : Commons.Color.accent
-              font.pixelSize: Style.font.display - 2
-            }
+            color: root.current === "back" ? root.hoverFill : "transparent"
           }
-
-          Column {
-            id: headLabels
-            anchors.left: headIcon.right
-            anchors.leftMargin: Style.space(12)
-            anchors.right: primaryButton.visible ? primaryButton.left : parent.right
-            anchors.rightMargin: Style.space(12)
+          Label {
+            id: backLabel
+            x: Style.space(4)
             anchors.verticalCenter: parent.verticalCenter
-            spacing: Style.space(2)
-            Label { width: parent.width; text: root.title; font.pixelSize: Style.font.heading; font.bold: true }
-            Label { width: parent.width; text: root.meta; color: root.dim; font.pixelSize: Style.font.bodySmall }
+            text: "‹  " + (root.page === "settings" ? root.t("nav.settings") : root.page === "remote" ? root.t("remote.title") : root.t("keys.title"))
+            font.pixelSize: Style.font.heading
+            font.bold: true
           }
-
-          Rectangle {
-            id: primaryButton
-            visible: root.hasCard
-            anchors.right: parent.right
-            anchors.verticalCenter: parent.verticalCenter
-            height: primaryText.implicitHeight + Style.space(14)
-            width: primaryText.implicitWidth + Style.space(28)
-            radius: height / 2
-            color: Commons.Color.accent
-            border.width: root.current === "primary" ? 2 : 0
-            border.color: root.fg
-            Label {
-              id: primaryText
-              anchors.centerIn: parent
-              text: root.playing ? root.t("action.show") : root.t("action.play")
-              color: root.bg
-              font.bold: true
-            }
-            MouseArea {
-              anchors.fill: parent
-              hoverEnabled: true
-              cursorShape: Qt.PointingHandCursor
-              onContainsMouseChanged: if (containsMouse) root.point("primary")
-              onClicked: root.activate("primary")
-            }
+          MouseArea {
+            anchors.fill: parent
+            hoverEnabled: true
+            cursorShape: Qt.PointingHandCursor
+            onContainsMouseChanged: if (containsMouse) root.point("back")
+            onClicked: root.activate("back")
           }
         }
 
-        // ---------- The picture: live while playing, drawn while not ----------
+        // ---------- Home: the picture (live while playing, drawn while not), name and state ----------
+        Rectangle {
+          id: hero
+          visible: root.page === "home"
+          width: parent.width
+          height: heroPic.height + heroCap.implicitHeight + Style.space(28)
+          radius: Style.cornerRadius + 4
+          color: root.track
         ClippingRectangle {
+          id: heroPic
           width: parent.width
           height: Math.round(width * 9 / 16)
-          radius: Style.cornerRadius
+          radius: Style.cornerRadius + 4
           color: root.track
 
           // The live picture: the player's own window, copied by the compositor on
@@ -538,9 +532,10 @@ Panel {
               animate: root.opened && !root.playing
             }
             Caption {
+              visible: root.playing
               width: parent.width
               horizontalAlignment: Text.AlignHCenter
-              text: root.playing ? root.t("state.starting") : root.t("idle.body")
+              text: root.t("state.starting")
             }
           }
 
@@ -620,6 +615,166 @@ Panel {
           }
         }
 
+          Column {
+            id: heroCap
+            anchors.top: heroPic.bottom
+            anchors.topMargin: Style.space(12)
+            x: Style.space(16)
+            width: parent.width - Style.space(32)
+            spacing: Style.space(4)
+            Label { width: parent.width; text: root.title; font.pixelSize: Style.font.heading + 4; font.bold: true }
+            Row {
+              spacing: Style.space(6)
+              Rectangle {
+                visible: root.hasCard
+                anchors.verticalCenter: parent.verticalCenter
+                width: Style.space(8); height: width; radius: width / 2
+                color: root.hostWidget ? root.hostWidget.green : Commons.Color.accent
+              }
+              Label { text: root.meta; color: root.dim; font.pixelSize: Style.font.bodySmall }
+            }
+          }
+        }
+
+        // ---------- Home: the one big action, and what to do while playing ----------
+        Rectangle {
+          visible: root.page === "home" && root.hasCard
+          width: parent.width
+          height: Style.space(52)
+          radius: Style.cornerRadius + 2
+          color: Commons.Color.accent
+          border.width: root.current === "primary" ? 2 : 0
+          border.color: root.fg
+          Row {
+            anchors.centerIn: parent
+            spacing: Style.space(12)
+            Label {
+              anchors.verticalCenter: parent.verticalCenter
+              text: root.playing ? root.t("action.show") : root.t("action.play")
+              color: root.bg
+              font.bold: true
+              font.pixelSize: Style.font.heading
+            }
+            Label {
+              visible: !root.playing
+              anchors.verticalCenter: parent.verticalCenter
+              text: root.t("play.hint")
+              color: Qt.rgba(root.bg.r, root.bg.g, root.bg.b, 0.75)
+              font.pixelSize: Style.font.caption
+            }
+          }
+          MouseArea {
+            anchors.fill: parent
+            hoverEnabled: true
+            cursorShape: Qt.PointingHandCursor
+            onContainsMouseChanged: if (containsMouse) root.point("primary")
+            onClicked: root.activate("primary")
+          }
+        }
+        Row {
+          id: playRow
+          visible: root.page === "home" && root.playing
+          width: parent.width
+          spacing: Style.space(8)
+          Repeater {
+            model: (root.rec.available ? ["record", "save"] : []).concat(["quit"])
+            Rectangle {
+              id: playBtn
+              required property string modelData
+              readonly property bool recording: modelData === "record" && root.rec.recording === true
+              readonly property bool usable: modelData !== "save" || root.rec.replay === true
+              width: (playRow.width - playRow.spacing * ((root.rec.available ? 3 : 1) - 1)) / (root.rec.available ? 3 : 1)
+              height: playBtnLabel.implicitHeight + Style.space(18)
+              radius: Style.cornerRadius
+              opacity: usable ? 1 : 0.45
+              color: recording ? Qt.rgba(Commons.Color.urgent.r, Commons.Color.urgent.g, Commons.Color.urgent.b, 0.16)
+                : root.current === modelData ? root.hoverFill : root.well
+              Row {
+                anchors.centerIn: parent
+                spacing: Style.space(6)
+                Rectangle {
+                  visible: playBtn.modelData === "record"
+                  anchors.verticalCenter: parent.verticalCenter
+                  width: Style.space(8); height: width; radius: width / 2
+                  color: Commons.Color.urgent
+                  SequentialAnimation on opacity {
+                    running: playBtn.recording && root.opened
+                    loops: Animation.Infinite
+                    NumberAnimation { from: 1; to: 0.3; duration: 700 }
+                    NumberAnimation { from: 0.3; to: 1; duration: 700 }
+                  }
+                }
+                Label {
+                  id: playBtnLabel
+                  text: playBtn.modelData === "save" ? root.t("record.save")
+                    : playBtn.modelData === "quit" ? root.t("action.quit")
+                    : playBtn.recording ? root.t("record.stop").arg(root.clock(root.rec.since)) : root.t("record.start")
+                  color: playBtn.recording ? Commons.Color.urgent : root.fg
+                  font.pixelSize: Style.font.bodySmall
+                }
+              }
+              MouseArea {
+                anchors.fill: parent
+                hoverEnabled: true
+                cursorShape: playBtn.usable ? Qt.PointingHandCursor : Qt.ArrowCursor
+                onContainsMouseChanged: if (containsMouse) root.point(playBtn.modelData)
+                onClicked: root.activate(playBtn.modelData)
+              }
+            }
+          }
+        }
+        Caption {
+          visible: root.page === "home" && root.playing && (root.rec.lastSaved || "") !== ""
+          width: parent.width
+          elide: Text.ElideMiddle
+          wrapMode: Text.NoWrap
+          text: root.t("record.saved").arg(root.rec.lastSaved || "")
+        }
+
+        // ---------- Home: three tiles; a tap opens its choices underneath ----------
+        Row {
+          id: tileRow
+          visible: root.page === "home" && root.hasCard
+          width: parent.width
+          spacing: Style.space(8)
+          Repeater {
+            model: [
+              ["sharpen", root.t("tile.sharpen"), root.t("upscale." + (root.conf.upscaler || "fsr")), root.outLabel !== "" ? root.t("tile.sharpenSub").arg(root.outLabel) : ""],
+              ["edges", root.t("tile.edges"), root.aaMode === "off" ? root.t("upscale.off") : root.aaMode.toUpperCase(), root.t("tile.edgesSub")],
+              ["frames", root.t("tile.frames"), !root.conf.framegen ? root.t("framegen.off") : root.t("framegen.fps").arg(root.conf.framegenTarget || 60), !root.conf.framegen ? root.t("tile.framesSub") : root.t("framegen.method." + root.method)]
+            ]
+            Rectangle {
+              id: tileBox
+              required property var modelData
+              readonly property bool open: root.tile === modelData[0]
+              width: (tileRow.width - tileRow.spacing * 2) / 3
+              height: tileCol.implicitHeight + Style.space(24)
+              radius: Style.cornerRadius + 2
+              color: open ? Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 0.16)
+                : root.current === "tile:" + modelData[0] ? root.hoverFill : root.well
+              border.width: open || root.current === "tile:" + modelData[0] ? 1 : 0
+              border.color: Commons.Color.accent
+              Column {
+                id: tileCol
+                x: Style.space(12)
+                y: Style.space(12)
+                width: parent.width - Style.space(24)
+                spacing: Style.space(3)
+                Label { width: parent.width; text: tileBox.modelData[1]; color: tileBox.open ? Commons.Color.accent : root.dim; font.pixelSize: Style.font.caption }
+                Label { width: parent.width; text: tileBox.modelData[2]; font.bold: true }
+                Label { width: parent.width; text: tileBox.modelData[3]; color: root.dim; font.pixelSize: Style.font.caption }
+              }
+              MouseArea {
+                anchors.fill: parent
+                hoverEnabled: true
+                cursorShape: Qt.PointingHandCursor
+                onContainsMouseChanged: if (containsMouse) root.point("tile:" + tileBox.modelData[0])
+                onClicked: root.activate("tile:" + tileBox.modelData[0])
+              }
+            }
+          }
+        }
+
         // ---------- Problems with the card itself ----------
         Repeater {
           model: root.s.warnings || []
@@ -631,9 +786,9 @@ Panel {
           }
         }
 
-        // ---------- What changes the picture, on one card ----------
+        // ---------- The open tile's choices ----------
         Rectangle {
-          visible: root.hasCard
+          visible: root.page === "home" && root.hasCard && root.tile !== ""
           width: parent.width
           height: pictureCard.implicitHeight + Style.space(24)
           radius: Style.cornerRadius
@@ -650,6 +805,7 @@ Panel {
           width: parent.width
           spacing: Style.space(6)
           Item {
+            visible: root.tile === "sharpen"
             width: parent.width
             implicitHeight: upTitle.implicitHeight
             Label {
@@ -666,6 +822,7 @@ Panel {
             }
           }
           Rectangle {
+            visible: root.tile === "sharpen"
             width: parent.width
             height: upRow.implicitHeight + Style.space(8)
             radius: Style.cornerRadius
@@ -688,12 +845,13 @@ Panel {
             }
           }
           Caption {
-            visible: root.dlssMissing
+            visible: root.tile === "sharpen" && root.dlssMissing
             width: parent.width
             text: root.t("dlss.missing")
           }
           // Anti-aliasing on the 1080p picture, before sharpening: off, FXAA (soft) or SMAA (sharp edges).
           Item {
+            visible: root.tile === "edges"
             width: parent.width
             implicitHeight: aaTitle.implicitHeight
             Label { id: aaTitle; text: root.t("antialias"); font.bold: true; font.pixelSize: Style.font.bodySmall }
@@ -708,6 +866,7 @@ Panel {
             }
           }
           Rectangle {
+            visible: root.tile === "edges"
             width: parent.width
             height: aaRow.implicitHeight + Style.space(8)
             radius: Style.cornerRadius
@@ -733,6 +892,7 @@ Panel {
 
         // ---------- Frame generation ----------
         Column {
+          visible: root.tile === "frames"
           width: parent.width
           spacing: Style.space(6)
           Item {
@@ -813,91 +973,9 @@ Panel {
         }
 
 
-        // ---------- Recording: the game window with the card's sound ----------
+        // ---------- Settings page: what is plugged in ----------
         Card {
-          visible: root.playing && root.rec.available === true
-          Item {
-            width: parent.width
-            implicitHeight: recTitle.implicitHeight + Style.space(8)
-            Label { id: recTitle; x: Style.space(8); y: Style.space(4); text: root.t("record.title"); font.bold: true; font.pixelSize: Style.font.bodySmall }
-            Label { anchors.right: parent.right; anchors.rightMargin: Style.space(8); y: Style.space(4); text: root.t("record.hint"); color: root.dim; font.pixelSize: Style.font.caption }
-          }
-          Row {
-            id: recButtons
-            x: Style.space(8)
-            width: parent.width - Style.space(16)
-            spacing: Style.space(8)
-            Repeater {
-              model: ["record", "save"]
-              Rectangle {
-                id: recButton
-                required property string modelData
-                readonly property bool recording: modelData === "record" && root.rec.recording === true
-                readonly property bool usable: modelData === "record" || root.rec.replay === true
-                width: (recButtons.width - recButtons.spacing) / 2
-                height: recLabel.implicitHeight + Style.space(18)
-                radius: Style.cornerRadius
-                opacity: usable ? 1 : 0.45
-                color: recording ? Qt.rgba(Commons.Color.urgent.r, Commons.Color.urgent.g, Commons.Color.urgent.b, 0.16)
-                  : root.current === modelData ? root.hoverFill : root.track
-                border.width: 1
-                border.color: recording ? Qt.rgba(Commons.Color.urgent.r, Commons.Color.urgent.g, Commons.Color.urgent.b, 0.5)
-                  : Qt.rgba(root.fg.r, root.fg.g, root.fg.b, 0.12)
-                Row {
-                  anchors.centerIn: parent
-                  spacing: Style.space(8)
-                  Rectangle {
-                    visible: recButton.modelData === "record"
-                    anchors.verticalCenter: parent.verticalCenter
-                    width: Style.space(10); height: width; radius: width / 2
-                    color: Commons.Color.urgent
-                    SequentialAnimation on opacity {
-                      running: recButton.recording && root.opened
-                      loops: Animation.Infinite
-                      NumberAnimation { from: 1; to: 0.3; duration: 700 }
-                      NumberAnimation { from: 0.3; to: 1; duration: 700 }
-                    }
-                  }
-                  Label {
-                    id: recLabel
-                    text: recButton.modelData === "save" ? root.t("record.save")
-                      : recButton.recording ? root.t("record.stop").arg(root.clock(root.rec.since)) : root.t("record.start")
-                    color: recButton.recording ? Commons.Color.urgent : root.fg
-                    font.bold: recButton.modelData === "record"
-                  }
-                }
-                MouseArea {
-                  anchors.fill: parent
-                  hoverEnabled: true
-                  cursorShape: recButton.usable ? Qt.PointingHandCursor : Qt.ArrowCursor
-                  onContainsMouseChanged: if (containsMouse) root.point(recButton.modelData)
-                  onClicked: root.activate(recButton.modelData)
-                }
-              }
-            }
-          }
-          SettingRow {
-            target: "replay"
-            label: root.t("replay.title")
-            detail: root.t("replay.detail")
-            showSwitch: true
-            checked: root.conf.replay === true
-          }
-          Caption {
-            visible: (root.rec.lastSaved || "") !== ""
-            width: parent.width
-            leftPadding: Style.space(8)
-            rightPadding: Style.space(8)
-            bottomPadding: Style.space(4)
-            elide: Text.ElideMiddle
-            wrapMode: Text.NoWrap
-            text: root.t("record.saved").arg(root.rec.lastSaved || "")
-          }
-        }
-
-        // ---------- What is plugged in ----------
-        Card {
-          visible: root.hasCard
+          visible: root.page === "settings" && root.hasCard
           SettingRow {
             target: "device"
             label: root.t("device.title")
@@ -1063,9 +1141,9 @@ Panel {
           }
         }
 
-        // ---------- Switches ----------
+        // ---------- Settings page: switches ----------
         Card {
-          visible: root.hasCard
+          visible: root.page === "settings" && root.hasCard
           SettingRow {
             target: "hdr"
             label: root.t("hdr")
@@ -1075,10 +1153,12 @@ Panel {
             checked: root.conf.hdr === true
           }
           SettingRow {
-            target: "rp:toggle"
-            label: root.t("remote.show")
-            detail: root.t("remote.delay")
-            value: root.remoteOpen ? root.t("remote.hide") : root.t("remote.open")
+            visible: root.rec.available === true
+            target: "replay"
+            label: root.t("replay.title")
+            detail: root.t("replay.detail")
+            showSwitch: true
+            checked: root.conf.replay === true
           }
           SettingRow {
             target: "autoOpen"
@@ -1101,9 +1181,9 @@ Panel {
           }
         }
 
-        // ---------- Every key in the window, always visible ----------
+        // ---------- Keys page: every key in the window ----------
         Card {
-          visible: root.hasCard
+          visible: root.page === "keys"
           Label {
             leftPadding: Style.space(8)
             topPadding: Style.space(2)
@@ -1148,27 +1228,43 @@ Panel {
           }
         }
 
-        // ---------- Playing: reconnect, quit ----------
+        // ---------- Settings page, while playing: reconnect ----------
+        Card {
+          visible: root.page === "settings" && root.playing
+          SettingRow {
+            target: "reconnect"
+            label: root.t("action.reconnect")
+            detail: root.t("reconnect.detail")
+            value: "󰑓"
+          }
+        }
+
+        // ---------- Home: the pages behind it ----------
         Row {
-          visible: root.playing
-          anchors.right: parent.right
-          spacing: Style.space(6)
+          id: navRow
+          visible: root.page === "home"
+          width: parent.width
           Repeater {
-            model: [["reconnect", root.t("action.reconnect")], ["quit", root.t("action.quit")]]
+            model: [["settings", "󰒓  " + root.t("nav.settings")], ["remote", "󰖩  " + root.t("remote.title")], ["keys", "󰌌  " + root.t("nav.keys")]]
             Rectangle {
-              id: foot
+              id: navItem
               required property var modelData
-              width: footLabel.implicitWidth + Style.space(24)
-              height: footLabel.implicitHeight + Style.space(14)
+              width: navRow.width / 3
+              height: navLabel.implicitHeight + Style.space(14)
               radius: Style.cornerRadius
-              color: root.current === modelData[0] ? root.hoverFill : root.well
-              Label { id: footLabel; anchors.centerIn: parent; text: foot.modelData[1]; font.pixelSize: Style.font.bodySmall }
+              color: root.current === "nav:" + modelData[0] ? root.hoverFill : "transparent"
+              Label {
+                id: navLabel
+                anchors.centerIn: parent
+                text: navItem.modelData[1]
+                font.pixelSize: Style.font.bodySmall
+              }
               MouseArea {
                 anchors.fill: parent
                 hoverEnabled: true
                 cursorShape: Qt.PointingHandCursor
-                onContainsMouseChanged: if (containsMouse) root.point(foot.modelData[0])
-                onClicked: root.activate(foot.modelData[0])
+                onContainsMouseChanged: if (containsMouse) root.point("nav:" + navItem.modelData[0])
+                onClicked: root.activate("nav:" + navItem.modelData[0])
               }
             }
           }

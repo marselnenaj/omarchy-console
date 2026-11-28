@@ -175,5 +175,15 @@
   "remote.installed": "ติดตั้งไคลเอนต์ Remote Play แล้ว",
   "remote.installFailed": "ติดตั้งไม่สำเร็จ",
   "remote.psAway": "PlayStation ไม่อยู่ในเครือข่ายนี้",
-  "remote.footer": "Remote Play ทำงานผ่าน chiaki-ng (PlayStation) และ Greenlight (Xbox) ซึ่งเป็นโอเพนซอร์สทั้งคู่ เมื่อใช้การ์ดจับภาพ ภาพจะช้ากว่าประมาณ 20 ms"
+  "remote.footer": "Remote Play ทำงานผ่าน chiaki-ng (PlayStation) และ Greenlight (Xbox) ซึ่งเป็นโอเพนซอร์สทั้งคู่ เมื่อใช้การ์ดจับภาพ ภาพจะช้ากว่าประมาณ 20 ms",
+  "play.hint": "เปิดหน้าต่าง กด f เพื่อเต็มหน้าจอ",
+  "tile.sharpen": "ความคมชัด",
+  "tile.edges": "ขอบ",
+  "tile.frames": "เฟรม",
+  "tile.sharpenSub": "ถึง %1",
+  "tile.edgesSub": "anti-aliasing",
+  "tile.framesSub": "สำหรับเกม 30 fps",
+  "nav.settings": "การตั้งค่า",
+  "nav.keys": "ปุ่ม",
+  "reconnect.detail": "ภาพและเสียงใหม่ เมื่อการ์ดค้าง"
 }

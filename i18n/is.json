@@ -176,5 +176,15 @@
   "remote.installed": "Remote Play biðlari uppsettur",
   "remote.installFailed": "Uppsetning mistókst",
   "remote.psAway": "PlayStation er ekki á þessu neti",
-  "remote.footer": "Remote Play keyrir í gegnum chiaki-ng (PlayStation) og Greenlight (Xbox), hvort tveggja opinn hugbúnaður. Með upptökukorti er myndin um 20 ms á eftir."
+  "remote.footer": "Remote Play keyrir í gegnum chiaki-ng (PlayStation) og Greenlight (Xbox), hvort tveggja opinn hugbúnaður. Með upptökukorti er myndin um 20 ms á eftir.",
+  "play.hint": "opnar glugga, f fyrir allan skjáinn",
+  "tile.sharpen": "Skerpa",
+  "tile.edges": "Brúnir",
+  "tile.frames": "Rammar",
+  "tile.sharpenSub": "í %1",
+  "tile.edgesSub": "anti-aliasing",
+  "tile.framesSub": "fyrir 30 fps leiki",
+  "nav.settings": "Stillingar",
+  "nav.keys": "Lyklar",
+  "reconnect.detail": "Mynd og hljóð aftur, þegar kortið frýs"
 }

@@ -176,5 +176,15 @@
   "remote.installed": "Remote Play-klient installerad",
   "remote.installFailed": "Installationen misslyckades",
   "remote.psAway": "PlayStation finns inte på det här nätverket",
-  "remote.footer": "Remote Play körs via chiaki-ng (PlayStation) och Greenlight (Xbox), båda med öppen källkod. Med ett capture-kort ligger bilden cirka 20 ms efter."
+  "remote.footer": "Remote Play körs via chiaki-ng (PlayStation) och Greenlight (Xbox), båda med öppen källkod. Med ett capture-kort ligger bilden cirka 20 ms efter.",
+  "play.hint": "öppnar ett fönster, f för helskärm",
+  "tile.sharpen": "Skärpa",
+  "tile.edges": "Kanter",
+  "tile.frames": "Bilder",
+  "tile.sharpenSub": "till %1",
+  "tile.edgesSub": "kantutjämning",
+  "tile.framesSub": "för spel i 30 fps",
+  "nav.settings": "Inställningar",
+  "nav.keys": "Tangenter",
+  "reconnect.detail": "Bild och ljud på nytt, när kortet hänger sig"
 }

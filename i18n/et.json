@@ -176,5 +176,15 @@
   "remote.installed": "Remote Play klient paigaldatud",
   "remote.installFailed": "Paigaldus ebaõnnestus",
   "remote.psAway": "PlayStation pole selles võrgus",
-  "remote.footer": "Remote Play töötab chiaki-ng (PlayStation) ja Greenlighti (Xbox) abil, mõlemad avatud lähtekoodiga. Salvestuskaardiga jääb pilt umbes 20 ms maha."
+  "remote.footer": "Remote Play töötab chiaki-ng (PlayStation) ja Greenlighti (Xbox) abil, mõlemad avatud lähtekoodiga. Salvestuskaardiga jääb pilt umbes 20 ms maha.",
+  "play.hint": "avab akna, f täisekraanile",
+  "tile.sharpen": "Teravdus",
+  "tile.edges": "Servad",
+  "tile.frames": "Kaadrid",
+  "tile.sharpenSub": "kuni %1",
+  "tile.edgesSub": "antialiasing",
+  "tile.framesSub": "30 fps mängudele",
+  "nav.settings": "Seaded",
+  "nav.keys": "Klahvid",
+  "reconnect.detail": "Pilt ja heli uuesti, kui kaart hangub"
 }

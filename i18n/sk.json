@@ -177,5 +177,15 @@
   "remote.installed": "Klient Remote Play nainštalovaný",
   "remote.installFailed": "Inštalácia zlyhala",
   "remote.psAway": "PlayStation nie je v tejto sieti",
-  "remote.footer": "Remote Play beží cez chiaki-ng (PlayStation) a Greenlight (Xbox), oba sú open source. So záznamovou kartou je obraz oneskorený asi o 20 ms."
+  "remote.footer": "Remote Play beží cez chiaki-ng (PlayStation) a Greenlight (Xbox), oba sú open source. So záznamovou kartou je obraz oneskorený asi o 20 ms.",
+  "play.hint": "otvorí okno, f pre celú obrazovku",
+  "tile.sharpen": "Ostrosť",
+  "tile.edges": "Hrany",
+  "tile.frames": "Snímky",
+  "tile.sharpenSub": "na %1",
+  "tile.edgesSub": "anti-aliasing",
+  "tile.framesSub": "pre hry na 30 fps",
+  "nav.settings": "Nastavenia",
+  "nav.keys": "Klávesy",
+  "reconnect.detail": "Obraz a zvuk znova, keď sa karta zasekne"
 }

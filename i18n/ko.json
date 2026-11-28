@@ -176,5 +176,15 @@
   "remote.installed": "Remote Play 클라이언트가 설치되었습니다",
   "remote.installFailed": "설치 실패",
   "remote.psAway": "PlayStation이 이 네트워크에 없습니다",
-  "remote.footer": "Remote Play는 chiaki-ng(PlayStation)와 Greenlight(Xbox)를 통해 작동하며 둘 다 오픈 소스입니다. 캡처 카드를 쓰면 화면이 약 20 ms 지연됩니다."
+  "remote.footer": "Remote Play는 chiaki-ng(PlayStation)와 Greenlight(Xbox)를 통해 작동하며 둘 다 오픈 소스입니다. 캡처 카드를 쓰면 화면이 약 20 ms 지연됩니다.",
+  "play.hint": "창을 엽니다, f는 전체 화면",
+  "tile.sharpen": "선명하게",
+  "tile.edges": "가장자리",
+  "tile.frames": "프레임",
+  "tile.sharpenSub": "%1로",
+  "tile.edgesSub": "안티앨리어싱",
+  "tile.framesSub": "30 fps 게임용",
+  "nav.settings": "설정",
+  "nav.keys": "키",
+  "reconnect.detail": "카드가 멈췄을 때 화면과 소리를 다시 연결"
 }

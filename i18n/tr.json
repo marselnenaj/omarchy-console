@@ -176,5 +176,15 @@
   "remote.installed": "Remote Play istemcisi kuruldu",
   "remote.installFailed": "Kurulum başarısız",
   "remote.psAway": "PlayStation bu ağda değil",
-  "remote.footer": "Remote Play, chiaki-ng (PlayStation) ve Greenlight (Xbox) üzerinden çalışır, ikisi de açık kaynaktır. Yakalama kartıyla görüntü yaklaşık 20 ms geride kalır."
+  "remote.footer": "Remote Play, chiaki-ng (PlayStation) ve Greenlight (Xbox) üzerinden çalışır, ikisi de açık kaynaktır. Yakalama kartıyla görüntü yaklaşık 20 ms geride kalır.",
+  "play.hint": "bir pencere açar, tam ekran için f",
+  "tile.sharpen": "Keskinlik",
+  "tile.edges": "Kenarlar",
+  "tile.frames": "Kareler",
+  "tile.sharpenSub": "%1 çözünürlüğe",
+  "tile.edgesSub": "kenar yumuşatma",
+  "tile.framesSub": "30 fps oyunlar için",
+  "nav.settings": "Ayarlar",
+  "nav.keys": "Tuşlar",
+  "reconnect.detail": "Kart takılınca görüntü ve ses yeniden"
 }

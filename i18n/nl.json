@@ -176,5 +176,15 @@
   "remote.installed": "Remote Play-client geïnstalleerd",
   "remote.installFailed": "Installatie mislukt",
   "remote.psAway": "De PlayStation zit niet op dit netwerk",
-  "remote.footer": "Remote Play draait via chiaki-ng (PlayStation) en Greenlight (Xbox), allebei open source. Met een capturekaart loopt het beeld ongeveer 20 ms achter."
+  "remote.footer": "Remote Play draait via chiaki-ng (PlayStation) en Greenlight (Xbox), allebei open source. Met een capturekaart loopt het beeld ongeveer 20 ms achter.",
+  "play.hint": "opent een venster, f voor volledig scherm",
+  "tile.sharpen": "Scherpte",
+  "tile.edges": "Randen",
+  "tile.frames": "Frames",
+  "tile.sharpenSub": "naar %1",
+  "tile.edgesSub": "anti-aliasing",
+  "tile.framesSub": "voor games op 30 fps",
+  "nav.settings": "Instellingen",
+  "nav.keys": "Toetsen",
+  "reconnect.detail": "Beeld en geluid opnieuw, als de kaart vastloopt"
 }

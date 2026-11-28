@@ -178,5 +178,15 @@
   "remote.installed": "Odjemalec Remote Play nameščen",
   "remote.installFailed": "Namestitev ni uspela",
   "remote.psAway": "PlayStation ni v tem omrežju",
-  "remote.footer": "Remote Play teče prek chiaki-ng (PlayStation) in Greenlight (Xbox), oba sta odprtokodna. Z zajemalno kartico slika zaostaja približno 20 ms."
+  "remote.footer": "Remote Play teče prek chiaki-ng (PlayStation) in Greenlight (Xbox), oba sta odprtokodna. Z zajemalno kartico slika zaostaja približno 20 ms.",
+  "play.hint": "odpre okno, f za celoten zaslon",
+  "tile.sharpen": "Ostrina",
+  "tile.edges": "Robovi",
+  "tile.frames": "Sličice",
+  "tile.sharpenSub": "na %1",
+  "tile.edgesSub": "anti-aliasing",
+  "tile.framesSub": "za igre s 30 fps",
+  "nav.settings": "Nastavitve",
+  "nav.keys": "Tipke",
+  "reconnect.detail": "Slika in zvok znova, ko se kartica zatakne"
 }

@@ -176,5 +176,15 @@
   "remote.installed": "Ο πελάτης Remote Play εγκαταστάθηκε",
   "remote.installFailed": "Η εγκατάσταση απέτυχε",
   "remote.psAway": "Το PlayStation δεν είναι σε αυτό το δίκτυο",
-  "remote.footer": "Το Remote Play λειτουργεί μέσω chiaki-ng (PlayStation) και Greenlight (Xbox), και τα δύο ανοιχτού κώδικα. Με κάρτα λήψης η εικόνα καθυστερεί περίπου 20 ms."
+  "remote.footer": "Το Remote Play λειτουργεί μέσω chiaki-ng (PlayStation) και Greenlight (Xbox), και τα δύο ανοιχτού κώδικα. Με κάρτα λήψης η εικόνα καθυστερεί περίπου 20 ms.",
+  "play.hint": "ανοίγει παράθυρο, f για πλήρη οθόνη",
+  "tile.sharpen": "Όξυνση",
+  "tile.edges": "Άκρες",
+  "tile.frames": "Καρέ",
+  "tile.sharpenSub": "σε %1",
+  "tile.edgesSub": "anti-aliasing",
+  "tile.framesSub": "για παιχνίδια 30 fps",
+  "nav.settings": "Ρυθμίσεις",
+  "nav.keys": "Πλήκτρα",
+  "reconnect.detail": "Εικόνα και ήχος ξανά, όταν κολλάει η κάρτα"
 }

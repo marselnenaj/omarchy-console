@@ -175,5 +175,15 @@
   "remote.installed": "Remote Play 用戶端已安裝",
   "remote.installFailed": "安裝失敗",
   "remote.psAway": "PlayStation 不在此網路中",
-  "remote.footer": "Remote Play 透過 chiaki-ng（PlayStation）和 Greenlight（Xbox）執行，兩者皆為開放原始碼。使用擷取卡時，畫面約落後 20 ms。"
+  "remote.footer": "Remote Play 透過 chiaki-ng（PlayStation）和 Greenlight（Xbox）執行，兩者皆為開放原始碼。使用擷取卡時，畫面約落後 20 ms。",
+  "play.hint": "開啟視窗，按 f 全螢幕",
+  "tile.sharpen": "銳化",
+  "tile.edges": "邊緣",
+  "tile.frames": "影格",
+  "tile.sharpenSub": "至 %1",
+  "tile.edgesSub": "抗鋸齒",
+  "tile.framesSub": "適用於 30 fps 遊戲",
+  "nav.settings": "設定",
+  "nav.keys": "按鍵",
+  "reconnect.detail": "擷取卡卡住時，重新取得畫面和聲音"
 }

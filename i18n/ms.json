@@ -175,5 +175,15 @@
   "remote.installed": "Klien Remote Play dipasang",
   "remote.installFailed": "Pemasangan gagal",
   "remote.psAway": "PlayStation tiada pada rangkaian ini",
-  "remote.footer": "Remote Play berjalan melalui chiaki-ng (PlayStation) dan Greenlight (Xbox), kedua-duanya sumber terbuka. Dengan kad tangkapan, gambar kira-kira 20 ms di belakang."
+  "remote.footer": "Remote Play berjalan melalui chiaki-ng (PlayStation) dan Greenlight (Xbox), kedua-duanya sumber terbuka. Dengan kad tangkapan, gambar kira-kira 20 ms di belakang.",
+  "play.hint": "buka tetingkap, f untuk skrin penuh",
+  "tile.sharpen": "Tajam",
+  "tile.edges": "Tepi",
+  "tile.frames": "Bingkai",
+  "tile.sharpenSub": "ke %1",
+  "tile.edgesSub": "anti-aliasing",
+  "tile.framesSub": "untuk permainan 30 fps",
+  "nav.settings": "Tetapan",
+  "nav.keys": "Kekunci",
+  "reconnect.detail": "Gambar dan bunyi semula, apabila kad tersangkut"
 }

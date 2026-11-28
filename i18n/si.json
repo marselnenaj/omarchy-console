@@ -176,5 +176,15 @@
   "remote.installed": "Remote Play සේවාදායකය ස්ථාපනය කළා",
   "remote.installFailed": "ස්ථාපනය අසාර්ථකයි",
   "remote.psAway": "PlayStation මෙම ජාලයේ නැත",
-  "remote.footer": "Remote Play ක්‍රියාත්මක වන්නේ chiaki-ng (PlayStation) සහ Greenlight (Xbox) හරහා වන අතර, දෙකම විවෘත මූලාශ්‍රයි. අල්ලා ගැනීමේ කාඩ්පතක් සමඟ රූපය මිලි තත්පර 20 ක් පමණ පසුපසින් පවතී."
+  "remote.footer": "Remote Play ක්‍රියාත්මක වන්නේ chiaki-ng (PlayStation) සහ Greenlight (Xbox) හරහා වන අතර, දෙකම විවෘත මූලාශ්‍රයි. අල්ලා ගැනීමේ කාඩ්පතක් සමඟ රූපය මිලි තත්පර 20 ක් පමණ පසුපසින් පවතී.",
+  "play.hint": "කවුළුවක් විවෘත කරයි, පූර්ණ තිරයට f",
+  "tile.sharpen": "තියුණු",
+  "tile.edges": "දාර",
+  "tile.frames": "රාමු",
+  "tile.sharpenSub": "%1 දක්වා",
+  "tile.edgesSub": "anti-aliasing",
+  "tile.framesSub": "30 fps ක්‍රීඩා සඳහා",
+  "nav.settings": "සැකසුම්",
+  "nav.keys": "යතුරු",
+  "reconnect.detail": "කාඩ්පත ඇණහිට ඇති විට රූපය සහ ශබ්දය නැවත"
 }

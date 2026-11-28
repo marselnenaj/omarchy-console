@@ -176,5 +176,15 @@
   "remote.installed": "Remote Play کلائنٹ انسٹال ہو گیا",
   "remote.installFailed": "انسٹالیشن ناکام ہو گئی",
   "remote.psAway": "PlayStation اس نیٹ ورک پر نہیں ہے",
-  "remote.footer": "Remote Play، chiaki-ng (PlayStation) اور Greenlight (Xbox) کے ذریعے چلتا ہے، دونوں اوپن سورس ہیں۔ کیپچر کارڈ کے ساتھ تصویر تقریباً 20 ms پیچھے رہتی ہے۔"
+  "remote.footer": "Remote Play، chiaki-ng (PlayStation) اور Greenlight (Xbox) کے ذریعے چلتا ہے، دونوں اوپن سورس ہیں۔ کیپچر کارڈ کے ساتھ تصویر تقریباً 20 ms پیچھے رہتی ہے۔",
+  "play.hint": "ونڈو کھولتا ہے، فل اسکرین کے لیے f",
+  "tile.sharpen": "شارپ",
+  "tile.edges": "کنارے",
+  "tile.frames": "فریمز",
+  "tile.sharpenSub": "%1 تک",
+  "tile.edgesSub": "اینٹی ایلائزنگ",
+  "tile.framesSub": "30 fps والے گیمز کے لیے",
+  "nav.settings": "ترتیبات",
+  "nav.keys": "کیز",
+  "reconnect.detail": "کارڈ اٹک جائے تو تصویر اور آواز دوبارہ"
 }

@@ -176,5 +176,15 @@
   "remote.installed": "A Remote Play kliens telepítve",
   "remote.installFailed": "A telepítés sikertelen",
   "remote.psAway": "A PlayStation nincs ezen a hálózaton",
-  "remote.footer": "A Remote Play a chiaki-ng (PlayStation) és a Greenlight (Xbox) segítségével fut, mindkettő nyílt forrású. Rögzítőkártyával a kép kb. 20 ms-ot késik."
+  "remote.footer": "A Remote Play a chiaki-ng (PlayStation) és a Greenlight (Xbox) segítségével fut, mindkettő nyílt forrású. Rögzítőkártyával a kép kb. 20 ms-ot késik.",
+  "play.hint": "ablakot nyit, f a teljes képernyőhöz",
+  "tile.sharpen": "Élesítés",
+  "tile.edges": "Élek",
+  "tile.frames": "Képkockák",
+  "tile.sharpenSub": "ide: %1",
+  "tile.edgesSub": "élsimítás",
+  "tile.framesSub": "30 fps-es játékokhoz",
+  "nav.settings": "Beállítások",
+  "nav.keys": "Billentyűk",
+  "reconnect.detail": "Kép és hang újra, ha a kártya megakad"
 }

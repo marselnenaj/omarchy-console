@@ -177,5 +177,15 @@
   "remote.installed": "Clientul Remote Play a fost instalat",
   "remote.installFailed": "Instalarea a eșuat",
   "remote.psAway": "PlayStation nu este în această rețea",
-  "remote.footer": "Remote Play rulează prin chiaki-ng (PlayStation) și Greenlight (Xbox), ambele open source. Cu o placă de captură, imaginea are o întârziere de circa 20 ms."
+  "remote.footer": "Remote Play rulează prin chiaki-ng (PlayStation) și Greenlight (Xbox), ambele open source. Cu o placă de captură, imaginea are o întârziere de circa 20 ms.",
+  "play.hint": "deschide o fereastră, f pentru ecran complet",
+  "tile.sharpen": "Claritate",
+  "tile.edges": "Margini",
+  "tile.frames": "Cadre",
+  "tile.sharpenSub": "la %1",
+  "tile.edgesSub": "anti-aliasing",
+  "tile.framesSub": "pentru jocuri la 30 fps",
+  "nav.settings": "Setări",
+  "nav.keys": "Taste",
+  "reconnect.detail": "Imagine și sunet din nou, când placa se blochează"
 }

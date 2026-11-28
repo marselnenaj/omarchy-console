@@ -177,5 +177,15 @@
   "remote.installed": "Client de Remote Play instal·lat",
   "remote.installFailed": "La instal·lació ha fallat",
   "remote.psAway": "La PlayStation no és en aquesta xarxa",
-  "remote.footer": "Remote Play funciona amb chiaki-ng (PlayStation) i Greenlight (Xbox), tots dos de codi obert. Amb una targeta de captura la imatge va uns 20 ms endarrerida."
+  "remote.footer": "Remote Play funciona amb chiaki-ng (PlayStation) i Greenlight (Xbox), tots dos de codi obert. Amb una targeta de captura la imatge va uns 20 ms endarrerida.",
+  "play.hint": "obre una finestra, f per a pantalla completa",
+  "tile.sharpen": "Nitidesa",
+  "tile.edges": "Vores",
+  "tile.frames": "Fotogrames",
+  "tile.sharpenSub": "a %1",
+  "tile.edgesSub": "antialiàsing",
+  "tile.framesSub": "per a jocs de 30 fps",
+  "nav.settings": "Configuració",
+  "nav.keys": "Tecles",
+  "reconnect.detail": "Imatge i so de nou, quan la targeta es penja"
 }

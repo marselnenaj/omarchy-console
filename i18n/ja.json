@@ -175,5 +175,15 @@
   "remote.installed": "Remote Play クライアントをインストールしました",
   "remote.installFailed": "インストールに失敗しました",
   "remote.psAway": "PlayStation はこのネットワークにありません",
-  "remote.footer": "Remote Play は chiaki-ng (PlayStation) と Greenlight (Xbox) を通じて動作します。どちらもオープンソースです。キャプチャカードを使う場合、映像は約 20 ms 遅れます。"
+  "remote.footer": "Remote Play は chiaki-ng (PlayStation) と Greenlight (Xbox) を通じて動作します。どちらもオープンソースです。キャプチャカードを使う場合、映像は約 20 ms 遅れます。",
+  "play.hint": "ウィンドウを開く、f でフルスクリーン",
+  "tile.sharpen": "シャープ化",
+  "tile.edges": "エッジ",
+  "tile.frames": "フレーム",
+  "tile.sharpenSub": "%1 へ",
+  "tile.edgesSub": "アンチエイリアス",
+  "tile.framesSub": "30 fps のゲーム向け",
+  "nav.settings": "設定",
+  "nav.keys": "キー",
+  "reconnect.detail": "カードが固まったときに映像と音声を再取得"
 }

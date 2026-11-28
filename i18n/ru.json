@@ -178,5 +178,15 @@
   "remote.installed": "Клиент Remote Play установлен",
   "remote.installFailed": "Не удалось установить",
   "remote.psAway": "PlayStation не в этой сети",
-  "remote.footer": "Remote Play работает через chiaki-ng (PlayStation) и Greenlight (Xbox), оба с открытым кодом. С картой захвата картинка отстаёт примерно на 20 ms."
+  "remote.footer": "Remote Play работает через chiaki-ng (PlayStation) и Greenlight (Xbox), оба с открытым кодом. С картой захвата картинка отстаёт примерно на 20 ms.",
+  "play.hint": "открывает окно, f для полного экрана",
+  "tile.sharpen": "Резкость",
+  "tile.edges": "Края",
+  "tile.frames": "Кадры",
+  "tile.sharpenSub": "до %1",
+  "tile.edgesSub": "сглаживание",
+  "tile.framesSub": "для игр в 30 fps",
+  "nav.settings": "Настройки",
+  "nav.keys": "Клавиши",
+  "reconnect.detail": "Картинка и звук заново, если карта зависла"
 }

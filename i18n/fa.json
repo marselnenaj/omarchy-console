@@ -176,5 +176,15 @@
   "remote.installed": "کلاینت Remote Play نصب شد",
   "remote.installFailed": "نصب ناموفق بود",
   "remote.psAway": "PlayStation در این شبکه نیست",
-  "remote.footer": "Remote Play با chiaki-ng (PlayStation) و Greenlight (Xbox) اجرا می‌شود که هر دو متن‌باز هستند. با کارت کپچر تصویر حدود ۲۰ ms عقب است."
+  "remote.footer": "Remote Play با chiaki-ng (PlayStation) و Greenlight (Xbox) اجرا می‌شود که هر دو متن‌باز هستند. با کارت کپچر تصویر حدود ۲۰ ms عقب است.",
+  "play.hint": "پنجره‌ای باز می‌کند، f برای تمام‌صفحه",
+  "tile.sharpen": "شفاف‌سازی",
+  "tile.edges": "لبه‌ها",
+  "tile.frames": "فریم‌ها",
+  "tile.sharpenSub": "تا %1",
+  "tile.edgesSub": "anti-aliasing",
+  "tile.framesSub": "برای بازی‌های 30 fps",
+  "nav.settings": "تنظیمات",
+  "nav.keys": "کلیدها",
+  "reconnect.detail": "تصویر و صدا دوباره، وقتی کارت هنگ می‌کند"
 }

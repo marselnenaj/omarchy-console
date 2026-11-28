@@ -176,5 +176,15 @@
   "remote.installed": "Na-install ang Remote Play client",
   "remote.installFailed": "Nabigo ang pag-install",
   "remote.psAway": "Wala sa network na ito ang PlayStation",
-  "remote.footer": "Tumatakbo ang Remote Play sa pamamagitan ng chiaki-ng (PlayStation) at Greenlight (Xbox), parehong open source. Sa capture card, mga 20 ms ang delay ng larawan."
+  "remote.footer": "Tumatakbo ang Remote Play sa pamamagitan ng chiaki-ng (PlayStation) at Greenlight (Xbox), parehong open source. Sa capture card, mga 20 ms ang delay ng larawan.",
+  "play.hint": "nagbubukas ng window, f para sa full screen",
+  "tile.sharpen": "Sharpen",
+  "tile.edges": "Gilid",
+  "tile.frames": "Frames",
+  "tile.sharpenSub": "hanggang %1",
+  "tile.edgesSub": "anti-aliasing",
+  "tile.framesSub": "para sa mga larong 30 fps",
+  "nav.settings": "Settings",
+  "nav.keys": "Mga key",
+  "reconnect.detail": "Larawan at tunog muli, kapag nag-hang ang card"
 }

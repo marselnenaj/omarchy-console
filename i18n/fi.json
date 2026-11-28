@@ -176,5 +176,15 @@
   "remote.installed": "Remote Play -asiakas asennettu",
   "remote.installFailed": "Asennus epäonnistui",
   "remote.psAway": "PlayStation ei ole tässä verkossa",
-  "remote.footer": "Remote Play toimii chiaki-ngin (PlayStation) ja Greenlightin (Xbox) kautta, molemmat avointa lähdekoodia. Kaappauskortilla kuva on noin 20 ms jäljessä."
+  "remote.footer": "Remote Play toimii chiaki-ngin (PlayStation) ja Greenlightin (Xbox) kautta, molemmat avointa lähdekoodia. Kaappauskortilla kuva on noin 20 ms jäljessä.",
+  "play.hint": "avaa ikkunan, f koko näytölle",
+  "tile.sharpen": "Terävöitä",
+  "tile.edges": "Reunat",
+  "tile.frames": "Ruudut",
+  "tile.sharpenSub": "tasolle %1",
+  "tile.edgesSub": "reunanpehmennys",
+  "tile.framesSub": "30 fps:n peleille",
+  "nav.settings": "Asetukset",
+  "nav.keys": "Näppäimet",
+  "reconnect.detail": "Kuva ja ääni uudelleen, kun kortti jumittuu"
 }

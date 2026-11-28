@@ -177,5 +177,15 @@
   "remote.installed": "Client Remote Play installé",
   "remote.installFailed": "Échec de l'installation",
   "remote.psAway": "La PlayStation n'est pas sur ce réseau",
-  "remote.footer": "Remote Play passe par chiaki-ng (PlayStation) et Greenlight (Xbox), tous deux open source. Avec une carte de capture, l'image a environ 20 ms de retard."
+  "remote.footer": "Remote Play passe par chiaki-ng (PlayStation) et Greenlight (Xbox), tous deux open source. Avec une carte de capture, l'image a environ 20 ms de retard.",
+  "play.hint": "ouvre une fenêtre, f pour le plein écran",
+  "tile.sharpen": "Netteté",
+  "tile.edges": "Bords",
+  "tile.frames": "Images",
+  "tile.sharpenSub": "vers %1",
+  "tile.edgesSub": "anticrénelage",
+  "tile.framesSub": "pour les jeux en 30 fps",
+  "nav.settings": "Réglages",
+  "nav.keys": "Touches",
+  "reconnect.detail": "Image et son de nouveau, quand la carte se bloque"
 }

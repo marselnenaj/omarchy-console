@@ -176,5 +176,15 @@
   "remote.installed": "Remote Play क्लाइंट इंस्टॉल हो गया",
   "remote.installFailed": "इंस्टॉल विफल रहा",
   "remote.psAway": "PlayStation इस नेटवर्क पर नहीं है",
-  "remote.footer": "Remote Play, chiaki-ng (PlayStation) और Greenlight (Xbox) के ज़रिए चलता है, दोनों ओपन सोर्स हैं। कैप्चर कार्ड के साथ तस्वीर लगभग 20 ms पीछे रहती है।"
+  "remote.footer": "Remote Play, chiaki-ng (PlayStation) और Greenlight (Xbox) के ज़रिए चलता है, दोनों ओपन सोर्स हैं। कैप्चर कार्ड के साथ तस्वीर लगभग 20 ms पीछे रहती है।",
+  "play.hint": "विंडो खोलता है, फ़ुल स्क्रीन के लिए f",
+  "tile.sharpen": "शार्प",
+  "tile.edges": "किनारे",
+  "tile.frames": "फ़्रेम",
+  "tile.sharpenSub": "%1 तक",
+  "tile.edgesSub": "एंटी-एलियासिंग",
+  "tile.framesSub": "30 fps वाले गेम के लिए",
+  "nav.settings": "सेटिंग",
+  "nav.keys": "कुंजियाँ",
+  "reconnect.detail": "कार्ड अटकने पर फिर से तस्वीर और आवाज़"
 }

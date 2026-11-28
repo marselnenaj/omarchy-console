@@ -177,5 +177,15 @@
   "remote.installed": "Remote Play klientas įdiegtas",
   "remote.installFailed": "Diegimas nepavyko",
   "remote.psAway": "PlayStation nėra šiame tinkle",
-  "remote.footer": "Remote Play veikia per chiaki-ng (PlayStation) ir Greenlight (Xbox), abu atviro kodo. Su vaizdo gaudymo plokšte vaizdas vėluoja apie 20 ms."
+  "remote.footer": "Remote Play veikia per chiaki-ng (PlayStation) ir Greenlight (Xbox), abu atviro kodo. Su vaizdo gaudymo plokšte vaizdas vėluoja apie 20 ms.",
+  "play.hint": "atidaro langą, f visam ekranui",
+  "tile.sharpen": "Ryškumas",
+  "tile.edges": "Kraštai",
+  "tile.frames": "Kadrai",
+  "tile.sharpenSub": "iki %1",
+  "tile.edgesSub": "anti-aliasing",
+  "tile.framesSub": "30 fps žaidimams",
+  "nav.settings": "Nustatymai",
+  "nav.keys": "Klavišai",
+  "reconnect.detail": "Vaizdas ir garsas iš naujo, kai plokštė užstringa"
 }

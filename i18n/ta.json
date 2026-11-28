@@ -176,5 +176,15 @@
   "remote.installed": "Remote Play கிளையன்ட் நிறுவப்பட்டது",
   "remote.installFailed": "நிறுவல் தோல்வியடைந்தது",
   "remote.psAway": "PlayStation இந்த நெட்வொர்க்கில் இல்லை",
-  "remote.footer": "Remote Play chiaki-ng (PlayStation) மற்றும் Greenlight (Xbox) வழியாக இயங்குகிறது, இரண்டும் திறந்த மூலம். கேப்சர் கார்டுடன் படம் சுமார் 20 ms பின்தங்கும்."
+  "remote.footer": "Remote Play chiaki-ng (PlayStation) மற்றும் Greenlight (Xbox) வழியாக இயங்குகிறது, இரண்டும் திறந்த மூலம். கேப்சர் கார்டுடன் படம் சுமார் 20 ms பின்தங்கும்.",
+  "play.hint": "சாளரத்தைத் திறக்கும், முழுத்திரைக்கு f",
+  "tile.sharpen": "கூர்மை",
+  "tile.edges": "ஓரங்கள்",
+  "tile.frames": "பிரேம்கள்",
+  "tile.sharpenSub": "%1 வரை",
+  "tile.edgesSub": "ஆன்டி-அலியாசிங்",
+  "tile.framesSub": "30 fps விளையாட்டுகளுக்கு",
+  "nav.settings": "அமைப்புகள்",
+  "nav.keys": "விசைகள்",
+  "reconnect.detail": "அட்டை முடங்கும்போது படமும் ஒலியும் மீண்டும்"
 }

@@ -175,5 +175,15 @@
   "remote.installed": "Đã cài đặt ứng dụng Remote Play",
   "remote.installFailed": "Cài đặt thất bại",
   "remote.psAway": "PlayStation không có trên mạng này",
-  "remote.footer": "Remote Play chạy qua chiaki-ng (PlayStation) và Greenlight (Xbox), cả hai đều là mã nguồn mở. Với thẻ ghi hình, hình ảnh chậm khoảng 20 ms."
+  "remote.footer": "Remote Play chạy qua chiaki-ng (PlayStation) và Greenlight (Xbox), cả hai đều là mã nguồn mở. Với thẻ ghi hình, hình ảnh chậm khoảng 20 ms.",
+  "play.hint": "mở một cửa sổ, f để toàn màn hình",
+  "tile.sharpen": "Độ nét",
+  "tile.edges": "Cạnh",
+  "tile.frames": "Khung hình",
+  "tile.sharpenSub": "lên %1",
+  "tile.edgesSub": "khử răng cưa",
+  "tile.framesSub": "cho game 30 fps",
+  "nav.settings": "Cài đặt",
+  "nav.keys": "Phím",
+  "reconnect.detail": "Hình và tiếng chạy lại, khi thẻ bị treo"
 }

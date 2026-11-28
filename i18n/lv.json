@@ -177,5 +177,15 @@
   "remote.installed": "Remote Play klients uzstādīts",
   "remote.installFailed": "Uzstādīšana neizdevās",
   "remote.psAway": "PlayStation nav šajā tīklā",
-  "remote.footer": "Remote Play darbojas ar chiaki-ng (PlayStation) un Greenlight (Xbox), abi ir atvērtā koda. Ar tveršanas karti attēls kavējas apmēram 20 ms."
+  "remote.footer": "Remote Play darbojas ar chiaki-ng (PlayStation) un Greenlight (Xbox), abi ir atvērtā koda. Ar tveršanas karti attēls kavējas apmēram 20 ms.",
+  "play.hint": "atver logu, f pilnekrānam",
+  "tile.sharpen": "Asums",
+  "tile.edges": "Malas",
+  "tile.frames": "Kadri",
+  "tile.sharpenSub": "līdz %1",
+  "tile.edgesSub": "anti-aliasing",
+  "tile.framesSub": "spēlēm ar 30 fps",
+  "nav.settings": "Iestatījumi",
+  "nav.keys": "Taustiņi",
+  "reconnect.detail": "Attēls un skaņa vēlreiz, ja karte uzkaras"
 }

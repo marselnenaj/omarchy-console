@@ -176,5 +176,15 @@
   "remote.installed": "Remote Play mijozi oʻrnatildi",
   "remote.installFailed": "Oʻrnatib boʻlmadi",
   "remote.psAway": "PlayStation bu tarmoqda emas",
-  "remote.footer": "Remote Play chiaki-ng (PlayStation) va Greenlight (Xbox) orqali ishlaydi, ikkalasi ham ochiq manbali. Tasvir olish kartasi bilan tasvir taxminan 20 ms kechikadi."
+  "remote.footer": "Remote Play chiaki-ng (PlayStation) va Greenlight (Xbox) orqali ishlaydi, ikkalasi ham ochiq manbali. Tasvir olish kartasi bilan tasvir taxminan 20 ms kechikadi.",
+  "play.hint": "oyna ochadi, butun ekran uchun f",
+  "tile.sharpen": "Aniqlik",
+  "tile.edges": "Qirralar",
+  "tile.frames": "Kadrlar",
+  "tile.sharpenSub": "%1 gacha",
+  "tile.edgesSub": "anti-aliasing",
+  "tile.framesSub": "30 fps oʻyinlar uchun",
+  "nav.settings": "Sozlamalar",
+  "nav.keys": "Tugmalar",
+  "reconnect.detail": "Karta qotib qolsa, tasvir va tovush qaytadan"
 }

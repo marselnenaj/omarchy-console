@@ -177,5 +177,15 @@
   "remote.installed": "Remote Play klijent je instaliran",
   "remote.installFailed": "Instalacija nije uspjela",
   "remote.psAway": "PlayStation nije na ovoj mreži",
-  "remote.footer": "Remote Play radi preko chiaki-nga (PlayStation) i Greenlighta (Xbox), oboje otvorenog koda. S karticom za snimanje slika kasni oko 20 ms."
+  "remote.footer": "Remote Play radi preko chiaki-nga (PlayStation) i Greenlighta (Xbox), oboje otvorenog koda. S karticom za snimanje slika kasni oko 20 ms.",
+  "play.hint": "otvara prozor, f za cijeli zaslon",
+  "tile.sharpen": "Oštrina",
+  "tile.edges": "Rubovi",
+  "tile.frames": "Kadrovi",
+  "tile.sharpenSub": "na %1",
+  "tile.edgesSub": "anti-aliasing",
+  "tile.framesSub": "za igre od 30 fps",
+  "nav.settings": "Postavke",
+  "nav.keys": "Tipke",
+  "reconnect.detail": "Slika i zvuk ponovno, kad se kartica objesi"
 }
