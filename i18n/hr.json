@@ -78,5 +78,11 @@
   "key.reconnect": "ponovno poveži",
   "key.frames": "generiranje kadrova",
   "key.sharpen": "oštrina",
-  "key.quit": "zatvori"
+  "key.quit": "zatvori",
+  "keys.title": "Tipke u prozoru",
+  "key.window": "natrag u prozor",
+  "key.antialias": "glatki rubovi",
+  "key.sound": "zvuk uključen ili isključen",
+  "key.stats": "statistika",
+  "osd.keys": "f cijeli zaslon   r ponovno poveži   g generiranje kadrova   q zatvori   Sve tipke su u panelu trake."
 }

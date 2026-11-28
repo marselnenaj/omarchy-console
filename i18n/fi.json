@@ -77,5 +77,11 @@
   "key.reconnect": "yhdistä uudelleen",
   "key.frames": "kuvanmuodostus",
   "key.sharpen": "terävöitä",
-  "key.quit": "lopeta"
+  "key.quit": "lopeta",
+  "keys.title": "Näppäimet ikkunassa",
+  "key.window": "takaisin ikkunaan",
+  "key.antialias": "pehmeät reunat",
+  "key.sound": "ääni päälle tai pois",
+  "key.stats": "tilastot",
+  "osd.keys": "f koko näyttö   r yhdistä uudelleen   g kuvanmuodostus   q lopeta   Kaikki näppäimet ovat palkin paneelissa."
 }

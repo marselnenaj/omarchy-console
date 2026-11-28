@@ -77,5 +77,11 @@
   "key.reconnect": "tilslut igen",
   "key.frames": "billedgenerering",
   "key.sharpen": "skærp",
-  "key.quit": "afslut"
+  "key.quit": "afslut",
+  "keys.title": "Taster i vinduet",
+  "key.window": "tilbage til et vindue",
+  "key.antialias": "glatte kanter",
+  "key.sound": "lyd til eller fra",
+  "key.stats": "statistik",
+  "osd.keys": "f fuld skærm   r tilslut igen   g billedgenerering   q afslut   Alle taster står i bjælkepanelet."
 }

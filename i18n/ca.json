@@ -78,5 +78,11 @@
   "key.reconnect": "torna a connectar",
   "key.frames": "generació de fotogrames",
   "key.sharpen": "nitidesa",
-  "key.quit": "surt"
+  "key.quit": "surt",
+  "keys.title": "Tecles a la finestra",
+  "key.window": "torna a una finestra",
+  "key.antialias": "vores suaus",
+  "key.sound": "so activat o desactivat",
+  "key.stats": "estadístiques",
+  "osd.keys": "f pantalla completa   r torna a connectar   g generació de fotogrames   q surt   Totes les tecles són al tauler de la barra."
 }

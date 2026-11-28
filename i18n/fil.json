@@ -77,5 +77,11 @@
   "key.reconnect": "kumonekta muli",
   "key.frames": "frame generation",
   "key.sharpen": "sharpen",
-  "key.quit": "umalis"
+  "key.quit": "umalis",
+  "keys.title": "Mga key sa window",
+  "key.window": "bumalik sa window",
+  "key.antialias": "makinis na gilid",
+  "key.sound": "tunog on o off",
+  "key.stats": "estadistika",
+  "osd.keys": "f full screen   r kumonekta muli   g frame generation   q umalis   Nasa bar panel ang lahat ng key."
 }

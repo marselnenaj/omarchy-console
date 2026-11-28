@@ -77,5 +77,11 @@
   "key.reconnect": "ühenda uuesti",
   "key.frames": "kaadrite genereerimine",
   "key.sharpen": "teravdus",
-  "key.quit": "sulge"
+  "key.quit": "sulge",
+  "keys.title": "Klahvid aknas",
+  "key.window": "tagasi aknasse",
+  "key.antialias": "siledad servad",
+  "key.sound": "heli sees või väljas",
+  "key.stats": "statistika",
+  "osd.keys": "f täisekraan   r ühenda uuesti   g kaadrite genereerimine   q sulge   Kõik klahvid on ribapaneelis."
 }

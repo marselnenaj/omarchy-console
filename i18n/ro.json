@@ -78,5 +78,11 @@
   "key.reconnect": "reconectare",
   "key.frames": "generare de cadre",
   "key.sharpen": "claritate",
-  "key.quit": "ieșire"
+  "key.quit": "ieșire",
+  "keys.title": "Taste în fereastră",
+  "key.window": "înapoi la fereastră",
+  "key.antialias": "margini netede",
+  "key.sound": "sunet pornit sau oprit",
+  "key.stats": "statistici",
+  "osd.keys": "f ecran complet   r reconectare   g generare de cadre   q ieșire   Toate tastele sunt în panoul barei."
 }

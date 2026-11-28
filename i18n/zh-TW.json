@@ -76,5 +76,11 @@
   "key.reconnect": "重新連線",
   "key.frames": "影格生成",
   "key.sharpen": "銳化",
-  "key.quit": "結束"
+  "key.quit": "結束",
+  "keys.title": "視窗內按鍵",
+  "key.window": "回到視窗",
+  "key.antialias": "平滑邊緣",
+  "key.sound": "聲音開啟或關閉",
+  "key.stats": "統計資料",
+  "osd.keys": "f 全螢幕   r 重新連線   g 影格生成   q 結束   所有按鍵都在列面板中。"
 }

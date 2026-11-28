@@ -79,5 +79,11 @@
   "key.reconnect": "połącz ponownie",
   "key.frames": "generowanie klatek",
   "key.sharpen": "wyostrzanie",
-  "key.quit": "zakończ"
+  "key.quit": "zakończ",
+  "keys.title": "Klawisze w oknie",
+  "key.window": "wróć do okna",
+  "key.antialias": "wygładzanie krawędzi",
+  "key.sound": "dźwięk wł. lub wył.",
+  "key.stats": "statystyki",
+  "osd.keys": "f pełny ekran   r połącz ponownie   g generowanie klatek   q zakończ   Wszystkie klawisze są w panelu paska."
 }

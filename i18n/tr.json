@@ -77,5 +77,11 @@
   "key.reconnect": "yeniden bağlan",
   "key.frames": "kare üretimi",
   "key.sharpen": "keskinleştir",
-  "key.quit": "çık"
+  "key.quit": "çık",
+  "keys.title": "Penceredeki tuşlar",
+  "key.window": "pencereye dön",
+  "key.antialias": "yumuşak kenarlar",
+  "key.sound": "ses açık veya kapalı",
+  "key.stats": "istatistikler",
+  "osd.keys": "f tam ekran   r yeniden bağlan   g kare üretimi   q çık   Tüm tuşlar çubuk panelinde."
 }

@@ -77,5 +77,11 @@
   "key.reconnect": "unganisha tena",
   "key.frames": "utengenezaji wa fremu",
   "key.sharpen": "kolea",
-  "key.quit": "toka"
+  "key.quit": "toka",
+  "keys.title": "Vitufe kwenye dirisha",
+  "key.window": "rudi kwenye dirisha",
+  "key.antialias": "kingo laini",
+  "key.sound": "sauti imewashwa au kuzimwa",
+  "key.stats": "takwimu",
+  "osd.keys": "f skrini nzima   r unganisha tena   g utengenezaji wa fremu   q toka   Vitufe vyote viko kwenye paneli ya upau."
 }

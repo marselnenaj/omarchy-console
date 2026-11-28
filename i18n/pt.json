@@ -78,5 +78,11 @@
   "key.reconnect": "voltar a ligar",
   "key.frames": "geração de fotogramas",
   "key.sharpen": "nitidez",
-  "key.quit": "sair"
+  "key.quit": "sair",
+  "keys.title": "Teclas na janela",
+  "key.window": "voltar a uma janela",
+  "key.antialias": "contornos suaves",
+  "key.sound": "som ligado ou desligado",
+  "key.stats": "estatísticas",
+  "osd.keys": "f ecrã inteiro   r voltar a ligar   g geração de fotogramas   q sair   Todas as teclas estão no painel da barra."
 }

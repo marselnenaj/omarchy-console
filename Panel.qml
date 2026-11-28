@@ -694,58 +694,74 @@ Panel {
           }
         }
 
-        // ---------- Playing: keys, reconnect, quit ----------
-        Item {
-          visible: root.playing
-          width: parent.width
-          implicitHeight: Math.max(keysCaption.implicitHeight, footButtons.implicitHeight)
-          Flow {
-            id: keysCaption
-            anchors.left: parent.left
-            anchors.right: footButtons.left
-            anchors.rightMargin: Style.space(12)
-            anchors.verticalCenter: parent.verticalCenter
-            spacing: Style.space(10)
+        // ---------- Every key in the window, always visible ----------
+        Card {
+          visible: root.hasCard
+          Label {
+            leftPadding: Style.space(8)
+            topPadding: Style.space(2)
+            text: root.t("keys.title")
+            font.bold: true
+            font.pixelSize: Style.font.bodySmall
+          }
+          Grid {
+            id: keyGrid
+            x: Style.space(8)
+            width: parent.width - Style.space(16)
+            columns: 2
+            columnSpacing: Style.space(12)
+            rowSpacing: Style.space(6)
+            topPadding: Style.space(6)
+            bottomPadding: Style.space(6)
             Repeater {
-              model: [["f", "key.fullscreen"], ["r", "key.reconnect"], ["u", "key.sharpen"], ["g", "key.frames"], ["q", "key.quit"]]
+              model: [["f", "key.fullscreen"], ["Esc", "key.window"], ["r", "key.reconnect"], ["u", "key.sharpen"],
+                      ["a", "key.antialias"], ["g", "key.frames"], ["m", "key.sound"], ["i", "key.stats"], ["q", "key.quit"]]
               Row {
                 required property var modelData
-                spacing: Style.space(5)
+                width: (keyGrid.width - keyGrid.columnSpacing) / 2
+                spacing: Style.space(8)
                 Rectangle {
                   width: Math.max(capText.implicitWidth + Style.space(10), height)
                   height: capText.implicitHeight + Style.space(4)
                   radius: Style.space(4)
-                  color: "transparent"
+                  color: root.track
                   border.width: 1
-                  border.color: Qt.rgba(root.fg.r, root.fg.g, root.fg.b, 0.25)
+                  border.color: Qt.rgba(root.fg.r, root.fg.g, root.fg.b, 0.22)
                   Label { id: capText; anchors.centerIn: parent; text: modelData[0]; font.pixelSize: Style.font.caption; font.bold: true }
                 }
-                Label { anchors.verticalCenter: parent.verticalCenter; text: root.t(modelData[1]); color: root.dim; font.pixelSize: Style.font.caption }
+                Label {
+                  anchors.verticalCenter: parent.verticalCenter
+                  width: parent.width - Style.space(48)
+                  text: root.t(modelData[1])
+                  color: root.dim
+                  font.pixelSize: Style.font.caption
+                }
               }
             }
           }
-          Row {
-            id: footButtons
-            anchors.right: parent.right
-            anchors.verticalCenter: parent.verticalCenter
-            spacing: Style.space(6)
-            Repeater {
-              model: [["reconnect", root.t("action.reconnect")], ["quit", root.t("action.quit")]]
-              Rectangle {
-                id: foot
-                required property var modelData
-                width: footLabel.implicitWidth + Style.space(20)
-                height: footLabel.implicitHeight + Style.space(12)
-                radius: Style.cornerRadius
-                color: root.current === modelData[0] ? root.hoverFill : root.well
-                Label { id: footLabel; anchors.centerIn: parent; text: foot.modelData[1]; font.pixelSize: Style.font.bodySmall }
-                MouseArea {
-                  anchors.fill: parent
-                  hoverEnabled: true
-                  cursorShape: Qt.PointingHandCursor
-                  onContainsMouseChanged: if (containsMouse) root.point(foot.modelData[0])
-                  onClicked: root.activate(foot.modelData[0])
-                }
+        }
+
+        // ---------- Playing: reconnect, quit ----------
+        Row {
+          visible: root.playing
+          anchors.right: parent.right
+          spacing: Style.space(6)
+          Repeater {
+            model: [["reconnect", root.t("action.reconnect")], ["quit", root.t("action.quit")]]
+            Rectangle {
+              id: foot
+              required property var modelData
+              width: footLabel.implicitWidth + Style.space(24)
+              height: footLabel.implicitHeight + Style.space(14)
+              radius: Style.cornerRadius
+              color: root.current === modelData[0] ? root.hoverFill : root.well
+              Label { id: footLabel; anchors.centerIn: parent; text: foot.modelData[1]; font.pixelSize: Style.font.bodySmall }
+              MouseArea {
+                anchors.fill: parent
+                hoverEnabled: true
+                cursorShape: Qt.PointingHandCursor
+                onContainsMouseChanged: if (containsMouse) root.point(foot.modelData[0])
+                onClicked: root.activate(foot.modelData[0])
               }
             }
           }

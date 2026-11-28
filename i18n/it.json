@@ -78,5 +78,11 @@
   "key.reconnect": "riconnetti",
   "key.frames": "generazione di fotogrammi",
   "key.sharpen": "nitidezza",
-  "key.quit": "esci"
+  "key.quit": "esci",
+  "keys.title": "Tasti nella finestra",
+  "key.window": "torna a una finestra",
+  "key.antialias": "bordi morbidi",
+  "key.sound": "audio attivo o disattivato",
+  "key.stats": "statistiche",
+  "osd.keys": "f schermo intero   r riconnetti   g generazione di fotogrammi   q esci   Tutti i tasti sono nel pannello della barra."
 }

@@ -77,5 +77,11 @@
   "key.reconnect": "다시 연결",
   "key.frames": "프레임 생성",
   "key.sharpen": "선명하게",
-  "key.quit": "종료"
+  "key.quit": "종료",
+  "keys.title": "창에서 쓰는 키",
+  "key.window": "창으로 돌아가기",
+  "key.antialias": "가장자리 부드럽게",
+  "key.sound": "소리 켜기 또는 끄기",
+  "key.stats": "통계",
+  "osd.keys": "f 전체 화면   r 다시 연결   g 프레임 생성   q 종료   모든 키는 바 패널에 있습니다."
 }

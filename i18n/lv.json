@@ -78,5 +78,11 @@
   "key.reconnect": "savienot vēlreiz",
   "key.frames": "kadru ģenerēšana",
   "key.sharpen": "asums",
-  "key.quit": "iziet"
+  "key.quit": "iziet",
+  "keys.title": "Taustiņi logā",
+  "key.window": "atpakaļ uz logu",
+  "key.antialias": "gludas malas",
+  "key.sound": "skaņa ieslēgta vai izslēgta",
+  "key.stats": "statistika",
+  "osd.keys": "f pilnekrāns   r savienot vēlreiz   g kadru ģenerēšana   q iziet   Visi taustiņi ir joslas panelī."
 }

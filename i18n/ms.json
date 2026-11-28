@@ -76,5 +76,11 @@
   "key.reconnect": "sambung semula",
   "key.frames": "penjanaan bingkai",
   "key.sharpen": "tajamkan",
-  "key.quit": "keluar"
+  "key.quit": "keluar",
+  "keys.title": "Kekunci dalam tetingkap",
+  "key.window": "kembali ke tetingkap",
+  "key.antialias": "tepi licin",
+  "key.sound": "bunyi hidup atau mati",
+  "key.stats": "statistik",
+  "osd.keys": "f skrin penuh   r sambung semula   g penjanaan bingkai   q keluar   Semua kekunci ada dalam panel bar."
 }

@@ -77,5 +77,11 @@
   "key.reconnect": "anslut igen",
   "key.frames": "bildgenerering",
   "key.sharpen": "skärpa",
-  "key.quit": "avsluta"
+  "key.quit": "avsluta",
+  "keys.title": "Tangenter i fönstret",
+  "key.window": "tillbaka till ett fönster",
+  "key.antialias": "mjuka kanter",
+  "key.sound": "ljud på eller av",
+  "key.stats": "statistik",
+  "osd.keys": "f helskärm   r anslut igen   g bildgenerering   q avsluta   Alla tangenter finns i panelen i fältet."
 }

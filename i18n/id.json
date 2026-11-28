@@ -76,5 +76,11 @@
   "key.reconnect": "sambungkan ulang",
   "key.frames": "pembuatan frame",
   "key.sharpen": "pertajam",
-  "key.quit": "keluar"
+  "key.quit": "keluar",
+  "keys.title": "Tombol di jendela",
+  "key.window": "kembali ke jendela",
+  "key.antialias": "tepi halus",
+  "key.sound": "suara hidup atau mati",
+  "key.stats": "statistik",
+  "osd.keys": "f layar penuh   r sambungkan ulang   g pembuatan frame   q keluar   Semua tombol ada di panel bilah."
 }

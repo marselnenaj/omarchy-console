@@ -77,5 +77,11 @@
   "key.reconnect": "neu verbinden",
   "key.frames": "Zwischenbilder",
   "key.sharpen": "schärfen",
-  "key.quit": "beenden"
+  "key.quit": "beenden",
+  "keys.title": "Tasten im Fenster",
+  "key.window": "zurück zum Fenster",
+  "key.antialias": "glatte Kanten",
+  "key.sound": "Ton an oder aus",
+  "key.stats": "Statistik",
+  "osd.keys": "f Vollbild   r neu verbinden   g Zwischenbilder   q beenden   Alle Tasten findest du im Leistenpanel."
 }

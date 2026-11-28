@@ -164,7 +164,7 @@ class Sound:
         self.start()
 
 
-def write_session(card, mode, source, s, strings):
+def write_session(card, mode, source, s, strings, show_keys=False):
     shaders = {key: os.path.join(ROOT, "shaders", name) for key, name in SHADERS.items()}
     session = {
         "helper": os.path.join(ROOT, "bin", "console-capture"),
@@ -176,10 +176,11 @@ def write_session(card, mode, source, s, strings):
         "card": card["name"],
         "mode": mode,
         "guardFile": os.path.join(runtime_dir(), "lagguard-last"),
+        "showKeys": show_keys,
         "strings": {key: strings.t(key) for key in (
             "osd.upscaler", "upscale.artcnn", "upscale.artcnn-strong", "upscale.fsr",
             "upscale.off", "osd.antialias.on", "osd.antialias.off", "osd.sound", "osd.lighten",
-            "osd.reconnect")},
+            "osd.reconnect", "osd.keys")},
     }
     path = os.path.join(runtime_dir(), "session.json")
     with open(path, "w", encoding="utf-8") as handle:
@@ -266,13 +267,15 @@ def play():
     signal.signal(signal.SIGINT, finish)
 
     shader_fallback = False
+    first_start = True
     try:
         while True:
             s = settings_mod.load()
             if shader_fallback:
                 s["upscaler"], s["antialias"] = "off", False
             mode = devices.pick_mode(devices.parse_formats(devices.list_formats(card["node"])))
-            session = write_session(card, mode, source, s, strings)
+            session = write_session(card, mode, source, s, strings, show_keys=first_start)
+            first_start = False
             cmd, framegen_on = mpv_command(card, mode, s, session, s["framegen"])
             if s["framegen"] and not framegen_on:
                 notify(strings.t("notify.framegenMissing"))

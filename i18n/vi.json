@@ -76,5 +76,11 @@
   "key.reconnect": "kết nối lại",
   "key.frames": "tạo khung hình",
   "key.sharpen": "làm nét",
-  "key.quit": "thoát"
+  "key.quit": "thoát",
+  "keys.title": "Phím trong cửa sổ",
+  "key.window": "quay lại cửa sổ",
+  "key.antialias": "làm mịn cạnh",
+  "key.sound": "bật hoặc tắt âm thanh",
+  "key.stats": "thống kê",
+  "osd.keys": "f toàn màn hình   r kết nối lại   g tạo khung hình   q thoát   Tất cả phím có trong bảng điều khiển trên thanh."
 }

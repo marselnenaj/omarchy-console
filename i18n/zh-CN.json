@@ -76,5 +76,11 @@
   "key.reconnect": "重新连接",
   "key.frames": "插帧",
   "key.sharpen": "锐化",
-  "key.quit": "退出"
+  "key.quit": "退出",
+  "keys.title": "窗口内按键",
+  "key.window": "回到窗口",
+  "key.antialias": "平滑边缘",
+  "key.sound": "声音开或关",
+  "key.stats": "统计",
+  "osd.keys": "f 全屏   r 重新连接   g 插帧   q 退出   所有按键都在栏面板中。"
 }

@@ -77,5 +77,11 @@
   "key.reconnect": "opnieuw verbinden",
   "key.frames": "frame-generatie",
   "key.sharpen": "verscherpen",
-  "key.quit": "afsluiten"
+  "key.quit": "afsluiten",
+  "keys.title": "Toetsen in het venster",
+  "key.window": "terug naar een venster",
+  "key.antialias": "gladde randen",
+  "key.sound": "geluid aan of uit",
+  "key.stats": "statistieken",
+  "osd.keys": "f volledig scherm   r opnieuw verbinden   g frame-generatie   q afsluiten   Alle toetsen staan in het balkpaneel."
 }

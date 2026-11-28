@@ -79,5 +79,11 @@
   "key.reconnect": "znova poveži",
   "key.frames": "ustvarjanje sličic",
   "key.sharpen": "ostrina",
-  "key.quit": "končaj"
+  "key.quit": "končaj",
+  "keys.title": "Tipke v oknu",
+  "key.window": "nazaj v okno",
+  "key.antialias": "gladki robovi",
+  "key.sound": "zvok vklopljen ali izklopljen",
+  "key.stats": "statistika",
+  "osd.keys": "f celoten zaslon   r znova poveži   g ustvarjanje sličic   q končaj   Vse tipke so v plošči vrstice."
 }

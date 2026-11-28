@@ -80,5 +80,11 @@
   "key.reconnect": "athcheangail",
   "key.frames": "giniúint fráma",
   "key.sharpen": "géaraigh",
-  "key.quit": "scoir"
+  "key.quit": "scoir",
+  "keys.title": "Eochracha san fhuinneog",
+  "key.window": "ar ais go fuinneog",
+  "key.antialias": "imill mhíne",
+  "key.sound": "fuaim air nó as",
+  "key.stats": "staitisticí",
+  "osd.keys": "f scáileán iomlán   r athcheangail   g giniúint fráma   q scoir   Tá gach eochair i bpainéal na barra."
 }

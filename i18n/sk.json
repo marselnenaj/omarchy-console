@@ -78,5 +78,11 @@
   "key.reconnect": "pripojiť znova",
   "key.frames": "generovanie snímok",
   "key.sharpen": "zaostrenie",
-  "key.quit": "ukončiť"
+  "key.quit": "ukončiť",
+  "keys.title": "Klávesy v okne",
+  "key.window": "späť do okna",
+  "key.antialias": "hladké hrany",
+  "key.sound": "zvuk zapnutý alebo vypnutý",
+  "key.stats": "štatistiky",
+  "osd.keys": "f celá obrazovka   r pripojiť znova   g generovanie snímok   q ukončiť   Všetky klávesy sú v paneli lišty."
 }

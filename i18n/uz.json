@@ -77,5 +77,11 @@
   "key.reconnect": "qayta ulash",
   "key.frames": "kadr yaratish",
   "key.sharpen": "aniqlashtirish",
-  "key.quit": "chiqish"
+  "key.quit": "chiqish",
+  "keys.title": "Oynadagi tugmalar",
+  "key.window": "oynaga qaytish",
+  "key.antialias": "silliq chekkalar",
+  "key.sound": "tovushni yoqish yoki oʻchirish",
+  "key.stats": "statistika",
+  "osd.keys": "f butun ekran   r qayta ulash   g kadr yaratish   q chiqish   Barcha tugmalar panel boshqaruv panelida."
 }

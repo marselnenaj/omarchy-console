@@ -77,5 +77,11 @@
   "key.reconnect": "koble til igjen",
   "key.frames": "bildegenerering",
   "key.sharpen": "skarphet",
-  "key.quit": "avslutt"
+  "key.quit": "avslutt",
+  "keys.title": "Taster i vinduet",
+  "key.window": "tilbake til et vindu",
+  "key.antialias": "myke kanter",
+  "key.sound": "lyd på eller av",
+  "key.stats": "statistikk",
+  "osd.keys": "f fullskjerm   r koble til igjen   g bildegenerering   q avslutt   Alle taster finnes i linjepanelet."
 }

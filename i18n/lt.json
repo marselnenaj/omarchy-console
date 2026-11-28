@@ -78,5 +78,11 @@
   "key.reconnect": "prisijungti iš naujo",
   "key.frames": "kadrų generavimas",
   "key.sharpen": "paryškinimas",
-  "key.quit": "išeiti"
+  "key.quit": "išeiti",
+  "keys.title": "Klavišai lange",
+  "key.window": "grįžti į langą",
+  "key.antialias": "glotnūs kraštai",
+  "key.sound": "garsas įjungtas arba išjungtas",
+  "key.stats": "statistika",
+  "osd.keys": "f visas ekranas   r prisijungti iš naujo   g kadrų generavimas   q išeiti   Visi klavišai yra juostos skydelyje."
 }

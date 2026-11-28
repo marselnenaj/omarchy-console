@@ -78,5 +78,11 @@
   "key.reconnect": "reconectar",
   "key.frames": "generación de cuadros",
   "key.sharpen": "nitidez",
-  "key.quit": "salir"
+  "key.quit": "salir",
+  "keys.title": "Teclas en la ventana",
+  "key.window": "volver a una ventana",
+  "key.antialias": "bordes suaves",
+  "key.sound": "sonido activado o desactivado",
+  "key.stats": "estadísticas",
+  "osd.keys": "f pantalla completa   r reconectar   g generación de cuadros   q salir   Todas las teclas están en el panel de la barra."
 }

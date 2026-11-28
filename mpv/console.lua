@@ -92,3 +92,10 @@ mp.observe_property("fullscreen", "bool", function(_, value)
   if first then first = false return end
   helper("set", "fullscreen", value and "on" or "off")
 end)
+
+-- The first start of a session shows the main keys for a few seconds.
+if session.showKeys then
+  mp.register_event("file-loaded", function()
+    mp.osd_message(t("osd.keys"), 5)
+  end)
+end

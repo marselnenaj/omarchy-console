@@ -77,5 +77,11 @@
   "key.reconnect": "reconnect",
   "key.frames": "frame generation",
   "key.sharpen": "sharpen",
-  "key.quit": "quit"
+  "key.quit": "quit",
+  "keys.title": "Keys in the window",
+  "key.window": "back to a window",
+  "key.antialias": "smooth edges",
+  "key.sound": "sound on or off",
+  "key.stats": "statistics",
+  "osd.keys": "f full screen   r reconnect   g frame generation   q quit   All keys are in the bar panel."
 }

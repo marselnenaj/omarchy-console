@@ -77,5 +77,11 @@
   "key.reconnect": "tengja aftur",
   "key.frames": "rammamyndun",
   "key.sharpen": "skerpa",
-  "key.quit": "loka"
+  "key.quit": "loka",
+  "keys.title": "Lyklar í glugganum",
+  "key.window": "aftur í glugga",
+  "key.antialias": "mjúkar brúnir",
+  "key.sound": "hljóð á eða af",
+  "key.stats": "tölfræði",
+  "osd.keys": "f allur skjárinn   r tengja aftur   g rammamyndun   q loka   Alla lykla má finna í stikuspjaldinu."
 }

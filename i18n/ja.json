@@ -76,5 +76,11 @@
   "key.reconnect": "再接続",
   "key.frames": "フレーム生成",
   "key.sharpen": "シャープ化",
-  "key.quit": "終了"
+  "key.quit": "終了",
+  "keys.title": "ウィンドウ内のキー",
+  "key.window": "ウィンドウに戻る",
+  "key.antialias": "エッジを滑らかに",
+  "key.sound": "音声のオンとオフ",
+  "key.stats": "統計",
+  "osd.keys": "f フルスクリーン   r 再接続   g フレーム生成   q 終了   すべてのキーはバーのパネルにあります。"
 }

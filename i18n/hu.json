@@ -77,5 +77,11 @@
   "key.reconnect": "újracsatlakozás",
   "key.frames": "képkockagenerálás",
   "key.sharpen": "élesítés",
-  "key.quit": "kilépés"
+  "key.quit": "kilépés",
+  "keys.title": "Billentyűk az ablakban",
+  "key.window": "vissza ablakba",
+  "key.antialias": "sima élek",
+  "key.sound": "hang be vagy ki",
+  "key.stats": "statisztika",
+  "osd.keys": "f teljes képernyő   r újracsatlakozás   g képkockagenerálás   q kilépés   Az összes billentyű a sáv panelén van."
 }

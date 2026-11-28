@@ -78,5 +78,11 @@
   "key.reconnect": "reconnecter",
   "key.frames": "génération d'images",
   "key.sharpen": "netteté",
-  "key.quit": "quitter"
+  "key.quit": "quitter",
+  "keys.title": "Touches dans la fenêtre",
+  "key.window": "retour à une fenêtre",
+  "key.antialias": "bords lissés",
+  "key.sound": "son activé ou désactivé",
+  "key.stats": "statistiques",
+  "osd.keys": "f plein écran   r reconnecter   g génération d'images   q quitter   Toutes les touches sont dans le panneau de la barre."
 }

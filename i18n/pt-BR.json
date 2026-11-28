@@ -78,5 +78,11 @@
   "key.reconnect": "reconectar",
   "key.frames": "geração de quadros",
   "key.sharpen": "nitidez",
-  "key.quit": "encerrar"
+  "key.quit": "encerrar",
+  "keys.title": "Teclas na janela",
+  "key.window": "voltar a uma janela",
+  "key.antialias": "bordas suaves",
+  "key.sound": "som ligado ou desligado",
+  "key.stats": "estatísticas",
+  "osd.keys": "f tela cheia   r reconectar   g geração de quadros   q encerrar   Todas as teclas estão no painel da barra."
 }
