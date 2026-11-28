@@ -37,6 +37,7 @@ BarWidget {
 
   readonly property bool playing: status.running === true
   readonly property bool hasCard: status.card !== null && status.card !== undefined
+  readonly property bool remoteRunning: status.remote ? (status.remote.running || "") !== "" : false
   readonly property bool framegenOn: playing && status.live && status.live.framegen === true
 
   Commons.Translations { id: strings; directory: Qt.resolvedUrl("i18n") }
@@ -163,7 +164,8 @@ BarWidget {
     onPressed: function(mouseButton) {
       // Click: the panel, like Omarchy's own widgets. Middle click: play, or
       // bring the window to the front while playing.
-      if (mouseButton === Qt.MiddleButton && root.hasCard) root.act(["open"])
+      if (mouseButton === Qt.MiddleButton && root.remoteRunning) root.act(["remote", "fullscreen"])
+      else if (mouseButton === Qt.MiddleButton && root.hasCard) root.act(["open"])
       else root.togglePanel()
     }
   }

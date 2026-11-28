@@ -193,5 +193,7 @@
   "remote.stepLabel": "Étape %1",
   "remote.s1": "Sur la console : Paramètres, Système, Lecture à distance, active-la",
   "remote.s2": "Choisis Associer l'appareil pour voir son code à 8 chiffres",
-  "remote.s3": "Appuie sur Associer, connecte-toi au PlayStation Network et saisis le code"
+  "remote.s3": "Appuie sur Associer, connecte-toi au PlayStation Network et saisis le code",
+  "remote.fullscreen": "Plein écran",
+  "remote.stop": "Arrêter le flux"
 }

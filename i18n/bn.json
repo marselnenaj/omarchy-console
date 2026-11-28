@@ -192,5 +192,7 @@
   "remote.stepLabel": "ধাপ %1",
   "remote.s1": "কনসোলে: Settings, System, Remote Play, চালু করুন",
   "remote.s2": "Link Device বেছে নিন, 8 অঙ্কের কোড দেখা যাবে",
-  "remote.s3": "যুক্ত করুন চাপুন, PlayStation Network-এ সাইন ইন করে কোড লিখুন"
+  "remote.s3": "যুক্ত করুন চাপুন, PlayStation Network-এ সাইন ইন করে কোড লিখুন",
+  "remote.fullscreen": "ফুল স্ক্রিন",
+  "remote.stop": "স্ট্রিম শেষ করুন"
 }

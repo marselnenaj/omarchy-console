@@ -192,5 +192,7 @@
   "remote.stepLabel": "Schritt %1",
   "remote.s1": "Auf der Konsole: Einstellungen, System, Remote Play, aktivieren",
   "remote.s2": "Gerät verbinden wählen, dann zeigt sie einen 8-stelligen Code",
-  "remote.s3": "Verbinden drücken, beim PlayStation Network anmelden, Code eingeben"
+  "remote.s3": "Verbinden drücken, beim PlayStation Network anmelden, Code eingeben",
+  "remote.fullscreen": "Vollbild",
+  "remote.stop": "Stream beenden"
 }

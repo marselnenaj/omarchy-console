@@ -192,5 +192,7 @@
   "remote.stepLabel": "مرحله %1",
   "remote.s1": "روی کنسول: Settings, System, Remote Play، آن را روشن کن",
   "remote.s2": "Link Device را انتخاب کن تا کد ۸ رقمی را ببینی",
-  "remote.s3": "اتصال را بزن، وارد PlayStation Network شو و کد را بنویس"
+  "remote.s3": "اتصال را بزن، وارد PlayStation Network شو و کد را بنویس",
+  "remote.fullscreen": "تمام‌صفحه",
+  "remote.stop": "پایان پخش"
 }

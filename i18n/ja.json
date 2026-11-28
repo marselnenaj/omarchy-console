@@ -191,5 +191,7 @@
   "remote.stepLabel": "ステップ %1",
   "remote.s1": "ゲーム機で、設定、システム、リモートプレイの順に開き、オンにします",
   "remote.s2": "「デバイスを登録」を選ぶと 8 桁のコードが表示されます",
-  "remote.s3": "リンクを押し、PlayStation Network にサインインして、コードを入力します"
+  "remote.s3": "リンクを押し、PlayStation Network にサインインして、コードを入力します",
+  "remote.fullscreen": "フルスクリーン",
+  "remote.stop": "配信を終了"
 }

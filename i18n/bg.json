@@ -192,5 +192,7 @@
   "remote.stepLabel": "Стъпка %1",
   "remote.s1": "На конзолата: Настройки, Система, Remote Play, включи го",
   "remote.s2": "Избери Свързване на устройство, за да видиш код от 8 цифри",
-  "remote.s3": "Натисни Свържи, влез в PlayStation Network и въведи кода"
+  "remote.s3": "Натисни Свържи, влез в PlayStation Network и въведи кода",
+  "remote.fullscreen": "Цял екран",
+  "remote.stop": "Спри стрийма"
 }

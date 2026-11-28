@@ -196,5 +196,7 @@
   "remote.stepLabel": "الخطوة %1",
   "remote.s1": "على وحدة الألعاب: الإعدادات، النظام، Remote Play، فعّله",
   "remote.s2": "اختر ربط الجهاز لتظهر الشاشة رمزًا من 8 أرقام",
-  "remote.s3": "اضغط ربط، سجّل الدخول إلى PlayStation Network، واكتب الرمز"
+  "remote.s3": "اضغط ربط، سجّل الدخول إلى PlayStation Network، واكتب الرمز",
+  "remote.fullscreen": "ملء الشاشة",
+  "remote.stop": "إنهاء البث"
 }

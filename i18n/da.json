@@ -192,5 +192,7 @@
   "remote.stepLabel": "Trin %1",
   "remote.s1": "På konsollen: Indstillinger, System, Remote Play, slå det til",
   "remote.s2": "Vælg Forbind enhed for at se koden på 8 cifre",
-  "remote.s3": "Tryk på Forbind, log ind på PlayStation Network og skriv koden"
+  "remote.s3": "Tryk på Forbind, log ind på PlayStation Network og skriv koden",
+  "remote.fullscreen": "Fuld skærm",
+  "remote.stop": "Afslut stream"
 }

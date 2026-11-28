@@ -191,5 +191,7 @@
   "remote.stepLabel": "Bước %1",
   "remote.s1": "Trên máy console: Cài đặt, Hệ thống, Remote Play, bật lên",
   "remote.s2": "Chọn Liên kết thiết bị để xem mã 8 chữ số",
-  "remote.s3": "Nhấn Liên kết, đăng nhập PlayStation Network, nhập mã"
+  "remote.s3": "Nhấn Liên kết, đăng nhập PlayStation Network, nhập mã",
+  "remote.fullscreen": "Toàn màn hình",
+  "remote.stop": "Kết thúc luồng"
 }

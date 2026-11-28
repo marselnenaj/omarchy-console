@@ -191,5 +191,7 @@
   "remote.stepLabel": "Langkah %1",
   "remote.s1": "Di konsol: Pengaturan, Sistem, Remote Play, aktifkan",
   "remote.s2": "Pilih Tautkan Perangkat untuk melihat kode 8 digit",
-  "remote.s3": "Tekan Tautkan, masuk ke PlayStation Network, lalu ketik kodenya"
+  "remote.s3": "Tekan Tautkan, masuk ke PlayStation Network, lalu ketik kodenya",
+  "remote.fullscreen": "Layar penuh",
+  "remote.stop": "Akhiri stream"
 }

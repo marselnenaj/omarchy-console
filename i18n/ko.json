@@ -192,5 +192,7 @@
   "remote.stepLabel": "%1단계",
   "remote.s1": "콘솔에서 설정, 시스템, 원격 플레이로 이동해 켭니다",
   "remote.s2": "기기 연결을 선택하면 8자리 코드가 표시됩니다",
-  "remote.s3": "연결을 누르고 PlayStation Network에 로그인한 뒤 코드를 입력합니다"
+  "remote.s3": "연결을 누르고 PlayStation Network에 로그인한 뒤 코드를 입력합니다",
+  "remote.fullscreen": "전체 화면",
+  "remote.stop": "스트림 종료"
 }

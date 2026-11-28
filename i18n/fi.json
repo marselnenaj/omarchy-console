@@ -192,5 +192,7 @@
   "remote.stepLabel": "Vaihe %1",
   "remote.s1": "Konsolilla: Asetukset, Järjestelmä, Remote Play, kytke päälle",
   "remote.s2": "Valitse Yhdistä laite nähdäksesi 8-numeroisen koodin",
-  "remote.s3": "Paina Yhdistä, kirjaudu PlayStation Networkiin ja kirjoita koodi"
+  "remote.s3": "Paina Yhdistä, kirjaudu PlayStation Networkiin ja kirjoita koodi",
+  "remote.fullscreen": "Koko näyttö",
+  "remote.stop": "Lopeta suoratoisto"
 }

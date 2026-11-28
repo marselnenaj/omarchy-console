@@ -192,5 +192,7 @@
   "remote.stepLabel": "Hakbang %1",
   "remote.s1": "Sa console: Settings, System, Remote Play, i-on ito",
   "remote.s2": "Piliin ang Link Device para makita ang code na 8 digit",
-  "remote.s3": "Pindutin ang I-link, mag-sign in sa PlayStation Network, at i-type ang code"
+  "remote.s3": "Pindutin ang I-link, mag-sign in sa PlayStation Network, at i-type ang code",
+  "remote.fullscreen": "Full screen",
+  "remote.stop": "Tapusin ang stream"
 }

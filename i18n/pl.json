@@ -194,5 +194,7 @@
   "remote.stepLabel": "Krok %1",
   "remote.s1": "Na konsoli: Ustawienia, System, Remote Play, włącz",
   "remote.s2": "Wybierz Powiąż urządzenie, aby zobaczyć 8-cyfrowy kod",
-  "remote.s3": "Naciśnij Powiąż, zaloguj się do PlayStation Network, wpisz kod"
+  "remote.s3": "Naciśnij Powiąż, zaloguj się do PlayStation Network, wpisz kod",
+  "remote.fullscreen": "Pełny ekran",
+  "remote.stop": "Zakończ transmisję"
 }

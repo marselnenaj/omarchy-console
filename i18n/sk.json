@@ -193,5 +193,7 @@
   "remote.stepLabel": "Krok %1",
   "remote.s1": "Na konzole: Nastavenia, Systém, Remote Play, zapni",
   "remote.s2": "Vyber Prepojiť zariadenie a uvidíš 8-miestny kód",
-  "remote.s3": "Stlač Prepojiť, prihlás sa do PlayStation Network, zadaj kód"
+  "remote.s3": "Stlač Prepojiť, prihlás sa do PlayStation Network, zadaj kód",
+  "remote.fullscreen": "Celá obrazovka",
+  "remote.stop": "Ukončiť prenos"
 }

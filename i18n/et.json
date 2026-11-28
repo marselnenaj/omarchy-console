@@ -192,5 +192,7 @@
   "remote.stepLabel": "Samm %1",
   "remote.s1": "Konsoolil: Seaded, Süsteem, Remote Play, lülita sisse",
   "remote.s2": "Vali Seo seade, et näha 8-kohalist koodi",
-  "remote.s3": "Vajuta Seo, logi sisse PlayStation Networki ja sisesta kood"
+  "remote.s3": "Vajuta Seo, logi sisse PlayStation Networki ja sisesta kood",
+  "remote.fullscreen": "Täisekraan",
+  "remote.stop": "Lõpeta voog"
 }

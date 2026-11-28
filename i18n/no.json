@@ -192,5 +192,7 @@
   "remote.stepLabel": "Trinn %1",
   "remote.s1": "På konsollen: Innstillinger, System, Remote Play, slå det på",
   "remote.s2": "Velg Koble til enhet for å se koden på 8 sifre",
-  "remote.s3": "Trykk Koble til, logg inn på PlayStation Network, skriv inn koden"
+  "remote.s3": "Trykk Koble til, logg inn på PlayStation Network, skriv inn koden",
+  "remote.fullscreen": "Fullskjerm",
+  "remote.stop": "Avslutt strøm"
 }

@@ -192,5 +192,7 @@
   "remote.stepLabel": "Skref %1",
   "remote.s1": "Á leikjatölvunni: Stillingar, Kerfi, Remote Play, kveiktu á því",
   "remote.s2": "Veldu Tengja tæki til að sjá 8 stafa kóða",
-  "remote.s3": "Ýttu á Tengja, skráðu þig inn á PlayStation Network og sláðu inn kóðann"
+  "remote.s3": "Ýttu á Tengja, skráðu þig inn á PlayStation Network og sláðu inn kóðann",
+  "remote.fullscreen": "Allur skjárinn",
+  "remote.stop": "Ljúka streymi"
 }

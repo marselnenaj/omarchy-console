@@ -193,5 +193,7 @@
   "remote.stepLabel": "Pas %1",
   "remote.s1": "A la consola: Configuració, Sistema, Remote Play, activa-ho",
   "remote.s2": "Tria Enllaça un dispositiu per veure'n el codi de 8 xifres",
-  "remote.s3": "Prem Enllaça, inicia la sessió a PlayStation Network i escriu el codi"
+  "remote.s3": "Prem Enllaça, inicia la sessió a PlayStation Network i escriu el codi",
+  "remote.fullscreen": "Pantalla completa",
+  "remote.stop": "Acaba la transmissió"
 }

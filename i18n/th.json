@@ -191,5 +191,7 @@
   "remote.stepLabel": "ขั้นตอนที่ %1",
   "remote.s1": "บนคอนโซล: การตั้งค่า, ระบบ, Remote Play แล้วเปิดใช้งาน",
   "remote.s2": "เลือกเชื่อมโยงอุปกรณ์เพื่อดูรหัส 8 หลัก",
-  "remote.s3": "กดเชื่อมต่อ ลงชื่อเข้าใช้ PlayStation Network แล้วพิมพ์รหัส"
+  "remote.s3": "กดเชื่อมต่อ ลงชื่อเข้าใช้ PlayStation Network แล้วพิมพ์รหัส",
+  "remote.fullscreen": "เต็มหน้าจอ",
+  "remote.stop": "จบสตรีม"
 }

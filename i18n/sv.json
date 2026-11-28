@@ -192,5 +192,7 @@
   "remote.stepLabel": "Steg %1",
   "remote.s1": "På konsolen: Inställningar, System, Remote Play, slå på",
   "remote.s2": "Välj Länka enhet för att se koden med 8 siffror",
-  "remote.s3": "Tryck på Länka, logga in på PlayStation Network, skriv in koden"
+  "remote.s3": "Tryck på Länka, logga in på PlayStation Network, skriv in koden",
+  "remote.fullscreen": "Helskärm",
+  "remote.stop": "Avsluta strömmen"
 }

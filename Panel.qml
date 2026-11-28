@@ -153,6 +153,7 @@ Panel {
       list.push(rp.xbox.installed ? "rp:xbox-play" : "rp:xbox-install")
       if (rp.xbox.installed) list.push("rp:cloud")
     }
+    if (page === "home" && rp.running !== "") list.push("rp:fullscreen", "rp:stop")
     if (page === "home" && hasCard) {
       list.push("primary")
       if (playing) {
@@ -206,6 +207,8 @@ Panel {
     else if (id === "rp:xbox-install" && !rp.xbox.installing) root.act(["remote", "install", "xbox"])
     else if (id === "rp:xbox-play") root.act(["remote", "play", "xbox"])
     else if (id === "rp:cloud") root.act(["remote", "cloud"])
+    else if (id === "rp:fullscreen") root.act(["remote", "fullscreen"])
+    else if (id === "rp:stop") root.act(["remote", "stop"])
     else if (id === "reconnect") root.act(["reconnect"])
     else if (id === "quit") root.act(["quit"])
     else if (id.indexOf("up:") === 0) root.act(["set", "upscaler", id.slice(3)])
@@ -557,6 +560,19 @@ Panel {
             onContainsMouseChanged: if (containsMouse) root.point("back")
             onClicked: root.activate("back")
           }
+        }
+
+        // ---------- Home: a Remote Play stream is running ----------
+        PlatformCard {
+          visible: root.page === "home" && root.rp.running !== ""
+          glyph: root.rp.running === "ps" ? "󰐔" : "󰖹"
+          name: root.rp.running === "ps" ? (root.psLinked.length > 0 ? root.psLinked[0].nickname : root.t("remote.ps")) : root.t("remote.xbox")
+          line: root.t("remote.running")
+          dot: root.hostWidget ? root.hostWidget.green : Commons.Color.accent
+          primaryTarget: "rp:fullscreen"
+          primaryLabel: root.t("remote.fullscreen")
+          secondaryTarget: "rp:stop"
+          secondaryLabel: root.t("remote.stop")
         }
 
         // ---------- Home: the picture (live while playing, drawn while not), name and state ----------

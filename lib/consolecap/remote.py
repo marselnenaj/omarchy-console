@@ -317,6 +317,42 @@ def link(kind):
     return True
 
 
+def _window(kind):
+    pattern = "chiaki" if kind == "ps" else "greenlight"
+    try:
+        clients = json.loads(subprocess.run(["hyprctl", "clients", "-j"], capture_output=True, text=True,
+                                            timeout=2).stdout or "[]")
+    except (OSError, ValueError, subprocess.TimeoutExpired):
+        return None
+    return next((c for c in clients if pattern in c.get("class", "").lower()), None)
+
+
+def fullscreen():
+    """Full screen on or off for the Remote Play window (chiaki-ng's stream window has no double
+    click or f key of its own; its keyboard is mapped to the controller)."""
+    kind = running()
+    window = _window(kind) if kind else None
+    if not window:
+        return False
+    address = window["address"]
+    lua = subprocess.run(["hyprctl", "dispatch", 'hl.dsp.focus({ window = "address:%s" })' % address],
+                         capture_output=True, text=True, check=False).stdout
+    if "ok" in lua:
+        subprocess.run(["hyprctl", "dispatch", 'hl.dsp.window.fullscreen({ mode = "fullscreen" })'],
+                       capture_output=True, check=False)
+    else:  # the classic dispatcher config
+        subprocess.run(["hyprctl", "dispatch", "focuswindow", "address:" + address], capture_output=True, check=False)
+        subprocess.run(["hyprctl", "dispatch", "fullscreen", "0"], capture_output=True, check=False)
+    return True
+
+
+def stop():
+    """End the Remote Play stream (chiaki-ng's or Greenlight's window)."""
+    for pattern in ("chiaki-ng.*stream", "[Gg]reenlight"):
+        subprocess.run(["pkill", "-f", pattern], capture_output=True, check=False)
+    return True
+
+
 def _focus(kind):
     pattern = "chiaki" if kind == "ps" else "greenlight"
     for args in (['hl.dsp.focus({ window = "class:(?i).*%s.*" })' % pattern], ["focuswindow", "class:(?i).*%s.*" % pattern]):

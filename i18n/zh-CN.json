@@ -191,5 +191,7 @@
   "remote.stepLabel": "步骤 %1",
   "remote.s1": "在主机上：设置、系统、远程播放，开启它",
   "remote.s2": "选择关联设备，查看 8 位数字代码",
-  "remote.s3": "点按关联，登录 PlayStation Network，输入代码"
+  "remote.s3": "点按关联，登录 PlayStation Network，输入代码",
+  "remote.fullscreen": "全屏",
+  "remote.stop": "结束串流"
 }

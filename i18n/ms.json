@@ -191,5 +191,7 @@
   "remote.stepLabel": "Langkah %1",
   "remote.s1": "Pada konsol: Tetapan, Sistem, Remote Play, hidupkan",
   "remote.s2": "Pilih Pautkan Peranti untuk melihat kod 8 digitnya",
-  "remote.s3": "Tekan Pautkan, log masuk ke PlayStation Network, taip kod"
+  "remote.s3": "Tekan Pautkan, log masuk ke PlayStation Network, taip kod",
+  "remote.fullscreen": "Skrin penuh",
+  "remote.stop": "Tamatkan strim"
 }

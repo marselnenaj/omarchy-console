@@ -195,5 +195,7 @@
   "remote.stepLabel": "Céim %1",
   "remote.s1": "Ar an gconsól: Socruithe, Córas, Remote Play, cuir air é",
   "remote.s2": "Roghnaigh Nasc Feiste chun cód 8 dhigit a fheiceáil",
-  "remote.s3": "Brúigh Nasc, sínigh isteach i PlayStation Network agus clóscríobh an cód"
+  "remote.s3": "Brúigh Nasc, sínigh isteach i PlayStation Network agus clóscríobh an cód",
+  "remote.fullscreen": "Lánscáileán",
+  "remote.stop": "Cuir deireadh leis an sruth"
 }

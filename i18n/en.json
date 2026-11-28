@@ -192,5 +192,7 @@
   "remote.stepLabel": "Step %1",
   "remote.s1": "On the console: Settings, System, Remote Play, turn it on",
   "remote.s2": "Choose Link Device to see its 8-digit code",
-  "remote.s3": "Press Link, sign in to PlayStation Network, type the code"
+  "remote.s3": "Press Link, sign in to PlayStation Network, type the code",
+  "remote.fullscreen": "Full screen",
+  "remote.stop": "End stream"
 }

@@ -192,5 +192,7 @@
   "remote.stepLabel": "%1. lépés",
   "remote.s1": "A konzolon: Beállítások, Rendszer, Remote Play, kapcsold be",
   "remote.s2": "Válaszd az Eszköz társítása lehetőséget a 8 számjegyű kódhoz",
-  "remote.s3": "Nyomd meg a Társítás gombot, jelentkezz be a PlayStation Networkbe, és írd be a kódot"
+  "remote.s3": "Nyomd meg a Társítás gombot, jelentkezz be a PlayStation Networkbe, és írd be a kódot",
+  "remote.fullscreen": "Teljes képernyő",
+  "remote.stop": "Közvetítés vége"
 }

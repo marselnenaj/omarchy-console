@@ -192,5 +192,7 @@
   "remote.stepLabel": "Adım %1",
   "remote.s1": "Konsolda: Ayarlar, Sistem, Remote Play, aç",
   "remote.s2": "8 haneli kodu görmek için Aygıtı Bağla'yı seç",
-  "remote.s3": "Eşleştir'e bas, PlayStation Network'e giriş yap, kodu yaz"
+  "remote.s3": "Eşleştir'e bas, PlayStation Network'e giriş yap, kodu yaz",
+  "remote.fullscreen": "Tam ekran",
+  "remote.stop": "Yayını bitir"
 }

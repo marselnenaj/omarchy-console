@@ -192,5 +192,7 @@
   "remote.stepLabel": "Stap %1",
   "remote.s1": "Op de console: Instellingen, Systeem, Remote Play, zet het aan",
   "remote.s2": "Kies Apparaat koppelen om de code van 8 cijfers te zien",
-  "remote.s3": "Druk op Koppelen, log in bij PlayStation Network, typ de code"
+  "remote.s3": "Druk op Koppelen, log in bij PlayStation Network, typ de code",
+  "remote.fullscreen": "Volledig scherm",
+  "remote.stop": "Stream beëindigen"
 }

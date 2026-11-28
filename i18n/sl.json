@@ -194,5 +194,7 @@
   "remote.stepLabel": "Korak %1",
   "remote.s1": "Na konzoli: Nastavitve, Sistem, Remote Play, vklopi",
   "remote.s2": "Izberi Poveži napravo in prikaže se 8-mestna koda",
-  "remote.s3": "Pritisni Poveži, prijavi se v PlayStation Network, vnesi kodo"
+  "remote.s3": "Pritisni Poveži, prijavi se v PlayStation Network, vnesi kodo",
+  "remote.fullscreen": "Celoten zaslon",
+  "remote.stop": "Končaj prenos"
 }

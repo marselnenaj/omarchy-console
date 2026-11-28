@@ -191,5 +191,7 @@
   "remote.stepLabel": "步驟 %1",
   "remote.s1": "在主機上：設定、系統、遙控遊玩，開啟它",
   "remote.s2": "選擇連結裝置，查看 8 位數代碼",
-  "remote.s3": "按下連結，登入 PlayStation Network，輸入代碼"
+  "remote.s3": "按下連結，登入 PlayStation Network，輸入代碼",
+  "remote.fullscreen": "全螢幕",
+  "remote.stop": "結束串流"
 }

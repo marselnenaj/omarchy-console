@@ -192,5 +192,7 @@
   "remote.stepLabel": "%1-qadam",
   "remote.s1": "Konsolda: Sozlamalar, Tizim, Remote Play, yoqing",
   "remote.s2": "8 xonali kodni koʻrish uchun Qurilmani bogʻlash ni tanlang",
-  "remote.s3": "Bogʻlash ni bosing, PlayStation Network ga kiring, kodni yozing"
+  "remote.s3": "Bogʻlash ni bosing, PlayStation Network ga kiring, kodni yozing",
+  "remote.fullscreen": "Butun ekran",
+  "remote.stop": "Translyatsiyani tugatish"
 }

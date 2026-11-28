@@ -193,5 +193,7 @@
   "remote.stepLabel": "%1. solis",
   "remote.s1": "Konsolē: Iestatījumi, Sistēma, Remote Play, ieslēdz",
   "remote.s2": "Izvēlies Savienot ierīci, lai redzētu 8 ciparu kodu",
-  "remote.s3": "Nospied Savienot, pieraksties PlayStation Network, ievadi kodu"
+  "remote.s3": "Nospied Savienot, pieraksties PlayStation Network, ievadi kodu",
+  "remote.fullscreen": "Pilnekrāns",
+  "remote.stop": "Beigt straumi"
 }
