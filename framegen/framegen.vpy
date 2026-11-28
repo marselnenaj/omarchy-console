@@ -28,7 +28,8 @@ import vapoursynth as vs
 
 core = vs.core
 
-opts = {"cadence": 2, "factor": 2, "strips": 8, "margin": 48, "rate": "60000/1001", "method": "mvtools", "model": 65, "scale": 50}
+opts = {"cadence": 2, "factor": 2, "strips": 8, "margin": 48, "rate": "60000/1001", "method": "mvtools", "model": 65, "scale": 50,
+        "reach": 8, "gate": 0}
 for item in str(globals().get("user_data", "")).split(";"):
     key, _, value = item.partition("=")
     key, value = key.strip(), value.strip()
@@ -85,33 +86,41 @@ if opts["method"] == "rife":
     mids = [core.std.SelectEvery(made, cycle=FACTOR, offsets=k) for k in range(1, FACTOR)]
     out = core.std.Interleave([game] + mids)
 else:
-    nxt = game[1:] + game[-1]
-    tri = core.std.Interleave([game, nxt, nxt])
+    # FlowFPS with mask=1 reads only game frames m and m+1. (FlowInter also reads the vectors of
+    # m-1 and m+2 for an extra occlusion mask; fed with repeated frames that mask was empty and
+    # cost about a third of the time.)
+    timed = core.std.AssumeFPS(game, fpsnum=fps_num, fpsden=fps_den * CADENCE)
 
     def between(clip):
-        """FACTOR - 1 in-between frames for every triplet start, from one set of vectors."""
+        """FACTOR - 1 in-between frames per game frame, from one set of vectors."""
         sup = core.mv.Super(clip, pel=1, hpad=16, vpad=16)
-        bv = core.mv.Analyse(sup, isb=True, blksize=16, overlap=8, search=3, truemotion=True)
-        fv = core.mv.Analyse(sup, isb=False, blksize=16, overlap=8, search=3, truemotion=True)
+        # searchparam is the search radius on every pyramid level. A strip is too low for many
+        # levels, so the default radius of 2 finds at most about 60 px per game frame.
+        find = dict(blksize=16, overlap=8, search=3, searchparam=max(2, min(16, opts["reach"])), truemotion=True)
+        bv = core.mv.Analyse(sup, isb=True, **find)
+        fv = core.mv.Analyse(sup, isb=False, **find)
         # thscd: do not morph across cuts (camera changes, menus)
-        return [core.mv.FlowInter(clip, sup, bv, fv, time=100.0 * k / FACTOR, ml=100, thscd1=400, thscd2=130)
-                for k in range(1, FACTOR)]
+        made = core.mv.FlowFPS(clip, sup, bv, fv, num=fps_num * FACTOR, den=fps_den * CADENCE, mask=1,
+                               ml=100, thscd1=400, thscd2=130)
+        return [core.std.SelectEvery(made, cycle=FACTOR, offsets=k) for k in range(1, FACTOR)]
 
-    H = tri.height
+    H = timed.height
     step = (H // STRIPS) // 2 * 2
     strips = [[] for _ in range(FACTOR - 1)]
     for i in range(STRIPS):
         y0 = i * step
         y1 = H if i == STRIPS - 1 else (i + 1) * step
         top, bot = max(0, y0 - MARGIN), min(H, y1 + MARGIN)
-        for k, frames in enumerate(between(core.std.Crop(tri, top=top, bottom=H - bot))):
-            strips[k].append(core.std.Crop(frames, top=y0 - top, bottom=bot - y1))
-    mids = [core.std.SelectEvery(core.std.StackVertical(parts) if len(parts) > 1 else parts[0], cycle=3, offsets=0)
-            for parts in strips]
-    out = core.std.Interleave([game] + mids)
+        part = core.std.Crop(timed, top=top, bottom=H - bot) if (top or bot < H) else timed
+        for k, frames in enumerate(between(part)):
+            strips[k].append(core.std.Crop(frames, top=y0 - top, bottom=bot - y1) if (y0 > top or bot > y1) else frames)
+    mids = [core.std.AssumeFPS(core.std.StackVertical(parts) if len(parts) > 1 else parts[0],
+                               fpsnum=fps_num, fpsden=fps_den * CADENCE) for parts in strips]
+    out = core.std.Interleave([timed] + mids)
 
-# Pacing gate: output n waits for capture frame n*CADENCE/FACTOR + CADENCE.
-ahead = src[CADENCE:]
+# Pacing gate: output n waits for capture frame n*CADENCE/FACTOR + CADENCE. gate=3 waits one
+# capture frame longer: a whole game frame of compute time for slower settings, 17 ms later.
+ahead = src[max(CADENCE, min(4, opts["gate"])):]
 repeat = FACTOR // CADENCE
 if repeat > 1:
     ahead = core.std.Interleave([ahead] * repeat)

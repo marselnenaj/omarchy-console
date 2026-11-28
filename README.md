@@ -93,8 +93,8 @@ delay is the age of the frame on screen, counted from the moment the card delive
 | Setup | Delay |
 | --- | --- |
 | Plain, FSR sharpening | 11 ms inside the player, about 21 ms measured from outside |
-| Frame generation, motion vectors | about 50 ms |
-| Frame generation, RIFE | about 220 ms today: experimental, see below |
+| Frame generation, motion vectors | about 52 ms |
+| Frame generation, RIFE | about 70 ms |
 
 For reference: a 30 fps game shows each frame for 33 ms, a 60 Hz screen refreshes every 17 ms.
 
@@ -106,10 +106,10 @@ Two ways, picked in the panel:
 
 | | How | Strong at | Weak at |
 | --- | --- | --- | --- |
-| **Motion vectors** | MVTools on the CPU, 21 ms per game frame for 60 fps | Sharp in-between frames, about 50 ms delay | Very fast camera pans can tear between the strips a frame is computed in |
-| **RIFE** | A neural network on the GPU, through Vulkan (AMD, NVIDIA, Intel) | Clean on fast pans: 8 times less error than motion vectors there | Too much delay live for now (about 220 ms), in-between frames slightly softer, 60 fps only |
+| **Motion vectors** | MVTools on the CPU, about 16 ms per game frame | Sharp in-between frames, the lowest delay (about 52 ms) | Very fast pans are found, but a few odd blocks can show at the seam in the middle of the picture |
+| **RIFE** | A neural network on the GPU, through Vulkan (AMD, NVIDIA, Intel) | The cleanest motion, also on the fastest pans | About 70 ms delay, in-between frames slightly softer (made at half size), 60 fps only; leave ArtCNN+ off with it |
 
-RIFE is in the panel so you can try it; I am working on its delay. Motion vectors are the default.
+Measured live with a PlayStation 5 on a Radeon RX 6800: both hold 59.94 fps with no dropped frames.
 
 Both need mpv with VapourSynth plus a small patch that stops mpv from holding every frame back
 before the filter. In the panel press **Set up frame generation**: a terminal opens, asks before

@@ -212,13 +212,33 @@ def write_session(card, mode, source, s, strings, show_keys=False):
     return path
 
 
+# Show every frame the moment it is ready. --video-sync=desync must not be here: with it mpv
+# ignores --untimed and shows every frame at the first frame's delay plus its timestamp, so
+# whatever the start cost (a RIFE model load is about 200 ms) stays as lag for the whole session.
+LIVE_TIMING = ["--untimed", "--video-sync=audio"]
+
+
+def performance_prefix():
+    """Run the player on the performance cores of a hybrid CPU (Intel P-cores): the frame
+    generation threads then keep an even pace (p95 gap 27 to 20 ms in Fable's measurements)."""
+    cores = ""
+    try:
+        with open("/sys/devices/cpu_core/cpus", encoding="utf-8") as handle:
+            cores = handle.read().strip()
+    except OSError:
+        pass
+    if cores and shutil.which("taskset"):
+        return ["taskset", "-c", cores]
+    return []
+
+
 def mpv_command(card, mode, s, session_path, use_framegen):
     if s.get("framegenMethod") == "rife" and rife_plugin():
         s = dict(s, framegenTarget=60)  # RIFE keeps up with 30 to 60 fps only (measured on an RX 6800)
     plan = framegen_plan(s) if use_framegen else None
     binary = framegen_mpv() if plan else "mpv"
     fmt = mode["format"] if mode else ""
-    cmd = [binary or "mpv", "av://v4l2:" + card["node"],
+    cmd = performance_prefix() + [binary or "mpv", "av://v4l2:" + card["node"],
            "--profile=low-latency", "--no-cache", "--demuxer-readahead-secs=0",
            "--swapchain-depth=1", "--wayland-content-type=game", "--vulkan-swap-mode=mailbox",
            "--no-audio", "--vo=gpu-next", "--gpu-api=vulkan",
@@ -252,17 +272,19 @@ def mpv_command(card, mode, s, session_path, use_framegen):
         method = s.get("framegenMethod", "mvtools")
         if method == "rife" and not rife_plugin():
             method = "mvtools"
-        user_data = "cadence=%d;factor=%d;strips=8;margin=48;rate=%s;method=%s;model=65" % (
-            cadence, factor, rate_fraction(mode), method)
+        # Two tall strips: a fast pan is found (reach), and only one border is left.
+        # RIFE needs up to 23 ms for a frame, so it gets the longer gate (17 ms later, evenly paced).
+        user_data = "cadence=%d;factor=%d;strips=2;margin=128;reach=4;gate=%d;rate=%s;method=%s;model=65" % (
+            cadence, factor, 3 if method == "rife" else 0, rate_fraction(mode), method)
         cmd.append("--vf=format=yuv420p,vapoursynth=file=%s:buffered-frames=4:concurrent-frames=3:live=yes:user-data=[%s]"
                    % (os.path.join(ROOT, "framegen", "framegen.vpy"), user_data))
         if factor // cadence > 1:
             # More output frames than capture frames: let mpv pace them by timestamp.
             cmd.append("--video-sync=display-desync")
         else:
-            cmd += ["--untimed", "--video-sync=desync"]
+            cmd += LIVE_TIMING
     else:
-        cmd += ["--untimed", "--video-sync=desync"]
+        cmd += LIVE_TIMING
     return cmd, bool(plan and binary)
 
 
@@ -329,6 +351,9 @@ def play():
                 continue
             if rc == 12:
                 continue
+            if quick and rc not in (10, 11, 12):
+                # Keep what mpv said about the failed start; the next start overwrites mpv.log.
+                shutil.copy(os.path.join(state_dir(), "mpv.log"), os.path.join(state_dir(), "mpv-failed.log"))
             if quick and framegen_on:
                 s = settings_mod.load()
                 s["framegen"] = False

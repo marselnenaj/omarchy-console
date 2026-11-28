@@ -563,7 +563,7 @@ Panel {
                 anchors.bottom: parent.bottom
                 Label {
                   text: root.live && root.live.ageMs !== null && root.live.ageMs !== undefined
-                    ? root.t("latency.value").arg(root.live.ageMs) : root.t("latency.unknown")
+                    ? root.t("latency.value").arg(root.live.ageMs) : root.t("state.starting")
                   color: "white"
                   font.pixelSize: Style.font.displayLarge + 8
                   font.bold: true

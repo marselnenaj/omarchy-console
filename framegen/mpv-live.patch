@@ -1,8 +1,6 @@
-diff --git i/video/filter/vf_vapoursynth.c w/video/filter/vf_vapoursynth.c
-index d2ab916..bd649b9 100644
---- i/video/filter/vf_vapoursynth.c
-+++ w/video/filter/vf_vapoursynth.c
-@@ -47,6 +47,7 @@ struct vapoursynth_opts {
+--- a/video/filter/vf_vapoursynth.c	2026-11-28 19:33:19.852021903 +0100
++++ b/video/filter/vf_vapoursynth.c	2026-11-28 19:33:19.852701069 +0100
+@@ -47,6 +47,7 @@
      int maxbuffer;
      int maxrequests;
      char *user_data;
@@ -10,7 +8,51 @@ index d2ab916..bd649b9 100644
  
      const struct script_driver *drv;
  };
-@@ -509,7 +510,12 @@ static const VSFrame *VS_CC infiltGetFrame(int frameno, int activationReason,
+@@ -90,6 +91,7 @@
+     bool eof;                   // drain remaining data
+     int64_t frames_sent;        // total nr. of frames ever added to input queue
+     bool initializing;          // filters are being built
++    int live_skip;              // live: stale input frames still to discard
+     bool in_node_active;        // node might still be called
+ };
+ 
+@@ -363,14 +365,35 @@
+                 if (p->out_node)
+                     destroy_vs(p);
+                 p->fmt_in = mpi->params;
++                int64_t init_start = mp_time_ns();
+                 if (reinit_vs(p, mpi) < 0) {
+                     MP_ERR(p, "could not init VS\n");
+                     mp_frame_unref(&frame);
+                     mp_filter_internal_mark_failed(f);
+                     return;
+                 }
++                if (p->opts->live) {
++                    // Live capture: loading the script took time (a RIFE model
++                    // takes about 200 ms), and the capture kept running. The
++                    // frames that queued up meanwhile would stay ahead of us
++                    // for the whole session, so discard them: this one and
++                    // one per frame period of init time, an even number so a
++                    // 30-in-60 cadence keeps its phase.
++                    double fps = mpi->nominal_fps > 0 ? mpi->nominal_fps : 60000.0 / 1001;
++                    double took = (mp_time_ns() - init_start) * 1e-9;
++                    int stale = (int)(took * fps) + 1;
++                    p->live_skip = stale + (stale & 1);
++                    MP_VERBOSE(p, "live: script init took %.0f ms, discarding %d stale frames\n",
++                               took * 1e3, p->live_skip);
++                }
+                 mp_mutex_lock(&p->lock);
+             }
++            if (p->live_skip > 0) {
++                p->live_skip--;
++                mp_frame_unref(&frame);
++                mp_filter_internal_mark_progress(f);
++                continue;
++            }
+             if (p->out_pts == MP_NOPTS_VALUE)
+                 p->out_pts = mpi->pts;
+             p->frames_sent++;
+@@ -509,7 +532,12 @@
              struct mp_image vsframe = map_vs_frame(p, ret, true, NULL);
              mp_image_copy(&vsframe, img);
              int res = 1e6;
@@ -24,7 +66,7 @@ index d2ab916..bd649b9 100644
              set_vs_frame_props(p, ret, img, dur, res);
              mp_mutex_lock(&p->lock);
              break;
-@@ -772,13 +778,18 @@ static struct mp_filter *vf_vapoursynth_create(struct mp_filter *parent,
+@@ -772,13 +800,18 @@
              mp_autoconvert_add_imgfmt(conv, imgfmt, 0);
      }
  
@@ -49,7 +91,7 @@ index d2ab916..bd649b9 100644
  
      if (p->drv->init(p) < 0)
          goto error;
-@@ -798,6 +809,7 @@ static const m_option_t vf_opts_fields[] = {
+@@ -798,6 +831,7 @@
          OPTDEF_INT(4)},
      {"concurrent-frames", OPT_CHOICE(maxrequests, {"auto", -1}),
          M_RANGE(1, 99), OPTDEF_INT(-1)},
