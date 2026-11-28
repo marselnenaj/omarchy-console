@@ -42,7 +42,7 @@ mp.add_key_binding(nil, "cycle-upscaler", function()
   upscaler = order[idx % #order + 1]
   apply()
   helper("set", "upscaler", upscaler)
-  mp.osd_message(t("osd.upscaler") .. ": " .. t("osd.upscaler." .. upscaler))
+  mp.osd_message(t("osd.upscaler") .. ": " .. t("upscale." .. upscaler))
 end)
 
 mp.add_key_binding(nil, "toggle-antialias", function()

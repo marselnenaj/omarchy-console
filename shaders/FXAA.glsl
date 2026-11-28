@@ -1,8 +1,8 @@
-// FXAA (Fast Approximate Anti-Aliasing) für den PS5-Capture
-// Nach dem bekannten FXAA-3.11-Quality-Ablauf (Timothy Lottes), auf die
-// Luma-Ebene von mpv angepasst. Läuft vor dem Upscaling auf dem 1080p-Bild:
-// Kante finden, entlang der Kante bis zu ihrem Ende suchen, dann den Pixel
-// passend zur Kantenlage quer zur Kante verschoben abtasten.
+// FXAA (fast approximate anti-aliasing) on mpv's luma plane, for Console.
+// Written for this project after the published FXAA 3.11 quality steps
+// (Timothy Lottes): find an edge, search along it to both ends, then sample
+// the pixel shifted across the edge by how far it sits from the edge's end.
+// Runs on the capture picture before any upscaler. MIT, like the project.
 
 //!HOOK LUMA
 //!BIND HOOKED

@@ -6,11 +6,12 @@
   console-capture open                start the player in the background, or focus it
   console-capture quit | reconnect    close the player / reconnect picture and sound
   console-capture set KEY VALUE       upscaler artcnn|artcnn-strong|fsr|off, antialias on|off,
-                                      framegen on|off|toggle, framegenTarget 60|120, gameFps 30|60,
+                                      framegen on|off|toggle|60|120, framegenTarget 60|120, gameFps 30|60,
                                       fullscreen on|off, autoOpen on|off, lagGuard on|off,
                                       card ID, monitor NAME
   console-capture console ID          label the current card's device (playstation-5, xbox-series, ...)
   console-capture launcher on|off     add or remove the app launcher entry
+  console-capture snapshot            save the current picture for the panel, print its path
   console-capture setup-framegen      build the frame generation player in a terminal
 """
 import fcntl
@@ -63,6 +64,8 @@ def live_stats():
         "dropped": get("frame-drop-count") or 0,
         "ageMs": age,
         "fullscreen": bool(get("fullscreen")),
+        "since": int(os.path.getmtime(os.path.join(player.runtime_dir(), "lock"))),
+        "displayHeight": get("display-height") or 0,
         "framegen": bool(get("vf")),
     }
 
@@ -111,6 +114,9 @@ def set_value(key, value):
     s = settings_mod.load()
     if key == "framegen" and value == "toggle":
         value = "off" if s["framegen"] else "on"
+    if key == "framegen" and value in ("60", "120"):
+        s["framegenTarget"] = int(value)
+        value = "on"
     if not settings_mod.set_value(s, key, value):
         print("refused: %s %s" % (key, value), file=sys.stderr)
         return 2
@@ -185,6 +191,15 @@ def main(argv):
     if cmd == "reconnect":
         if running():
             player.ipc(["quit", "11"])
+        return 0
+    if cmd == "snapshot":
+        # The current picture for the panel, written next to the player's socket.
+        path = os.path.join(player.runtime_dir(), "snapshot.jpg")
+        if running():
+            player.ipc(["screenshot-to-file", path + ".tmp.jpg", "video"], timeout=2)
+            if os.path.exists(path + ".tmp.jpg"):
+                os.replace(path + ".tmp.jpg", path)
+                print(path)
         return 0
     if cmd == "set" and len(argv) == 4:
         return set_value(argv[2], argv[3])

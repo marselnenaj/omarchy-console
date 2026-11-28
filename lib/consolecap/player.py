@@ -51,6 +51,15 @@ def framegen_mpv():
     return None
 
 
+def rate_fraction(mode):
+    """59.94 -> 60000/1001: the exact NTSC-style rates capture cards report rounded."""
+    fps = mode["fps"] if mode else 59.94
+    for exact in (24, 25, 30, 50, 60, 120):
+        if abs(fps - exact * 1000 / 1001) < 0.01:
+            return "%d/1001" % (exact * 1000)
+    return "%d/1" % round(fps)
+
+
 def framegen_plan(s):
     """(cadence, factor) for the chosen game fps and screen target, or None."""
     cadence = 2 if s["gameFps"] == 30 else 1  # capture runs at 60 Hz
@@ -168,8 +177,8 @@ def write_session(card, mode, source, s, strings):
         "mode": mode,
         "guardFile": os.path.join(runtime_dir(), "lagguard-last"),
         "strings": {key: strings.t(key) for key in (
-            "osd.upscaler", "osd.upscaler.artcnn", "osd.upscaler.artcnn-strong", "osd.upscaler.fsr",
-            "osd.upscaler.off", "osd.antialias.on", "osd.antialias.off", "osd.sound", "osd.lighten",
+            "osd.upscaler", "upscale.artcnn", "upscale.artcnn-strong", "upscale.fsr",
+            "upscale.off", "osd.antialias.on", "osd.antialias.off", "osd.sound", "osd.lighten",
             "osd.reconnect")},
     }
     path = os.path.join(runtime_dir(), "session.json")
@@ -192,7 +201,8 @@ def mpv_command(card, mode, s, session_path, use_framegen):
            "--input-conf=" + os.path.join(ROOT, "mpv", "input.conf"),
            "--script=" + os.path.join(ROOT, "mpv", "console.lua"),
            "--script-opts=console-session=" + session_path,
-           "--input-ipc-server=" + socket_path(), "--msg-level=all=error"]
+           "--input-ipc-server=" + socket_path(), "--msg-level=all=error",
+           "--screenshot-format=jpg", "--screenshot-jpeg-quality=70"]
     if mode:
         lavf = "video_size=%dx%d,framerate=%s" % (mode["width"], mode["height"], mode["fps"])
         if fmt in ("MJPG", "JPEG"):
@@ -212,7 +222,7 @@ def mpv_command(card, mode, s, session_path, use_framegen):
         cmd.append("--glsl-shaders-append=" + os.path.join(ROOT, "shaders", SHADERS[s["upscaler"]]))
     if plan and binary:
         cadence, factor = plan
-        user_data = "cadence=%d;factor=%d;strips=8;margin=48" % (cadence, factor)
+        user_data = "cadence=%d;factor=%d;strips=8;margin=48;rate=%s" % (cadence, factor, rate_fraction(mode))
         cmd.append("--vf=format=yuv420p,vapoursynth=file=%s:buffered-frames=4:concurrent-frames=3:live=yes:user-data=[%s]"
                    % (os.path.join(ROOT, "framegen", "framegen.vpy"), user_data))
         if factor // cadence > 1:

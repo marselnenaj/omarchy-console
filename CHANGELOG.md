@@ -1,0 +1,18 @@
+# Changelog
+
+## 0.1.0 (unreleased)
+
+- Finds the capture card by itself (any UVC card, webcams and virtual cameras
+  left out), picks its best mode (60 fps first, then resolution) and pairs it
+  with the card's own audio input.
+- Low-latency player on mpv: about 11 to 25 ms from the card to the screen,
+  measured on an Elgato Cam Link 4K.
+- Sharpening to the screen's resolution: ArtCNN, ArtCNN+, FSR or off, and an
+  FXAA pass before it.
+- Frame generation for 30 fps games, to 60 or 120 fps, with an optional
+  one-time build of the player it needs.
+- Lag guard: clears a backlog of frames when the GPU falls behind.
+- Pauses chosen user services while playing (`pauseUnits`).
+- Sound as a normal audio client, so Discord and other screen sharing pick it up.
+- Bar icon and panel with the live picture, its delay, frame rate and all
+  settings; 50 languages.

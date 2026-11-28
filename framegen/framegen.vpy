@@ -32,11 +32,14 @@ if not hasattr(core, "mv"):
             core.std.LoadPlugin(path)
             break
 
-opts = {"cadence": 2, "factor": 2, "strips": 8, "margin": 48}
+opts = {"cadence": 2, "factor": 2, "strips": 8, "margin": 48, "rate": "60000/1001"}
 for item in str(globals().get("user_data", "")).split(";"):
     key, _, value = item.partition("=")
-    if key.strip() in opts and value.strip().isdigit():
-        opts[key.strip()] = int(value.strip())
+    key, value = key.strip(), value.strip()
+    if key == "rate" and value.replace("/", "", 1).isdigit():
+        opts[key] = value
+    elif key in opts and value.isdigit():
+        opts[key] = int(value)
 
 CADENCE = opts["cadence"] if opts["cadence"] in (1, 2) else 2
 FACTOR = opts["factor"] if opts["factor"] in (2, 4) else 2
@@ -46,7 +49,10 @@ STRIPS = max(1, min(16, opts["strips"]))
 MARGIN = max(0, min(256, opts["margin"])) // 2 * 2
 
 src = video_in  # noqa: F821 (provided by mpv)
-fps_num, fps_den = (src.fps.numerator, src.fps.denominator) if src.fps.numerator else (60000, 1001)
+# The capture rate comes from the player: mpv's own estimate for a live
+# source drifts, and output timestamps built on it run ahead of the signal.
+fps_num, _, fps_den = opts["rate"].partition("/")
+fps_num, fps_den = int(fps_num), int(fps_den or 1)
 
 # The real game frames: drop the repeats of a 30 fps game in a 60 Hz signal.
 game = core.std.SelectEvery(src, cycle=CADENCE, offsets=0) if CADENCE > 1 else src
