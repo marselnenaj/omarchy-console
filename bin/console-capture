@@ -130,6 +130,37 @@ def screen_info(name):
             "hdrNow": "hdr" in str(m.get("colorManagementPreset", "")).lower()}
 
 
+def switch_in_place(s):
+    """Frame generation on, off or changed without closing the window: compute the filter chain
+    and timing the player would start with, and hand them to the running mpv. False when that
+    is not possible (mpv without VapourSynth, another sharpener needed), then mpv restarts."""
+    st = status()
+    card, mode = st.get("card"), st.get("mode")
+    if not card or not mode:
+        return False
+    cmd, framegen_on = player.mpv_command(card, mode, s, "", s["framegen"])
+    binary = next((c for c in cmd if c.endswith("/mpv") or c == "mpv"), "")
+    running_binary = os.path.realpath("/proc/%s/exe" % (player.ipc(["get_property", "pid"]) or {}).get("data", 0))
+    if not binary or os.path.realpath(shutil.which(binary) or binary) != running_binary:
+        return False
+    if s["framegen"] and not framegen_on:
+        return False  # frame generation was asked for but is not possible here: let a start say why
+    vf = next((c[len("--vf="):] for c in cmd if c.startswith("--vf=")), "")
+    untimed = "--untimed" in cmd
+    sync = next((c.split("=", 1)[1] for c in cmd if c.startswith("--video-sync=")), "audio")
+    method = "rife" if "method=rife" in vf else "mvtools"
+    player.ipc(["script-message-to", "ui", "switching", "yes" if framegen_on else "no", method])
+    player.ipc(["set_property", "untimed", untimed])
+    player.ipc(["set_property", "video-sync", sync])
+    player.ipc(["vf", "set", vf])
+    # RIFE runs with ArtCNN instead of ArtCNN+ (GPU time); tell the window which one is on now.
+    if framegen_on and method == "rife" and s["upscaler"] == "artcnn-strong":
+        player.ipc(["script-message-to", "console", "set-upscaler", "artcnn"])
+    elif not framegen_on or method != "rife":
+        player.ipc(["script-message-to", "console", "set-upscaler", s["upscaler"]])
+    return True
+
+
 def start_detached():
     if running() and not player.closing():
         player.focus()
@@ -153,7 +184,9 @@ def set_value(key, value):
         return 2
     settings_mod.save(s)
     if running():
-        if key in ("framegen", "framegenTarget", "framegenMethod", "gameFps", "card", "monitor", "mode", "hdr") or \
+        if key in ("framegen", "framegenTarget", "framegenMethod", "gameFps") and switch_in_place(s):
+            pass  # swapped inside the running window
+        elif key in ("framegen", "framegenTarget", "framegenMethod", "gameFps", "card", "monitor", "mode", "hdr") or \
                 (key == "upscaler" and "dlss" in (value, before)):  # the layer is set when mpv starts
             player.ipc(["quit", "12"])
         elif key == "upscaler":
@@ -262,6 +295,17 @@ def main(argv):
         print(json.dumps(status(), separators=(",", ":")))
         return 0
     if cmd == "play":
+        scoped = os.environ.get("CONSOLE_CAPTURE_SCOPED")
+        if not scoped and shutil.which("systemd-run"):
+            # Its own systemd scope with a high CPU weight: a compile or another busy job then
+            # gets only the time the player leaves over, so frame generation keeps its pace.
+            os.environ["CONSOLE_CAPTURE_SCOPED"] = "1"
+            try:
+                os.execvp("systemd-run", ["systemd-run", "--user", "--scope", "--quiet", "--collect",
+                                          "-p", "CPUWeight=10000", "-p", "IOWeight=1000",
+                                          os.path.realpath(__file__), "play"])
+            except OSError:
+                pass  # no systemd user session: play without it
         return player.play()
     if cmd == "open":
         start_detached()

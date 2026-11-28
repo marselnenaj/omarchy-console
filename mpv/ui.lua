@@ -529,7 +529,10 @@ mp.add_periodic_timer(0.5, function()
   -- a card that stops sending: the picture time stands still
   local pts = mp.get_property_number("time-pos")
   if pts then
-    if not st.first then st.first = true; changed = true end
+    -- after a switch, wait for the picture to move again (and show the card at least briefly)
+    if not st.first and now >= (st.switchUntil or 0) and (not st.switchPts or pts ~= st.switchPts) then
+      st.first = true; st.switchPts = nil; changed = true
+    end
     if st.lastPts ~= pts then st.lastPts = pts; st.lastMove = now; if st.stalled then st.stalled = false; changed = true end
     elseif now - st.lastMove > 3 and not st.stalled then st.stalled = true; st.dismissed = false; changed = true end
   end
@@ -593,6 +596,18 @@ setMenuKeys = function(on)
     else mp.remove_key_binding("console-ui-" .. name) end
   end
 end
+
+-- The helper swaps the filter chain in this window (frame generation on, off or another
+-- method): show the starting card until the picture moves again, instead of closing.
+mp.register_script_message("switching", function(framegen, method)
+  session.framegen = framegen == "yes"
+  session.framegenMethod = method
+  st.first = false
+  st.switchPts = mp.get_property_number("time-pos")
+  st.switchUntil = mp.get_time() + 0.8
+  st.stalled = false
+  render()
+end)
 
 -- Messages from console.lua: a clip or a recording was saved.
 mp.register_script_message("toast", function(kind)

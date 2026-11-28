@@ -68,9 +68,9 @@ end)
 -- The lag guard asks for a lighter upscaler when the GPU cannot keep up.
 mp.register_script_message("lighten", function()
   if upscaler == "artcnn" or upscaler == "artcnn-strong" then
+    -- Only for this session: a short load spike must not overwrite the sharpener the person chose.
     upscaler = "fsr"
     apply()
-    helper("set", "upscaler", upscaler)
     mp.osd_message(t("osd.lighten"))
   end
 end)
