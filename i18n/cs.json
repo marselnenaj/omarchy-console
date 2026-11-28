@@ -1,7 +1,7 @@
 {
   "title": "Konzole",
-  "tooltip.idle": "Konzole: kliknutím spustíš hru, pravým tlačítkem otevřeš nastavení",
-  "tooltip.playing": "Konzole: hraje se, kliknutím zobrazíš okno",
+  "tooltip.idle": "Konzole: kliknutím otevřeš panel, prostředním tlačítkem spustíš hru",
+  "tooltip.playing": "Konzole: hraje se, prostřední tlačítko zobrazí okno",
   "tooltip.nocard": "Konzole: nebyla nalezena záznamová karta",
   "state.ready": "Připraveno",
   "state.nocard": "Nebyla nalezena záznamová karta",
@@ -84,5 +84,15 @@
   "key.antialias": "hladké hrany",
   "key.sound": "zvuk zapnut nebo vypnut",
   "key.stats": "statistiky",
-  "osd.keys": "f celá obrazovka   r připojit znovu   g generování snímků   q ukončit   Všechny klávesy jsou v panelu lišty."
+  "osd.keys": "f celá obrazovka   r připojit znovu   g generování snímků   q ukončit   Všechny klávesy jsou v panelu lišty.",
+  "upscale.dlss": "DLSS 5",
+  "upscale.hint.dlss": "Neuronový rendering NVIDIA přes DLSSNR",
+  "dlss.missing": "DLSS 5 na této kartě NVIDIA potřebuje pomocníka DLSSNR. V README je popsáno, jak ho nastavit.",
+  "framegen.method.mvtools": "Vektory pohybu",
+  "framegen.method.rife": "RIFE",
+  "framegen.where.mvtools": "CPU",
+  "framegen.where.rife": "AI na GPU",
+  "framegen.setUp": "nastavit",
+  "framegen.hint.mvtools": "Ostré mezisnímky. Velmi rychlé pohyby kamery mohou trhat obraz.",
+  "framegen.hint.rife": "Čisté při rychlých pohybech, mezisnímky jsou trochu měkčí. Jen 60 fps."
 }

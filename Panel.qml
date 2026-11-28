@@ -33,7 +33,13 @@ Panel {
   readonly property var live: s.live || null
   readonly property bool playing: s.running === true
   readonly property bool hasCard: s.card !== null && s.card !== undefined
-  readonly property bool framegenReady: s.framegen ? (s.framegen.player === true && s.framegen.mvtools === true) : false
+  readonly property bool framegenReady: s.framegen ? (s.framegen.player === true && (s.framegen.mvtools === true || s.framegen.rife === true)) : false
+  readonly property bool rifeReady: s.framegen ? s.framegen.rife === true : false
+  readonly property bool dlssReady: s.dlss ? s.dlss.ready === true : false
+  readonly property bool dlssMissing: s.dlss ? (s.dlss.nvidia === true && s.dlss.ready !== true) : false
+  readonly property string method: rifeReady && conf.framegenMethod === "rife" ? "rife" : "mvtools"
+  readonly property var upscalers: dlssReady ? ["dlss", "artcnn", "artcnn-strong", "fsr", "off"] : ["artcnn", "artcnn-strong", "fsr", "off"]
+  readonly property var fgOptions: method === "rife" ? ["fg:off", "fg:60"] : ["fg:off", "fg:60", "fg:120"]
   readonly property string busy: hostWidget ? hostWidget.busy : ""
   property bool devicesOpen: false
 
@@ -95,9 +101,11 @@ Panel {
   readonly property var targets: {
     if (!hasCard) return []
     var list = ["primary"]
-    list.push("up:artcnn", "up:artcnn-strong", "up:fsr", "up:off")
-    if (framegenReady) list.push("fg:off", "fg:60", "fg:120")
-    else list.push("fg:setup")
+    for (var u = 0; u < upscalers.length; u++) list.push("up:" + upscalers[u])
+    if (framegenReady) {
+      list = list.concat(fgOptions)
+      list.push("method:mvtools", "method:rife")
+    } else list.push("fg:setup")
     list.push("device")
     if (devicesOpen) for (var i = 0; i < consoleIds.length; i++) list.push("console:" + consoleIds[i])
     list.push("antialias", "autoOpen", "launcher")
@@ -121,6 +129,8 @@ Panel {
     else if (id === "fg:off") root.act(["set", "framegen", "off"])
     else if (id === "fg:60" || id === "fg:120") root.act(["set", "framegen", id.slice(3)])
     else if (id === "fg:setup") root.act(["setup-framegen"])
+    else if (id === "method:rife" && !rifeReady) root.act(["setup-framegen"])
+    else if (id.indexOf("method:") === 0) root.act(["set", "framegenMethod", id.slice(7)])
     else if (id === "antialias") root.act(["set", "antialias", conf.antialias ? "off" : "on"])
     else if (id === "autoOpen") root.act(["set", "autoOpen", conf.autoOpen ? "off" : "on"])
     else if (id === "launcher") root.act(["launcher", s.launcher ? "off" : "on"])
@@ -546,16 +556,21 @@ Panel {
               anchors.margins: Style.space(4)
               spacing: Style.space(4)
               Repeater {
-                model: ["artcnn", "artcnn-strong", "fsr", "off"]
+                model: root.upscalers
                 Segment {
                   required property string modelData
-                  width: (upRow.width - 3 * upRow.spacing) / 4
+                  width: (upRow.width - (root.upscalers.length - 1) * upRow.spacing) / root.upscalers.length
                   target: "up:" + modelData
                   label: root.t("upscale." + modelData)
                   selected: (root.conf.upscaler || "fsr") === modelData
                 }
               }
             }
+          }
+          Caption {
+            visible: root.dlssMissing
+            width: parent.width
+            text: root.t("dlss.missing")
           }
         }
 
@@ -587,11 +602,11 @@ Panel {
               spacing: Style.space(4)
               Repeater {
                 model: [["fg:off", root.t("framegen.off"), ""],
-                        ["fg:60", root.t("framegen.fps").arg(60), root.t("framegen.cost").arg(36)],
-                        ["fg:120", root.t("framegen.fps").arg(120), ""]]
+                        ["fg:60", root.t("framegen.fps").arg(60), root.method === "mvtools" ? root.t("framegen.cost").arg(36) : ""],
+                        ["fg:120", root.t("framegen.fps").arg(120), ""]].filter(function(o) { return root.fgOptions.indexOf(o[0]) >= 0 })
                 Segment {
                   required property var modelData
-                  width: (fgRow.width - 2 * fgRow.spacing) / 3
+                  width: (fgRow.width - (root.fgOptions.length - 1) * fgRow.spacing) / root.fgOptions.length
                   target: modelData[0]
                   label: modelData[1]
                   detail: modelData[2]
@@ -599,6 +614,35 @@ Panel {
                 }
               }
             }
+          }
+          Rectangle {
+            visible: root.framegenReady
+            width: parent.width
+            height: methodRow.implicitHeight + Style.space(8)
+            radius: Style.cornerRadius
+            color: root.track
+            Row {
+              id: methodRow
+              anchors.fill: parent
+              anchors.margins: Style.space(4)
+              spacing: Style.space(4)
+              Repeater {
+                model: ["mvtools", "rife"]
+                Segment {
+                  required property string modelData
+                  width: (methodRow.width - methodRow.spacing) / 2
+                  target: "method:" + modelData
+                  label: root.t("framegen.method." + modelData)
+                  detail: modelData === "rife" && !root.rifeReady ? root.t("framegen.setUp") : root.t("framegen.where." + modelData)
+                  selected: root.method === modelData
+                }
+              }
+            }
+          }
+          Caption {
+            visible: root.framegenReady
+            width: parent.width
+            text: root.t("framegen.hint." + root.method)
           }
           SettingRow {
             visible: !root.framegenReady

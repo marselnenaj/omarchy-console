@@ -1,7 +1,7 @@
 {
   "title": "Konzola",
-  "tooltip.idle": "Konzola: klikni za igru, desni klik za postavke",
-  "tooltip.playing": "Konzola: igra je u tijeku, klikni za prikaz prozora",
+  "tooltip.idle": "Konzola: klikni za ploču, srednji klik pokreće igru",
+  "tooltip.playing": "Konzola: igra je u tijeku, srednji klik prikazuje prozor",
   "tooltip.nocard": "Konzola: kartica za snimanje nije pronađena",
   "state.ready": "Spremno",
   "state.nocard": "Kartica za snimanje nije pronađena",
@@ -84,5 +84,15 @@
   "key.antialias": "glatki rubovi",
   "key.sound": "zvuk uključen ili isključen",
   "key.stats": "statistika",
-  "osd.keys": "f cijeli zaslon   r ponovno poveži   g generiranje kadrova   q zatvori   Sve tipke su u panelu trake."
+  "osd.keys": "f cijeli zaslon   r ponovno poveži   g generiranje kadrova   q zatvori   Sve tipke su u panelu trake.",
+  "upscale.dlss": "DLSS 5",
+  "upscale.hint.dlss": "NVIDIA neuronsko renderiranje preko DLSSNR",
+  "dlss.missing": "DLSS 5 na ovoj NVIDIA kartici treba DLSSNR pomoćnik. README objašnjava kako ga postaviti.",
+  "framegen.method.mvtools": "Vektori pokreta",
+  "framegen.method.rife": "RIFE",
+  "framegen.where.mvtools": "CPU",
+  "framegen.where.rife": "AI na GPU-u",
+  "framegen.setUp": "postavi",
+  "framegen.hint.mvtools": "Oštri međukadrovi. Vrlo brzi pokreti kamere mogu parati sliku.",
+  "framegen.hint.rife": "Čisto pri brzim pokretima, međukadrovi su malo mekši. Samo 60 fps."
 }

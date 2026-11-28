@@ -1,7 +1,7 @@
 {
   "title": "Máy chơi game",
-  "tooltip.idle": "Máy chơi game: bấm để chơi, bấm chuột phải để mở cài đặt",
-  "tooltip.playing": "Máy chơi game: đang chơi, bấm để hiện cửa sổ",
+  "tooltip.idle": "Máy chơi game: bấm để mở bảng, bấm chuột giữa để chơi",
+  "tooltip.playing": "Máy chơi game: đang chơi, bấm chuột giữa để hiện cửa sổ",
   "tooltip.nocard": "Máy chơi game: không tìm thấy thẻ ghi hình",
   "state.ready": "Sẵn sàng",
   "state.nocard": "Không tìm thấy thẻ ghi hình",
@@ -82,5 +82,15 @@
   "key.antialias": "làm mịn cạnh",
   "key.sound": "bật hoặc tắt âm thanh",
   "key.stats": "thống kê",
-  "osd.keys": "f toàn màn hình   r kết nối lại   g tạo khung hình   q thoát   Tất cả phím có trong bảng điều khiển trên thanh."
+  "osd.keys": "f toàn màn hình   r kết nối lại   g tạo khung hình   q thoát   Tất cả phím có trong bảng điều khiển trên thanh.",
+  "upscale.dlss": "DLSS 5",
+  "upscale.hint.dlss": "Kết xuất nơ-ron của NVIDIA qua DLSSNR",
+  "dlss.missing": "DLSS 5 trên thẻ NVIDIA này cần trình hỗ trợ DLSSNR. README hướng dẫn cách thiết lập.",
+  "framegen.method.mvtools": "Vectơ chuyển động",
+  "framegen.method.rife": "RIFE",
+  "framegen.where.mvtools": "CPU",
+  "framegen.where.rife": "AI trên GPU",
+  "framegen.setUp": "đã thiết lập",
+  "framegen.hint.mvtools": "Khung hình xen kẽ sắc nét. Cú lia camera rất nhanh có thể bị xé hình.",
+  "framegen.hint.rife": "Sạch khi lia nhanh, khung hình xen kẽ hơi mềm hơn. Chỉ 60 fps."
 }

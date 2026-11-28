@@ -5,8 +5,9 @@
   console-capture play                open the player (focuses it when it already runs)
   console-capture open                start the player in the background, or focus it
   console-capture quit | reconnect    close the player / reconnect picture and sound
-  console-capture set KEY VALUE       upscaler artcnn|artcnn-strong|fsr|off, antialias on|off,
-                                      framegen on|off|toggle|60|120, framegenTarget 60|120, gameFps 30|60,
+  console-capture set KEY VALUE       upscaler artcnn|artcnn-strong|fsr|dlss|off, antialias on|off,
+                                      framegen on|off|toggle|60|120, framegenTarget 60|120,
+                                      framegenMethod mvtools|rife, gameFps 30|60,
                                       fullscreen on|off, autoOpen on|off, lagGuard on|off,
                                       card ID, monitor NAME
   console-capture console ID          label the current card's device (playstation-5, xbox-series, ...)
@@ -40,13 +41,6 @@ def running():
             return False
     except OSError:
         return True
-
-
-def mvtools_present():
-    candidates = ["/usr/lib/vapoursynth/libmvtools.so",
-                  os.path.expanduser("~/.local/lib/vapoursynth/libmvtools.so"),
-                  os.path.expanduser("~/.local/lib/vapoursynth/mvtools.so")]
-    return any(os.path.exists(p) for p in candidates)
 
 
 def live_stats():
@@ -96,7 +90,9 @@ def status():
         "live": live_stats() if is_running else None,
         "settings": {k: v for k, v in s.items() if k not in ("consoles", "pauseUnits")},
         "pausedUnits": len(s["pauseUnits"]),
-        "framegen": {"player": player.framegen_mpv() is not None, "mvtools": mvtools_present()},
+        "framegen": {"player": player.framegen_mpv() is not None, "mvtools": player.mvtools_plugin() is not None,
+                     "rife": player.rife_plugin() is not None},
+        "dlss": {"nvidia": player.nvidia_gpu(), "ready": player.dlss_ready()},
         "launcher": os.path.exists(DESKTOP),
         "warnings": warnings,
     }
@@ -117,12 +113,14 @@ def set_value(key, value):
     if key == "framegen" and value in ("60", "120"):
         s["framegenTarget"] = int(value)
         value = "on"
+    before = s.get(key)
     if not settings_mod.set_value(s, key, value):
         print("refused: %s %s" % (key, value), file=sys.stderr)
         return 2
     settings_mod.save(s)
     if running():
-        if key in ("framegen", "framegenTarget", "gameFps", "card", "monitor"):
+        if key in ("framegen", "framegenTarget", "framegenMethod", "gameFps", "card", "monitor") or \
+                (key == "upscaler" and "dlss" in (value, before)):  # the layer is set when mpv starts
             player.ipc(["quit", "12"])
         elif key == "upscaler":
             player.ipc(["script-message-to", "console", "set-upscaler", value])

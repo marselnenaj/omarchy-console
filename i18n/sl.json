@@ -1,7 +1,7 @@
 {
   "title": "Konzola",
-  "tooltip.idle": "Konzola: klikni za igranje, desni klik za nastavitve",
-  "tooltip.playing": "Konzola: igranje poteka, klikni za prikaz okna",
+  "tooltip.idle": "Konzola: klikni za podokno, srednji klik zažene igro",
+  "tooltip.playing": "Konzola: igranje poteka, srednji klik pokaže okno",
   "tooltip.nocard": "Konzola: zajemalna kartica ni najdena",
   "state.ready": "Pripravljeno",
   "state.nocard": "Zajemalna kartica ni najdena",
@@ -85,5 +85,15 @@
   "key.antialias": "gladki robovi",
   "key.sound": "zvok vklopljen ali izklopljen",
   "key.stats": "statistika",
-  "osd.keys": "f celoten zaslon   r znova poveži   g ustvarjanje sličic   q končaj   Vse tipke so v plošči vrstice."
+  "osd.keys": "f celoten zaslon   r znova poveži   g ustvarjanje sličic   q končaj   Vse tipke so v plošči vrstice.",
+  "upscale.dlss": "DLSS 5",
+  "upscale.hint.dlss": "NVIDIA nevronsko upodabljanje prek DLSSNR",
+  "dlss.missing": "DLSS 5 na tej kartici NVIDIA potrebuje pomočnika DLSSNR. README pojasni, kako ga nastaviš.",
+  "framegen.method.mvtools": "Vektorji gibanja",
+  "framegen.method.rife": "RIFE",
+  "framegen.where.mvtools": "CPU",
+  "framegen.where.rife": "UI na GPU",
+  "framegen.setUp": "nastavi",
+  "framegen.hint.mvtools": "Ostre vmesne sličice. Zelo hitri premiki kamere lahko trgajo sliko.",
+  "framegen.hint.rife": "Čisto pri hitrih premikih, vmesne sličice so malo mehkejše. Samo 60 fps."
 }

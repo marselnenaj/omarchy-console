@@ -3,7 +3,8 @@ import json
 import os
 import tempfile
 
-UPSCALERS = ("artcnn", "artcnn-strong", "fsr", "off")
+UPSCALERS = ("artcnn", "artcnn-strong", "fsr", "dlss", "off")
+FRAMEGEN_METHODS = ("mvtools", "rife")
 CONSOLES = ("playstation-5", "playstation-4", "xbox-series", "xbox-one", "switch-2", "switch",
             "steam-deck", "pc", "camera", "other")
 CONSOLE_NAMES = {
@@ -19,6 +20,7 @@ DEFAULTS = {
     "antialias": True,
     "framegen": False,
     "framegenTarget": 60,
+    "framegenMethod": "mvtools",
     "gameFps": 30,
     "fullscreen": False,
     "monitor": "",
@@ -49,6 +51,8 @@ def clean(raw):
     for key in ("antialias", "framegen", "fullscreen", "autoOpen", "lagGuard"):
         if isinstance(raw.get(key), bool):
             s[key] = raw[key]
+    if raw.get("framegenMethod") in FRAMEGEN_METHODS:
+        s["framegenMethod"] = raw["framegenMethod"]
     if raw.get("framegenTarget") in (60, 120):
         s["framegenTarget"] = raw["framegenTarget"]
     if raw.get("gameFps") in (30, 60):
@@ -84,6 +88,8 @@ def set_value(settings, key, value):
         settings[key] = value
     elif key in ("antialias", "framegen", "fullscreen", "autoOpen", "lagGuard") and value in ("on", "off"):
         settings[key] = value == "on"
+    elif key == "framegenMethod" and value in FRAMEGEN_METHODS:
+        settings[key] = value
     elif key == "framegenTarget" and value in ("60", "120"):
         settings[key] = int(value)
     elif key == "gameFps" and value in ("30", "60"):

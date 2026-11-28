@@ -1,7 +1,7 @@
 {
   "title": "کنسول",
-  "tooltip.idle": "کنسول: کھیلنے کے لیے کلک کریں، سیٹنگز کے لیے رائٹ کلک کریں",
-  "tooltip.playing": "کنسول: چل رہا ہے، ونڈو دکھانے کے لیے کلک کریں",
+  "tooltip.idle": "کنسول: پینل کے لیے کلک کریں، کھیلنے کے لیے مڈل کلک کریں",
+  "tooltip.playing": "کنسول: چل رہا ہے، مڈل کلک سے ونڈو دکھائی دیتی ہے",
   "tooltip.nocard": "کنسول: کیپچر کارڈ نہیں ملا",
   "state.ready": "تیار",
   "state.nocard": "کیپچر کارڈ نہیں ملا",
@@ -83,5 +83,15 @@
   "key.antialias": "ہموار کنارے",
   "key.sound": "آواز آن یا آف",
   "key.stats": "اعدادوشمار",
-  "osd.keys": "f فل اسکرین   r دوبارہ کنیکٹ   g فریم جنریشن   q بند   تمام کیز بار پینل میں ہیں۔"
+  "osd.keys": "f فل اسکرین   r دوبارہ کنیکٹ   g فریم جنریشن   q بند   تمام کیز بار پینل میں ہیں۔",
+  "upscale.dlss": "DLSS 5",
+  "upscale.hint.dlss": "DLSSNR کے ذریعے NVIDIA نیورل رینڈرنگ",
+  "dlss.missing": "اس NVIDIA کارڈ پر DLSS 5 کے لیے DLSSNR ہیلپر درکار ہے۔ README میں سیٹ اپ کا طریقہ ہے۔",
+  "framegen.method.mvtools": "موشن ویکٹرز",
+  "framegen.method.rife": "RIFE",
+  "framegen.where.mvtools": "CPU",
+  "framegen.where.rife": "GPU پر AI",
+  "framegen.setUp": "سیٹ اپ ہے",
+  "framegen.hint.mvtools": "تیز دھار درمیانی فریم۔ بہت تیز کیمرا پین میں ٹیئرنگ ہو سکتی ہے۔",
+  "framegen.hint.rife": "تیز پین میں صاف، درمیانی فریم قدرے نرم۔ صرف 60 fps۔"
 }

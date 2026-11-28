@@ -1,7 +1,7 @@
 {
   "title": "Konsolė",
-  "tooltip.idle": "Konsolė: spustelėkite žaisti, dešiniuoju mygtuku atidarysite nustatymus",
-  "tooltip.playing": "Konsolė: žaidžiama, spustelėkite langui parodyti",
+  "tooltip.idle": "Konsolė: spustelėkite skydeliui atidaryti, vidurinis spustelėjimas paleidžia žaidimą",
+  "tooltip.playing": "Konsolė: žaidžiama, vidurinis spustelėjimas parodo langą",
   "tooltip.nocard": "Konsolė: vaizdo gaudymo plokštė nerasta",
   "state.ready": "Paruošta",
   "state.nocard": "Vaizdo gaudymo plokštė nerasta",
@@ -84,5 +84,15 @@
   "key.antialias": "glotnūs kraštai",
   "key.sound": "garsas įjungtas arba išjungtas",
   "key.stats": "statistika",
-  "osd.keys": "f visas ekranas   r prisijungti iš naujo   g kadrų generavimas   q išeiti   Visi klavišai yra juostos skydelyje."
+  "osd.keys": "f visas ekranas   r prisijungti iš naujo   g kadrų generavimas   q išeiti   Visi klavišai yra juostos skydelyje.",
+  "upscale.dlss": "DLSS 5",
+  "upscale.hint.dlss": "NVIDIA neuroninis atvaizdavimas per DLSSNR",
+  "dlss.missing": "DLSS 5 šioje NVIDIA plokštėje reikia DLSSNR pagalbinės programos. README paaiškina, kaip ją nustatyti.",
+  "framegen.method.mvtools": "Judesio vektoriai",
+  "framegen.method.rife": "RIFE",
+  "framegen.where.mvtools": "CPU",
+  "framegen.where.rife": "DI GPU",
+  "framegen.setUp": "nustatyti",
+  "framegen.hint.mvtools": "Ryškūs tarpiniai kadrai. Labai greiti kameros judesiai gali trūkinėti.",
+  "framegen.hint.rife": "Švaru greitų judesių metu, tarpiniai kadrai šiek tiek minkštesni. Tik 60 fps."
 }

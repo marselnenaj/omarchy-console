@@ -1,7 +1,7 @@
 {
   "title": "Konsol",
-  "tooltip.idle": "Konsol: klik for at spille, højreklik for indstillinger",
-  "tooltip.playing": "Konsol: spiller, klik for at vise vinduet",
+  "tooltip.idle": "Konsol: klik for panelet, midterklik for at spille",
+  "tooltip.playing": "Konsol: spiller, midterklik viser vinduet",
   "tooltip.nocard": "Konsol: intet optagekort fundet",
   "state.ready": "Klar",
   "state.nocard": "Intet optagekort fundet",
@@ -83,5 +83,15 @@
   "key.antialias": "glatte kanter",
   "key.sound": "lyd til eller fra",
   "key.stats": "statistik",
-  "osd.keys": "f fuld skærm   r tilslut igen   g billedgenerering   q afslut   Alle taster står i bjælkepanelet."
+  "osd.keys": "f fuld skærm   r tilslut igen   g billedgenerering   q afslut   Alle taster står i bjælkepanelet.",
+  "upscale.dlss": "DLSS 5",
+  "upscale.hint.dlss": "NVIDIA neural rendering via DLSSNR",
+  "dlss.missing": "DLSS 5 på dette NVIDIA-kort kræver DLSSNR-hjælperen. README'en forklarer, hvordan den sættes op.",
+  "framegen.method.mvtools": "Bevægelsesvektorer",
+  "framegen.method.rife": "RIFE",
+  "framegen.where.mvtools": "CPU",
+  "framegen.where.rife": "AI på GPU'en",
+  "framegen.setUp": "sat op",
+  "framegen.hint.mvtools": "Skarpe mellembilleder. Meget hurtige kamerasving kan rive.",
+  "framegen.hint.rife": "Rent ved hurtige sving, mellembillederne er lidt blødere. Kun 60 fps."
 }

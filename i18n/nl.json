@@ -1,7 +1,7 @@
 {
   "title": "Console",
-  "tooltip.idle": "Console: klik om te spelen, rechtsklik voor instellingen",
-  "tooltip.playing": "Console: aan het spelen, klik om het venster te tonen",
+  "tooltip.idle": "Console: klik voor het paneel, middelklik om te spelen",
+  "tooltip.playing": "Console: aan het spelen, middelklik toont het venster",
   "tooltip.nocard": "Console: geen capturekaart gevonden",
   "state.ready": "Klaar",
   "state.nocard": "Geen capturekaart gevonden",
@@ -83,5 +83,15 @@
   "key.antialias": "gladde randen",
   "key.sound": "geluid aan of uit",
   "key.stats": "statistieken",
-  "osd.keys": "f volledig scherm   r opnieuw verbinden   g frame-generatie   q afsluiten   Alle toetsen staan in het balkpaneel."
+  "osd.keys": "f volledig scherm   r opnieuw verbinden   g frame-generatie   q afsluiten   Alle toetsen staan in het balkpaneel.",
+  "upscale.dlss": "DLSS 5",
+  "upscale.hint.dlss": "NVIDIA neural rendering via DLSSNR",
+  "dlss.missing": "DLSS 5 op deze NVIDIA-kaart heeft de DLSSNR-helper nodig. In de README staat hoe je dat instelt.",
+  "framegen.method.mvtools": "Bewegingsvectoren",
+  "framegen.method.rife": "RIFE",
+  "framegen.where.mvtools": "CPU",
+  "framegen.where.rife": "AI op de GPU",
+  "framegen.setUp": "instellen",
+  "framegen.hint.mvtools": "Scherpe tussenframes. Zeer snelle camerabewegingen kunnen scheuren.",
+  "framegen.hint.rife": "Schoon bij snelle bewegingen, tussenframes iets zachter. Alleen 60 fps."
 }

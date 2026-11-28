@@ -1,7 +1,7 @@
 {
   "title": "Konzol",
-  "tooltip.idle": "Konzol: kattintás a játékhoz, jobb kattintás a beállításokhoz",
-  "tooltip.playing": "Konzol: játék folyik, kattintás az ablak megjelenítéséhez",
+  "tooltip.idle": "Konzol: kattintás a panelhez, középső kattintás a játékhoz",
+  "tooltip.playing": "Konzol: játék folyik, a középső kattintás megjeleníti az ablakot",
   "tooltip.nocard": "Konzol: nem található rögzítőkártya",
   "state.ready": "Kész",
   "state.nocard": "Nem található rögzítőkártya",
@@ -83,5 +83,15 @@
   "key.antialias": "sima élek",
   "key.sound": "hang be vagy ki",
   "key.stats": "statisztika",
-  "osd.keys": "f teljes képernyő   r újracsatlakozás   g képkockagenerálás   q kilépés   Az összes billentyű a sáv panelén van."
+  "osd.keys": "f teljes képernyő   r újracsatlakozás   g képkockagenerálás   q kilépés   Az összes billentyű a sáv panelén van.",
+  "upscale.dlss": "DLSS 5",
+  "upscale.hint.dlss": "NVIDIA neurális renderelés a DLSSNR-en keresztül",
+  "dlss.missing": "A DLSS 5 ezen az NVIDIA kártyán a DLSSNR segédprogramot igényli. A README leírja a beállítását.",
+  "framegen.method.mvtools": "Mozgásvektorok",
+  "framegen.method.rife": "RIFE",
+  "framegen.where.mvtools": "CPU",
+  "framegen.where.rife": "MI a GPU-n",
+  "framegen.setUp": "beállítva",
+  "framegen.hint.mvtools": "Éles közbenső képkockák. Nagyon gyors kameraforgatásnál szakadhat a kép.",
+  "framegen.hint.rife": "Tiszta gyors forgatásnál, a közbenső képkockák kicsit lágyabbak. Csak 60 fps."
 }

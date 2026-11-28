@@ -1,7 +1,7 @@
 {
   "title": "Konsol",
-  "tooltip.idle": "Konsol: klik untuk bermain, klik kanan untuk tetapan",
-  "tooltip.playing": "Konsol: sedang bermain, klik untuk menunjukkan tetingkap",
+  "tooltip.idle": "Konsol: klik untuk panel, klik tengah untuk bermain",
+  "tooltip.playing": "Konsol: sedang bermain, klik tengah menunjukkan tetingkap",
   "tooltip.nocard": "Konsol: kad tangkapan tidak dijumpai",
   "state.ready": "Sedia",
   "state.nocard": "Kad tangkapan tidak dijumpai",
@@ -82,5 +82,15 @@
   "key.antialias": "tepi licin",
   "key.sound": "bunyi hidup atau mati",
   "key.stats": "statistik",
-  "osd.keys": "f skrin penuh   r sambung semula   g penjanaan bingkai   q keluar   Semua kekunci ada dalam panel bar."
+  "osd.keys": "f skrin penuh   r sambung semula   g penjanaan bingkai   q keluar   Semua kekunci ada dalam panel bar.",
+  "upscale.dlss": "DLSS 5",
+  "upscale.hint.dlss": "Pemaparan neural NVIDIA melalui DLSSNR",
+  "dlss.missing": "DLSS 5 pada kad NVIDIA ini memerlukan pembantu DLSSNR. README menerangkan cara menyediakannya.",
+  "framegen.method.mvtools": "Vektor gerakan",
+  "framegen.method.rife": "RIFE",
+  "framegen.where.mvtools": "CPU",
+  "framegen.where.rife": "AI pada GPU",
+  "framegen.setUp": "sediakan",
+  "framegen.hint.mvtools": "Bingkai perantara yang tajam. Gerakan kamera yang sangat pantas boleh menyebabkan koyakan.",
+  "framegen.hint.rife": "Bersih pada gerakan pantas, bingkai perantara sedikit lebih lembut. 60 fps sahaja."
 }

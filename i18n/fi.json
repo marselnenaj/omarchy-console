@@ -1,7 +1,7 @@
 {
   "title": "Konsoli",
-  "tooltip.idle": "Konsoli: pelaa napsauttamalla, asetukset hiiren kakkospainikkeella",
-  "tooltip.playing": "Konsoli: pelaa, napsauta näyttääksesi ikkunan",
+  "tooltip.idle": "Konsoli: paneeli napsauttamalla, pelaa keskipainikkeella",
+  "tooltip.playing": "Konsoli: pelaa, keskipainike näyttää ikkunan",
   "tooltip.nocard": "Konsoli: kaappauskorttia ei löytynyt",
   "state.ready": "Valmis",
   "state.nocard": "Kaappauskorttia ei löytynyt",
@@ -83,5 +83,15 @@
   "key.antialias": "pehmeät reunat",
   "key.sound": "ääni päälle tai pois",
   "key.stats": "tilastot",
-  "osd.keys": "f koko näyttö   r yhdistä uudelleen   g kuvanmuodostus   q lopeta   Kaikki näppäimet ovat palkin paneelissa."
+  "osd.keys": "f koko näyttö   r yhdistä uudelleen   g kuvanmuodostus   q lopeta   Kaikki näppäimet ovat palkin paneelissa.",
+  "upscale.dlss": "DLSS 5",
+  "upscale.hint.dlss": "NVIDIAn neuraalinen renderöinti DLSSNR:n kautta",
+  "dlss.missing": "DLSS 5 tässä NVIDIA-kortissa tarvitsee DLSSNR-apuohjelman. README kertoo, miten se otetaan käyttöön.",
+  "framegen.method.mvtools": "Liikevektorit",
+  "framegen.method.rife": "RIFE",
+  "framegen.where.mvtools": "CPU",
+  "framegen.where.rife": "Tekoäly GPU:lla",
+  "framegen.setUp": "käytössä",
+  "framegen.hint.mvtools": "Teräviä välikuvia. Hyvin nopeat kameran käännöt voivat repeillä.",
+  "framegen.hint.rife": "Siisti nopeissa käänteissä, välikuvat hieman pehmeämpiä. Vain 60 fps."
 }

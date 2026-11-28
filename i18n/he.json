@@ -1,7 +1,7 @@
 {
   "title": "קונסולה",
-  "tooltip.idle": "קונסולה: לחיצה להפעלה, לחיצה ימנית להגדרות",
-  "tooltip.playing": "קונסולה: משחקים, לחיצה תציג את החלון",
+  "tooltip.idle": "קונסולה: לחיצה לפתיחת הלוח, לחיצה אמצעית להפעלה",
+  "tooltip.playing": "קונסולה: משחקים, לחיצה אמצעית תציג את החלון",
   "tooltip.nocard": "קונסולה: לא נמצא כרטיס לכידה",
   "state.ready": "מוכן",
   "state.nocard": "לא נמצא כרטיס לכידה",
@@ -84,5 +84,15 @@
   "key.antialias": "קצוות חלקים",
   "key.sound": "שמע פועל או כבוי",
   "key.stats": "סטטיסטיקה",
-  "osd.keys": "f מסך מלא   r התחבר מחדש   g יצירת פריימים   q יציאה   כל המקשים נמצאים בלוח הסרגל."
+  "osd.keys": "f מסך מלא   r התחבר מחדש   g יצירת פריימים   q יציאה   כל המקשים נמצאים בלוח הסרגל.",
+  "upscale.dlss": "DLSS 5",
+  "upscale.hint.dlss": "רינדור עצבי של NVIDIA דרך DLSSNR",
+  "dlss.missing": "DLSS 5 בכרטיס NVIDIA הזה דורש את העוזר DLSSNR. ה-README מסביר איך מגדירים אותו.",
+  "framegen.method.mvtools": "וקטורי תנועה",
+  "framegen.method.rife": "RIFE",
+  "framegen.where.mvtools": "CPU",
+  "framegen.where.rife": "בינה מלאכותית על ה-GPU",
+  "framegen.setUp": "הגדרה",
+  "framegen.hint.mvtools": "פריימי ביניים חדים. תנועות מצלמה מהירות מאוד עלולות לקרוע את התמונה.",
+  "framegen.hint.rife": "נקי בתנועות מהירות, פריימי הביניים רכים מעט יותר. 60 fps בלבד."
 }

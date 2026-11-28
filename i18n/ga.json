@@ -1,7 +1,7 @@
 {
   "title": "Consól",
-  "tooltip.idle": "Consól: cliceáil chun súgradh, deaschliceáil le haghaidh socruithe",
-  "tooltip.playing": "Consól: ag súgradh, cliceáil chun an fhuinneog a thaispeáint",
+  "tooltip.idle": "Consól: cliceáil don phainéal, meán-chliceáil chun súgradh",
+  "tooltip.playing": "Consól: ag súgradh, taispeánann meán-chliceáil an fhuinneog",
   "tooltip.nocard": "Consól: níor aimsíodh cárta gabhála",
   "state.ready": "Réidh",
   "state.nocard": "Níor aimsíodh cárta gabhála",
@@ -86,5 +86,15 @@
   "key.antialias": "imill mhíne",
   "key.sound": "fuaim air nó as",
   "key.stats": "staitisticí",
-  "osd.keys": "f scáileán iomlán   r athcheangail   g giniúint fráma   q scoir   Tá gach eochair i bpainéal na barra."
+  "osd.keys": "f scáileán iomlán   r athcheangail   g giniúint fráma   q scoir   Tá gach eochair i bpainéal na barra.",
+  "upscale.dlss": "DLSS 5",
+  "upscale.hint.dlss": "Rindreáil néarach NVIDIA trí DLSSNR",
+  "dlss.missing": "Teastaíonn an cúntóir DLSSNR le haghaidh DLSS 5 ar an gcárta NVIDIA seo. Míníonn an README conas é a shocrú.",
+  "framegen.method.mvtools": "Veicteoirí gluaisne",
+  "framegen.method.rife": "RIFE",
+  "framegen.where.mvtools": "CPU",
+  "framegen.where.rife": "AI ar an GPU",
+  "framegen.setUp": "socraigh",
+  "framegen.hint.mvtools": "Frámaí idirmhéanacha géara. Is féidir le panálacha ceamara an-tapa stróiceadh.",
+  "framegen.hint.rife": "Glan ar phanálacha tapa, frámaí idirmhéanacha beagán níos boige. 60 fps amháin."
 }

@@ -5,8 +5,8 @@ import qs.Commons
 import qs.Commons as Commons
 import qs.Ui
 
-// Console in the bar. Click: play, or bring the window to the front while
-// playing. Right click: the panel. Middle click: quit.
+// Console in the bar. Click: the panel. Middle click: play, or bring the
+// window to the front while playing.
 BarWidget {
   id: root
   moduleName: "io.github.marselnenaj.console-capture"
@@ -161,9 +161,9 @@ BarWidget {
     fontSize: 17
     tooltipText: root.opened ? "" : root.t(root.playing ? "tooltip.playing" : root.hasCard ? "tooltip.idle" : "tooltip.nocard")
     onPressed: function(mouseButton) {
-      if (mouseButton === Qt.RightButton) root.togglePanel()
-      else if (mouseButton === Qt.MiddleButton) { if (root.playing) root.act(["quit"]) }
-      else if (root.hasCard) root.act(["open"])
+      // Click: the panel, like Omarchy's own widgets. Middle click: play, or
+      // bring the window to the front while playing.
+      if (mouseButton === Qt.MiddleButton && root.hasCard) root.act(["open"])
       else root.togglePanel()
     }
   }

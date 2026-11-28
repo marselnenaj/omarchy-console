@@ -1,7 +1,7 @@
 {
   "title": "কনসোল",
-  "tooltip.idle": "কনসোল: খেলতে ক্লিক করুন, সেটিংসের জন্য ডান ক্লিক করুন",
-  "tooltip.playing": "কনসোল: চলছে, উইন্ডো দেখাতে ক্লিক করুন",
+  "tooltip.idle": "কনসোল: প্যানেলের জন্য ক্লিক করুন, খেলতে মিডল ক্লিক করুন",
+  "tooltip.playing": "কনসোল: চলছে, মিডল ক্লিক করলে উইন্ডো দেখায়",
   "tooltip.nocard": "কনসোল: ক্যাপচার কার্ড পাওয়া যায়নি",
   "state.ready": "প্রস্তুত",
   "state.nocard": "ক্যাপচার কার্ড পাওয়া যায়নি",
@@ -83,5 +83,15 @@
   "key.antialias": "মসৃণ প্রান্ত",
   "key.sound": "শব্দ চালু বা বন্ধ",
   "key.stats": "পরিসংখ্যান",
-  "osd.keys": "f ফুল স্ক্রিন   r আবার সংযোগ   g ফ্রেম জেনারেশন   q বের হন   সব কী বার প্যানেলে আছে।"
+  "osd.keys": "f ফুল স্ক্রিন   r আবার সংযোগ   g ফ্রেম জেনারেশন   q বের হন   সব কী বার প্যানেলে আছে।",
+  "upscale.dlss": "DLSS 5",
+  "upscale.hint.dlss": "DLSSNR-এর মাধ্যমে NVIDIA নিউরাল রেন্ডারিং",
+  "dlss.missing": "এই NVIDIA কার্ডে DLSS 5-এর জন্য DLSSNR হেল্পার লাগে। README-তে সেট আপের নিয়ম আছে।",
+  "framegen.method.mvtools": "মোশন ভেক্টর",
+  "framegen.method.rife": "RIFE",
+  "framegen.where.mvtools": "CPU",
+  "framegen.where.rife": "GPU-তে AI",
+  "framegen.setUp": "সেট আপ আছে",
+  "framegen.hint.mvtools": "ধারালো মাঝের ফ্রেম। খুব দ্রুত ক্যামেরা প্যানে টিয়ারিং হতে পারে।",
+  "framegen.hint.rife": "দ্রুত প্যানে পরিষ্কার, মাঝের ফ্রেম একটু নরম। শুধু 60 fps।"
 }

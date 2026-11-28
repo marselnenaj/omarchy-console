@@ -1,7 +1,7 @@
 {
   "title": "Console",
-  "tooltip.idle": "Console: clic per giocare, clic destro per le impostazioni",
-  "tooltip.playing": "Console: in gioco, clic per mostrare la finestra",
+  "tooltip.idle": "Console: clic per il pannello, clic centrale per giocare",
+  "tooltip.playing": "Console: in gioco, il clic centrale mostra la finestra",
   "tooltip.nocard": "Console: nessuna scheda di acquisizione trovata",
   "state.ready": "Pronta",
   "state.nocard": "Nessuna scheda di acquisizione trovata",
@@ -84,5 +84,15 @@
   "key.antialias": "bordi morbidi",
   "key.sound": "audio attivo o disattivato",
   "key.stats": "statistiche",
-  "osd.keys": "f schermo intero   r riconnetti   g generazione di fotogrammi   q esci   Tutti i tasti sono nel pannello della barra."
+  "osd.keys": "f schermo intero   r riconnetti   g generazione di fotogrammi   q esci   Tutti i tasti sono nel pannello della barra.",
+  "upscale.dlss": "DLSS 5",
+  "upscale.hint.dlss": "Rendering neurale NVIDIA tramite DLSSNR",
+  "dlss.missing": "DLSS 5 su questa scheda NVIDIA richiede l'helper DLSSNR. Il README spiega come configurarlo.",
+  "framegen.method.mvtools": "Vettori di movimento",
+  "framegen.method.rife": "RIFE",
+  "framegen.where.mvtools": "CPU",
+  "framegen.where.rife": "IA sulla GPU",
+  "framegen.setUp": "configurato",
+  "framegen.hint.mvtools": "Fotogrammi intermedi nitidi. Panoramiche molto veloci possono causare tearing.",
+  "framegen.hint.rife": "Pulito nelle panoramiche veloci, fotogrammi intermedi un po' più morbidi. Solo 60 fps."
 }

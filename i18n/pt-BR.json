@@ -1,7 +1,7 @@
 {
   "title": "Console",
-  "tooltip.idle": "Console: clique para jogar, clique direito para ajustes",
-  "tooltip.playing": "Console: jogando, clique para mostrar a janela",
+  "tooltip.idle": "Console: clique para o painel, clique do meio para jogar",
+  "tooltip.playing": "Console: jogando, clique do meio mostra a janela",
   "tooltip.nocard": "Console: nenhuma placa de captura encontrada",
   "state.ready": "Pronto",
   "state.nocard": "Nenhuma placa de captura encontrada",
@@ -84,5 +84,15 @@
   "key.antialias": "bordas suaves",
   "key.sound": "som ligado ou desligado",
   "key.stats": "estatísticas",
-  "osd.keys": "f tela cheia   r reconectar   g geração de quadros   q encerrar   Todas as teclas estão no painel da barra."
+  "osd.keys": "f tela cheia   r reconectar   g geração de quadros   q encerrar   Todas as teclas estão no painel da barra.",
+  "upscale.dlss": "DLSS 5",
+  "upscale.hint.dlss": "Renderização neural da NVIDIA via DLSSNR",
+  "dlss.missing": "O DLSS 5 nesta placa NVIDIA precisa do auxiliar DLSSNR. O README explica como configurar.",
+  "framegen.method.mvtools": "Vetores de movimento",
+  "framegen.method.rife": "RIFE",
+  "framegen.where.mvtools": "CPU",
+  "framegen.where.rife": "IA na GPU",
+  "framegen.setUp": "configurar",
+  "framegen.hint.mvtools": "Quadros intermediários nítidos. Giros de câmera muito rápidos podem rasgar a imagem.",
+  "framegen.hint.rife": "Limpo em giros rápidos, quadros intermediários um pouco mais suaves. Só 60 fps."
 }

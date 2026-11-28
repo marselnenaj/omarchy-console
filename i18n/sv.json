@@ -1,7 +1,7 @@
 {
   "title": "Konsol",
-  "tooltip.idle": "Konsol: klicka för att spela, högerklicka för inställningar",
-  "tooltip.playing": "Konsol: spelar, klicka för att visa fönstret",
+  "tooltip.idle": "Konsol: klicka för panelen, mittenklicka för att spela",
+  "tooltip.playing": "Konsol: spelar, mittenklick visar fönstret",
   "tooltip.nocard": "Konsol: inget inspelningskort hittades",
   "state.ready": "Redo",
   "state.nocard": "Inget inspelningskort hittades",
@@ -83,5 +83,15 @@
   "key.antialias": "mjuka kanter",
   "key.sound": "ljud på eller av",
   "key.stats": "statistik",
-  "osd.keys": "f helskärm   r anslut igen   g bildgenerering   q avsluta   Alla tangenter finns i panelen i fältet."
+  "osd.keys": "f helskärm   r anslut igen   g bildgenerering   q avsluta   Alla tangenter finns i panelen i fältet.",
+  "upscale.dlss": "DLSS 5",
+  "upscale.hint.dlss": "NVIDIA neural rendering via DLSSNR",
+  "dlss.missing": "DLSS 5 på det här NVIDIA-kortet kräver DLSSNR-hjälpen. README förklarar hur den ställs in.",
+  "framegen.method.mvtools": "Rörelsevektorer",
+  "framegen.method.rife": "RIFE",
+  "framegen.where.mvtools": "CPU",
+  "framegen.where.rife": "AI på GPU:n",
+  "framegen.setUp": "inställd",
+  "framegen.hint.mvtools": "Skarpa mellanbilder. Mycket snabba kameraåkningar kan ge tearing.",
+  "framegen.hint.rife": "Rent vid snabba åkningar, mellanbilderna är lite mjukare. Bara 60 fps."
 }

@@ -1,7 +1,7 @@
 {
   "title": "콘솔",
-  "tooltip.idle": "콘솔: 클릭하면 플레이, 오른쪽 클릭하면 설정",
-  "tooltip.playing": "콘솔: 플레이 중, 클릭하면 창 표시",
+  "tooltip.idle": "콘솔: 클릭하면 패널, 가운데 클릭하면 플레이",
+  "tooltip.playing": "콘솔: 플레이 중, 가운데 클릭하면 창 표시",
   "tooltip.nocard": "콘솔: 캡처 카드를 찾을 수 없음",
   "state.ready": "준비됨",
   "state.nocard": "캡처 카드를 찾을 수 없음",
@@ -83,5 +83,15 @@
   "key.antialias": "가장자리 부드럽게",
   "key.sound": "소리 켜기 또는 끄기",
   "key.stats": "통계",
-  "osd.keys": "f 전체 화면   r 다시 연결   g 프레임 생성   q 종료   모든 키는 바 패널에 있습니다."
+  "osd.keys": "f 전체 화면   r 다시 연결   g 프레임 생성   q 종료   모든 키는 바 패널에 있습니다.",
+  "upscale.dlss": "DLSS 5",
+  "upscale.hint.dlss": "DLSSNR를 통한 NVIDIA 뉴럴 렌더링",
+  "dlss.missing": "이 NVIDIA 카드에서 DLSS 5를 쓰려면 DLSSNR 도우미가 필요합니다. 설정 방법은 README를 참고하세요.",
+  "framegen.method.mvtools": "모션 벡터",
+  "framegen.method.rife": "RIFE",
+  "framegen.where.mvtools": "CPU",
+  "framegen.where.rife": "GPU의 AI",
+  "framegen.setUp": "설정됨",
+  "framegen.hint.mvtools": "선명한 중간 프레임. 매우 빠른 카메라 이동에서는 화면이 찢어질 수 있습니다.",
+  "framegen.hint.rife": "빠른 이동에서도 깔끔하며 중간 프레임은 조금 더 부드럽습니다. 60 fps만 지원합니다."
 }

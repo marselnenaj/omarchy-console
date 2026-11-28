@@ -1,7 +1,7 @@
 {
   "title": "ゲーム機",
-  "tooltip.idle": "ゲーム機: クリックでプレイ、右クリックで設定",
-  "tooltip.playing": "ゲーム機: プレイ中、クリックでウィンドウを表示",
+  "tooltip.idle": "ゲーム機: クリックでパネル、中クリックでプレイ",
+  "tooltip.playing": "ゲーム機: プレイ中、中クリックでウィンドウを表示",
   "tooltip.nocard": "ゲーム機: キャプチャカードが見つかりません",
   "state.ready": "準備完了",
   "state.nocard": "キャプチャカードが見つかりません",
@@ -82,5 +82,15 @@
   "key.antialias": "エッジを滑らかに",
   "key.sound": "音声のオンとオフ",
   "key.stats": "統計",
-  "osd.keys": "f フルスクリーン   r 再接続   g フレーム生成   q 終了   すべてのキーはバーのパネルにあります。"
+  "osd.keys": "f フルスクリーン   r 再接続   g フレーム生成   q 終了   すべてのキーはバーのパネルにあります。",
+  "upscale.dlss": "DLSS 5",
+  "upscale.hint.dlss": "DLSSNR 経由の NVIDIA ニューラルレンダリング",
+  "dlss.missing": "この NVIDIA カードで DLSS 5 を使うには DLSSNR ヘルパーが必要です。設定方法は README を参照してください。",
+  "framegen.method.mvtools": "モーションベクトル",
+  "framegen.method.rife": "RIFE",
+  "framegen.where.mvtools": "CPU",
+  "framegen.where.rife": "GPU 上の AI",
+  "framegen.setUp": "設定済み",
+  "framegen.hint.mvtools": "シャープな補間フレーム。非常に速いカメラのパンではティアリングが出ることがあります。",
+  "framegen.hint.rife": "速いパンでもきれい、補間フレームはやや柔らかめ。60 fps のみ。"
 }

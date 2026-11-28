@@ -1,7 +1,7 @@
 {
   "title": "Console",
-  "tooltip.idle": "Console: click to play, right click for settings",
-  "tooltip.playing": "Console: playing, click to show the window",
+  "tooltip.idle": "Console: click for the panel, middle click to play",
+  "tooltip.playing": "Console: playing, middle click shows the window",
   "tooltip.nocard": "Console: no capture card found",
   "state.ready": "Ready",
   "state.nocard": "No capture card found",
@@ -83,5 +83,15 @@
   "key.antialias": "smooth edges",
   "key.sound": "sound on or off",
   "key.stats": "statistics",
-  "osd.keys": "f full screen   r reconnect   g frame generation   q quit   All keys are in the bar panel."
+  "osd.keys": "f full screen   r reconnect   g frame generation   q quit   All keys are in the bar panel.",
+  "upscale.dlss": "DLSS 5",
+  "upscale.hint.dlss": "NVIDIA neural rendering through DLSSNR",
+  "dlss.missing": "DLSS 5 on this NVIDIA card needs the DLSSNR helper. The README says how to set it up.",
+  "framegen.method.mvtools": "Motion vectors",
+  "framegen.method.rife": "RIFE",
+  "framegen.where.mvtools": "CPU",
+  "framegen.where.rife": "AI on the GPU",
+  "framegen.setUp": "set up",
+  "framegen.hint.mvtools": "Sharp in-between frames. Very fast camera pans can tear.",
+  "framegen.hint.rife": "Clean on fast pans, in-between frames a little softer. 60 fps only."
 }

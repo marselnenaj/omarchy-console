@@ -1,7 +1,7 @@
 {
   "title": "Konsool",
-  "tooltip.idle": "Konsool: klõpsa mängimiseks, paremklõps avab seaded",
-  "tooltip.playing": "Konsool: mäng käib, klõpsa akna näitamiseks",
+  "tooltip.idle": "Konsool: klõpsa paneeli avamiseks, keskmine klõps käivitab mängu",
+  "tooltip.playing": "Konsool: mäng käib, keskmine klõps näitab akent",
   "tooltip.nocard": "Konsool: püüdekaarti ei leitud",
   "state.ready": "Valmis",
   "state.nocard": "Püüdekaarti ei leitud",
@@ -83,5 +83,15 @@
   "key.antialias": "siledad servad",
   "key.sound": "heli sees või väljas",
   "key.stats": "statistika",
-  "osd.keys": "f täisekraan   r ühenda uuesti   g kaadrite genereerimine   q sulge   Kõik klahvid on ribapaneelis."
+  "osd.keys": "f täisekraan   r ühenda uuesti   g kaadrite genereerimine   q sulge   Kõik klahvid on ribapaneelis.",
+  "upscale.dlss": "DLSS 5",
+  "upscale.hint.dlss": "NVIDIA närvirenderdus DLSSNR-i kaudu",
+  "dlss.missing": "DLSS 5 sellel NVIDIA kaardil vajab DLSSNR-i abilist. README selgitab, kuidas see seadistada.",
+  "framegen.method.mvtools": "Liikumisvektorid",
+  "framegen.method.rife": "RIFE",
+  "framegen.where.mvtools": "CPU",
+  "framegen.where.rife": "AI GPU-l",
+  "framegen.setUp": "seadista",
+  "framegen.hint.mvtools": "Teravad vahekaadrid. Väga kiired kaamera pöörded võivad pilti rebestada.",
+  "framegen.hint.rife": "Puhas kiirete pöörete ajal, vahekaadrid on veidi pehmemad. Ainult 60 fps."
 }

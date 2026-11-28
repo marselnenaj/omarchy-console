@@ -1,7 +1,7 @@
 {
   "title": "Kiweko",
-  "tooltip.idle": "Kiweko: bofya kucheza, bofya kulia kwa mipangilio",
-  "tooltip.playing": "Kiweko: inacheza, bofya kuonyesha dirisha",
+  "tooltip.idle": "Kiweko: bofya kwa paneli, bofya la kati kucheza",
+  "tooltip.playing": "Kiweko: inacheza, bofya la kati linaonyesha dirisha",
   "tooltip.nocard": "Kiweko: kadi ya kunasa haijapatikana",
   "state.ready": "Tayari",
   "state.nocard": "Kadi ya kunasa haijapatikana",
@@ -83,5 +83,15 @@
   "key.antialias": "kingo laini",
   "key.sound": "sauti imewashwa au kuzimwa",
   "key.stats": "takwimu",
-  "osd.keys": "f skrini nzima   r unganisha tena   g utengenezaji wa fremu   q toka   Vitufe vyote viko kwenye paneli ya upau."
+  "osd.keys": "f skrini nzima   r unganisha tena   g utengenezaji wa fremu   q toka   Vitufe vyote viko kwenye paneli ya upau.",
+  "upscale.dlss": "DLSS 5",
+  "upscale.hint.dlss": "Uchoraji wa neural wa NVIDIA kupitia DLSSNR",
+  "dlss.missing": "DLSS 5 kwenye kadi hii ya NVIDIA inahitaji msaidizi wa DLSSNR. README inaeleza jinsi ya kuusanidi.",
+  "framegen.method.mvtools": "Vekta za mwendo",
+  "framegen.method.rife": "RIFE",
+  "framegen.where.mvtools": "CPU",
+  "framegen.where.rife": "AI kwenye GPU",
+  "framegen.setUp": "sanidi",
+  "framegen.hint.mvtools": "Fremu za kati zilizo kali. Kamera inayosogea kwa kasi sana inaweza kuchana picha.",
+  "framegen.hint.rife": "Safi kwenye mwendo wa kasi, fremu za kati ni laini kidogo. 60 fps pekee."
 }

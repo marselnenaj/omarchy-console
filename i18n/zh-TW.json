@@ -1,7 +1,7 @@
 {
   "title": "遊戲主機",
-  "tooltip.idle": "遊戲主機：點擊開始遊玩，按右鍵開啟設定",
-  "tooltip.playing": "遊戲主機：遊玩中，點擊顯示視窗",
+  "tooltip.idle": "遊戲主機：點擊開啟面板，按滑鼠中鍵開始遊玩",
+  "tooltip.playing": "遊戲主機：遊玩中，按滑鼠中鍵顯示視窗",
   "tooltip.nocard": "遊戲主機：找不到擷取卡",
   "state.ready": "就緒",
   "state.nocard": "找不到擷取卡",
@@ -82,5 +82,15 @@
   "key.antialias": "平滑邊緣",
   "key.sound": "聲音開啟或關閉",
   "key.stats": "統計資料",
-  "osd.keys": "f 全螢幕   r 重新連線   g 影格生成   q 結束   所有按鍵都在列面板中。"
+  "osd.keys": "f 全螢幕   r 重新連線   g 影格生成   q 結束   所有按鍵都在列面板中。",
+  "upscale.dlss": "DLSS 5",
+  "upscale.hint.dlss": "透過 DLSSNR 的 NVIDIA 神經渲染",
+  "dlss.missing": "這張 NVIDIA 顯示卡上的 DLSS 5 需要 DLSSNR 輔助程式。README 說明了設定方式。",
+  "framegen.method.mvtools": "動態向量",
+  "framegen.method.rife": "RIFE",
+  "framegen.where.mvtools": "CPU",
+  "framegen.where.rife": "GPU 上的 AI",
+  "framegen.setUp": "設定",
+  "framegen.hint.mvtools": "銳利的中間影格。非常快的鏡頭平移可能會撕裂。",
+  "framegen.hint.rife": "快速平移時畫面乾淨，中間影格稍微柔和。僅限 60 fps。"
 }

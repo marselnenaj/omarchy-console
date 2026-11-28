@@ -9,8 +9,10 @@
   measured on an Elgato Cam Link 4K.
 - Sharpening to the screen's resolution: ArtCNN, ArtCNN+, FSR or off, and an
   FXAA pass before it.
-- Frame generation for 30 fps games, to 60 or 120 fps, with an optional
-  one-time build of the player it needs.
+- Frame generation for 30 fps games, to 60 or 120 fps, with motion vectors on
+  the CPU or RIFE on the GPU, and an optional one-time build of what it needs.
+- DLSS 5 neural rendering on NVIDIA RTX cards through the DLSSNR layer
+  (experimental, untested by the author).
 - Lag guard: clears a backlog of frames when the GPU falls behind.
 - Pauses chosen user services while playing (`pauseUnits`).
 - Sound as a normal audio client, so Discord and other screen sharing pick it up.

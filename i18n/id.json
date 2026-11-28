@@ -1,7 +1,7 @@
 {
   "title": "Konsol",
-  "tooltip.idle": "Konsol: klik untuk bermain, klik kanan untuk pengaturan",
-  "tooltip.playing": "Konsol: sedang bermain, klik untuk menampilkan jendela",
+  "tooltip.idle": "Konsol: klik untuk panel, klik tengah untuk bermain",
+  "tooltip.playing": "Konsol: sedang bermain, klik tengah menampilkan jendela",
   "tooltip.nocard": "Konsol: kartu tangkap tidak ditemukan",
   "state.ready": "Siap",
   "state.nocard": "Kartu tangkap tidak ditemukan",
@@ -82,5 +82,15 @@
   "key.antialias": "tepi halus",
   "key.sound": "suara hidup atau mati",
   "key.stats": "statistik",
-  "osd.keys": "f layar penuh   r sambungkan ulang   g pembuatan frame   q keluar   Semua tombol ada di panel bilah."
+  "osd.keys": "f layar penuh   r sambungkan ulang   g pembuatan frame   q keluar   Semua tombol ada di panel bilah.",
+  "upscale.dlss": "DLSS 5",
+  "upscale.hint.dlss": "Neural rendering NVIDIA lewat DLSSNR",
+  "dlss.missing": "DLSS 5 pada kartu NVIDIA ini memerlukan pembantu DLSSNR. README menjelaskan cara menyiapkannya.",
+  "framegen.method.mvtools": "Vektor gerak",
+  "framegen.method.rife": "RIFE",
+  "framegen.where.mvtools": "CPU",
+  "framegen.where.rife": "AI di GPU",
+  "framegen.setUp": "siapkan",
+  "framegen.hint.mvtools": "Frame sisipan tajam. Gerakan kamera yang sangat cepat bisa menimbulkan sobekan.",
+  "framegen.hint.rife": "Bersih pada gerakan cepat, frame sisipan sedikit lebih lembut. Hanya 60 fps."
 }

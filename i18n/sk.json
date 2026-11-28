@@ -1,7 +1,7 @@
 {
   "title": "Konzola",
-  "tooltip.idle": "Konzola: kliknutím spustíš hru, pravým tlačidlom otvoríš nastavenia",
-  "tooltip.playing": "Konzola: hrá sa, kliknutím zobrazíš okno",
+  "tooltip.idle": "Konzola: kliknutím otvoríš panel, stredným tlačidlom spustíš hru",
+  "tooltip.playing": "Konzola: hrá sa, stredné tlačidlo zobrazí okno",
   "tooltip.nocard": "Konzola: nenašla sa záznamová karta",
   "state.ready": "Pripravené",
   "state.nocard": "Nenašla sa záznamová karta",
@@ -84,5 +84,15 @@
   "key.antialias": "hladké hrany",
   "key.sound": "zvuk zapnutý alebo vypnutý",
   "key.stats": "štatistiky",
-  "osd.keys": "f celá obrazovka   r pripojiť znova   g generovanie snímok   q ukončiť   Všetky klávesy sú v paneli lišty."
+  "osd.keys": "f celá obrazovka   r pripojiť znova   g generovanie snímok   q ukončiť   Všetky klávesy sú v paneli lišty.",
+  "upscale.dlss": "DLSS 5",
+  "upscale.hint.dlss": "Neurónový rendering NVIDIA cez DLSSNR",
+  "dlss.missing": "DLSS 5 na tejto karte NVIDIA potrebuje pomocníka DLSSNR. V README je popísané, ako ho nastaviť.",
+  "framegen.method.mvtools": "Vektory pohybu",
+  "framegen.method.rife": "RIFE",
+  "framegen.where.mvtools": "CPU",
+  "framegen.where.rife": "AI na GPU",
+  "framegen.setUp": "nastaviť",
+  "framegen.hint.mvtools": "Ostré medzisnímky. Veľmi rýchle pohyby kamery môžu trhať obraz.",
+  "framegen.hint.rife": "Čisté pri rýchlych pohyboch, medzisnímky sú o trochu mäkšie. Len 60 fps."
 }

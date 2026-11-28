@@ -1,7 +1,7 @@
 {
   "title": "Console",
-  "tooltip.idle": "Console: i-click para maglaro, right click para sa settings",
-  "tooltip.playing": "Console: naglalaro, i-click para ipakita ang window",
+  "tooltip.idle": "Console: i-click para sa panel, middle click para maglaro",
+  "tooltip.playing": "Console: naglalaro, ipinapakita ng middle click ang window",
   "tooltip.nocard": "Console: walang nakitang capture card",
   "state.ready": "Handa na",
   "state.nocard": "Walang nakitang capture card",
@@ -83,5 +83,15 @@
   "key.antialias": "makinis na gilid",
   "key.sound": "tunog on o off",
   "key.stats": "estadistika",
-  "osd.keys": "f full screen   r kumonekta muli   g frame generation   q umalis   Nasa bar panel ang lahat ng key."
+  "osd.keys": "f full screen   r kumonekta muli   g frame generation   q umalis   Nasa bar panel ang lahat ng key.",
+  "upscale.dlss": "DLSS 5",
+  "upscale.hint.dlss": "NVIDIA neural rendering sa pamamagitan ng DLSSNR",
+  "dlss.missing": "Kailangan ng DLSS 5 sa NVIDIA card na ito ang DLSSNR helper. Nasa README kung paano ito i-set up.",
+  "framegen.method.mvtools": "Motion vectors",
+  "framegen.method.rife": "RIFE",
+  "framegen.where.mvtools": "CPU",
+  "framegen.where.rife": "AI sa GPU",
+  "framegen.setUp": "naka-set up",
+  "framegen.hint.mvtools": "Matatalas na in-between frame. Maaaring mag-tear sa napakabilis na camera pan.",
+  "framegen.hint.rife": "Malinis sa mabilis na pan, bahagyang mas malambot ang in-between frame. 60 fps lang."
 }

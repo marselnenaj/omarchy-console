@@ -1,7 +1,7 @@
 {
   "title": "کنسول",
-  "tooltip.idle": "کنسول: برای بازی کلیک کنید، برای تنظیمات کلیک راست کنید",
-  "tooltip.playing": "کنسول: در حال بازی، برای نمایش پنجره کلیک کنید",
+  "tooltip.idle": "کنسول: برای پنل کلیک کنید، برای بازی کلیک وسط",
+  "tooltip.playing": "کنسول: در حال بازی، کلیک وسط پنجره را نشان می‌دهد",
   "tooltip.nocard": "کنسول: کارت ضبط پیدا نشد",
   "state.ready": "آماده",
   "state.nocard": "کارت ضبط پیدا نشد",
@@ -83,5 +83,15 @@
   "key.antialias": "لبه‌های نرم",
   "key.sound": "صدا روشن یا خاموش",
   "key.stats": "آمار",
-  "osd.keys": "f تمام‌صفحه   r اتصال دوباره   g تولید فریم   q خروج   همه کلیدها در پنل نوار هستند."
+  "osd.keys": "f تمام‌صفحه   r اتصال دوباره   g تولید فریم   q خروج   همه کلیدها در پنل نوار هستند.",
+  "upscale.dlss": "DLSS 5",
+  "upscale.hint.dlss": "رندر عصبی NVIDIA از طریق DLSSNR",
+  "dlss.missing": "DLSS 5 روی این کارت NVIDIA به ابزار کمکی DLSSNR نیاز دارد. README روش راه‌اندازی را توضیح می‌دهد.",
+  "framegen.method.mvtools": "بردارهای حرکت",
+  "framegen.method.rife": "RIFE",
+  "framegen.where.mvtools": "CPU",
+  "framegen.where.rife": "هوش مصنوعی روی GPU",
+  "framegen.setUp": "راه‌اندازی",
+  "framegen.hint.mvtools": "فریم‌های میانی شفاف. حرکت‌های بسیار سریع دوربین ممکن است پارگی ایجاد کنند.",
+  "framegen.hint.rife": "در حرکت‌های سریع تمیز است، فریم‌های میانی کمی نرم‌ترند. فقط 60 fps."
 }

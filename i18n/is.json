@@ -1,7 +1,7 @@
 {
   "title": "Leikjatölva",
-  "tooltip.idle": "Leikjatölva: smelltu til að spila, hægri smellur fyrir stillingar",
-  "tooltip.playing": "Leikjatölva: í spilun, smelltu til að sýna gluggann",
+  "tooltip.idle": "Leikjatölva: smelltu fyrir spjaldið, miðsmellur til að spila",
+  "tooltip.playing": "Leikjatölva: í spilun, miðsmellur sýnir gluggann",
   "tooltip.nocard": "Leikjatölva: ekkert upptökukort fannst",
   "state.ready": "Tilbúið",
   "state.nocard": "Ekkert upptökukort fannst",
@@ -83,5 +83,15 @@
   "key.antialias": "mjúkar brúnir",
   "key.sound": "hljóð á eða af",
   "key.stats": "tölfræði",
-  "osd.keys": "f allur skjárinn   r tengja aftur   g rammamyndun   q loka   Alla lykla má finna í stikuspjaldinu."
+  "osd.keys": "f allur skjárinn   r tengja aftur   g rammamyndun   q loka   Alla lykla má finna í stikuspjaldinu.",
+  "upscale.dlss": "DLSS 5",
+  "upscale.hint.dlss": "Taugakerfisteikning frá NVIDIA í gegnum DLSSNR",
+  "dlss.missing": "DLSS 5 á þessu NVIDIA-korti þarf DLSSNR-hjálparforritið. README útskýrir hvernig það er sett upp.",
+  "framegen.method.mvtools": "Hreyfivektorar",
+  "framegen.method.rife": "RIFE",
+  "framegen.where.mvtools": "CPU",
+  "framegen.where.rife": "Gervigreind á GPU",
+  "framegen.setUp": "uppsett",
+  "framegen.hint.mvtools": "Skarpir millirammar. Mjög hraðar myndavélarhreyfingar geta rifnað.",
+  "framegen.hint.rife": "Hreint í hröðum hreyfingum, millirammar aðeins mýkri. Aðeins 60 fps."
 }

@@ -78,9 +78,32 @@ meson setup "$src/build" "$src" -Dbuildtype=release -Dprefix="$prefix" -Dvapours
 ninja -C "$src/build"
 ninja -C "$src/build" install
 
-if "$prefix/bin/mpv" --vf=help 2>/dev/null | grep -q vapoursynth; then
-  say "Done. Turn on frame generation in the Console panel or press g in the player."
-else
+if ! "$prefix/bin/mpv" --vf=help 2>/dev/null | grep -q vapoursynth; then
   say "The build finished but has no VapourSynth filter. See the meson output above."
   exit 1
 fi
+
+# RIFE: AI in-between frames on the GPU (Vulkan, any vendor). Optional.
+read -r -p "Also build RIFE (AI frame generation on the GPU, a few minutes more)? [Y/n] " answer
+if [[ ! "$answer" =~ ^[Nn]$ ]]; then
+  rife_src="${XDG_CACHE_HOME:-$HOME/.cache}/console-capture/rife-src"
+  rife_commit="c3ec6aa"
+  rife_dir="$HOME/.local/lib/vapoursynth/rife"
+  say "Getting RIFE for VapourSynth (ncnn, Vulkan)"
+  if [[ ! -d "$rife_src/.git" ]]; then
+    git clone --recurse-submodules --shallow-submodules https://github.com/styler00dollar/VapourSynth-RIFE-ncnn-Vulkan.git "$rife_src"
+  fi
+  git -C "$rife_src" checkout -f "$rife_commit"
+  git -C "$rife_src" submodule update --init --recursive --depth 1
+  # VapourSynth R80's pkg-config file has no libdir variable.
+  sed -i "s#vapoursynth_dep.get_variable(pkgconfig: 'libdir') / 'vapoursynth'#get_option('libdir') / 'vapoursynth'#" "$rife_src/meson.build"
+  rm -rf "$rife_src/build"
+  meson setup "$rife_src/build" "$rife_src" --buildtype=release
+  ninja -C "$rife_src/build"
+  mkdir -p "$rife_dir/models"
+  cp "$rife_src/build/librife.so" "$rife_dir/"
+  cp -r "$rife_src/models/rife-v4.22_lite_ensembleFalse" "$rife_dir/models/"
+  say "RIFE is ready: pick it under Frame generation in the panel."
+fi
+
+say "Done. Turn on frame generation in the Console panel or press g in the player."

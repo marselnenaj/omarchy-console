@@ -1,7 +1,7 @@
 {
   "title": "Konsole",
-  "tooltip.idle": "Konsole: noklikšķini, lai spēlētu, labais klikšķis atver iestatījumus",
-  "tooltip.playing": "Konsole: notiek spēle, noklikšķini, lai parādītu logu",
+  "tooltip.idle": "Konsole: noklikšķini, lai atvērtu paneli, vidējais klikšķis sāk spēli",
+  "tooltip.playing": "Konsole: notiek spēle, vidējais klikšķis parāda logu",
   "tooltip.nocard": "Konsole: tveršanas karte nav atrasta",
   "state.ready": "Gatavs",
   "state.nocard": "Tveršanas karte nav atrasta",
@@ -84,5 +84,15 @@
   "key.antialias": "gludas malas",
   "key.sound": "skaņa ieslēgta vai izslēgta",
   "key.stats": "statistika",
-  "osd.keys": "f pilnekrāns   r savienot vēlreiz   g kadru ģenerēšana   q iziet   Visi taustiņi ir joslas panelī."
+  "osd.keys": "f pilnekrāns   r savienot vēlreiz   g kadru ģenerēšana   q iziet   Visi taustiņi ir joslas panelī.",
+  "upscale.dlss": "DLSS 5",
+  "upscale.hint.dlss": "NVIDIA neironu renderēšana ar DLSSNR",
+  "dlss.missing": "DLSS 5 šajā NVIDIA kartē vajadzīgs DLSSNR palīgs. README paskaidro, kā to iestatīt.",
+  "framegen.method.mvtools": "Kustības vektori",
+  "framegen.method.rife": "RIFE",
+  "framegen.where.mvtools": "CPU",
+  "framegen.where.rife": "MI uz GPU",
+  "framegen.setUp": "iestatīt",
+  "framegen.hint.mvtools": "Asi starpkadri. Ļoti ātri kameras pagriezieni var plēst attēlu.",
+  "framegen.hint.rife": "Tīri ātros pagriezienos, starpkadri nedaudz mīkstāki. Tikai 60 fps."
 }

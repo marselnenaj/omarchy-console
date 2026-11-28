@@ -1,7 +1,7 @@
 {
   "title": "Consolă",
-  "tooltip.idle": "Consolă: dă clic pentru a juca, clic dreapta pentru setări",
-  "tooltip.playing": "Consolă: se joacă, dă clic pentru a arăta fereastra",
+  "tooltip.idle": "Consolă: dă clic pentru panou, clic mijlociu pentru a juca",
+  "tooltip.playing": "Consolă: se joacă, clicul mijlociu arată fereastra",
   "tooltip.nocard": "Consolă: nu s-a găsit nicio placă de captură",
   "state.ready": "Gata",
   "state.nocard": "Nu s-a găsit nicio placă de captură",
@@ -84,5 +84,15 @@
   "key.antialias": "margini netede",
   "key.sound": "sunet pornit sau oprit",
   "key.stats": "statistici",
-  "osd.keys": "f ecran complet   r reconectare   g generare de cadre   q ieșire   Toate tastele sunt în panoul barei."
+  "osd.keys": "f ecran complet   r reconectare   g generare de cadre   q ieșire   Toate tastele sunt în panoul barei.",
+  "upscale.dlss": "DLSS 5",
+  "upscale.hint.dlss": "Randare neuronală NVIDIA prin DLSSNR",
+  "dlss.missing": "DLSS 5 pe această placă NVIDIA are nevoie de ajutorul DLSSNR. README explică cum îl configurezi.",
+  "framegen.method.mvtools": "Vectori de mișcare",
+  "framegen.method.rife": "RIFE",
+  "framegen.where.mvtools": "CPU",
+  "framegen.where.rife": "AI pe GPU",
+  "framegen.setUp": "configurează",
+  "framegen.hint.mvtools": "Cadre intermediare clare. Mișcările foarte rapide ale camerei pot rupe imaginea.",
+  "framegen.hint.rife": "Curat la mișcări rapide, cadrele intermediare sunt puțin mai moi. Doar 60 fps."
 }

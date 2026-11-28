@@ -1,7 +1,7 @@
 {
   "title": "Konsol",
-  "tooltip.idle": "Konsol: oʻynash uchun bosing, sozlamalar uchun oʻng tugmani bosing",
-  "tooltip.playing": "Konsol: oʻynalmoqda, oynani koʻrsatish uchun bosing",
+  "tooltip.idle": "Konsol: panel uchun bosing, oʻynash uchun oʻrta tugmani bosing",
+  "tooltip.playing": "Konsol: oʻynalmoqda, oʻrta tugma oynani koʻrsatadi",
   "tooltip.nocard": "Konsol: tasvirga olish kartasi topilmadi",
   "state.ready": "Tayyor",
   "state.nocard": "Tasvirga olish kartasi topilmadi",
@@ -83,5 +83,15 @@
   "key.antialias": "silliq chekkalar",
   "key.sound": "tovushni yoqish yoki oʻchirish",
   "key.stats": "statistika",
-  "osd.keys": "f butun ekran   r qayta ulash   g kadr yaratish   q chiqish   Barcha tugmalar panel boshqaruv panelida."
+  "osd.keys": "f butun ekran   r qayta ulash   g kadr yaratish   q chiqish   Barcha tugmalar panel boshqaruv panelida.",
+  "upscale.dlss": "DLSS 5",
+  "upscale.hint.dlss": "DLSSNR orqali NVIDIA neyron renderingi",
+  "dlss.missing": "Bu NVIDIA kartasida DLSS 5 uchun DLSSNR yordamchisi kerak. Uni sozlash tartibi README faylida.",
+  "framegen.method.mvtools": "Harakat vektorlari",
+  "framegen.method.rife": "RIFE",
+  "framegen.where.mvtools": "CPU",
+  "framegen.where.rife": "GPUda AI",
+  "framegen.setUp": "sozlangan",
+  "framegen.hint.mvtools": "Aniq oraliq kadrlar. Juda tez kamera aylanishlarida tasvir yirtilishi mumkin.",
+  "framegen.hint.rife": "Tez aylanishlarda toza, oraliq kadrlar biroz yumshoqroq. Faqat 60 fps."
 }

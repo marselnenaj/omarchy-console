@@ -2,6 +2,7 @@
 """Measure framegen/framegen.vpy on a panning picture: time per game frame and error.
 
   python3 tests/bench-framegen.py PICTURE.png [PAN_X PAN_Y]
+  METHOD=rife MODEL=23 python3 tests/bench-framegen.py PICTURE.png   (RIFE, model number)
 
 A still picture is panned PAN_X/PAN_Y pixels per game frame (30 fps game in
 a 60 Hz signal, every frame twice), run through the real script for each
@@ -48,10 +49,14 @@ def capture(cadence):
     return core.std.ModifyFrame(blank, blank, fill)
 
 
+METHOD = os.environ.get("METHOD", "mvtools")
+MODEL = int(os.environ.get("MODEL", "23"))
+
+
 def run(cadence, factor):
     if hasattr(vs, "clear_outputs"):
         vs.clear_outputs()
-    scope = {"video_in": capture(cadence), "user_data": "cadence=%d;factor=%d" % (cadence, factor)}
+    scope = {"video_in": capture(cadence), "user_data": "cadence=%d;factor=%d;method=%s;model=%d" % (cadence, factor, METHOD, MODEL)}
     with open(SCRIPT, encoding="utf-8") as handle:
         exec(compile(handle.read(), SCRIPT, "exec"), scope)
     out = vs.get_output(0)
@@ -69,8 +74,8 @@ def run(cadence, factor):
                 errors.append(np.abs(np.asarray(frame[0]).astype(np.int16) - truth).mean())
     ms = 1000 * np.median(per_game)
     budget = 1000 / (60 / cadence)
-    print("game %d fps -> %3d fps: %5.1f ms per game frame (budget %.0f ms, %s), error %.2f"
-          % (60 // cadence, 60 * factor // cadence, ms, budget, "keeps up" if ms < budget else "too slow",
+    print("%s: game %d fps -> %3d fps: %5.1f ms per game frame (budget %.0f ms, %s), error %.2f"
+          % (METHOD if METHOD == "mvtools" else "rife model %d" % MODEL, 60 // cadence, 60 * factor // cadence, ms, budget, "keeps up" if ms < budget else "too slow",
              float(np.mean(errors))), flush=True)
 
 

@@ -1,7 +1,7 @@
 {
   "title": "कंसोल",
-  "tooltip.idle": "कंसोल: खेलने के लिए क्लिक करें, सेटिंग के लिए राइट क्लिक करें",
-  "tooltip.playing": "कंसोल: चल रहा है, विंडो दिखाने के लिए क्लिक करें",
+  "tooltip.idle": "कंसोल: पैनल के लिए क्लिक करें, खेलने के लिए मिडल क्लिक करें",
+  "tooltip.playing": "कंसोल: चल रहा है, मिडल क्लिक से विंडो दिखती है",
   "tooltip.nocard": "कंसोल: कैप्चर कार्ड नहीं मिला",
   "state.ready": "तैयार",
   "state.nocard": "कैप्चर कार्ड नहीं मिला",
@@ -83,5 +83,15 @@
   "key.antialias": "चिकने किनारे",
   "key.sound": "आवाज़ चालू या बंद",
   "key.stats": "आँकड़े",
-  "osd.keys": "f फ़ुल स्क्रीन   r फिर से कनेक्ट   g फ़्रेम जनरेशन   q बाहर निकलें   सभी कुंजियाँ बार पैनल में हैं।"
+  "osd.keys": "f फ़ुल स्क्रीन   r फिर से कनेक्ट   g फ़्रेम जनरेशन   q बाहर निकलें   सभी कुंजियाँ बार पैनल में हैं।",
+  "upscale.dlss": "DLSS 5",
+  "upscale.hint.dlss": "DLSSNR के ज़रिए NVIDIA न्यूरल रेंडरिंग",
+  "dlss.missing": "इस NVIDIA कार्ड पर DLSS 5 के लिए DLSSNR हेल्पर चाहिए। README में सेट करने का तरीका है।",
+  "framegen.method.mvtools": "मोशन वेक्टर",
+  "framegen.method.rife": "RIFE",
+  "framegen.where.mvtools": "CPU",
+  "framegen.where.rife": "GPU पर AI",
+  "framegen.setUp": "सेट है",
+  "framegen.hint.mvtools": "तेज़ धार वाले बीच के फ़्रेम। बहुत तेज़ कैमरा पैन में टियरिंग हो सकती है।",
+  "framegen.hint.rife": "तेज़ पैन में साफ़, बीच के फ़्रेम थोड़े नरम। सिर्फ़ 60 fps।"
 }

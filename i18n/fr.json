@@ -1,7 +1,7 @@
 {
   "title": "Console",
-  "tooltip.idle": "Console : cliquer pour jouer, clic droit pour les réglages",
-  "tooltip.playing": "Console : en jeu, cliquer pour afficher la fenêtre",
+  "tooltip.idle": "Console : cliquer pour le panneau, clic central pour jouer",
+  "tooltip.playing": "Console : en jeu, le clic central affiche la fenêtre",
   "tooltip.nocard": "Console : aucune carte de capture trouvée",
   "state.ready": "Prêt",
   "state.nocard": "Aucune carte de capture trouvée",
@@ -84,5 +84,15 @@
   "key.antialias": "bords lissés",
   "key.sound": "son activé ou désactivé",
   "key.stats": "statistiques",
-  "osd.keys": "f plein écran   r reconnecter   g génération d'images   q quitter   Toutes les touches sont dans le panneau de la barre."
+  "osd.keys": "f plein écran   r reconnecter   g génération d'images   q quitter   Toutes les touches sont dans le panneau de la barre.",
+  "upscale.dlss": "DLSS 5",
+  "upscale.hint.dlss": "Rendu neuronal NVIDIA via DLSSNR",
+  "dlss.missing": "DLSS 5 sur cette carte NVIDIA demande l'assistant DLSSNR. Le README explique comment l'installer.",
+  "framegen.method.mvtools": "Vecteurs de mouvement",
+  "framegen.method.rife": "RIFE",
+  "framegen.where.mvtools": "CPU",
+  "framegen.where.rife": "IA sur le GPU",
+  "framegen.setUp": "configuré",
+  "framegen.hint.mvtools": "Images intermédiaires nettes. Les panoramiques très rapides peuvent déchirer.",
+  "framegen.hint.rife": "Propre sur les panoramiques rapides, images intermédiaires un peu plus douces. 60 fps seulement."
 }

@@ -1,7 +1,7 @@
 {
   "title": "Konsola",
-  "tooltip.idle": "Konsola: kliknij, aby grać, prawy przycisk otwiera ustawienia",
-  "tooltip.playing": "Konsola: trwa gra, kliknij, aby pokazać okno",
+  "tooltip.idle": "Konsola: kliknij, aby otworzyć panel, kliknij środkowym przyciskiem, aby grać",
+  "tooltip.playing": "Konsola: trwa gra, kliknięcie środkowym przyciskiem pokazuje okno",
   "tooltip.nocard": "Konsola: nie znaleziono karty przechwytującej",
   "state.ready": "Gotowe",
   "state.nocard": "Nie znaleziono karty przechwytującej",
@@ -85,5 +85,15 @@
   "key.antialias": "wygładzanie krawędzi",
   "key.sound": "dźwięk wł. lub wył.",
   "key.stats": "statystyki",
-  "osd.keys": "f pełny ekran   r połącz ponownie   g generowanie klatek   q zakończ   Wszystkie klawisze są w panelu paska."
+  "osd.keys": "f pełny ekran   r połącz ponownie   g generowanie klatek   q zakończ   Wszystkie klawisze są w panelu paska.",
+  "upscale.dlss": "DLSS 5",
+  "upscale.hint.dlss": "Renderowanie neuronowe NVIDIA przez DLSSNR",
+  "dlss.missing": "DLSS 5 na tej karcie NVIDIA wymaga programu pomocniczego DLSSNR. README opisuje konfigurację.",
+  "framegen.method.mvtools": "Wektory ruchu",
+  "framegen.method.rife": "RIFE",
+  "framegen.where.mvtools": "CPU",
+  "framegen.where.rife": "AI na GPU",
+  "framegen.setUp": "skonfiguruj",
+  "framegen.hint.mvtools": "Ostre klatki pośrednie. Bardzo szybkie ruchy kamery mogą się rwać.",
+  "framegen.hint.rife": "Czysty obraz przy szybkich ruchach, klatki pośrednie nieco bardziej miękkie. Tylko 60 fps."
 }

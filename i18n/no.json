@@ -1,7 +1,7 @@
 {
   "title": "Konsoll",
-  "tooltip.idle": "Konsoll: klikk for å spille, høyreklikk for innstillinger",
-  "tooltip.playing": "Konsoll: spiller, klikk for å vise vinduet",
+  "tooltip.idle": "Konsoll: klikk for panelet, midtklikk for å spille",
+  "tooltip.playing": "Konsoll: spiller, midtklikk viser vinduet",
   "tooltip.nocard": "Konsoll: fant ikke noe opptakskort",
   "state.ready": "Klar",
   "state.nocard": "Fant ikke noe opptakskort",
@@ -83,5 +83,15 @@
   "key.antialias": "myke kanter",
   "key.sound": "lyd på eller av",
   "key.stats": "statistikk",
-  "osd.keys": "f fullskjerm   r koble til igjen   g bildegenerering   q avslutt   Alle taster finnes i linjepanelet."
+  "osd.keys": "f fullskjerm   r koble til igjen   g bildegenerering   q avslutt   Alle taster finnes i linjepanelet.",
+  "upscale.dlss": "DLSS 5",
+  "upscale.hint.dlss": "NVIDIA nevral gjengivelse via DLSSNR",
+  "dlss.missing": "DLSS 5 på dette NVIDIA-kortet trenger DLSSNR-hjelperen. README forklarer hvordan du setter den opp.",
+  "framegen.method.mvtools": "Bevegelsesvektorer",
+  "framegen.method.rife": "RIFE",
+  "framegen.where.mvtools": "CPU",
+  "framegen.where.rife": "AI på GPU-en",
+  "framegen.setUp": "sett opp",
+  "framegen.hint.mvtools": "Skarpe mellombilder. Svært raske kamerasving kan rive.",
+  "framegen.hint.rife": "Rent ved raske sving, mellombildene er litt mykere. Bare 60 fps."
 }

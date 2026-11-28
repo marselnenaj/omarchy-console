@@ -1,7 +1,7 @@
 {
   "title": "Consola",
-  "tooltip.idle": "Consola: clica per jugar, clic dret per a la configuració",
-  "tooltip.playing": "Consola: jugant, clica per mostrar la finestra",
+  "tooltip.idle": "Consola: clica per al tauler, clic central per jugar",
+  "tooltip.playing": "Consola: jugant, el clic central mostra la finestra",
   "tooltip.nocard": "Consola: no s'ha trobat cap targeta de captura",
   "state.ready": "Llesta",
   "state.nocard": "No s'ha trobat cap targeta de captura",
@@ -84,5 +84,15 @@
   "key.antialias": "vores suaus",
   "key.sound": "so activat o desactivat",
   "key.stats": "estadístiques",
-  "osd.keys": "f pantalla completa   r torna a connectar   g generació de fotogrames   q surt   Totes les tecles són al tauler de la barra."
+  "osd.keys": "f pantalla completa   r torna a connectar   g generació de fotogrames   q surt   Totes les tecles són al tauler de la barra.",
+  "upscale.dlss": "DLSS 5",
+  "upscale.hint.dlss": "Renderitzat neuronal de NVIDIA mitjançant DLSSNR",
+  "dlss.missing": "DLSS 5 en aquesta targeta NVIDIA necessita l'ajudant DLSSNR. El README explica com configurar-lo.",
+  "framegen.method.mvtools": "Vectors de moviment",
+  "framegen.method.rife": "RIFE",
+  "framegen.where.mvtools": "CPU",
+  "framegen.where.rife": "IA a la GPU",
+  "framegen.setUp": "configurat",
+  "framegen.hint.mvtools": "Fotogrames intermedis nítids. Els panoràmics de càmera molt ràpids poden trencar la imatge.",
+  "framegen.hint.rife": "Net en panoràmics ràpids, fotogrames intermedis una mica més suaus. Només 60 fps."
 }

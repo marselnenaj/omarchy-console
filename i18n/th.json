@@ -1,7 +1,7 @@
 {
   "title": "เครื่องเล่นเกม",
-  "tooltip.idle": "เครื่องเล่นเกม: คลิกเพื่อเล่น คลิกขวาเพื่อตั้งค่า",
-  "tooltip.playing": "เครื่องเล่นเกม: กำลังเล่น คลิกเพื่อแสดงหน้าต่าง",
+  "tooltip.idle": "เครื่องเล่นเกม: คลิกเพื่อเปิดแผง คลิกกลางเพื่อเล่น",
+  "tooltip.playing": "เครื่องเล่นเกม: กำลังเล่น คลิกกลางเพื่อแสดงหน้าต่าง",
   "tooltip.nocard": "เครื่องเล่นเกม: ไม่พบการ์ดแคปเจอร์",
   "state.ready": "พร้อม",
   "state.nocard": "ไม่พบการ์ดแคปเจอร์",
@@ -82,5 +82,15 @@
   "key.antialias": "ขอบเรียบ",
   "key.sound": "เปิดหรือปิดเสียง",
   "key.stats": "สถิติ",
-  "osd.keys": "f เต็มจอ   r เชื่อมต่อใหม่   g สร้างเฟรม   q ออก   ดูปุ่มทั้งหมดได้ที่แผงบนแถบ"
+  "osd.keys": "f เต็มจอ   r เชื่อมต่อใหม่   g สร้างเฟรม   q ออก   ดูปุ่มทั้งหมดได้ที่แผงบนแถบ",
+  "upscale.dlss": "DLSS 5",
+  "upscale.hint.dlss": "การเรนเดอร์แบบนิวรัลของ NVIDIA ผ่าน DLSSNR",
+  "dlss.missing": "DLSS 5 บนการ์ด NVIDIA ใบนี้ต้องใช้ตัวช่วย DLSSNR ดูวิธีตั้งค่าได้ใน README",
+  "framegen.method.mvtools": "เวกเตอร์การเคลื่อนไหว",
+  "framegen.method.rife": "RIFE",
+  "framegen.where.mvtools": "CPU",
+  "framegen.where.rife": "AI บน GPU",
+  "framegen.setUp": "ตั้งค่าแล้ว",
+  "framegen.hint.mvtools": "เฟรมแทรกคมชัด การแพนกล้องเร็วมากอาจเกิดภาพฉีก",
+  "framegen.hint.rife": "สะอาดเมื่อแพนเร็ว เฟรมแทรกนุ่มลงเล็กน้อย รองรับ 60 fps เท่านั้น"
 }

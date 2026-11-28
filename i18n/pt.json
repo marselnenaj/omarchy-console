@@ -1,7 +1,7 @@
 {
   "title": "Consola",
-  "tooltip.idle": "Consola: clique para jogar, clique direito para definições",
-  "tooltip.playing": "Consola: a jogar, clique para mostrar a janela",
+  "tooltip.idle": "Consola: clique para o painel, clique do meio para jogar",
+  "tooltip.playing": "Consola: a jogar, o clique do meio mostra a janela",
   "tooltip.nocard": "Consola: nenhuma placa de captura encontrada",
   "state.ready": "Pronto",
   "state.nocard": "Nenhuma placa de captura encontrada",
@@ -84,5 +84,15 @@
   "key.antialias": "contornos suaves",
   "key.sound": "som ligado ou desligado",
   "key.stats": "estatísticas",
-  "osd.keys": "f ecrã inteiro   r voltar a ligar   g geração de fotogramas   q sair   Todas as teclas estão no painel da barra."
+  "osd.keys": "f ecrã inteiro   r voltar a ligar   g geração de fotogramas   q sair   Todas as teclas estão no painel da barra.",
+  "upscale.dlss": "DLSS 5",
+  "upscale.hint.dlss": "Renderização neural da NVIDIA através do DLSSNR",
+  "dlss.missing": "O DLSS 5 nesta placa NVIDIA precisa do assistente DLSSNR. O README explica como o configurar.",
+  "framegen.method.mvtools": "Vetores de movimento",
+  "framegen.method.rife": "RIFE",
+  "framegen.where.mvtools": "CPU",
+  "framegen.where.rife": "IA na GPU",
+  "framegen.setUp": "configurado",
+  "framegen.hint.mvtools": "Fotogramas intermédios nítidos. Panorâmicas de câmara muito rápidas podem rasgar a imagem.",
+  "framegen.hint.rife": "Limpo em panorâmicas rápidas, fotogramas intermédios um pouco mais suaves. Só 60 fps."
 }

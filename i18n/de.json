@@ -1,7 +1,7 @@
 {
   "title": "Konsole",
-  "tooltip.idle": "Konsole: klicke zum Spielen, Rechtsklick für Einstellungen",
-  "tooltip.playing": "Konsole: läuft, klicke, um das Fenster zu zeigen",
+  "tooltip.idle": "Konsole: klicke für das Panel, Mitte-Klick zum Spielen",
+  "tooltip.playing": "Konsole: läuft, Mitte-Klick zeigt das Fenster",
   "tooltip.nocard": "Konsole: keine Capture-Karte gefunden",
   "state.ready": "Bereit",
   "state.nocard": "Keine Capture-Karte gefunden",
@@ -83,5 +83,15 @@
   "key.antialias": "glatte Kanten",
   "key.sound": "Ton an oder aus",
   "key.stats": "Statistik",
-  "osd.keys": "f Vollbild   r neu verbinden   g Zwischenbilder   q beenden   Alle Tasten findest du im Leistenpanel."
+  "osd.keys": "f Vollbild   r neu verbinden   g Zwischenbilder   q beenden   Alle Tasten findest du im Leistenpanel.",
+  "upscale.dlss": "DLSS 5",
+  "upscale.hint.dlss": "NVIDIA Neural Rendering über DLSSNR",
+  "dlss.missing": "DLSS 5 auf dieser NVIDIA-Karte braucht den DLSSNR-Helfer. Die README erklärt die Einrichtung.",
+  "framegen.method.mvtools": "Bewegungsvektoren",
+  "framegen.method.rife": "RIFE",
+  "framegen.where.mvtools": "CPU",
+  "framegen.where.rife": "KI auf der GPU",
+  "framegen.setUp": "einrichten",
+  "framegen.hint.mvtools": "Scharfe Zwischenbilder. Sehr schnelle Kameraschwenks können reißen.",
+  "framegen.hint.rife": "Sauber bei schnellen Schwenks, Zwischenbilder etwas weicher. Nur 60 fps."
 }

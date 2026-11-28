@@ -60,6 +60,30 @@ def rate_fraction(mode):
     return "%d/1" % round(fps)
 
 
+def rife_plugin():
+    for path in ("/usr/lib/vapoursynth/librife.so", os.path.expanduser("~/.local/lib/vapoursynth/rife/librife.so")):
+        if os.path.exists(path):
+            return path
+    return None
+
+
+def mvtools_plugin():
+    for path in ("/usr/lib/vapoursynth/libmvtools.so", os.path.expanduser("~/.local/lib/vapoursynth/libmvtools.so"),
+                 os.path.expanduser("~/.local/lib/vapoursynth/mvtools.so")):
+        if os.path.exists(path):
+            return path
+    return None
+
+
+def nvidia_gpu():
+    return os.path.exists("/proc/driver/nvidia/version")
+
+
+def dlss_ready():
+    """DLSS 5 through the DLSSNR Vulkan layer: an NVIDIA GPU and its helper installed."""
+    return nvidia_gpu() and shutil.which("dlssnr-helper") is not None
+
+
 def framegen_plan(s):
     """(cadence, factor) for the chosen game fps and screen target, or None."""
     cadence = 2 if s["gameFps"] == 30 else 1  # capture runs at 60 Hz
@@ -189,6 +213,8 @@ def write_session(card, mode, source, s, strings, show_keys=False):
 
 
 def mpv_command(card, mode, s, session_path, use_framegen):
+    if s.get("framegenMethod") == "rife" and rife_plugin():
+        s = dict(s, framegenTarget=60)  # RIFE keeps up with 30 to 60 fps only (measured on an RX 6800)
     plan = framegen_plan(s) if use_framegen else None
     binary = framegen_mpv() if plan else "mpv"
     fmt = mode["format"] if mode else ""
@@ -219,11 +245,15 @@ def mpv_command(card, mode, s, session_path, use_framegen):
         cmd += ["--screen-name=" + s["monitor"], "--fs-screen-name=" + s["monitor"]]
     if s["antialias"]:
         cmd.append("--glsl-shaders-append=" + os.path.join(ROOT, "shaders", "FXAA.glsl"))
-    if s["upscaler"] in SHADERS:
+    if s["upscaler"] in SHADERS:  # dlss: no shader, the DLSSNR layer works on the presented frame
         cmd.append("--glsl-shaders-append=" + os.path.join(ROOT, "shaders", SHADERS[s["upscaler"]]))
     if plan and binary:
         cadence, factor = plan
-        user_data = "cadence=%d;factor=%d;strips=8;margin=48;rate=%s" % (cadence, factor, rate_fraction(mode))
+        method = s.get("framegenMethod", "mvtools")
+        if method == "rife" and not rife_plugin():
+            method = "mvtools"
+        user_data = "cadence=%d;factor=%d;strips=8;margin=48;rate=%s;method=%s;model=65" % (
+            cadence, factor, rate_fraction(mode), method)
         cmd.append("--vf=format=yuv420p,vapoursynth=file=%s:buffered-frames=4:concurrent-frames=3:live=yes:user-data=[%s]"
                    % (os.path.join(ROOT, "framegen", "framegen.vpy"), user_data))
         if factor // cadence > 1:
@@ -280,8 +310,11 @@ def play():
             if s["framegen"] and not framegen_on:
                 notify(strings.t("notify.framegenMissing"))
             started = time.monotonic()
+            env = dict(os.environ)
+            if s["upscaler"] == "dlss" and dlss_ready():
+                env["VKLayer_DLSS5"] = "1"  # the DLSSNR implicit layer picks up mpv's Vulkan swapchain
             with open(os.path.join(state_dir(), "mpv.log"), "w") as log:
-                proc = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=log)
+                proc = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=log, env=env)
                 rc = proc.wait()
             proc = None
             quick = time.monotonic() - started < 3
