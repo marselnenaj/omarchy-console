@@ -394,7 +394,9 @@ Panel {
               good: root.hostWidget ? root.hostWidget.green : Commons.Color.accent
               urgent: Commons.Color.urgent
               screenFill: root.well
+              dark: Qt.darker(root.bg, 1.35)
               family: root.family
+              kind: root.s.console || ""
               deviceLabel: root.shortName(root.s.console || "")
               cardLabel: root.hasCard ? root.s.card.name.replace(/^Elgato /, "") : ""
               usbSpeed: root.hasCard ? root.s.card.usbSpeed : 0
