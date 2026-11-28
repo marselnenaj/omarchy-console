@@ -54,7 +54,6 @@
   "warn.nosound": "इस कार्ड में अपना ध्वनि इनपुट नहीं है। तस्वीर चलती है, आवाज़ डिवाइस या टीवी से आती है।",
   "settings.autoOpen": "कार्ड लगाने पर खोलें",
   "settings.launcher": "ऐप लॉन्चर में दिखाएँ",
-  "keys": "विंडो में कुंजियाँ: f फ़ुल स्क्रीन, r फिर से कनेक्ट, u शार्प, g फ़्रेम, m आवाज़, q बाहर निकलें",
   "osd.upscaler": "शार्प करें",
   "osd.antialias.on": "चिकने किनारे चालू",
   "osd.antialias.off": "चिकने किनारे बंद",
@@ -70,5 +69,13 @@
   "state.readyOn": "तैयार, %1",
   "state.justStarted": "अभी शुरू हुआ",
   "duration.minutes": "%1 मिनट से चल रहा है",
-  "duration.hours": "%1 घंटा %2 मिनट से चल रहा है"
+  "duration.hours": "%1 घंटा %2 मिनट से चल रहा है",
+  "scene.screen": "यह स्क्रीन",
+  "scene.sound": "आवाज़ मिली",
+  "scene.noSound": "कोई ध्वनि इनपुट नहीं",
+  "key.fullscreen": "फ़ुल स्क्रीन",
+  "key.reconnect": "फिर से कनेक्ट",
+  "key.frames": "फ़्रेम जनरेशन",
+  "key.sharpen": "शार्प",
+  "key.quit": "बाहर निकलें"
 }

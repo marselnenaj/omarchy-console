@@ -55,7 +55,6 @@
   "warn.nosound": "Tato karta nemá vlastní zvukový vstup. Obraz funguje, zvuk jde ze zařízení nebo z televize.",
   "settings.autoOpen": "Otevřít po připojení karty",
   "settings.launcher": "Zobrazit ve spouštěči aplikací",
-  "keys": "Klávesy v okně: f celá obrazovka, r připojit znovu, u zostření, g snímky, m zvuk, q ukončit",
   "osd.upscaler": "Zostření",
   "osd.antialias.on": "Hladké hrany zapnuty",
   "osd.antialias.off": "Hladké hrany vypnuty",
@@ -71,5 +70,13 @@
   "state.readyOn": "Připraveno, %1",
   "state.justStarted": "Právě spuštěno",
   "duration.minutes": "Hraje se %1 min",
-  "duration.hours": "Hraje se %1 h %2 min"
+  "duration.hours": "Hraje se %1 h %2 min",
+  "scene.screen": "tato obrazovka",
+  "scene.sound": "zvuk nalezen",
+  "scene.noSound": "žádný zvukový vstup",
+  "key.fullscreen": "celá obrazovka",
+  "key.reconnect": "připojit znovu",
+  "key.frames": "generování snímků",
+  "key.sharpen": "zostření",
+  "key.quit": "ukončit"
 }

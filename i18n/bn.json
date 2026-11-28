@@ -54,7 +54,6 @@
   "warn.nosound": "এই কার্ডে নিজস্ব সাউন্ড ইনপুট নেই। ছবি চলে, শব্দ আসে ডিভাইস বা টিভি থেকে।",
   "settings.autoOpen": "কার্ড লাগালে খুলুন",
   "settings.launcher": "অ্যাপ লঞ্চারে দেখান",
-  "keys": "উইন্ডোতে কী: f ফুল স্ক্রিন, r আবার সংযোগ, u শার্প, g ফ্রেম, m শব্দ, q বের হন",
   "osd.upscaler": "শার্প করুন",
   "osd.antialias.on": "মসৃণ প্রান্ত চালু",
   "osd.antialias.off": "মসৃণ প্রান্ত বন্ধ",
@@ -70,5 +69,13 @@
   "state.readyOn": "প্রস্তুত, %1",
   "state.justStarted": "এইমাত্র শুরু হয়েছে",
   "duration.minutes": "%1 মিনিট ধরে চলছে",
-  "duration.hours": "%1 ঘণ্টা %2 মিনিট ধরে চলছে"
+  "duration.hours": "%1 ঘণ্টা %2 মিনিট ধরে চলছে",
+  "scene.screen": "এই স্ক্রিন",
+  "scene.sound": "শব্দ পাওয়া গেছে",
+  "scene.noSound": "সাউন্ড ইনপুট নেই",
+  "key.fullscreen": "ফুল স্ক্রিন",
+  "key.reconnect": "আবার সংযোগ",
+  "key.frames": "ফ্রেম জেনারেশন",
+  "key.sharpen": "শার্প",
+  "key.quit": "বের হন"
 }

@@ -53,7 +53,6 @@
   "warn.nosound": "การ์ดนี้ไม่มีช่องรับเสียงของตัวเอง ภาพใช้งานได้ เสียงมาจากอุปกรณ์หรือทีวี",
   "settings.autoOpen": "เปิดเมื่อเสียบการ์ด",
   "settings.launcher": "แสดงในตัวเปิดแอป",
-  "keys": "ปุ่มในหน้าต่าง: f เต็มจอ, r เชื่อมต่อใหม่, u เพิ่มความคมชัด, g เฟรม, m เสียง, q ออก",
   "osd.upscaler": "เพิ่มความคมชัด",
   "osd.antialias.on": "ขอบเรียบ เปิด",
   "osd.antialias.off": "ขอบเรียบ ปิด",
@@ -69,5 +68,13 @@
   "state.readyOn": "พร้อม, %1",
   "state.justStarted": "เพิ่งเริ่ม",
   "duration.minutes": "เล่นมาแล้ว %1 นาที",
-  "duration.hours": "เล่นมาแล้ว %1 ชม. %2 นาที"
+  "duration.hours": "เล่นมาแล้ว %1 ชม. %2 นาที",
+  "scene.screen": "หน้าจอนี้",
+  "scene.sound": "พบเสียง",
+  "scene.noSound": "ไม่มีช่องรับเสียง",
+  "key.fullscreen": "เต็มจอ",
+  "key.reconnect": "เชื่อมต่อใหม่",
+  "key.frames": "สร้างเฟรม",
+  "key.sharpen": "เพิ่มความคมชัด",
+  "key.quit": "ออก"
 }

@@ -55,7 +55,6 @@
   "warn.nosound": "Ova kartica nema vlastiti ulaz za zvuk. Slika radi, zvuk dolazi s uređaja ili televizora.",
   "settings.autoOpen": "Otvori kad se kartica priključi",
   "settings.launcher": "Prikaži u pokretaču aplikacija",
-  "keys": "Tipke u prozoru: f cijeli zaslon, r ponovno poveži, u oštrina, g kadrovi, m zvuk, q zatvori",
   "osd.upscaler": "Oštrina",
   "osd.antialias.on": "Glatki rubovi uključeni",
   "osd.antialias.off": "Glatki rubovi isključeni",
@@ -71,5 +70,13 @@
   "state.readyOn": "Spremno, %1",
   "state.justStarted": "Upravo pokrenuto",
   "duration.minutes": "Igra traje %1 min",
-  "duration.hours": "Igra traje %1 h %2 min"
+  "duration.hours": "Igra traje %1 h %2 min",
+  "scene.screen": "ovaj zaslon",
+  "scene.sound": "zvuk pronađen",
+  "scene.noSound": "nema ulaza za zvuk",
+  "key.fullscreen": "cijeli zaslon",
+  "key.reconnect": "ponovno poveži",
+  "key.frames": "generiranje kadrova",
+  "key.sharpen": "oštrina",
+  "key.quit": "zatvori"
 }

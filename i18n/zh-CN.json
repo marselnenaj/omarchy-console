@@ -53,7 +53,6 @@
   "warn.nosound": "这张采集卡没有自带的声音输入。画面正常，声音来自设备或电视。",
   "settings.autoOpen": "插入采集卡时打开",
   "settings.launcher": "在应用启动器中显示",
-  "keys": "窗口内按键：f 全屏，r 重新连接，u 锐化，g 帧，m 声音，q 退出",
   "osd.upscaler": "锐化",
   "osd.antialias.on": "平滑边缘已开启",
   "osd.antialias.off": "平滑边缘已关闭",
@@ -69,5 +68,13 @@
   "state.readyOn": "就绪，%1",
   "state.justStarted": "刚刚启动",
   "duration.minutes": "已玩 %1 分钟",
-  "duration.hours": "已玩 %1 小时 %2 分钟"
+  "duration.hours": "已玩 %1 小时 %2 分钟",
+  "scene.screen": "此屏幕",
+  "scene.sound": "已找到声音",
+  "scene.noSound": "无声音输入",
+  "key.fullscreen": "全屏",
+  "key.reconnect": "重新连接",
+  "key.frames": "插帧",
+  "key.sharpen": "锐化",
+  "key.quit": "退出"
 }

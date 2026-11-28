@@ -54,7 +54,6 @@
   "warn.nosound": "Ennek a kártyának nincs saját hangbemenete. A kép működik, a hang az eszközről vagy a tévéből jön.",
   "settings.autoOpen": "Megnyitás a kártya csatlakoztatásakor",
   "settings.launcher": "Megjelenítés az alkalmazásindítóban",
-  "keys": "Billentyűk az ablakban: f teljes képernyő, r újracsatlakozás, u élesítés, g képkockák, m hang, q kilépés",
   "osd.upscaler": "Élesítés",
   "osd.antialias.on": "Sima élek be",
   "osd.antialias.off": "Sima élek ki",
@@ -70,5 +69,13 @@
   "state.readyOn": "Kész, %1",
   "state.justStarted": "Éppen elindult",
   "duration.minutes": "Játék %1 perce",
-  "duration.hours": "Játék %1 órája %2 perce"
+  "duration.hours": "Játék %1 órája %2 perce",
+  "scene.screen": "ez a képernyő",
+  "scene.sound": "hang megtalálva",
+  "scene.noSound": "nincs hangbemenet",
+  "key.fullscreen": "teljes képernyő",
+  "key.reconnect": "újracsatlakozás",
+  "key.frames": "képkockagenerálás",
+  "key.sharpen": "élesítés",
+  "key.quit": "kilépés"
 }

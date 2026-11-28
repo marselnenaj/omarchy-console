@@ -54,7 +54,6 @@
   "warn.nosound": "This card has no sound input of its own. The picture works, sound comes from the device or the TV.",
   "settings.autoOpen": "Open when the card is plugged in",
   "settings.launcher": "Show in the app launcher",
-  "keys": "Keys in the window: f full screen, r reconnect, u sharpen, g frames, m sound, q quit",
   "osd.upscaler": "Sharpen",
   "osd.antialias.on": "Smooth edges on",
   "osd.antialias.off": "Smooth edges off",
@@ -70,5 +69,13 @@
   "state.readyOn": "Ready, %1",
   "state.justStarted": "Just started",
   "duration.minutes": "Playing for %1 min",
-  "duration.hours": "Playing for %1 h %2 min"
+  "duration.hours": "Playing for %1 h %2 min",
+  "scene.screen": "this screen",
+  "scene.sound": "sound found",
+  "scene.noSound": "no sound input",
+  "key.fullscreen": "full screen",
+  "key.reconnect": "reconnect",
+  "key.frames": "frame generation",
+  "key.sharpen": "sharpen",
+  "key.quit": "quit"
 }

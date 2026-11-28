@@ -54,7 +54,6 @@
   "warn.nosound": "Þetta kort hefur ekkert eigið hljóðinntak. Myndin virkar, hljóðið kemur frá tækinu eða sjónvarpinu.",
   "settings.autoOpen": "Opna þegar kortið er tengt",
   "settings.launcher": "Sýna í forritaræsi",
-  "keys": "Lyklar í glugganum: f allur skjárinn, r tengja aftur, u skerpa, g rammar, m hljóð, q loka",
   "osd.upscaler": "Skerpa",
   "osd.antialias.on": "Mjúkar brúnir á",
   "osd.antialias.off": "Mjúkar brúnir af",
@@ -70,5 +69,13 @@
   "state.readyOn": "Tilbúið, %1",
   "state.justStarted": "Var að ræsast",
   "duration.minutes": "Í spilun í %1 mín.",
-  "duration.hours": "Í spilun í %1 klst. %2 mín."
+  "duration.hours": "Í spilun í %1 klst. %2 mín.",
+  "scene.screen": "þessi skjár",
+  "scene.sound": "hljóð fannst",
+  "scene.noSound": "ekkert hljóðinntak",
+  "key.fullscreen": "allur skjárinn",
+  "key.reconnect": "tengja aftur",
+  "key.frames": "rammamyndun",
+  "key.sharpen": "skerpa",
+  "key.quit": "loka"
 }

@@ -55,7 +55,6 @@
   "warn.nosound": "Esta tarjeta no tiene entrada de sonido propia. La imagen funciona, el sonido viene del dispositivo o de la tele.",
   "settings.autoOpen": "Abrir al conectar la tarjeta",
   "settings.launcher": "Mostrar en el lanzador de aplicaciones",
-  "keys": "Teclas en la ventana: f pantalla completa, r reconectar, u nitidez, g cuadros, m sonido, q salir",
   "osd.upscaler": "Nitidez",
   "osd.antialias.on": "Bordes suaves activados",
   "osd.antialias.off": "Bordes suaves desactivados",
@@ -71,5 +70,13 @@
   "state.readyOn": "Lista, %1",
   "state.justStarted": "Recién iniciada",
   "duration.minutes": "Jugando desde hace %1 min",
-  "duration.hours": "Jugando desde hace %1 h %2 min"
+  "duration.hours": "Jugando desde hace %1 h %2 min",
+  "scene.screen": "esta pantalla",
+  "scene.sound": "sonido encontrado",
+  "scene.noSound": "sin entrada de sonido",
+  "key.fullscreen": "pantalla completa",
+  "key.reconnect": "reconectar",
+  "key.frames": "generación de cuadros",
+  "key.sharpen": "nitidez",
+  "key.quit": "salir"
 }

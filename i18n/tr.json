@@ -54,7 +54,6 @@
   "warn.nosound": "Bu kartın kendi ses girişi yok. Görüntü çalışır, ses cihazdan ya da televizyondan gelir.",
   "settings.autoOpen": "Kart takılınca aç",
   "settings.launcher": "Uygulama başlatıcıda göster",
-  "keys": "Penceredeki tuşlar: f tam ekran, r yeniden bağlan, u keskinleştir, g kareler, m ses, q çık",
   "osd.upscaler": "Keskinleştir",
   "osd.antialias.on": "Yumuşak kenarlar açık",
   "osd.antialias.off": "Yumuşak kenarlar kapalı",
@@ -70,5 +69,13 @@
   "state.readyOn": "Hazır, %1",
   "state.justStarted": "Yeni başladı",
   "duration.minutes": "%1 dk'dır oynatılıyor",
-  "duration.hours": "%1 sa %2 dk'dır oynatılıyor"
+  "duration.hours": "%1 sa %2 dk'dır oynatılıyor",
+  "scene.screen": "bu ekran",
+  "scene.sound": "ses bulundu",
+  "scene.noSound": "ses girişi yok",
+  "key.fullscreen": "tam ekran",
+  "key.reconnect": "yeniden bağlan",
+  "key.frames": "kare üretimi",
+  "key.sharpen": "keskinleştir",
+  "key.quit": "çık"
 }

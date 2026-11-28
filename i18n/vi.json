@@ -53,7 +53,6 @@
   "warn.nosound": "Thẻ này không có đầu vào âm thanh riêng. Hình ảnh vẫn chạy, âm thanh phát từ thiết bị hoặc TV.",
   "settings.autoOpen": "Mở khi cắm thẻ",
   "settings.launcher": "Hiện trong trình khởi chạy ứng dụng",
-  "keys": "Phím trong cửa sổ: f toàn màn hình, r kết nối lại, u làm nét, g khung hình, m âm thanh, q thoát",
   "osd.upscaler": "Làm nét",
   "osd.antialias.on": "Làm mịn cạnh bật",
   "osd.antialias.off": "Làm mịn cạnh tắt",
@@ -69,5 +68,13 @@
   "state.readyOn": "Sẵn sàng, %1",
   "state.justStarted": "Vừa khởi động",
   "duration.minutes": "Đã chơi %1 phút",
-  "duration.hours": "Đã chơi %1 giờ %2 phút"
+  "duration.hours": "Đã chơi %1 giờ %2 phút",
+  "scene.screen": "màn hình này",
+  "scene.sound": "đã thấy âm thanh",
+  "scene.noSound": "không có đầu vào âm thanh",
+  "key.fullscreen": "toàn màn hình",
+  "key.reconnect": "kết nối lại",
+  "key.frames": "tạo khung hình",
+  "key.sharpen": "làm nét",
+  "key.quit": "thoát"
 }

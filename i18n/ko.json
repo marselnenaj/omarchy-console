@@ -54,7 +54,6 @@
   "warn.nosound": "이 카드에는 자체 소리 입력이 없습니다. 화면은 나오고, 소리는 기기나 TV에서 나옵니다.",
   "settings.autoOpen": "카드를 연결하면 열기",
   "settings.launcher": "앱 런처에 표시",
-  "keys": "창에서 쓰는 키: f 전체 화면, r 다시 연결, u 선명하게, g 프레임, m 소리, q 종료",
   "osd.upscaler": "선명하게",
   "osd.antialias.on": "가장자리 부드럽게 켬",
   "osd.antialias.off": "가장자리 부드럽게 끔",
@@ -70,5 +69,13 @@
   "state.readyOn": "준비됨, %1",
   "state.justStarted": "방금 시작됨",
   "duration.minutes": "%1분째 플레이 중",
-  "duration.hours": "%1시간 %2분째 플레이 중"
+  "duration.hours": "%1시간 %2분째 플레이 중",
+  "scene.screen": "이 화면",
+  "scene.sound": "소리 감지됨",
+  "scene.noSound": "소리 입력 없음",
+  "key.fullscreen": "전체 화면",
+  "key.reconnect": "다시 연결",
+  "key.frames": "프레임 생성",
+  "key.sharpen": "선명하게",
+  "key.quit": "종료"
 }

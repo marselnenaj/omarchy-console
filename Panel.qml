@@ -60,6 +60,11 @@ Panel {
     if (id === "other") return t("device.other")
     return consoleNames[id] || ""
   }
+  function shortName(id) {
+    var names = {"playstation-5": "PS5", "playstation-4": "PS4", "xbox-series": "Xbox", "xbox-one": "Xbox",
+      "switch-2": "Switch 2", "switch": "Switch", "steam-deck": "Steam Deck", "pc": "PC"}
+    return names[id] || (id === "camera" ? t("device.camera") : t("device.other"))
+  }
   readonly property string title: {
     var name = consoleName(s.console || "")
     if (name !== "" && s.console !== "other") return name
@@ -93,9 +98,9 @@ Panel {
     list.push("up:artcnn", "up:artcnn-strong", "up:fsr", "up:off")
     if (framegenReady) list.push("fg:off", "fg:60", "fg:120")
     else list.push("fg:setup")
-    list.push("antialias", "device")
+    list.push("device")
     if (devicesOpen) for (var i = 0; i < consoleIds.length; i++) list.push("console:" + consoleIds[i])
-    list.push("autoOpen", "launcher")
+    list.push("antialias", "autoOpen", "launcher")
     if (playing) list.push("reconnect", "quit")
     return list
   }
@@ -140,6 +145,22 @@ Panel {
     lineHeight: 1.2
   }
 
+  // A group of rows on a soft card.
+  component Card: Rectangle {
+    default property alias content: cardColumn.data
+    width: parent ? parent.width : 0
+    height: cardColumn.implicitHeight + Style.space(12)
+    radius: Style.cornerRadius
+    color: root.well
+    Column {
+      id: cardColumn
+      x: Style.space(4)
+      y: Style.space(6)
+      width: parent.width - Style.space(8)
+      spacing: Style.space(2)
+    }
+  }
+
   // One choice in a segmented track; a second line carries its cost.
   component Segment: Item {
     id: seg
@@ -152,9 +173,7 @@ Panel {
     Rectangle {
       anchors.fill: parent
       radius: Style.cornerRadius
-      color: seg.selected ? root.well : "transparent"
-      border.width: seg.selected ? 1 : 0
-      border.color: Qt.rgba(root.fg.r, root.fg.g, root.fg.b, 0.12)
+      color: seg.selected ? Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 0.18) : "transparent"
     }
     CursorSurface {
       anchors.fill: parent
@@ -172,7 +191,7 @@ Panel {
         width: parent.width
         horizontalAlignment: Text.AlignHCenter
         text: seg.label
-        color: seg.selected ? root.fg : root.dim
+        color: seg.selected ? Commons.Color.accent : root.fg
         font.bold: seg.selected
         font.pixelSize: Style.font.bodySmall
       }
@@ -286,9 +305,26 @@ Panel {
           width: parent.width
           implicitHeight: Math.max(headLabels.implicitHeight, primaryButton.height)
 
+          Rectangle {
+            id: headIcon
+            anchors.left: parent.left
+            anchors.verticalCenter: parent.verticalCenter
+            width: Style.space(40)
+            height: width
+            radius: Style.cornerRadius
+            color: Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, root.playing ? 0.9 : 0.16)
+            Label {
+              anchors.centerIn: parent
+              text: "󰊴"
+              color: root.playing ? root.bg : Commons.Color.accent
+              font.pixelSize: Style.font.display - 2
+            }
+          }
+
           Column {
             id: headLabels
-            anchors.left: parent.left
+            anchors.left: headIcon.right
+            anchors.leftMargin: Style.space(12)
             anchors.right: primaryButton.visible ? primaryButton.left : parent.right
             anchors.rightMargin: Style.space(12)
             anchors.verticalCenter: parent.verticalCenter
@@ -344,30 +380,58 @@ Panel {
             sourceSize.width: 860
           }
 
-          // Not playing (or the first picture is still on its way): the screen, waiting.
+          // Not playing: the connection, drawn with what is known about it.
           Column {
-            visible: !shot.visible
+            visible: !shot.visible && root.hasCard
+            anchors.centerIn: parent
+            width: parent.width - Style.space(32)
+            spacing: Style.space(10)
+            ConnectionScene {
+              width: parent.width
+              fg: root.fg
+              dim: root.dim
+              accent: Commons.Color.accent
+              good: root.hostWidget ? root.hostWidget.green : Commons.Color.accent
+              urgent: Commons.Color.urgent
+              screenFill: root.well
+              family: root.family
+              deviceLabel: root.shortName(root.s.console || "")
+              cardLabel: root.hasCard ? root.s.card.name.replace(/^Elgato /, "") : ""
+              usbSpeed: root.hasCard ? root.s.card.usbSpeed : 0
+              modeTop: root.s.mode ? root.s.mode.height + "p" : ""
+              modeBottom: root.s.mode ? root.t("framegen.fps").arg(root.fps(root.s.mode.fps)) : ""
+              screenLabel: root.t("scene.screen")
+              sound: (root.s.audio || "") !== ""
+              soundLabel: root.t((root.s.audio || "") !== "" ? "scene.sound" : "scene.noSound")
+              animate: root.opened && !root.playing
+            }
+            Caption {
+              width: parent.width
+              horizontalAlignment: Text.AlignHCenter
+              text: root.playing ? root.t("state.starting") : root.t("idle.body")
+            }
+          }
+
+          // No card: what to plug in where.
+          Column {
+            visible: !root.hasCard
             anchors.centerIn: parent
             width: parent.width - Style.space(48)
             spacing: Style.space(8)
             Label {
               anchors.horizontalCenter: parent.horizontalCenter
-              text: root.hasCard ? "󰊴" : "󰗿"
-              color: root.hasCard ? Commons.Color.accent : root.dim
+              text: "󰗿"
+              color: root.dim
               font.pixelSize: Style.font.display * 2
             }
             Label {
               width: parent.width
               horizontalAlignment: Text.AlignHCenter
-              text: root.hasCard ? root.modeLine : root.t("state.nocard")
+              text: root.t("state.nocard")
               font.pixelSize: Style.font.title
               font.bold: true
             }
-            Caption {
-              width: parent.width
-              horizontalAlignment: Text.AlignHCenter
-              text: root.hasCard ? root.t("idle.body") : root.t("nocard.body")
-            }
+            Caption { width: parent.width; horizontalAlignment: Text.AlignHCenter; text: root.t("nocard.body") }
           }
 
           // Playing: delay, frames and scale over the picture.
@@ -435,9 +499,22 @@ Panel {
           }
         }
 
+        // ---------- What changes the picture, on one card ----------
+        Rectangle {
+          visible: root.hasCard
+          width: parent.width
+          height: pictureCard.implicitHeight + Style.space(24)
+          radius: Style.cornerRadius
+          color: root.well
+          Column {
+            id: pictureCard
+            x: Style.space(12)
+            y: Style.space(12)
+            width: parent.width - Style.space(24)
+            spacing: Style.space(14)
+
         // ---------- Sharpening ----------
         Column {
-          visible: root.hasCard
           width: parent.width
           spacing: Style.space(6)
           Item {
@@ -482,7 +559,6 @@ Panel {
 
         // ---------- Frame generation ----------
         Column {
-          visible: root.hasCard
           width: parent.width
           spacing: Style.space(6)
           Item {
@@ -530,34 +606,13 @@ Panel {
             value: "󰒓"
           }
         }
-
-        PanelSeparator { visible: root.hasCard; foreground: root.fg }
-
-        // ---------- Switches ----------
-        Column {
-          visible: root.hasCard
-          width: parent.width
-          spacing: Style.space(2)
-          SettingRow {
-            target: "antialias"
-            label: root.t("antialias")
-            detail: root.t("antialias.detail")
-            showSwitch: true
-            checked: root.conf.antialias === true
-          }
-          Caption {
-            visible: (root.s.pausedUnits || 0) > 0
-            width: parent.width
-            leftPadding: Style.space(8)
-            text: root.tn("pause.detail", root.s.pausedUnits || 0).arg(root.s.pausedUnits || 0)
           }
         }
 
+
         // ---------- What is plugged in ----------
-        Column {
+        Card {
           visible: root.hasCard
-          width: parent.width
-          spacing: Style.space(6)
           SettingRow {
             target: "device"
             label: root.t("device.title")
@@ -566,7 +621,8 @@ Panel {
           }
           Flow {
             visible: root.devicesOpen
-            width: parent.width
+            width: parent.width - Style.space(16)
+            x: Style.space(8)
             spacing: Style.space(6)
             Repeater {
               model: root.consoleIds
@@ -578,7 +634,7 @@ Panel {
                 height: chipLabel.implicitHeight + Style.space(10)
                 radius: height / 2
                 color: root.s.console === modelData ? Commons.Color.accent
-                  : root.current === target ? root.hoverFill : root.well
+                  : root.current === target ? root.hoverFill : root.track
                 Label {
                   id: chipLabel
                   anchors.centerIn: parent
@@ -600,17 +656,23 @@ Panel {
             visible: !root.playing
             width: parent.width
             leftPadding: Style.space(8)
+            rightPadding: Style.space(8)
+            bottomPadding: Style.space(4)
             text: root.t((root.s.console === "playstation-5" || root.s.console === "playstation-4")
               ? "tip.hdcp." + root.s.console : "tip.hdcp.other")
           }
         }
 
-        PanelSeparator { visible: root.hasCard; foreground: root.fg }
-
-        Column {
+        // ---------- Switches ----------
+        Card {
           visible: root.hasCard
-          width: parent.width
-          spacing: Style.space(2)
+          SettingRow {
+            target: "antialias"
+            label: root.t("antialias")
+            detail: root.t("antialias.detail")
+            showSwitch: true
+            checked: root.conf.antialias === true
+          }
           SettingRow {
             target: "autoOpen"
             label: root.t("settings.autoOpen")
@@ -623,6 +685,13 @@ Panel {
             showSwitch: true
             checked: root.s.launcher === true
           }
+          Caption {
+            visible: (root.s.pausedUnits || 0) > 0
+            width: parent.width
+            leftPadding: Style.space(8)
+            bottomPadding: Style.space(4)
+            text: root.tn("pause.detail", root.s.pausedUnits || 0).arg(root.s.pausedUnits || 0)
+          }
         }
 
         // ---------- Playing: keys, reconnect, quit ----------
@@ -630,13 +699,30 @@ Panel {
           visible: root.playing
           width: parent.width
           implicitHeight: Math.max(keysCaption.implicitHeight, footButtons.implicitHeight)
-          Caption {
+          Flow {
             id: keysCaption
             anchors.left: parent.left
             anchors.right: footButtons.left
             anchors.rightMargin: Style.space(12)
             anchors.verticalCenter: parent.verticalCenter
-            text: root.t("keys")
+            spacing: Style.space(10)
+            Repeater {
+              model: [["f", "key.fullscreen"], ["r", "key.reconnect"], ["u", "key.sharpen"], ["g", "key.frames"], ["q", "key.quit"]]
+              Row {
+                required property var modelData
+                spacing: Style.space(5)
+                Rectangle {
+                  width: Math.max(capText.implicitWidth + Style.space(10), height)
+                  height: capText.implicitHeight + Style.space(4)
+                  radius: Style.space(4)
+                  color: "transparent"
+                  border.width: 1
+                  border.color: Qt.rgba(root.fg.r, root.fg.g, root.fg.b, 0.25)
+                  Label { id: capText; anchors.centerIn: parent; text: modelData[0]; font.pixelSize: Style.font.caption; font.bold: true }
+                }
+                Label { anchors.verticalCenter: parent.verticalCenter; text: root.t(modelData[1]); color: root.dim; font.pixelSize: Style.font.caption }
+              }
+            }
           }
           Row {
             id: footButtons

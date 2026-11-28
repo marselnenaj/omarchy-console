@@ -54,7 +54,6 @@
   "warn.nosound": "Tässä kortissa ei ole omaa äänituloa. Kuva toimii, ääni tulee laitteesta tai televisiosta.",
   "settings.autoOpen": "Avaa, kun kortti liitetään",
   "settings.launcher": "Näytä sovelluskäynnistimessä",
-  "keys": "Näppäimet ikkunassa: f koko näyttö, r yhdistä uudelleen, u terävöitys, g ruudut, m ääni, q lopeta",
   "osd.upscaler": "Terävöitä",
   "osd.antialias.on": "Pehmeät reunat päällä",
   "osd.antialias.off": "Pehmeät reunat pois",
@@ -70,5 +69,13 @@
   "state.readyOn": "Valmis, %1",
   "state.justStarted": "Juuri käynnistynyt",
   "duration.minutes": "Pelattu %1 min",
-  "duration.hours": "Pelattu %1 h %2 min"
+  "duration.hours": "Pelattu %1 h %2 min",
+  "scene.screen": "tämä näyttö",
+  "scene.sound": "ääni löytyi",
+  "scene.noSound": "ei äänituloa",
+  "key.fullscreen": "koko näyttö",
+  "key.reconnect": "yhdistä uudelleen",
+  "key.frames": "kuvanmuodostus",
+  "key.sharpen": "terävöitä",
+  "key.quit": "lopeta"
 }

@@ -54,7 +54,6 @@
   "warn.nosound": "Dette kortet har ingen egen lydinngang. Bildet fungerer, lyden kommer fra enheten eller TV-en.",
   "settings.autoOpen": "Åpne når kortet kobles til",
   "settings.launcher": "Vis i appstarteren",
-  "keys": "Taster i vinduet: f fullskjerm, r koble til igjen, u skarphet, g bilder, m lyd, q avslutt",
   "osd.upscaler": "Skarphet",
   "osd.antialias.on": "Myke kanter på",
   "osd.antialias.off": "Myke kanter av",
@@ -70,5 +69,13 @@
   "state.readyOn": "Klar, %1",
   "state.justStarted": "Nettopp startet",
   "duration.minutes": "Spiller i %1 min",
-  "duration.hours": "Spiller i %1 t %2 min"
+  "duration.hours": "Spiller i %1 t %2 min",
+  "scene.screen": "denne skjermen",
+  "scene.sound": "lyd funnet",
+  "scene.noSound": "ingen lydinngang",
+  "key.fullscreen": "fullskjerm",
+  "key.reconnect": "koble til igjen",
+  "key.frames": "bildegenerering",
+  "key.sharpen": "skarphet",
+  "key.quit": "avslutt"
 }

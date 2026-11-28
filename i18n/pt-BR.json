@@ -55,7 +55,6 @@
   "warn.nosound": "Esta placa não tem entrada de som própria. A imagem funciona, o som vem do aparelho ou da TV.",
   "settings.autoOpen": "Abrir quando a placa for conectada",
   "settings.launcher": "Mostrar no lançador de apps",
-  "keys": "Teclas na janela: f tela cheia, r reconectar, u nitidez, g quadros, m som, q encerrar",
   "osd.upscaler": "Nitidez",
   "osd.antialias.on": "Bordas suaves ligadas",
   "osd.antialias.off": "Bordas suaves desligadas",
@@ -71,5 +70,13 @@
   "state.readyOn": "Pronto, %1",
   "state.justStarted": "Acabou de iniciar",
   "duration.minutes": "Jogando há %1 min",
-  "duration.hours": "Jogando há %1 h %2 min"
+  "duration.hours": "Jogando há %1 h %2 min",
+  "scene.screen": "esta tela",
+  "scene.sound": "som encontrado",
+  "scene.noSound": "sem entrada de som",
+  "key.fullscreen": "tela cheia",
+  "key.reconnect": "reconectar",
+  "key.frames": "geração de quadros",
+  "key.sharpen": "nitidez",
+  "key.quit": "encerrar"
 }

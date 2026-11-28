@@ -54,7 +54,6 @@
   "warn.nosound": "Dette kort har ingen egen lydindgang. Billedet virker, lyden kommer fra enheden eller tv'et.",
   "settings.autoOpen": "Åbn, når kortet sættes i",
   "settings.launcher": "Vis i app-starteren",
-  "keys": "Taster i vinduet: f fuld skærm, r tilslut igen, u skærp, g billeder, m lyd, q afslut",
   "osd.upscaler": "Skærp",
   "osd.antialias.on": "Glatte kanter til",
   "osd.antialias.off": "Glatte kanter fra",
@@ -70,5 +69,13 @@
   "state.readyOn": "Klar, %1",
   "state.justStarted": "Lige startet",
   "duration.minutes": "Spiller i %1 min",
-  "duration.hours": "Spiller i %1 t %2 min"
+  "duration.hours": "Spiller i %1 t %2 min",
+  "scene.screen": "denne skærm",
+  "scene.sound": "lyd fundet",
+  "scene.noSound": "ingen lydindgang",
+  "key.fullscreen": "fuld skærm",
+  "key.reconnect": "tilslut igen",
+  "key.frames": "billedgenerering",
+  "key.sharpen": "skærp",
+  "key.quit": "afslut"
 }

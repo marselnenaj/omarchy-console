@@ -53,7 +53,6 @@
   "warn.nosound": "Kartu ini tidak punya input suara sendiri. Gambar berfungsi, suara datang dari perangkat atau TV.",
   "settings.autoOpen": "Buka saat kartu dicolokkan",
   "settings.launcher": "Tampilkan di peluncur aplikasi",
-  "keys": "Tombol di jendela: f layar penuh, r sambungkan ulang, u pertajam, g frame, m suara, q keluar",
   "osd.upscaler": "Pertajam",
   "osd.antialias.on": "Tepi halus aktif",
   "osd.antialias.off": "Tepi halus mati",
@@ -69,5 +68,13 @@
   "state.readyOn": "Siap, %1",
   "state.justStarted": "Baru dimulai",
   "duration.minutes": "Bermain selama %1 mnt",
-  "duration.hours": "Bermain selama %1 jam %2 mnt"
+  "duration.hours": "Bermain selama %1 jam %2 mnt",
+  "scene.screen": "layar ini",
+  "scene.sound": "suara ditemukan",
+  "scene.noSound": "tanpa input suara",
+  "key.fullscreen": "layar penuh",
+  "key.reconnect": "sambungkan ulang",
+  "key.frames": "pembuatan frame",
+  "key.sharpen": "pertajam",
+  "key.quit": "keluar"
 }

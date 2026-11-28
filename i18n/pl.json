@@ -56,7 +56,6 @@
   "warn.nosound": "Ta karta nie ma własnego wejścia dźwięku. Obraz działa, a dźwięk pochodzi z urządzenia lub telewizora.",
   "settings.autoOpen": "Otwórz po podłączeniu karty",
   "settings.launcher": "Pokaż w launcherze aplikacji",
-  "keys": "Klawisze w oknie: f pełny ekran, r połącz ponownie, u wyostrzanie, g klatki, m dźwięk, q zakończ",
   "osd.upscaler": "Wyostrzanie",
   "osd.antialias.on": "Wygładzanie krawędzi włączone",
   "osd.antialias.off": "Wygładzanie krawędzi wyłączone",
@@ -72,5 +71,13 @@
   "state.readyOn": "Gotowe, %1",
   "state.justStarted": "Właśnie uruchomiono",
   "duration.minutes": "Gra trwa %1 min",
-  "duration.hours": "Gra trwa %1 godz. %2 min"
+  "duration.hours": "Gra trwa %1 godz. %2 min",
+  "scene.screen": "ten ekran",
+  "scene.sound": "znaleziono dźwięk",
+  "scene.noSound": "brak wejścia dźwięku",
+  "key.fullscreen": "pełny ekran",
+  "key.reconnect": "połącz ponownie",
+  "key.frames": "generowanie klatek",
+  "key.sharpen": "wyostrzanie",
+  "key.quit": "zakończ"
 }

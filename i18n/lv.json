@@ -55,7 +55,6 @@
   "warn.nosound": "Šai kartei nav savas skaņas ieejas. Attēls darbojas, skaņa nāk no ierīces vai televizora.",
   "settings.autoOpen": "Atvērt, kad karte tiek pievienota",
   "settings.launcher": "Rādīt lietotņu palaidējā",
-  "keys": "Taustiņi logā: f pilnekrāns, r savienot vēlreiz, u asums, g kadri, m skaņa, q iziet",
   "osd.upscaler": "Asums",
   "osd.antialias.on": "Gludas malas ieslēgtas",
   "osd.antialias.off": "Gludas malas izslēgtas",
@@ -71,5 +70,13 @@
   "state.readyOn": "Gatavs, %1",
   "state.justStarted": "Tikko palaists",
   "duration.minutes": "Spēlē %1 min",
-  "duration.hours": "Spēlē %1 h %2 min"
+  "duration.hours": "Spēlē %1 h %2 min",
+  "scene.screen": "šis ekrāns",
+  "scene.sound": "skaņa atrasta",
+  "scene.noSound": "nav skaņas ieejas",
+  "key.fullscreen": "pilnekrāns",
+  "key.reconnect": "savienot vēlreiz",
+  "key.frames": "kadru ģenerēšana",
+  "key.sharpen": "asums",
+  "key.quit": "iziet"
 }

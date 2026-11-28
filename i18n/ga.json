@@ -57,7 +57,6 @@
   "warn.nosound": "Níl ionchur fuaime ag an gcárta seo. Oibríonn an pictiúr, tagann an fhuaim ón ngléas nó ón teilifís.",
   "settings.autoOpen": "Oscail nuair a phlugáiltear an cárta isteach",
   "settings.launcher": "Taispeáin i seoltóir na n-aipeanna",
-  "keys": "Eochracha san fhuinneog: f scáileán iomlán, r athcheangail, u géaraigh, g fráma, m fuaim, q scoir",
   "osd.upscaler": "Géaraigh",
   "osd.antialias.on": "Imill mhíne air",
   "osd.antialias.off": "Imill mhíne múchta",
@@ -73,5 +72,13 @@
   "state.readyOn": "Réidh, %1",
   "state.justStarted": "Tosaithe díreach anois",
   "duration.minutes": "Ag súgradh le %1 nóim",
-  "duration.hours": "Ag súgradh le %1 u %2 nóim"
+  "duration.hours": "Ag súgradh le %1 u %2 nóim",
+  "scene.screen": "an scáileán seo",
+  "scene.sound": "fuaim aimsithe",
+  "scene.noSound": "gan ionchur fuaime",
+  "key.fullscreen": "scáileán iomlán",
+  "key.reconnect": "athcheangail",
+  "key.frames": "giniúint fráma",
+  "key.sharpen": "géaraigh",
+  "key.quit": "scoir"
 }

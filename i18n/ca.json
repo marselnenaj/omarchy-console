@@ -55,7 +55,6 @@
   "warn.nosound": "Aquesta targeta no té entrada de so pròpia. La imatge funciona, el so ve del dispositiu o del televisor.",
   "settings.autoOpen": "Obre quan es connecta la targeta",
   "settings.launcher": "Mostra al llançador d'aplicacions",
-  "keys": "Tecles a la finestra: f pantalla completa, r torna a connectar, u nitidesa, g fotogrames, m so, q surt",
   "osd.upscaler": "Nitidesa",
   "osd.antialias.on": "Vores suaus activades",
   "osd.antialias.off": "Vores suaus desactivades",
@@ -71,5 +70,13 @@
   "state.readyOn": "Llesta, %1",
   "state.justStarted": "Acabada d'iniciar",
   "duration.minutes": "Jugant des de fa %1 min",
-  "duration.hours": "Jugant des de fa %1 h %2 min"
+  "duration.hours": "Jugant des de fa %1 h %2 min",
+  "scene.screen": "aquesta pantalla",
+  "scene.sound": "so trobat",
+  "scene.noSound": "sense entrada de so",
+  "key.fullscreen": "pantalla completa",
+  "key.reconnect": "torna a connectar",
+  "key.frames": "generació de fotogrames",
+  "key.sharpen": "nitidesa",
+  "key.quit": "surt"
 }

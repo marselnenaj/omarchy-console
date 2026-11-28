@@ -53,7 +53,6 @@
   "warn.nosound": "このカードには独自の音声入力がありません。映像は映り、音声は機器またはテレビから出ます。",
   "settings.autoOpen": "カード接続時に開く",
   "settings.launcher": "アプリランチャーに表示",
-  "keys": "ウィンドウ内のキー: f フルスクリーン、r 再接続、u シャープ化、g フレーム、m 音声、q 終了",
   "osd.upscaler": "シャープ化",
   "osd.antialias.on": "エッジを滑らかに: オン",
   "osd.antialias.off": "エッジを滑らかに: オフ",
@@ -69,5 +68,13 @@
   "state.readyOn": "準備完了、%1",
   "state.justStarted": "起動したばかり",
   "duration.minutes": "%1 分プレイ中",
-  "duration.hours": "%1 時間 %2 分プレイ中"
+  "duration.hours": "%1 時間 %2 分プレイ中",
+  "scene.screen": "この画面",
+  "scene.sound": "音声を検出",
+  "scene.noSound": "音声入力なし",
+  "key.fullscreen": "フルスクリーン",
+  "key.reconnect": "再接続",
+  "key.frames": "フレーム生成",
+  "key.sharpen": "シャープ化",
+  "key.quit": "終了"
 }

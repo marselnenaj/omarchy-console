@@ -55,7 +55,6 @@
   "warn.nosound": "Ši plokštė neturi savo garso įvesties. Vaizdas veikia, garsas ateina iš įrenginio ar televizoriaus.",
   "settings.autoOpen": "Atidaryti prijungus plokštę",
   "settings.launcher": "Rodyti programų paleidiklyje",
-  "keys": "Klavišai lange: f visas ekranas, r prisijungti iš naujo, u paryškinimas, g kadrai, m garsas, q išeiti",
   "osd.upscaler": "Paryškinimas",
   "osd.antialias.on": "Glotnūs kraštai įjungti",
   "osd.antialias.off": "Glotnūs kraštai išjungti",
@@ -71,5 +70,13 @@
   "state.readyOn": "Paruošta, %1",
   "state.justStarted": "Ką tik paleista",
   "duration.minutes": "Žaidžiama %1 min.",
-  "duration.hours": "Žaidžiama %1 val. %2 min."
+  "duration.hours": "Žaidžiama %1 val. %2 min.",
+  "scene.screen": "šis ekranas",
+  "scene.sound": "garsas rastas",
+  "scene.noSound": "nėra garso įvesties",
+  "key.fullscreen": "visas ekranas",
+  "key.reconnect": "prisijungti iš naujo",
+  "key.frames": "kadrų generavimas",
+  "key.sharpen": "paryškinimas",
+  "key.quit": "išeiti"
 }

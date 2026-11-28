@@ -58,7 +58,6 @@
   "warn.nosound": "هذه البطاقة بلا مدخل صوت خاص بها. الصورة تعمل، والصوت يأتي من الجهاز أو التلفاز.",
   "settings.autoOpen": "فتح عند توصيل البطاقة",
   "settings.launcher": "إظهار في مشغّل التطبيقات",
-  "keys": "المفاتيح في النافذة: f ملء الشاشة، r إعادة الاتصال، u تحسين الحدة، g الإطارات، m الصوت، q إنهاء",
   "osd.upscaler": "تحسين الحدة",
   "osd.antialias.on": "الحواف الناعمة مفعّلة",
   "osd.antialias.off": "الحواف الناعمة متوقفة",
@@ -74,5 +73,13 @@
   "state.readyOn": "جاهز، %1",
   "state.justStarted": "بدأ للتو",
   "duration.minutes": "قيد اللعب منذ %1 د",
-  "duration.hours": "قيد اللعب منذ %1 س %2 د"
+  "duration.hours": "قيد اللعب منذ %1 س %2 د",
+  "scene.screen": "هذه الشاشة",
+  "scene.sound": "تم العثور على الصوت",
+  "scene.noSound": "لا يوجد مدخل صوت",
+  "key.fullscreen": "ملء الشاشة",
+  "key.reconnect": "إعادة الاتصال",
+  "key.frames": "توليد الإطارات",
+  "key.sharpen": "تحسين الحدة",
+  "key.quit": "إنهاء"
 }

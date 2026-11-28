@@ -54,7 +54,6 @@
   "warn.nosound": "اس کارڈ میں اپنا آواز کا اِن پٹ نہیں ہے۔ تصویر چلتی ہے، آواز ڈیوائس یا ٹی وی سے آتی ہے۔",
   "settings.autoOpen": "کارڈ لگانے پر کھولیں",
   "settings.launcher": "ایپ لانچر میں دکھائیں",
-  "keys": "ونڈو میں کیز: f فل اسکرین، r دوبارہ کنیکٹ، u شارپ، g فریم، m آواز، q بند",
   "osd.upscaler": "شارپ کریں",
   "osd.antialias.on": "ہموار کنارے آن",
   "osd.antialias.off": "ہموار کنارے آف",
@@ -70,5 +69,13 @@
   "state.readyOn": "تیار، %1",
   "state.justStarted": "ابھی شروع ہوا",
   "duration.minutes": "%1 منٹ سے چل رہا ہے",
-  "duration.hours": "%1 گھنٹہ %2 منٹ سے چل رہا ہے"
+  "duration.hours": "%1 گھنٹہ %2 منٹ سے چل رہا ہے",
+  "scene.screen": "یہ اسکرین",
+  "scene.sound": "آواز مل گئی",
+  "scene.noSound": "آواز کا اِن پٹ نہیں",
+  "key.fullscreen": "فل اسکرین",
+  "key.reconnect": "دوبارہ کنیکٹ",
+  "key.frames": "فریم جنریشن",
+  "key.sharpen": "شارپ",
+  "key.quit": "بند کریں"
 }

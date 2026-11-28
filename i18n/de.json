@@ -54,7 +54,6 @@
   "warn.nosound": "Diese Karte hat keinen eigenen Toneingang. Das Bild funktioniert, der Ton kommt vom Gerät oder vom Fernseher.",
   "settings.autoOpen": "Öffnen, wenn die Karte eingesteckt wird",
   "settings.launcher": "Im App-Launcher anzeigen",
-  "keys": "Tasten im Fenster: f Vollbild, r neu verbinden, u schärfen, g Zwischenbilder, m Ton, q beenden",
   "osd.upscaler": "Schärfen",
   "osd.antialias.on": "Glatte Kanten an",
   "osd.antialias.off": "Glatte Kanten aus",
@@ -70,5 +69,13 @@
   "state.readyOn": "Bereit, %1",
   "state.justStarted": "Gerade gestartet",
   "duration.minutes": "Spielt seit %1 Min.",
-  "duration.hours": "Spielt seit %1 Std. %2 Min."
+  "duration.hours": "Spielt seit %1 Std. %2 Min.",
+  "scene.screen": "dieser Bildschirm",
+  "scene.sound": "Ton gefunden",
+  "scene.noSound": "kein Toneingang",
+  "key.fullscreen": "Vollbild",
+  "key.reconnect": "neu verbinden",
+  "key.frames": "Zwischenbilder",
+  "key.sharpen": "schärfen",
+  "key.quit": "beenden"
 }

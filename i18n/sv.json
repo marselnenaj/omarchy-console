@@ -54,7 +54,6 @@
   "warn.nosound": "Det här kortet har ingen egen ljudingång. Bilden fungerar, ljudet kommer från enheten eller tv:n.",
   "settings.autoOpen": "Öppna när kortet ansluts",
   "settings.launcher": "Visa i appstartaren",
-  "keys": "Tangenter i fönstret: f helskärm, r anslut igen, u skärpa, g bilder, m ljud, q avsluta",
   "osd.upscaler": "Skärpa",
   "osd.antialias.on": "Mjuka kanter på",
   "osd.antialias.off": "Mjuka kanter av",
@@ -70,5 +69,13 @@
   "state.readyOn": "Redo, %1",
   "state.justStarted": "Nystartad",
   "duration.minutes": "Spelar sedan %1 min",
-  "duration.hours": "Spelar sedan %1 h %2 min"
+  "duration.hours": "Spelar sedan %1 h %2 min",
+  "scene.screen": "den här skärmen",
+  "scene.sound": "ljud hittat",
+  "scene.noSound": "ingen ljudingång",
+  "key.fullscreen": "helskärm",
+  "key.reconnect": "anslut igen",
+  "key.frames": "bildgenerering",
+  "key.sharpen": "skärpa",
+  "key.quit": "avsluta"
 }

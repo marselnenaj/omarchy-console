@@ -55,7 +55,6 @@
   "warn.nosound": "לכרטיס הזה אין כניסת שמע משלו. התמונה עובדת, והצליל מגיע מההתקן או מהטלוויזיה.",
   "settings.autoOpen": "פתח כשהכרטיס מחובר",
   "settings.launcher": "הצג במפעיל היישומים",
-  "keys": "מקשים בחלון: f מסך מלא, r התחבר מחדש, u חידוד, g פריימים, m שמע, q יציאה",
   "osd.upscaler": "חידוד",
   "osd.antialias.on": "קצוות חלקים פועל",
   "osd.antialias.off": "קצוות חלקים כבוי",
@@ -71,5 +70,13 @@
   "state.readyOn": "מוכן, %1",
   "state.justStarted": "התחיל הרגע",
   "duration.minutes": "משחקים %1 דק'",
-  "duration.hours": "משחקים %1 שע' %2 דק'"
+  "duration.hours": "משחקים %1 שע' %2 דק'",
+  "scene.screen": "המסך הזה",
+  "scene.sound": "נמצא שמע",
+  "scene.noSound": "אין כניסת שמע",
+  "key.fullscreen": "מסך מלא",
+  "key.reconnect": "התחבר מחדש",
+  "key.frames": "יצירת פריימים",
+  "key.sharpen": "חידוד",
+  "key.quit": "יציאה"
 }

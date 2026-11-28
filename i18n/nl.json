@@ -54,7 +54,6 @@
   "warn.nosound": "Deze kaart heeft geen eigen geluidsingang. Het beeld werkt, het geluid komt van het apparaat of de tv.",
   "settings.autoOpen": "Openen zodra de kaart wordt aangesloten",
   "settings.launcher": "Tonen in de app-launcher",
-  "keys": "Toetsen in het venster: f volledig scherm, r opnieuw verbinden, u verscherpen, g frames, m geluid, q afsluiten",
   "osd.upscaler": "Verscherpen",
   "osd.antialias.on": "Gladde randen aan",
   "osd.antialias.off": "Gladde randen uit",
@@ -70,5 +69,13 @@
   "state.readyOn": "Klaar, %1",
   "state.justStarted": "Zojuist gestart",
   "duration.minutes": "%1 min aan het spelen",
-  "duration.hours": "%1 u %2 min aan het spelen"
+  "duration.hours": "%1 u %2 min aan het spelen",
+  "scene.screen": "dit scherm",
+  "scene.sound": "geluid gevonden",
+  "scene.noSound": "geen geluidsingang",
+  "key.fullscreen": "volledig scherm",
+  "key.reconnect": "opnieuw verbinden",
+  "key.frames": "frame-generatie",
+  "key.sharpen": "verscherpen",
+  "key.quit": "afsluiten"
 }

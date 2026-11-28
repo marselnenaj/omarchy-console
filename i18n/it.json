@@ -55,7 +55,6 @@
   "warn.nosound": "Questa scheda non ha un ingresso audio proprio. L'immagine funziona, l'audio arriva dal dispositivo o dalla TV.",
   "settings.autoOpen": "Apri quando la scheda viene collegata",
   "settings.launcher": "Mostra nel launcher delle app",
-  "keys": "Tasti nella finestra: f schermo intero, r riconnetti, u nitidezza, g fotogrammi, m audio, q esci",
   "osd.upscaler": "Nitidezza",
   "osd.antialias.on": "Bordi morbidi attivi",
   "osd.antialias.off": "Bordi morbidi disattivati",
@@ -71,5 +70,13 @@
   "state.readyOn": "Pronta, %1",
   "state.justStarted": "Appena avviata",
   "duration.minutes": "In gioco da %1 min",
-  "duration.hours": "In gioco da %1 h %2 min"
+  "duration.hours": "In gioco da %1 h %2 min",
+  "scene.screen": "questo schermo",
+  "scene.sound": "audio trovato",
+  "scene.noSound": "nessun ingresso audio",
+  "key.fullscreen": "schermo intero",
+  "key.reconnect": "riconnetti",
+  "key.frames": "generazione di fotogrammi",
+  "key.sharpen": "nitidezza",
+  "key.quit": "esci"
 }

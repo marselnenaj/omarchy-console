@@ -54,7 +54,6 @@
   "warn.nosound": "Walang sariling sound input ang card na ito. Gumagana ang larawan, ang tunog ay galing sa device o sa TV.",
   "settings.autoOpen": "Buksan kapag isinaksak ang card",
   "settings.launcher": "Ipakita sa app launcher",
-  "keys": "Mga key sa window: f full screen, r kumonekta muli, u sharpen, g frames, m tunog, q umalis",
   "osd.upscaler": "I-sharpen",
   "osd.antialias.on": "Naka-on ang makinis na gilid",
   "osd.antialias.off": "Naka-off ang makinis na gilid",
@@ -70,5 +69,13 @@
   "state.readyOn": "Handa na, %1",
   "state.justStarted": "Kasisimula lang",
   "duration.minutes": "Naglalaro nang %1 min",
-  "duration.hours": "Naglalaro nang %1 oras %2 min"
+  "duration.hours": "Naglalaro nang %1 oras %2 min",
+  "scene.screen": "itong screen",
+  "scene.sound": "may nakitang tunog",
+  "scene.noSound": "walang sound input",
+  "key.fullscreen": "full screen",
+  "key.reconnect": "kumonekta muli",
+  "key.frames": "frame generation",
+  "key.sharpen": "sharpen",
+  "key.quit": "umalis"
 }

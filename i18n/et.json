@@ -54,7 +54,6 @@
   "warn.nosound": "Sellel kaardil pole oma heli sisendit. Pilt töötab, heli tuleb seadmest või teleri kaudu.",
   "settings.autoOpen": "Ava, kui kaart ühendatakse",
   "settings.launcher": "Näita rakenduste käivitajas",
-  "keys": "Klahvid aknas: f täisekraan, r ühenda uuesti, u teravdus, g kaadrid, m heli, q sulge",
   "osd.upscaler": "Teravdus",
   "osd.antialias.on": "Siledad servad sees",
   "osd.antialias.off": "Siledad servad väljas",
@@ -70,5 +69,13 @@
   "state.readyOn": "Valmis, %1",
   "state.justStarted": "Äsja käivitatud",
   "duration.minutes": "Mängitud %1 min",
-  "duration.hours": "Mängitud %1 h %2 min"
+  "duration.hours": "Mängitud %1 h %2 min",
+  "scene.screen": "see ekraan",
+  "scene.sound": "heli leitud",
+  "scene.noSound": "heli sisendit pole",
+  "key.fullscreen": "täisekraan",
+  "key.reconnect": "ühenda uuesti",
+  "key.frames": "kaadrite genereerimine",
+  "key.sharpen": "teravdus",
+  "key.quit": "sulge"
 }

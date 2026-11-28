@@ -55,7 +55,6 @@
   "warn.nosound": "Această placă nu are intrare audio proprie. Imaginea funcționează, sunetul vine de la dispozitiv sau de la televizor.",
   "settings.autoOpen": "Deschide când placa este conectată",
   "settings.launcher": "Afișează în lansatorul de aplicații",
-  "keys": "Taste în fereastră: f ecran complet, r reconectare, u claritate, g cadre, m sunet, q ieșire",
   "osd.upscaler": "Claritate",
   "osd.antialias.on": "Margini netede activate",
   "osd.antialias.off": "Margini netede dezactivate",
@@ -71,5 +70,13 @@
   "state.readyOn": "Gata, %1",
   "state.justStarted": "Abia pornit",
   "duration.minutes": "Se joacă de %1 min",
-  "duration.hours": "Se joacă de %1 h %2 min"
+  "duration.hours": "Se joacă de %1 h %2 min",
+  "scene.screen": "acest ecran",
+  "scene.sound": "sunet găsit",
+  "scene.noSound": "fără intrare audio",
+  "key.fullscreen": "ecran complet",
+  "key.reconnect": "reconectare",
+  "key.frames": "generare de cadre",
+  "key.sharpen": "claritate",
+  "key.quit": "ieșire"
 }

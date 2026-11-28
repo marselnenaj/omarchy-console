@@ -55,7 +55,6 @@
   "warn.nosound": "Cette carte n'a pas d'entrée audio propre. L'image fonctionne, le son vient de l'appareil ou du téléviseur.",
   "settings.autoOpen": "Ouvrir quand la carte est branchée",
   "settings.launcher": "Afficher dans le lanceur d'applications",
-  "keys": "Touches dans la fenêtre : f plein écran, r reconnecter, u netteté, g images, m son, q quitter",
   "osd.upscaler": "Netteté",
   "osd.antialias.on": "Bords lissés activés",
   "osd.antialias.off": "Bords lissés désactivés",
@@ -71,5 +70,13 @@
   "state.readyOn": "Prêt, %1",
   "state.justStarted": "Vient de démarrer",
   "duration.minutes": "En jeu depuis %1 min",
-  "duration.hours": "En jeu depuis %1 h %2 min"
+  "duration.hours": "En jeu depuis %1 h %2 min",
+  "scene.screen": "cet écran",
+  "scene.sound": "son détecté",
+  "scene.noSound": "pas d'entrée son",
+  "key.fullscreen": "plein écran",
+  "key.reconnect": "reconnecter",
+  "key.frames": "génération d'images",
+  "key.sharpen": "netteté",
+  "key.quit": "quitter"
 }

@@ -54,7 +54,6 @@
   "warn.nosound": "Kadi hii haina ingizo lake la sauti. Picha inafanya kazi, sauti inatoka kwenye kifaa au TV.",
   "settings.autoOpen": "Fungua kadi inapochomekwa",
   "settings.launcher": "Onyesha kwenye kizindua programu",
-  "keys": "Vitufe kwenye dirisha: f skrini nzima, r unganisha tena, u kolea, g fremu, m sauti, q toka",
   "osd.upscaler": "Kolea",
   "osd.antialias.on": "Kingo laini zimewashwa",
   "osd.antialias.off": "Kingo laini zimezimwa",
@@ -70,5 +69,13 @@
   "state.readyOn": "Tayari, %1",
   "state.justStarted": "Imeanza sasa hivi",
   "duration.minutes": "Inacheza kwa dakika %1",
-  "duration.hours": "Inacheza kwa saa %1 dakika %2"
+  "duration.hours": "Inacheza kwa saa %1 dakika %2",
+  "scene.screen": "skrini hii",
+  "scene.sound": "sauti imepatikana",
+  "scene.noSound": "hakuna ingizo la sauti",
+  "key.fullscreen": "skrini nzima",
+  "key.reconnect": "unganisha tena",
+  "key.frames": "utengenezaji wa fremu",
+  "key.sharpen": "kolea",
+  "key.quit": "toka"
 }

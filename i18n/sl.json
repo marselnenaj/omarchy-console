@@ -56,7 +56,6 @@
   "warn.nosound": "Ta kartica nima lastnega zvočnega vhoda. Slika deluje, zvok prihaja iz naprave ali televizorja.",
   "settings.autoOpen": "Odpri, ko je kartica priključena",
   "settings.launcher": "Pokaži v zaganjalniku aplikacij",
-  "keys": "Tipke v oknu: f celoten zaslon, r znova poveži, u ostrina, g sličice, m zvok, q končaj",
   "osd.upscaler": "Ostrina",
   "osd.antialias.on": "Gladki robovi vklopljeni",
   "osd.antialias.off": "Gladki robovi izklopljeni",
@@ -72,5 +71,13 @@
   "state.readyOn": "Pripravljeno, %1",
   "state.justStarted": "Pravkar zagnano",
   "duration.minutes": "Igranje traja %1 min",
-  "duration.hours": "Igranje traja %1 h %2 min"
+  "duration.hours": "Igranje traja %1 h %2 min",
+  "scene.screen": "ta zaslon",
+  "scene.sound": "zvok najden",
+  "scene.noSound": "ni zvočnega vhoda",
+  "key.fullscreen": "celoten zaslon",
+  "key.reconnect": "znova poveži",
+  "key.frames": "ustvarjanje sličic",
+  "key.sharpen": "ostrina",
+  "key.quit": "končaj"
 }

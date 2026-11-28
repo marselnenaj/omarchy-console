@@ -54,7 +54,6 @@
   "warn.nosound": "این کارت ورودی صدای خودش را ندارد. تصویر کار می‌کند، صدا از دستگاه یا تلویزیون می‌آید.",
   "settings.autoOpen": "باز شدن هنگام اتصال کارت",
   "settings.launcher": "نمایش در راه‌انداز برنامه‌ها",
-  "keys": "کلیدها در پنجره: f تمام‌صفحه، r اتصال دوباره، u شفاف‌سازی، g فریم‌ها، m صدا، q خروج",
   "osd.upscaler": "شفاف‌سازی",
   "osd.antialias.on": "لبه‌های نرم روشن",
   "osd.antialias.off": "لبه‌های نرم خاموش",
@@ -70,5 +69,13 @@
   "state.readyOn": "آماده، %1",
   "state.justStarted": "تازه شروع شده",
   "duration.minutes": "%1 دقیقه است که بازی می‌شود",
-  "duration.hours": "%1 ساعت و %2 دقیقه است که بازی می‌شود"
+  "duration.hours": "%1 ساعت و %2 دقیقه است که بازی می‌شود",
+  "scene.screen": "این صفحه",
+  "scene.sound": "صدا پیدا شد",
+  "scene.noSound": "بدون ورودی صدا",
+  "key.fullscreen": "تمام‌صفحه",
+  "key.reconnect": "اتصال دوباره",
+  "key.frames": "تولید فریم",
+  "key.sharpen": "شفاف‌سازی",
+  "key.quit": "خروج"
 }

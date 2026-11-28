@@ -53,7 +53,6 @@
   "warn.nosound": "Kad ini tiada input bunyi sendiri. Gambar berfungsi, bunyi datang daripada peranti atau TV.",
   "settings.autoOpen": "Buka apabila kad dipalamkan",
   "settings.launcher": "Tunjukkan dalam pelancar aplikasi",
-  "keys": "Kekunci dalam tetingkap: f skrin penuh, r sambung semula, u tajamkan, g bingkai, m bunyi, q keluar",
   "osd.upscaler": "Tajamkan",
   "osd.antialias.on": "Tepi licin hidup",
   "osd.antialias.off": "Tepi licin mati",
@@ -69,5 +68,13 @@
   "state.readyOn": "Sedia, %1",
   "state.justStarted": "Baru dimulakan",
   "duration.minutes": "Bermain selama %1 min",
-  "duration.hours": "Bermain selama %1 j %2 min"
+  "duration.hours": "Bermain selama %1 j %2 min",
+  "scene.screen": "skrin ini",
+  "scene.sound": "bunyi dijumpai",
+  "scene.noSound": "tiada input bunyi",
+  "key.fullscreen": "skrin penuh",
+  "key.reconnect": "sambung semula",
+  "key.frames": "penjanaan bingkai",
+  "key.sharpen": "tajamkan",
+  "key.quit": "keluar"
 }

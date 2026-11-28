@@ -22,6 +22,19 @@ BarWidget {
   property bool hadCard: false
   property real playingSince: 0
 
+  // Green for "found" comes from the theme's palette when it has one.
+  property color green: "#9ece6a"
+  FileView {
+    path: Commons.Color.currentThemePath + "/colors.toml"
+    watchChanges: true
+    printErrors: false
+    onFileChanged: reload()
+    onLoaded: {
+      var match = /^\s*(?:green|color2)\s*=\s*"(#[0-9a-fA-F]{6})"/m.exec(text())
+      if (match) root.green = match[1]
+    }
+  }
+
   readonly property bool playing: status.running === true
   readonly property bool hasCard: status.card !== null && status.card !== undefined
   readonly property bool framegenOn: playing && status.live && status.live.framegen === true

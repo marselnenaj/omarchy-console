@@ -54,7 +54,6 @@
   "warn.nosound": "Bu kartada oʻzining tovush kirishi yoʻq. Tasvir ishlaydi, tovush qurilmadan yoki televizordan chiqadi.",
   "settings.autoOpen": "Karta ulanganda ochish",
   "settings.launcher": "Ilovalar ishga tushirgichida koʻrsatish",
-  "keys": "Oynadagi tugmalar: f butun ekran, r qayta ulash, u aniqlashtirish, g kadrlar, m tovush, q chiqish",
   "osd.upscaler": "Aniqlashtirish",
   "osd.antialias.on": "Silliq chekkalar yoqilgan",
   "osd.antialias.off": "Silliq chekkalar oʻchirilgan",
@@ -70,5 +69,13 @@
   "state.readyOn": "Tayyor, %1",
   "state.justStarted": "Hozirgina ishga tushdi",
   "duration.minutes": "%1 daqiqadan beri oʻynalmoqda",
-  "duration.hours": "%1 soat %2 daqiqadan beri oʻynalmoqda"
+  "duration.hours": "%1 soat %2 daqiqadan beri oʻynalmoqda",
+  "scene.screen": "shu ekran",
+  "scene.sound": "tovush topildi",
+  "scene.noSound": "tovush kirishi yoʻq",
+  "key.fullscreen": "butun ekran",
+  "key.reconnect": "qayta ulash",
+  "key.frames": "kadr yaratish",
+  "key.sharpen": "aniqlashtirish",
+  "key.quit": "chiqish"
 }

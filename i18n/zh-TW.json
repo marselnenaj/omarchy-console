@@ -53,7 +53,6 @@
   "warn.nosound": "這張卡沒有自己的音訊輸入。畫面正常，聲音來自裝置或電視。",
   "settings.autoOpen": "插入擷取卡時開啟",
   "settings.launcher": "顯示在應用程式啟動器",
-  "keys": "視窗內按鍵：f 全螢幕、r 重新連線、u 銳化、g 影格、m 聲音、q 結束",
   "osd.upscaler": "銳化",
   "osd.antialias.on": "平滑邊緣已開啟",
   "osd.antialias.off": "平滑邊緣已關閉",
@@ -69,5 +68,13 @@
   "state.readyOn": "就緒，%1",
   "state.justStarted": "剛啟動",
   "duration.minutes": "已遊玩 %1 分鐘",
-  "duration.hours": "已遊玩 %1 小時 %2 分鐘"
+  "duration.hours": "已遊玩 %1 小時 %2 分鐘",
+  "scene.screen": "這個螢幕",
+  "scene.sound": "已找到聲音",
+  "scene.noSound": "無音訊輸入",
+  "key.fullscreen": "全螢幕",
+  "key.reconnect": "重新連線",
+  "key.frames": "影格生成",
+  "key.sharpen": "銳化",
+  "key.quit": "結束"
 }
