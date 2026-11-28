@@ -45,6 +45,7 @@ Omarchy install. Frame generation needs a one-time build, see [below](#frame-gen
 | **Sound** | Plays as a normal audio client, so Discord and other screen sharing pick it up. |
 | **Lag guard** | When the GPU falls behind and frames back up, Console switches to a lighter sharpener and, if needed, reconnects. |
 | **Quiet background jobs** | GPU-heavy user services you name are frozen while you play and resumed afterwards. |
+| **Controls in the game window** | Move the mouse for a control bar, press `Tab` for a quick menu with every setting and the game's volume. Nothing covers the game while you play. |
 | **The panel** | The live picture with its delay and frame rate while you play; the console, card and screen drawn with what Console found while you do not; every setting and every key. |
 
 Everything runs on your machine. Console opens no network connections; only the optional frame
@@ -59,9 +60,13 @@ generation setup downloads source code.
 | `a` | anti-aliasing on or off | `g` | frame generation on or off |
 | `m` | sound on or off | `i` / `I` | statistics once / always |
 | `Ctrl+r` | record, again to stop | `s` | save the last 30 seconds |
+| `Tab` | quick menu | `?` | all keys |
+| `9` / `0` | game volume down, up | | |
 | `q` | quit | double click | full screen |
 
-The window shows the main keys for a few seconds when it opens; the panel lists all of them.
+Move the mouse and the window shows a status line (delay, frame rate, sharpener, recording time)
+and a control bar for two seconds; otherwise nothing covers the game. `Tab` opens a quick menu with
+every setting and the game's volume, `?` lists all keys, and saved clips show a short notice.
 
 ## Your console and card
 
