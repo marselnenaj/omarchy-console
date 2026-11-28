@@ -94,7 +94,7 @@ BarWidget {
     interval: 2000
     repeat: true
     triggeredOnStart: true
-    running: root.opened && root.playing
+    running: root.opened && root.playing && !(panelLoader.item && panelLoader.item.liveVideo)
     onTriggered: if (!snapshotProcess.running) snapshotProcess.running = true
   }
 

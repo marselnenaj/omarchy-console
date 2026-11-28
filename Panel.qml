@@ -1,5 +1,6 @@
 import QtQuick
 import Quickshell.Widgets
+import Quickshell.Wayland
 import qs.Commons
 import qs.Commons as Commons
 import qs.Ui
@@ -27,6 +28,17 @@ Panel {
     return false
   }
   readonly property bool popoutSwitchClosing: false
+  // The player's window, for the live picture.
+  readonly property var playerWindow: {
+    if (!root.playing) return null
+    var list = ToplevelManager.toplevels ? ToplevelManager.toplevels.values : []
+    for (var i = 0; i < list.length; i++)
+      if (list[i] && list[i].appId === "console-capture") return list[i]
+    return null
+  }
+
+  // True while the panel shows the player window live, so the bar stops taking snapshots.
+  readonly property bool liveVideo: liveBox.visible
 
   readonly property var s: hostWidget ? hostWidget.status : ({})
   readonly property var conf: s.settings || ({})
@@ -394,7 +406,33 @@ Panel {
           radius: Style.cornerRadius
           color: root.track
 
-          // The live picture, double-buffered: a new snapshot loads into the
+          // The live picture: the player's own window, copied by the compositor on
+          // the GPU while the panel is open. Snapshots below are the fallback.
+          // The window may be any shape (tiled, narrow, full screen); mpv centres the
+          // 16:9 picture inside it. Scale and shift the copy so only the picture shows.
+          Item {
+            id: liveBox
+            anchors.fill: parent
+            clip: true
+            visible: root.playing && liveView.hasContent
+            readonly property real sw: liveView.sourceSize.width > 0 ? liveView.sourceSize.width : 16
+            readonly property real sh: liveView.sourceSize.height > 0 ? liveView.sourceSize.height : 9
+            readonly property real vw: Math.min(sw, sh * 16 / 9)
+            readonly property real vh: vw * 9 / 16
+            readonly property real k: width / vw
+            ScreencopyView {
+              id: liveView
+              x: -(liveBox.sw - liveBox.vw) / 2 * liveBox.k
+              y: -(liveBox.sh - liveBox.vh) / 2 * liveBox.k
+              width: liveBox.sw * liveBox.k
+              height: liveBox.sh * liveBox.k
+              captureSource: root.playerWindow
+              live: root.opened && root.playing && root.playerWindow !== null
+              constraintSize: Qt.size(Math.max(64, width), Math.max(64, height))
+            }
+          }
+
+          // Snapshots, double-buffered: a new snapshot loads into the
           // hidden image and takes over only once it is ready, so it never flickers.
           Item {
             id: shot
@@ -403,7 +441,7 @@ Panel {
             property bool any: false
             readonly property string url: root.playing && root.hostWidget && root.hostWidget.snapshot !== ""
               ? "file://" + root.hostWidget.snapshot + "?" + root.hostWidget.snapshotStamp : ""
-            visible: root.playing && any
+            visible: root.playing && any && !liveBox.visible
             onUrlChanged: {
               if (url === "") { any = false; return }
               var back = front === 0 ? shotB : shotA
@@ -435,7 +473,7 @@ Panel {
 
           // Not playing: the connection, drawn with what is known about it.
           Column {
-            visible: !shot.visible && root.hasCard
+            visible: !shot.visible && !liveBox.visible && root.hasCard
             anchors.centerIn: parent
             width: parent.width - Style.space(32)
             spacing: Style.space(10)
