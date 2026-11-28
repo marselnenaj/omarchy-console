@@ -176,7 +176,8 @@ class Framegen(unittest.TestCase):
         s = dict(settings.DEFAULTS, hdr=True, framegen=True)
         cmd, on = player.mpv_command(card, hdr, s, "/tmp/s.json", True)
         self.assertFalse(on)                                   # frame generation pauses for HDR10
-        self.assertIn("--target-trc=pq", cmd)
+        self.assertIn("--target-colorspace-hint=yes", cmd)
+        self.assertFalse(any(c.startswith("--target-trc") or c.startswith("--target-peak") for c in cmd))
         self.assertNotIn("--inverse-tone-mapping=yes", cmd)
         self.assertNotIn("--vulkan-sdr-8bit", cmd)
         self.assertTrue(any(c.startswith("--vf-pre=format=") and "gamma=pq" in c for c in cmd))
@@ -185,7 +186,7 @@ class Framegen(unittest.TestCase):
         self.assertIn("--inverse-tone-mapping=yes", cmd)       # Auto HDR for an SDR card
         self.assertFalse(any(c.startswith("--vf-pre=") for c in cmd))
         cmd, _ = player.mpv_command(card, sdr, dict(settings.DEFAULTS), "/tmp/s.json", False)
-        self.assertNotIn("--target-trc=pq", cmd)                # off by default
+        self.assertNotIn("--target-colorspace-hint=yes", cmd)  # off by default
 
     def test_screen_hdr_rules(self):
         from consolecap import screenhdr

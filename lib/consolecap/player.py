@@ -389,10 +389,10 @@ def mpv_command(card, mode, s, session_path, use_framegen):
 
 def hdr_options(hdr_in):
     """Hand the screen an HDR picture: real HDR10 from the card, or the SDR picture expanded
-    to HDR (like Auto HDR). The window is tagged BT.2020/PQ, so Hyprland can switch the
-    screen to HDR in full screen (render:cm_auto_hdr) and tone-maps it on SDR screens."""
-    opts = ["--target-colorspace-hint=yes", "--target-prim=bt.2020", "--target-trc=pq",
-            "--hdr-compute-peak=no"]
+    to HDR (like Auto HDR). No fixed target: the screen is already in HDR when mpv starts, and
+    mpv takes its colour space and its real peak brightness from Hyprland's colour management
+    (a fixed 10000-nit PQ target made colours and highlights wrong on a 400-nit screen)."""
+    opts = ["--target-colorspace-hint=yes"]
     if not hdr_in:
         opts.append("--inverse-tone-mapping=yes")
     return opts
@@ -450,10 +450,7 @@ def play():
     units = Units(s["pauseUnits"])
     sound.start()
     units.start()
-    # HDR only while playing: the player's screen goes to HDR now and back when it quits.
-    screenhdr.restore(runtime_dir())
-    if s["hdr"]:
-        screenhdr.enable(s["monitor"], runtime_dir())
+    screenhdr.restore(runtime_dir())  # a killed player may have left a screen in HDR
     proc = None
 
     def finish(*_):
@@ -468,6 +465,12 @@ def play():
     try:
         while True:
             s = settings_mod.load()
+            # HDR only while playing: the player's screen goes to HDR before mpv starts (so mpv
+            # sees the screen's real HDR range) and back as soon as HDR is switched off or it quits.
+            if s["hdr"]:
+                screenhdr.enable(s["monitor"], runtime_dir())
+            else:
+                screenhdr.restore(runtime_dir())
             if shader_fallback:
                 s["upscaler"], s["antialias"] = "off", False
             mode = devices.choose_mode(devices.parse_formats(devices.list_formats(card["node"])), s["mode"], s["hdr"])
