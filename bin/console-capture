@@ -14,6 +14,7 @@
   console-capture record start|stop|toggle|save
                                       record the player window with the card's sound, or save the
                                       last 30 seconds (needs replay on), into ~/Videos/Console
+  console-capture volume up|down|mute|PERCENT   the game sound's volume
   console-capture launcher on|off     add or remove the app launcher entry
   console-capture snapshot            save the current picture for the panel, print its path
   console-capture setup-framegen      build the frame generation player in a terminal
@@ -106,6 +107,7 @@ def status():
         "launcher": os.path.exists(DESKTOP),
         "warnings": warnings,
         "record": recorder.status(),
+        "volume": audio.volume() if is_running else None,
     }
 
 
@@ -264,6 +266,15 @@ def main(argv):
         return set_value(argv[2], argv[3])
     if cmd == "console" and len(argv) == 3:
         return set_console(argv[2])
+    if cmd == "volume" and len(argv) == 3:
+        value = argv[2]
+        if value not in ("up", "down", "mute") and not value.isdigit():
+            return 2
+        return 0 if audio.set_volume(value) else 1
+    if cmd == "open-videos":
+        subprocess.Popen(["xdg-open", recorder.videos_dir()], start_new_session=True,
+                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        return 0
     if cmd == "record" and len(argv) == 3 and argv[2] in ("start", "stop", "toggle", "save"):
         return record(argv[2])
     if cmd == "launcher" and len(argv) == 3 and argv[2] in ("on", "off"):

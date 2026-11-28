@@ -8,6 +8,7 @@ mpv exit codes used by the bundled scripts:
 import fcntl
 import json
 import os
+import re
 import shutil
 import signal
 import subprocess
@@ -188,6 +189,41 @@ class Sound:
         self.start()
 
 
+def theme_colours():
+    """The Omarchy theme's colours for the window overlay (same source as the bar)."""
+    base = os.path.join(os.environ.get("XDG_STATE_HOME") or os.path.expanduser("~/.local/state"),
+                        "omarchy", "current", "theme", "colors.toml")
+    colours = {"accent": "#7aa2f7", "foreground": "#c0caf5", "background": "#1a1b26",
+               "urgent": "#f7768e", "good": "#9ece6a", "warn": "#e0af68"}
+    keys = {"accent": "accent", "foreground": "foreground", "background": "background",
+            "red": "urgent", "green": "good", "yellow": "warn",
+            "color1": "urgent", "color2": "good", "color3": "warn"}
+    try:
+        with open(base, encoding="utf-8") as handle:
+            for line in handle:
+                m = re.match(r'\s*([a-z_0-9]+)\s*=\s*"(#[0-9a-fA-F]{6})"', line)
+                if m and m.group(1) in keys:
+                    colours[keys[m.group(1)]] = m.group(2)
+    except OSError:
+        pass
+    return colours
+
+
+UI_STRINGS = (
+    "ui.fullscreen", "ui.window", "ui.sharpen", "ui.frames", "ui.framesOff", "ui.record", "ui.stop",
+    "ui.save", "ui.sound", "ui.muted", "ui.menu", "ui.quit", "ui.menuClose", "ui.menuNav", "ui.allKeys",
+    "ui.keysTitle", "ui.keysClose", "ui.soundFrom", "ui.toastClip", "ui.toastRecording", "ui.openFolder",
+    "ui.nopicKicker", "ui.nopicTitle", "ui.nopicOn", "ui.nopicCable", "ui.reconnect",
+    "ui.starting", "ui.startingFramegen", "ui.startingRife", "ui.startingMvtools", "ui.dismiss",
+    "key.fullscreen", "key.window", "key.reconnect", "key.sharpen", "key.antialias", "key.frames",
+    "key.sound", "key.stats", "key.record", "key.saveReplay", "key.quit", "key.menu", "key.volume",
+    "upscale.artcnn", "upscale.artcnn-strong", "upscale.fsr", "upscale.off", "upscale.dlss", "upscale.titlePlain",
+    "antialias", "framegen.title", "framegen.for30", "framegen.off", "framegen.fps",
+    "framegen.method.mvtools", "framegen.method.rife", "record.title", "record.start", "record.stop",
+    "record.save", "replay.title", "latency.value", "live.fps", "tip.hdcp.playstation-5",
+    "tip.hdcp.playstation-4", "tip.hdcp.other")
+
+
 def write_session(card, mode, source, s, strings, show_keys=False):
     shaders = {key: os.path.join(ROOT, "shaders", name) for key, name in SHADERS.items()}
     session = {
@@ -201,6 +237,12 @@ def write_session(card, mode, source, s, strings, show_keys=False):
         "mode": mode,
         "guardFile": os.path.join(runtime_dir(), "lagguard-last"),
         "showKeys": show_keys,
+        "colours": theme_colours(),
+        "device": s["consoles"].get(card.get("id", ""), "") if card else "",
+        "framegen": s["framegen"],
+        "framegenMethod": s.get("framegenMethod", "mvtools"),
+        "videos": os.path.join(os.path.expanduser("~/Videos"), "Console"),
+        "ui": {key: strings.t(key) for key in UI_STRINGS},
         "strings": {key: strings.t(key) for key in (
             "osd.upscaler", "upscale.artcnn", "upscale.artcnn-strong", "upscale.fsr",
             "upscale.off", "osd.antialias.on", "osd.antialias.off", "osd.sound", "osd.lighten",
@@ -247,6 +289,7 @@ def mpv_command(card, mode, s, session_path, use_framegen):
            "--osc=no", "--cursor-autohide=500", "--fullscreen=" + ("yes" if s["fullscreen"] else "no"),
            "--input-conf=" + os.path.join(ROOT, "mpv", "input.conf"),
            "--script=" + os.path.join(ROOT, "mpv", "console.lua"),
+           "--script=" + os.path.join(ROOT, "mpv", "ui.lua"),
            "--script-opts=console-session=" + session_path,
            "--input-ipc-server=" + socket_path(), "--msg-level=all=error",
            "--screenshot-format=jpg", "--screenshot-jpeg-quality=70"]
