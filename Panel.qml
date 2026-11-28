@@ -17,7 +17,7 @@ Panel {
   property var hostWidget: null
   readonly property var barIdentity: hostWidget || root
 
-  function open() { root.cursor = -1; root.devicesOpen = false; root.controller.show() }
+  function open() { root.cursor = -1; root.devicesOpen = false; root.modesOpen = false; root.controller.show() }
   function close() { root.controller.hide() }
   function toggle() { if (root.opened) close(); else open() }
   function closeForPopoutSwitch() { close() }
@@ -66,6 +66,14 @@ Panel {
     if (id === "other") return t("device.other")
     return consoleNames[id] || ""
   }
+  // "1080p60": the usual short form of a video mode.
+  function modeShort(m) { return m ? m.height + "p" + Math.round(m.fps) : "" }
+  function screenShort(sc) {
+    if (!sc || !sc.height) return ""
+    return sc.height >= 2100 ? "4K" : sc.height >= 1400 ? "1440p" : sc.height + "p"
+  }
+  property bool modesOpen: false
+
   function shortName(id) {
     var names = {"playstation-5": "PS5", "playstation-4": "PS4", "xbox-series": "Xbox", "xbox-one": "Xbox",
       "switch-2": "Switch 2", "switch": "Switch", "steam-deck": "Steam Deck", "pc": "PC"}
@@ -93,7 +101,7 @@ Panel {
   }
   // The screen the player is on, known while it runs.
   readonly property string outLabel: {
-    var h = live && live.displayHeight ? live.displayHeight : 0
+    var h = live && live.displayHeight ? live.displayHeight : (s.screen ? s.screen.height : 0)
     return h >= 2100 ? "4K" : h >= 1400 ? "1440p" : h > 0 ? h + "p" : ""
   }
 
@@ -108,6 +116,12 @@ Panel {
     } else list.push("fg:setup")
     list.push("device")
     if (devicesOpen) for (var i = 0; i < consoleIds.length; i++) list.push("console:" + consoleIds[i])
+    list.push("mode")
+    if (modesOpen) {
+      list.push("mode:auto")
+      var ms = s.modes || []
+      for (var j = 0; j < ms.length; j++) list.push("mode:" + ms[j].id)
+    }
     list.push("antialias", "autoOpen", "launcher")
     if (playing) list.push("reconnect", "quit")
     return list
@@ -135,6 +149,8 @@ Panel {
     else if (id === "autoOpen") root.act(["set", "autoOpen", conf.autoOpen ? "off" : "on"])
     else if (id === "launcher") root.act(["launcher", s.launcher ? "off" : "on"])
     else if (id === "device") root.devicesOpen = !root.devicesOpen
+    else if (id === "mode") root.modesOpen = !root.modesOpen
+    else if (id.indexOf("mode:") === 0) { root.act(["set", "mode", id.slice(5)]); root.modesOpen = false }
     else if (id.indexOf("console:") === 0) { root.act(["console", id.slice(8)]); root.devicesOpen = false }
   }
   readonly property string fgValue: !conf.framegen ? "fg:off" : ("fg:" + (conf.framegenTarget || 60))
@@ -410,8 +426,9 @@ Panel {
               deviceLabel: root.shortName(root.s.console || "")
               cardLabel: root.hasCard ? root.s.card.name.replace(/^Elgato /, "") : ""
               usbSpeed: root.hasCard ? root.s.card.usbSpeed : 0
-              modeTop: root.s.mode ? root.s.mode.height + "p" : ""
-              modeBottom: root.s.mode ? root.t("framegen.fps").arg(root.fps(root.s.mode.fps)) : ""
+              inputLabel: root.modeShort(root.s.mode)
+              modeTop: root.screenShort(root.s.screen)
+              modeBottom: root.s.screen && root.s.screen.refresh ? root.t("scene.hz").arg(root.s.screen.refresh) : ""
               screenLabel: root.t("scene.screen")
               sound: (root.s.audio || "") !== ""
               soundLabel: root.t((root.s.audio || "") !== "" ? "scene.sound" : "scene.noSound")
@@ -694,6 +711,47 @@ Panel {
                   cursorShape: Qt.PointingHandCursor
                   onContainsMouseChanged: if (containsMouse) root.point(chip.target)
                   onClicked: root.activate(chip.target)
+                }
+              }
+            }
+          }
+          SettingRow {
+            target: "mode"
+            label: root.t("mode.title")
+            detail: root.s.modeAuto ? root.t("mode.autoDetail") : ""
+            value: root.modeShort(root.s.mode) + (root.s.modeAuto ? "  " + root.t("mode.auto") : "")
+          }
+          Flow {
+            visible: root.modesOpen
+            x: Style.space(8)
+            width: parent.width - Style.space(16)
+            spacing: Style.space(6)
+            Repeater {
+              model: [{"id": "auto", "label": root.t("mode.auto")}].concat((root.s.modes || []).map(function(m) {
+                return {"id": m.id, "label": root.modeShort(m) + (m.format === "MJPG" ? " MJPG" : "")} }))
+              Rectangle {
+                id: modeChip
+                required property var modelData
+                readonly property string target: "mode:" + modelData.id
+                readonly property bool chosen: modelData.id === "auto" ? root.s.modeAuto === true
+                  : (root.s.modeAuto !== true && root.s.modeId === modelData.id)
+                width: modeLabel.implicitWidth + Style.space(20)
+                height: modeLabel.implicitHeight + Style.space(10)
+                radius: height / 2
+                color: chosen ? Commons.Color.accent : root.current === target ? root.hoverFill : root.track
+                Label {
+                  id: modeLabel
+                  anchors.centerIn: parent
+                  text: modeChip.modelData.label
+                  color: modeChip.chosen ? root.bg : root.fg
+                  font.pixelSize: Style.font.bodySmall
+                }
+                MouseArea {
+                  anchors.fill: parent
+                  hoverEnabled: true
+                  cursorShape: Qt.PointingHandCursor
+                  onContainsMouseChanged: if (containsMouse) root.point(modeChip.target)
+                  onClicked: root.activate(modeChip.target)
                 }
               }
             }

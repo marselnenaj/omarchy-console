@@ -92,5 +92,9 @@
   "framegen.where.rife": "AI di GPU",
   "framegen.setUp": "siapkan",
   "framegen.hint.mvtools": "Frame sisipan tajam. Gerakan kamera yang sangat cepat bisa menimbulkan sobekan.",
-  "framegen.hint.rife": "Bersih pada gerakan cepat, frame sisipan sedikit lebih lembut. Hanya 60 fps."
+  "framegen.hint.rife": "Bersih pada gerakan cepat, frame sisipan sedikit lebih lembut. Hanya 60 fps.",
+  "mode.title": "Gambar dari kartu",
+  "mode.auto": "otomatis",
+  "mode.autoDetail": "60 fps dulu, lalu yang paling tajam",
+  "scene.hz": "%1 Hz"
 }

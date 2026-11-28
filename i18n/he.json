@@ -94,5 +94,9 @@
   "framegen.where.rife": "בינה מלאכותית על ה-GPU",
   "framegen.setUp": "הגדרה",
   "framegen.hint.mvtools": "פריימי ביניים חדים. תנועות מצלמה מהירות מאוד עלולות לקרוע את התמונה.",
-  "framegen.hint.rife": "נקי בתנועות מהירות, פריימי הביניים רכים מעט יותר. 60 fps בלבד."
+  "framegen.hint.rife": "נקי בתנועות מהירות, פריימי הביניים רכים מעט יותר. 60 fps בלבד.",
+  "mode.title": "תמונה מהכרטיס",
+  "mode.auto": "אוטו'",
+  "mode.autoDetail": "קודם 60 fps, אחר כך החד ביותר",
+  "scene.hz": "%1 Hz"
 }

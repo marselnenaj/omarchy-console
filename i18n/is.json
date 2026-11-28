@@ -93,5 +93,9 @@
   "framegen.where.rife": "Gervigreind á GPU",
   "framegen.setUp": "uppsett",
   "framegen.hint.mvtools": "Skarpir millirammar. Mjög hraðar myndavélarhreyfingar geta rifnað.",
-  "framegen.hint.rife": "Hreint í hröðum hreyfingum, millirammar aðeins mýkri. Aðeins 60 fps."
+  "framegen.hint.rife": "Hreint í hröðum hreyfingum, millirammar aðeins mýkri. Aðeins 60 fps.",
+  "mode.title": "Mynd frá kortinu",
+  "mode.auto": "sjálfv.",
+  "mode.autoDetail": "fyrst 60 fps, svo það skarpasta",
+  "scene.hz": "%1 Hz"
 }

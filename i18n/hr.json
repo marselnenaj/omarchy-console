@@ -94,5 +94,9 @@
   "framegen.where.rife": "AI na GPU-u",
   "framegen.setUp": "postavi",
   "framegen.hint.mvtools": "Oštri međukadrovi. Vrlo brzi pokreti kamere mogu parati sliku.",
-  "framegen.hint.rife": "Čisto pri brzim pokretima, međukadrovi su malo mekši. Samo 60 fps."
+  "framegen.hint.rife": "Čisto pri brzim pokretima, međukadrovi su malo mekši. Samo 60 fps.",
+  "mode.title": "Slika s kartice",
+  "mode.auto": "auto",
+  "mode.autoDetail": "prvo 60 fps, zatim najoštrija",
+  "scene.hz": "%1 Hz"
 }

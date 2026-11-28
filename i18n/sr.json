@@ -94,5 +94,9 @@
   "framegen.where.rife": "AI на GPU",
   "framegen.setUp": "подеси",
   "framegen.hint.mvtools": "Оштри међукадрови. Веома брзи покрети камере могу да цепају слику.",
-  "framegen.hint.rife": "Чисто при брзим покретима, међукадрови су мало мекши. Само 60 fps."
+  "framegen.hint.rife": "Чисто при брзим покретима, међукадрови су мало мекши. Само 60 fps.",
+  "mode.title": "Слика са картице",
+  "mode.auto": "ауто",
+  "mode.autoDetail": "прво 60 fps, затим најоштрија",
+  "scene.hz": "%1 Hz"
 }

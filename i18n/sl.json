@@ -95,5 +95,9 @@
   "framegen.where.rife": "UI na GPU",
   "framegen.setUp": "nastavi",
   "framegen.hint.mvtools": "Ostre vmesne sličice. Zelo hitri premiki kamere lahko trgajo sliko.",
-  "framegen.hint.rife": "Čisto pri hitrih premikih, vmesne sličice so malo mehkejše. Samo 60 fps."
+  "framegen.hint.rife": "Čisto pri hitrih premikih, vmesne sličice so malo mehkejše. Samo 60 fps.",
+  "mode.title": "Slika s kartice",
+  "mode.auto": "samodejno",
+  "mode.autoDetail": "najprej 60 fps, nato najostrejša",
+  "scene.hz": "%1 Hz"
 }

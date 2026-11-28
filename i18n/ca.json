@@ -94,5 +94,9 @@
   "framegen.where.rife": "IA a la GPU",
   "framegen.setUp": "configurat",
   "framegen.hint.mvtools": "Fotogrames intermedis nítids. Els panoràmics de càmera molt ràpids poden trencar la imatge.",
-  "framegen.hint.rife": "Net en panoràmics ràpids, fotogrames intermedis una mica més suaus. Només 60 fps."
+  "framegen.hint.rife": "Net en panoràmics ràpids, fotogrames intermedis una mica més suaus. Només 60 fps.",
+  "mode.title": "Imatge de la targeta",
+  "mode.auto": "auto",
+  "mode.autoDetail": "primer 60 fps, després el més nítid",
+  "scene.hz": "%1 Hz"
 }

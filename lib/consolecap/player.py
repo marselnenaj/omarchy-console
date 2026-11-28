@@ -303,7 +303,7 @@ def play():
             s = settings_mod.load()
             if shader_fallback:
                 s["upscaler"], s["antialias"] = "off", False
-            mode = devices.pick_mode(devices.parse_formats(devices.list_formats(card["node"])))
+            mode = devices.choose_mode(devices.parse_formats(devices.list_formats(card["node"])), s["mode"])
             session = write_session(card, mode, source, s, strings, show_keys=first_start)
             first_start = False
             cmd, framegen_on = mpv_command(card, mode, s, session, s["framegen"])

@@ -93,5 +93,9 @@
   "framegen.where.rife": "GPUda AI",
   "framegen.setUp": "sozlangan",
   "framegen.hint.mvtools": "Aniq oraliq kadrlar. Juda tez kamera aylanishlarida tasvir yirtilishi mumkin.",
-  "framegen.hint.rife": "Tez aylanishlarda toza, oraliq kadrlar biroz yumshoqroq. Faqat 60 fps."
+  "framegen.hint.rife": "Tez aylanishlarda toza, oraliq kadrlar biroz yumshoqroq. Faqat 60 fps.",
+  "mode.title": "Kartadan tasvir",
+  "mode.auto": "avto",
+  "mode.autoDetail": "avval 60 fps, keyin eng aniqi",
+  "scene.hz": "%1 Hz"
 }

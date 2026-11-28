@@ -93,5 +93,9 @@
   "framegen.where.rife": "AI sa GPU",
   "framegen.setUp": "naka-set up",
   "framegen.hint.mvtools": "Matatalas na in-between frame. Maaaring mag-tear sa napakabilis na camera pan.",
-  "framegen.hint.rife": "Malinis sa mabilis na pan, bahagyang mas malambot ang in-between frame. 60 fps lang."
+  "framegen.hint.rife": "Malinis sa mabilis na pan, bahagyang mas malambot ang in-between frame. 60 fps lang.",
+  "mode.title": "Larawan mula sa card",
+  "mode.auto": "auto",
+  "mode.autoDetail": "60 fps muna, saka ang pinakamatalas",
+  "scene.hz": "%1 Hz"
 }

@@ -92,5 +92,9 @@
   "framegen.where.rife": "GPU 上的 AI",
   "framegen.setUp": "設定",
   "framegen.hint.mvtools": "銳利的中間影格。非常快的鏡頭平移可能會撕裂。",
-  "framegen.hint.rife": "快速平移時畫面乾淨，中間影格稍微柔和。僅限 60 fps。"
+  "framegen.hint.rife": "快速平移時畫面乾淨，中間影格稍微柔和。僅限 60 fps。",
+  "mode.title": "擷取卡的畫面",
+  "mode.auto": "自動",
+  "mode.autoDetail": "先選 60 fps，再選最清晰的",
+  "scene.hz": "%1 Hz"
 }

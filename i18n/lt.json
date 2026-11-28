@@ -94,5 +94,9 @@
   "framegen.where.rife": "DI GPU",
   "framegen.setUp": "nustatyti",
   "framegen.hint.mvtools": "Ryškūs tarpiniai kadrai. Labai greiti kameros judesiai gali trūkinėti.",
-  "framegen.hint.rife": "Švaru greitų judesių metu, tarpiniai kadrai šiek tiek minkštesni. Tik 60 fps."
+  "framegen.hint.rife": "Švaru greitų judesių metu, tarpiniai kadrai šiek tiek minkštesni. Tik 60 fps.",
+  "mode.title": "Vaizdas iš plokštės",
+  "mode.auto": "auto",
+  "mode.autoDetail": "pirmiausia 60 fps, paskui ryškiausias",
+  "scene.hz": "%1 Hz"
 }

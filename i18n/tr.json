@@ -93,5 +93,9 @@
   "framegen.where.rife": "GPU'da yapay zekâ",
   "framegen.setUp": "kuruldu",
   "framegen.hint.mvtools": "Keskin ara kareler. Çok hızlı kamera kaydırmalarında yırtılma olabilir.",
-  "framegen.hint.rife": "Hızlı kaydırmalarda temiz, ara kareler biraz daha yumuşak. Yalnızca 60 fps."
+  "framegen.hint.rife": "Hızlı kaydırmalarda temiz, ara kareler biraz daha yumuşak. Yalnızca 60 fps.",
+  "mode.title": "Karttan gelen görüntü",
+  "mode.auto": "otomatik",
+  "mode.autoDetail": "önce 60 fps, sonra en keskini",
+  "scene.hz": "%1 Hz"
 }

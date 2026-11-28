@@ -92,5 +92,9 @@
   "framegen.where.rife": "AI trên GPU",
   "framegen.setUp": "đã thiết lập",
   "framegen.hint.mvtools": "Khung hình xen kẽ sắc nét. Cú lia camera rất nhanh có thể bị xé hình.",
-  "framegen.hint.rife": "Sạch khi lia nhanh, khung hình xen kẽ hơi mềm hơn. Chỉ 60 fps."
+  "framegen.hint.rife": "Sạch khi lia nhanh, khung hình xen kẽ hơi mềm hơn. Chỉ 60 fps.",
+  "mode.title": "Hình ảnh từ thẻ",
+  "mode.auto": "tự động",
+  "mode.autoDetail": "ưu tiên 60 fps, sau đó là chế độ nét nhất",
+  "scene.hz": "%1 Hz"
 }

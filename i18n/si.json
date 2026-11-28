@@ -93,5 +93,9 @@
   "framegen.where.rife": "GPU මත AI",
   "framegen.setUp": "සකසා ඇත",
   "framegen.hint.mvtools": "තියුණු අතරමැදි රාමු. ඉතා වේගවත් කැමරා පෑන් වලදී ඉරීම සිදු විය හැක.",
-  "framegen.hint.rife": "වේගවත් පෑන් වලදී පිරිසිදුයි, අතරමැදි රාමු තරමක් මෘදුයි. 60 fps පමණි."
+  "framegen.hint.rife": "වේගවත් පෑන් වලදී පිරිසිදුයි, අතරමැදි රාමු තරමක් මෘදුයි. 60 fps පමණි.",
+  "mode.title": "කාඩ්පතෙන් පින්තූරය",
+  "mode.auto": "ස්වයං",
+  "mode.autoDetail": "මුලින් 60 fps, ඉන්පසු වඩාත්ම තියුණු එක",
+  "scene.hz": "%1 Hz"
 }

@@ -93,5 +93,9 @@
   "framegen.where.rife": "AI kwenye GPU",
   "framegen.setUp": "sanidi",
   "framegen.hint.mvtools": "Fremu za kati zilizo kali. Kamera inayosogea kwa kasi sana inaweza kuchana picha.",
-  "framegen.hint.rife": "Safi kwenye mwendo wa kasi, fremu za kati ni laini kidogo. 60 fps pekee."
+  "framegen.hint.rife": "Safi kwenye mwendo wa kasi, fremu za kati ni laini kidogo. 60 fps pekee.",
+  "mode.title": "Picha kutoka kwenye kadi",
+  "mode.auto": "otomatiki",
+  "mode.autoDetail": "60 fps kwanza, kisha ile kali zaidi",
+  "scene.hz": "%1 Hz"
 }

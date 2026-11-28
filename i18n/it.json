@@ -94,5 +94,9 @@
   "framegen.where.rife": "IA sulla GPU",
   "framegen.setUp": "configurato",
   "framegen.hint.mvtools": "Fotogrammi intermedi nitidi. Panoramiche molto veloci possono causare tearing.",
-  "framegen.hint.rife": "Pulito nelle panoramiche veloci, fotogrammi intermedi un po' più morbidi. Solo 60 fps."
+  "framegen.hint.rife": "Pulito nelle panoramiche veloci, fotogrammi intermedi un po' più morbidi. Solo 60 fps.",
+  "mode.title": "Immagine dalla scheda",
+  "mode.auto": "auto",
+  "mode.autoDetail": "prima 60 fps, poi il più nitido",
+  "scene.hz": "%1 Hz"
 }

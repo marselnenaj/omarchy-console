@@ -93,5 +93,9 @@
   "framegen.where.rife": "MI a GPU-n",
   "framegen.setUp": "beállítva",
   "framegen.hint.mvtools": "Éles közbenső képkockák. Nagyon gyors kameraforgatásnál szakadhat a kép.",
-  "framegen.hint.rife": "Tiszta gyors forgatásnál, a közbenső képkockák kicsit lágyabbak. Csak 60 fps."
+  "framegen.hint.rife": "Tiszta gyors forgatásnál, a közbenső képkockák kicsit lágyabbak. Csak 60 fps.",
+  "mode.title": "A kártya képe",
+  "mode.auto": "auto",
+  "mode.autoDetail": "először 60 fps, aztán a legélesebb",
+  "scene.hz": "%1 Hz"
 }

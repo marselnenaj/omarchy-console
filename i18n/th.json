@@ -92,5 +92,9 @@
   "framegen.where.rife": "AI บน GPU",
   "framegen.setUp": "ตั้งค่าแล้ว",
   "framegen.hint.mvtools": "เฟรมแทรกคมชัด การแพนกล้องเร็วมากอาจเกิดภาพฉีก",
-  "framegen.hint.rife": "สะอาดเมื่อแพนเร็ว เฟรมแทรกนุ่มลงเล็กน้อย รองรับ 60 fps เท่านั้น"
+  "framegen.hint.rife": "สะอาดเมื่อแพนเร็ว เฟรมแทรกนุ่มลงเล็กน้อย รองรับ 60 fps เท่านั้น",
+  "mode.title": "ภาพจากการ์ด",
+  "mode.auto": "อัตโนมัติ",
+  "mode.autoDetail": "เลือก 60 fps ก่อน แล้วจึงเลือกแบบที่คมที่สุด",
+  "scene.hz": "%1 Hz"
 }

@@ -93,5 +93,9 @@
   "framegen.where.rife": "AI på GPU'en",
   "framegen.setUp": "sat op",
   "framegen.hint.mvtools": "Skarpe mellembilleder. Meget hurtige kamerasving kan rive.",
-  "framegen.hint.rife": "Rent ved hurtige sving, mellembillederne er lidt blødere. Kun 60 fps."
+  "framegen.hint.rife": "Rent ved hurtige sving, mellembillederne er lidt blødere. Kun 60 fps.",
+  "mode.title": "Billede fra kortet",
+  "mode.auto": "auto",
+  "mode.autoDetail": "først 60 fps, derefter det skarpeste",
+  "scene.hz": "%1 Hz"
 }

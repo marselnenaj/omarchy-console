@@ -92,5 +92,9 @@
   "framegen.where.rife": "GPU 上の AI",
   "framegen.setUp": "設定済み",
   "framegen.hint.mvtools": "シャープな補間フレーム。非常に速いカメラのパンではティアリングが出ることがあります。",
-  "framegen.hint.rife": "速いパンでもきれい、補間フレームはやや柔らかめ。60 fps のみ。"
+  "framegen.hint.rife": "速いパンでもきれい、補間フレームはやや柔らかめ。60 fps のみ。",
+  "mode.title": "カードからの映像",
+  "mode.auto": "自動",
+  "mode.autoDetail": "まず 60 fps、次に最もシャープなもの",
+  "scene.hz": "%1 Hz"
 }

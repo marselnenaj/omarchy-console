@@ -62,6 +62,14 @@ class Modes(unittest.TestCase):
         mode = devices.pick_mode(devices.parse_formats(MS2109))
         self.assertEqual((mode["format"], mode["height"], mode["fps"]), ("MJPG", 720, 60.0))
 
+    def test_choices_and_picked_mode(self):
+        modes = devices.parse_formats(CAMLINK_4K_INPUT)
+        ids = [c["id"] for c in devices.mode_choices(modes)]
+        self.assertEqual(ids, ["3840x2160@29.97:YUYV", "1920x1080@59.94:YUYV"])
+        self.assertEqual(devices.choose_mode(modes, "3840x2160@29.97:YUYV")["height"], 2160)
+        self.assertEqual(devices.choose_mode(modes, "gone")["height"], 1080)  # falls back to auto
+        self.assertEqual(devices.choose_mode(modes, "")["height"], 1080)
+
     def test_nothing_usable(self):
         self.assertIsNone(devices.pick_mode([]))
 

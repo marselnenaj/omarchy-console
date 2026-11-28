@@ -93,5 +93,9 @@
   "framegen.where.rife": "GPU-তে AI",
   "framegen.setUp": "সেট আপ আছে",
   "framegen.hint.mvtools": "ধারালো মাঝের ফ্রেম। খুব দ্রুত ক্যামেরা প্যানে টিয়ারিং হতে পারে।",
-  "framegen.hint.rife": "দ্রুত প্যানে পরিষ্কার, মাঝের ফ্রেম একটু নরম। শুধু 60 fps।"
+  "framegen.hint.rife": "দ্রুত প্যানে পরিষ্কার, মাঝের ফ্রেম একটু নরম। শুধু 60 fps।",
+  "mode.title": "কার্ড থেকে ছবি",
+  "mode.auto": "অটো",
+  "mode.autoDetail": "আগে 60 fps, তারপর সবচেয়ে ধারালোটি",
+  "scene.hz": "%1 Hz"
 }

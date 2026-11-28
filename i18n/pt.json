@@ -94,5 +94,9 @@
   "framegen.where.rife": "IA na GPU",
   "framegen.setUp": "configurado",
   "framegen.hint.mvtools": "Fotogramas intermédios nítidos. Panorâmicas de câmara muito rápidas podem rasgar a imagem.",
-  "framegen.hint.rife": "Limpo em panorâmicas rápidas, fotogramas intermédios um pouco mais suaves. Só 60 fps."
+  "framegen.hint.rife": "Limpo em panorâmicas rápidas, fotogramas intermédios um pouco mais suaves. Só 60 fps.",
+  "mode.title": "Imagem da placa",
+  "mode.auto": "auto",
+  "mode.autoDetail": "primeiro 60 fps, depois o mais nítido",
+  "scene.hz": "%1 Hz"
 }

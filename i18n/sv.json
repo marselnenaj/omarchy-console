@@ -93,5 +93,9 @@
   "framegen.where.rife": "AI på GPU:n",
   "framegen.setUp": "inställd",
   "framegen.hint.mvtools": "Skarpa mellanbilder. Mycket snabba kameraåkningar kan ge tearing.",
-  "framegen.hint.rife": "Rent vid snabba åkningar, mellanbilderna är lite mjukare. Bara 60 fps."
+  "framegen.hint.rife": "Rent vid snabba åkningar, mellanbilderna är lite mjukare. Bara 60 fps.",
+  "mode.title": "Bild från kortet",
+  "mode.auto": "auto",
+  "mode.autoDetail": "först 60 fps, sedan den skarpaste",
+  "scene.hz": "%1 Hz"
 }

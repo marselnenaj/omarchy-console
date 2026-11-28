@@ -17,6 +17,7 @@ Item {
   property string deviceLabel: ""
   property string cardLabel: ""
   property int usbSpeed: 0
+  property string inputLabel: ""
   property string modeTop: ""
   property string modeBottom: ""
   property string screenLabel: ""
@@ -170,7 +171,14 @@ Item {
       Rectangle { width: 3 * scene.u; height: width; radius: width / 2; color: scene.dim }
     }
   }
-  Caption { x: 72 * scene.u; y: 38 * scene.u; width: 62 * scene.u; text: "HDMI" }
+  Caption { x: 72 * scene.u; y: 40 * scene.u; width: 62 * scene.u; text: "HDMI" }
+  // What the card receives, under the cable: "1080p60".
+  Caption {
+    x: 68 * scene.u; y: 64 * scene.u; width: 70 * scene.u
+    text: scene.inputLabel
+    color: scene.fg
+    font.bold: true
+  }
 
   // The capture card: a stick with its own status light.
   Rectangle {

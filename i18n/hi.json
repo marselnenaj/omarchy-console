@@ -93,5 +93,9 @@
   "framegen.where.rife": "GPU पर AI",
   "framegen.setUp": "सेट है",
   "framegen.hint.mvtools": "तेज़ धार वाले बीच के फ़्रेम। बहुत तेज़ कैमरा पैन में टियरिंग हो सकती है।",
-  "framegen.hint.rife": "तेज़ पैन में साफ़, बीच के फ़्रेम थोड़े नरम। सिर्फ़ 60 fps।"
+  "framegen.hint.rife": "तेज़ पैन में साफ़, बीच के फ़्रेम थोड़े नरम। सिर्फ़ 60 fps।",
+  "mode.title": "कार्ड से तस्वीर",
+  "mode.auto": "ऑटो",
+  "mode.autoDetail": "पहले 60 fps, फिर सबसे तेज़ धार वाला",
+  "scene.hz": "%1 Hz"
 }

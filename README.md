@@ -36,7 +36,7 @@ Omarchy install. Frame generation needs a one-time build, see [below](#frame-gen
 
 | | |
 | --- | --- |
-| **Finds everything** | Picks the capture card (webcams and virtual cameras are left out), its best mode (60 fps first, then the highest resolution) and the card's own sound input. With several cards you pick one in the panel; the choice survives replugging. |
+| **Finds everything** | Picks the capture card (webcams and virtual cameras are left out), its best mode and the card's own sound input. A card that takes 4K at 60 fps plays 4K60; one that takes 4K only at 30 fps plays 1080p60 and Console sharpens it. Every mode the card offers can also be picked in the panel. With several cards you pick one; the choice survives replugging. |
 | **Low delay** | mpv reads straight from the card, nothing is buffered. See [How much delay](#how-much-delay). |
 | **Sharpening** | ArtCNN (an AI upscaler), ArtCNN+ (sharper, about 13 ms of GPU per frame), FSR (fast and clean) or off, with an anti-aliasing pass before it. |
 | **Frame generation** | In-between frames for 30 fps games, from motion vectors on the CPU or from RIFE, a neural network on the GPU. |
@@ -73,7 +73,10 @@ The window shows the main keys for a few seconds when it opens; the panel lists 
 
 - **USB 3.** Cards need USB 3 for 1080p at 60 fps. The panel draws the USB link red when the card
   sits on USB 2.
-- **4K cards.** Many take 4K only at 30 fps. Console prefers 60 fps and sharpens to your screen.
+- **Modes.** Auto takes 60 fps first, then the highest resolution: 4K60 on cards that can, 1080p60
+  on the many that take 4K only at 30 fps. Under **Picture from the card** the panel lists every
+  mode the card offers right now; the drawing shows what comes in (like `1080p60`) and what your
+  screen shows (like `4K, 60 Hz`).
 - **Tested** with an Elgato Cam Link 4K and a PlayStation 5. Other UVC capture cards (Elgato,
   AVerMedia, Magewell, the common MS2109 and MS2130 sticks and their many brands) are recognized
   and handled by the same code, but I could only test my own. Reports are welcome.
@@ -138,6 +141,7 @@ The panel covers the everyday ones. All of them live in `~/.config/console-captu
 
 | Key | Values | |
 | --- | --- | --- |
+| `mode` | `""` for auto, or like `"3840x2160@59.94:NV12"` | the card's mode |
 | `upscaler` | `artcnn`, `artcnn-strong`, `fsr`, `dlss`, `off` | sharpening |
 | `antialias` | `true`, `false` | FXAA before sharpening |
 | `framegen` | `true`, `false` | frame generation |

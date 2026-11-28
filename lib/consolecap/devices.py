@@ -176,3 +176,27 @@ def choose_card(cards, preferred_id=""):
             return card
     capture = [c for c in cards if c["capture"]]
     return capture[0] if capture else None
+
+
+def mode_id(mode):
+    """'1920x1080@59.94:YUYV', stable text a setting can hold."""
+    return "%dx%d@%s:%s" % (mode["width"], mode["height"], ("%g" % mode["fps"]), mode["format"])
+
+
+def mode_choices(modes):
+    """One entry per size and frame rate, with the format the player would pick for it."""
+    best = {}
+    for m in modes:
+        key = (m["width"], m["height"], m["fps"])
+        if key not in best or pick_mode([best[key], m]) is m:
+            best[key] = m
+    chosen = sorted(best.values(), key=lambda m: (-m["height"], -m["fps"]))
+    return [dict(m, id=mode_id(m)) for m in chosen if pick_mode([m])]
+
+
+def choose_mode(modes, wanted=""):
+    """The mode the person picked when the card still offers it, else the automatic one."""
+    for m in modes:
+        if wanted and mode_id(m) == wanted:
+            return m
+    return pick_mode(modes)

@@ -9,7 +9,7 @@
                                       framegen on|off|toggle|60|120, framegenTarget 60|120,
                                       framegenMethod mvtools|rife, gameFps 30|60,
                                       fullscreen on|off, autoOpen on|off, lagGuard on|off,
-                                      card ID, monitor NAME
+                                      card ID, monitor NAME, mode auto|WxH@FPS:FORMAT
   console-capture console ID          label the current card's device (playstation-5, xbox-series, ...)
   console-capture launcher on|off     add or remove the app launcher entry
   console-capture snapshot            save the current picture for the panel, print its path
@@ -69,10 +69,13 @@ def status():
     cards = devices.scan()
     card = devices.choose_card(cards, s["card"])
     mode = None
+    choices = []
     source = ""
     warnings = []
     if card:
-        mode = devices.pick_mode(devices.parse_formats(devices.list_formats(card["node"])))
+        modes = devices.parse_formats(devices.list_formats(card["node"]))
+        mode = devices.choose_mode(modes, s["mode"])
+        choices = devices.mode_choices(modes)
         source = audio.match_source(audio.list_sources(), card["usbPath"]) or ""
         if 0 < card["usbSpeed"] < 5000:
             warnings.append("usb2")
@@ -84,6 +87,10 @@ def status():
         "cards": [{k: c[k] for k in ("id", "name", "node", "usbSpeed", "capture")} for c in cards],
         "card": {k: card[k] for k in ("id", "name", "node", "usbSpeed")} if card else None,
         "mode": mode,
+        "modeId": devices.mode_id(mode) if mode else "",
+        "modeAuto": not s["mode"] or not mode or devices.mode_id(mode) != s["mode"],
+        "modes": choices,
+        "screen": screen_info(s["monitor"]),
         "audio": source,
         "console": s["consoles"].get(card["id"], "") if card else "",
         "running": is_running,
@@ -96,6 +103,22 @@ def status():
         "launcher": os.path.exists(DESKTOP),
         "warnings": warnings,
     }
+
+
+def screen_info(name):
+    """The screen the player opens on: the chosen monitor, else the focused one."""
+    try:
+        out = subprocess.run(["hyprctl", "monitors", "-j"], capture_output=True, text=True, timeout=2).stdout
+        monitors = json.loads(out or "[]")
+    except (OSError, ValueError, subprocess.TimeoutExpired):
+        return None
+    pick = [m for m in monitors if m.get("name") == name] or [m for m in monitors if m.get("focused")] or monitors
+    if not pick:
+        return None
+    m = pick[0]
+    w, h = m.get("width", 0), m.get("height", 0)
+    return {"name": m.get("name", ""), "width": max(w, h), "height": min(w, h),
+            "refresh": round(m.get("refreshRate", 0))}
 
 
 def start_detached():
@@ -119,7 +142,7 @@ def set_value(key, value):
         return 2
     settings_mod.save(s)
     if running():
-        if key in ("framegen", "framegenTarget", "framegenMethod", "gameFps", "card", "monitor") or \
+        if key in ("framegen", "framegenTarget", "framegenMethod", "gameFps", "card", "monitor", "mode") or \
                 (key == "upscaler" and "dlss" in (value, before)):  # the layer is set when mpv starts
             player.ipc(["quit", "12"])
         elif key == "upscaler":

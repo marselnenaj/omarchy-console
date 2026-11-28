@@ -94,5 +94,9 @@
   "framegen.where.rife": "IA sur le GPU",
   "framegen.setUp": "configuré",
   "framegen.hint.mvtools": "Images intermédiaires nettes. Les panoramiques très rapides peuvent déchirer.",
-  "framegen.hint.rife": "Propre sur les panoramiques rapides, images intermédiaires un peu plus douces. 60 fps seulement."
+  "framegen.hint.rife": "Propre sur les panoramiques rapides, images intermédiaires un peu plus douces. 60 fps seulement.",
+  "mode.title": "Image de la carte",
+  "mode.auto": "auto",
+  "mode.autoDetail": "60 fps d'abord, puis le plus net",
+  "scene.hz": "%1 Hz"
 }

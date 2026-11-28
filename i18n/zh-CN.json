@@ -92,5 +92,9 @@
   "framegen.where.rife": "GPU 上的 AI",
   "framegen.setUp": "已设置",
   "framegen.hint.mvtools": "清晰的中间帧。非常快的镜头平移可能出现画面撕裂。",
-  "framegen.hint.rife": "快速平移时画面干净，中间帧略柔和。仅限 60 fps。"
+  "framegen.hint.rife": "快速平移时画面干净，中间帧略柔和。仅限 60 fps。",
+  "mode.title": "采集卡画面",
+  "mode.auto": "自动",
+  "mode.autoDetail": "优先 60 fps，其次选最清晰的",
+  "scene.hz": "%1 Hz"
 }

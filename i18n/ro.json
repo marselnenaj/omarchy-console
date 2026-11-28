@@ -94,5 +94,9 @@
   "framegen.where.rife": "AI pe GPU",
   "framegen.setUp": "configurează",
   "framegen.hint.mvtools": "Cadre intermediare clare. Mișcările foarte rapide ale camerei pot rupe imaginea.",
-  "framegen.hint.rife": "Curat la mișcări rapide, cadrele intermediare sunt puțin mai moi. Doar 60 fps."
+  "framegen.hint.rife": "Curat la mișcări rapide, cadrele intermediare sunt puțin mai moi. Doar 60 fps.",
+  "mode.title": "Imaginea de la placă",
+  "mode.auto": "auto",
+  "mode.autoDetail": "mai întâi 60 fps, apoi cel mai clar",
+  "scene.hz": "%1 Hz"
 }

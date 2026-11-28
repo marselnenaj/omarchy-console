@@ -92,5 +92,9 @@
   "framegen.where.rife": "AI pada GPU",
   "framegen.setUp": "sediakan",
   "framegen.hint.mvtools": "Bingkai perantara yang tajam. Gerakan kamera yang sangat pantas boleh menyebabkan koyakan.",
-  "framegen.hint.rife": "Bersih pada gerakan pantas, bingkai perantara sedikit lebih lembut. 60 fps sahaja."
+  "framegen.hint.rife": "Bersih pada gerakan pantas, bingkai perantara sedikit lebih lembut. 60 fps sahaja.",
+  "mode.title": "Gambar daripada kad",
+  "mode.auto": "auto",
+  "mode.autoDetail": "60 fps dahulu, kemudian yang paling tajam",
+  "scene.hz": "%1 Hz"
 }

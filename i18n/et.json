@@ -93,5 +93,9 @@
   "framegen.where.rife": "AI GPU-l",
   "framegen.setUp": "seadista",
   "framegen.hint.mvtools": "Teravad vahekaadrid. Väga kiired kaamera pöörded võivad pilti rebestada.",
-  "framegen.hint.rife": "Puhas kiirete pöörete ajal, vahekaadrid on veidi pehmemad. Ainult 60 fps."
+  "framegen.hint.rife": "Puhas kiirete pöörete ajal, vahekaadrid on veidi pehmemad. Ainult 60 fps.",
+  "mode.title": "Pilt kaardilt",
+  "mode.auto": "auto",
+  "mode.autoDetail": "kõigepealt 60 fps, siis kõige teravam",
+  "scene.hz": "%1 Hz"
 }

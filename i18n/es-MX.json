@@ -94,5 +94,9 @@
   "framegen.where.rife": "IA en la GPU",
   "framegen.setUp": "configurado",
   "framegen.hint.mvtools": "Cuadros intermedios nítidos. Los paneos de cámara muy rápidos pueden mostrar desgarros.",
-  "framegen.hint.rife": "Limpio en paneos rápidos, cuadros intermedios un poco más suaves. Solo 60 fps."
+  "framegen.hint.rife": "Limpio en paneos rápidos, cuadros intermedios un poco más suaves. Solo 60 fps.",
+  "mode.title": "Imagen de la tarjeta",
+  "mode.auto": "auto",
+  "mode.autoDetail": "primero 60 fps, luego el más nítido",
+  "scene.hz": "%1 Hz"
 }

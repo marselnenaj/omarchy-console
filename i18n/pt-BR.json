@@ -94,5 +94,9 @@
   "framegen.where.rife": "IA na GPU",
   "framegen.setUp": "configurar",
   "framegen.hint.mvtools": "Quadros intermediários nítidos. Giros de câmera muito rápidos podem rasgar a imagem.",
-  "framegen.hint.rife": "Limpo em giros rápidos, quadros intermediários um pouco mais suaves. Só 60 fps."
+  "framegen.hint.rife": "Limpo em giros rápidos, quadros intermediários um pouco mais suaves. Só 60 fps.",
+  "mode.title": "Imagem da placa",
+  "mode.auto": "auto",
+  "mode.autoDetail": "primeiro 60 fps, depois a mais nítida",
+  "scene.hz": "%1 Hz"
 }

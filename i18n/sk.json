@@ -94,5 +94,9 @@
   "framegen.where.rife": "AI na GPU",
   "framegen.setUp": "nastaviť",
   "framegen.hint.mvtools": "Ostré medzisnímky. Veľmi rýchle pohyby kamery môžu trhať obraz.",
-  "framegen.hint.rife": "Čisté pri rýchlych pohyboch, medzisnímky sú o trochu mäkšie. Len 60 fps."
+  "framegen.hint.rife": "Čisté pri rýchlych pohyboch, medzisnímky sú o trochu mäkšie. Len 60 fps.",
+  "mode.title": "Obraz z karty",
+  "mode.auto": "auto",
+  "mode.autoDetail": "najprv 60 fps, potom najostrejší",
+  "scene.hz": "%1 Hz"
 }

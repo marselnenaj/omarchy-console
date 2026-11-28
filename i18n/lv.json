@@ -94,5 +94,9 @@
   "framegen.where.rife": "MI uz GPU",
   "framegen.setUp": "iestatīt",
   "framegen.hint.mvtools": "Asi starpkadri. Ļoti ātri kameras pagriezieni var plēst attēlu.",
-  "framegen.hint.rife": "Tīri ātros pagriezienos, starpkadri nedaudz mīkstāki. Tikai 60 fps."
+  "framegen.hint.rife": "Tīri ātros pagriezienos, starpkadri nedaudz mīkstāki. Tikai 60 fps.",
+  "mode.title": "Attēls no kartes",
+  "mode.auto": "auto",
+  "mode.autoDetail": "vispirms 60 fps, tad visasākais",
+  "scene.hz": "%1 Hz"
 }

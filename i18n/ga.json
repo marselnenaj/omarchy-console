@@ -96,5 +96,9 @@
   "framegen.where.rife": "AI ar an GPU",
   "framegen.setUp": "socraigh",
   "framegen.hint.mvtools": "Frámaí idirmhéanacha géara. Is féidir le panálacha ceamara an-tapa stróiceadh.",
-  "framegen.hint.rife": "Glan ar phanálacha tapa, frámaí idirmhéanacha beagán níos boige. 60 fps amháin."
+  "framegen.hint.rife": "Glan ar phanálacha tapa, frámaí idirmhéanacha beagán níos boige. 60 fps amháin.",
+  "mode.title": "Pictiúr ón gcárta",
+  "mode.auto": "uath",
+  "mode.autoDetail": "60 fps ar dtús, ansin an ceann is géire",
+  "scene.hz": "%1 Hz"
 }

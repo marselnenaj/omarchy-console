@@ -95,5 +95,9 @@
   "framegen.where.rife": "AI na GPU",
   "framegen.setUp": "skonfiguruj",
   "framegen.hint.mvtools": "Ostre klatki pośrednie. Bardzo szybkie ruchy kamery mogą się rwać.",
-  "framegen.hint.rife": "Czysty obraz przy szybkich ruchach, klatki pośrednie nieco bardziej miękkie. Tylko 60 fps."
+  "framegen.hint.rife": "Czysty obraz przy szybkich ruchach, klatki pośrednie nieco bardziej miękkie. Tylko 60 fps.",
+  "mode.title": "Obraz z karty",
+  "mode.auto": "auto",
+  "mode.autoDetail": "najpierw 60 fps, potem najostrzejszy",
+  "scene.hz": "%1 Hz"
 }

@@ -15,6 +15,7 @@ CONSOLE_NAMES = {
 
 DEFAULTS = {
     "card": "",
+    "mode": "",
     "consoles": {},
     "upscaler": "fsr",
     "antialias": True,
@@ -44,6 +45,8 @@ def clean(raw):
         return s
     if isinstance(raw.get("card"), str):
         s["card"] = raw["card"][:200]
+    if isinstance(raw.get("mode"), str):
+        s["mode"] = raw["mode"][:40]
     if isinstance(raw.get("consoles"), dict):
         s["consoles"] = {str(k)[:200]: v for k, v in raw["consoles"].items() if v in CONSOLES}
     if raw.get("upscaler") in UPSCALERS:
@@ -94,6 +97,8 @@ def set_value(settings, key, value):
         settings[key] = int(value)
     elif key == "gameFps" and value in ("30", "60"):
         settings[key] = int(value)
+    elif key == "mode":
+        settings[key] = "" if value == "auto" else value[:40]
     elif key == "card":
         settings[key] = value[:200]
     elif key == "monitor":

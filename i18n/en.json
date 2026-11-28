@@ -93,5 +93,9 @@
   "framegen.where.rife": "AI on the GPU",
   "framegen.setUp": "set up",
   "framegen.hint.mvtools": "Sharp in-between frames. Very fast camera pans can tear.",
-  "framegen.hint.rife": "Clean on fast pans, in-between frames a little softer. 60 fps only."
+  "framegen.hint.rife": "Clean on fast pans, in-between frames a little softer. 60 fps only.",
+  "mode.title": "Picture from the card",
+  "mode.auto": "auto",
+  "mode.autoDetail": "60 fps first, then the sharpest",
+  "scene.hz": "%1 Hz"
 }

@@ -93,5 +93,9 @@
   "framegen.where.rife": "AI op de GPU",
   "framegen.setUp": "instellen",
   "framegen.hint.mvtools": "Scherpe tussenframes. Zeer snelle camerabewegingen kunnen scheuren.",
-  "framegen.hint.rife": "Schoon bij snelle bewegingen, tussenframes iets zachter. Alleen 60 fps."
+  "framegen.hint.rife": "Schoon bij snelle bewegingen, tussenframes iets zachter. Alleen 60 fps.",
+  "mode.title": "Beeld van de kaart",
+  "mode.auto": "auto",
+  "mode.autoDetail": "eerst 60 fps, dan de scherpste",
+  "scene.hz": "%1 Hz"
 }

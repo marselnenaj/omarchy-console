@@ -93,5 +93,9 @@
   "framegen.where.rife": "GPU의 AI",
   "framegen.setUp": "설정됨",
   "framegen.hint.mvtools": "선명한 중간 프레임. 매우 빠른 카메라 이동에서는 화면이 찢어질 수 있습니다.",
-  "framegen.hint.rife": "빠른 이동에서도 깔끔하며 중간 프레임은 조금 더 부드럽습니다. 60 fps만 지원합니다."
+  "framegen.hint.rife": "빠른 이동에서도 깔끔하며 중간 프레임은 조금 더 부드럽습니다. 60 fps만 지원합니다.",
+  "mode.title": "카드에서 받는 화면",
+  "mode.auto": "자동",
+  "mode.autoDetail": "60 fps 우선, 그다음 가장 선명한 것",
+  "scene.hz": "%1 Hz"
 }

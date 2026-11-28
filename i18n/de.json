@@ -93,5 +93,9 @@
   "framegen.where.rife": "KI auf der GPU",
   "framegen.setUp": "einrichten",
   "framegen.hint.mvtools": "Scharfe Zwischenbilder. Sehr schnelle Kameraschwenks können reißen.",
-  "framegen.hint.rife": "Sauber bei schnellen Schwenks, Zwischenbilder etwas weicher. Nur 60 fps."
+  "framegen.hint.rife": "Sauber bei schnellen Schwenks, Zwischenbilder etwas weicher. Nur 60 fps.",
+  "mode.title": "Bild von der Karte",
+  "mode.auto": "auto",
+  "mode.autoDetail": "erst 60 fps, dann der schärfste",
+  "scene.hz": "%1 Hz"
 }
