@@ -203,7 +203,20 @@ def _discover_cached():
     return found
 
 
+def want_discovery():
+    """The panel's Remote Play page is open: search the network for the next minute."""
+    open(os.path.join(_runtime(), "remote-wanted"), "w").close()
+
+
+def _wanted():
+    try:
+        return time.time() - os.path.getmtime(os.path.join(_runtime(), "remote-wanted")) < 60
+    except OSError:
+        return False
+
+
 def status(discover=True):
+    discover = discover or _wanted()
     nearby = _discover_cached() if discover else []
     linked = ps_linked()
     for host in linked:

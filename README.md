@@ -5,13 +5,13 @@ capture card, press **Play** in the bar and play next to your other windows, wit
 about 20 ms behind the console. No more switching the monitor's input.
 
 <p align="center">
-  <img src="preview.png" width="380" alt="The Console panel in the Omarchy bar before playing: the PS5 drawn next to the Cam Link and the screen, sharpening and frame generation, what is plugged in, switches and every key">
+  <img src="preview.png" width="380" alt="The Console panel in the Omarchy bar before playing: the PS5 drawn next to the Cam Link and the screen, upscaling and frame generation, what is plugged in, switches and every key">
   &nbsp;
-  <img src="screenshots/panel-playing.png" width="380" alt="The panel while playing: the live picture with 14 ms delay and 59.94 fps, sharpening and frame generation, recording with the last 30 seconds kept">
+  <img src="screenshots/panel-playing.png" width="380" alt="The panel while playing: the live picture with 14 ms delay and 59.94 fps, upscaling and frame generation, recording with the last 30 seconds kept">
 </p>
 
 - **Plug in and play.** Console finds the card, its best mode and its sound by itself.
-- **Sharper than the card.** Most cards pass 1080p; Console sharpens it to your 1440p or 4K screen.
+- **Sharper than the card.** Most cards pass 1080p; Console upscales it to your 1440p or 4K screen.
 - **Smoother than the game.** Frame generation turns 30 fps games into 60.
 - **Made for Omarchy.** A bar icon, a panel in the theme's colours, 50 languages, no settings files
   to touch.
@@ -29,7 +29,7 @@ omarchy plugin add https://github.com/marselnenaj/omarchy-console --enable
 1. Plug the capture card into a USB 3 port (usually blue) and the console into the card.
 2. Click the controller icon in the bar and press **Play**. The picture opens in a window; `f`
    makes it full screen.
-3. In the panel, say what is plugged in and pick sharpening and frame generation.
+3. In the panel, say what is plugged in and pick upscaling and frame generation.
 
 A middle click on the icon plays straight away, or brings the window to the front.
 
@@ -38,18 +38,18 @@ Omarchy install. Frame generation needs a one-time build, see [below](#frame-gen
 
 ## What it does
 
-<p align="center"><img src="screenshots/game-window.jpg" width="800" alt="The game window with its controls shown after a mouse move: the console's name, delay, frame rate and sharpener at the top, recording time on the right, and a control bar for full screen, sharpening, frame generation, recording, saving the last 30 seconds, sound, the menu and quit"></p>
+<p align="center"><img src="screenshots/game-window.jpg" width="800" alt="The game window with its controls shown after a mouse move: the console's name, delay, frame rate and upscaler at the top, recording time on the right, and a control bar for full screen, upscaling, frame generation, recording, saving the last 30 seconds, sound, the menu and quit"></p>
 
 | | |
 | --- | --- |
-| **Finds everything** | Picks the capture card (webcams and virtual cameras are left out), its best mode and the card's own sound input. A card that takes 4K at 60 fps plays 4K60; one that takes 4K only at 30 fps plays 1080p60 and Console sharpens it. Every mode the card offers can also be picked in the panel. With several cards you pick one; the choice survives replugging. |
+| **Finds everything** | Picks the capture card (webcams and virtual cameras are left out), its best mode and the card's own sound input. A card that takes 4K at 60 fps plays 4K60; one that takes 4K only at 30 fps plays 1080p60 and Console upscales it. Every mode the card offers can also be picked in the panel. With several cards you pick one; the choice survives replugging. |
 | **Low delay** | mpv reads straight from the card, nothing is buffered. See [How much delay](#how-much-delay). |
-| **Sharpening** | ArtCNN (an AI upscaler), ArtCNN+ (sharper, about 13 ms of GPU per frame), FSR (fast and clean) or off, with an anti-aliasing pass before it. |
+| **Upscaling** | ArtCNN (an AI upscaler), ArtCNN+ (sharper, about 13 ms of GPU per frame), FSR (fast and clean) or off, with an anti-aliasing pass before it. |
 | **Frame generation** | In-between frames for 30 fps games, from motion vectors on the CPU or from RIFE, a neural network on the GPU. |
 | **DLSS 5 on NVIDIA** | With an RTX card and the DLSSNR helper, DLSS 5 neural rendering on the console picture. |
 | **Recording** | Record button and "save the last 30 seconds" in the panel (or `Ctrl+r` and `s` in the window): the game picture with only the game's sound, into `~/Videos/Console`. |
 | **Sound** | Plays as a normal audio client, so Discord and other screen sharing pick it up. |
-| **Lag guard** | When the GPU falls behind and frames back up, Console switches to a lighter sharpener and, if needed, reconnects. |
+| **Lag guard** | When the GPU falls behind and frames back up, Console switches to a lighter upscaler and, if needed, reconnects. |
 | **Quiet background jobs** | GPU-heavy user services you name are frozen while you play and resumed afterwards. |
 | **Controls in the game window** | Move the mouse for a control bar, press `Tab` for a quick menu with every setting and the game's volume. Nothing covers the game while you play. |
 | **The panel** | The live picture with its delay and frame rate while you play; the console, card and screen drawn with what Console found while you do not; every setting and every key. |
@@ -62,7 +62,7 @@ generation setup downloads source code.
 | Key | | Key | |
 | --- | --- | --- | --- |
 | `f` | full screen | `Esc` | back to a window |
-| `r` | reconnect picture and sound | `u` | next sharpener |
+| `r` | reconnect picture and sound | `u` | next upscaler |
 | `a` | anti-aliasing on or off | `g` | frame generation on or off |
 | `m` | sound on or off | `i` / `I` | statistics once / always |
 | `Ctrl+r` | record, again to stop | `s` | save the last 30 seconds |
@@ -70,12 +70,12 @@ generation setup downloads source code.
 | `9` / `0` | game volume down, up | | |
 | `q` | quit | double click | full screen |
 
-Move the mouse and the window shows a status line (delay, frame rate, sharpener, recording time)
+Move the mouse and the window shows a status line (delay, frame rate, upscaler, recording time)
 and a control bar for two seconds; otherwise nothing covers the game. `Tab` opens a quick menu with
 every setting and the game's volume, `?` lists all keys, and saved clips show a short notice.
 
 <p align="center">
-  <img src="screenshots/quick-menu.jpg" width="400" alt="The quick menu on Tab: sharpening, anti-aliasing, frame generation with its method, the game's volume, recording and keeping the last 30 seconds">
+  <img src="screenshots/quick-menu.jpg" width="400" alt="The quick menu on Tab: upscaling, anti-aliasing, frame generation with its method, the game's volume, recording and keeping the last 30 seconds">
   &nbsp;
   <img src="screenshots/keys.jpg" width="400" alt="All keys on ?, with a notice in the corner that the last 30 seconds were saved to Videos/Console">
 </p>
@@ -112,7 +112,7 @@ delay is the age of the frame on screen, counted from the moment the card delive
 
 | Setup | Delay |
 | --- | --- |
-| Plain, FSR sharpening | 11 ms inside the player, about 21 ms measured from outside |
+| Plain, FSR upscaling | 11 ms inside the player, about 21 ms measured from outside |
 | Frame generation, motion vectors | about 52 ms |
 | Frame generation, RIFE | about 60 ms |
 
@@ -150,8 +150,8 @@ Windows runtime under Wine. Console does not ship it or NVIDIA's files.
 2. Import `nvngx_dlssnr.dll` from NVIDIA's Windows software: `dlssnr-helper import-binaries <folder>`.
 3. Start the helper: `dlssnr-helper start`.
 
-**DLSS 5** then appears under Sharpen in the panel. Console starts its player with the layer on
-(`VKLayer_DLSS5=1`) and leaves its own sharpening off.
+**DLSS 5** then appears under Upscale in the panel. Console starts its player with the layer on
+(`VKLayer_DLSS5=1`) and leaves its own upscaling off.
 
 I have an AMD card and could not test this path. DLSSNR is experimental and not certified by
 NVIDIA; reports are welcome. On AMD and Intel cards, ArtCNN (AI upscaling) and RIFE (AI frame
@@ -173,7 +173,7 @@ panel shows **Remote Play**; with a card, open it from **Play over your network*
 Console installs both clients for you, as fixed releases checked against their SHA-256, into
 `~/.local/opt/console-capture/remote`; a chiaki-ng or Greenlight you installed yourself is used
 as is. Over the network the picture is about 40 to 80 ms behind, depending on your network (a
-cable helps); with a capture card it is about 20 ms. Sharpening, frame generation and recording
+cable helps); with a capture card it is about 20 ms. Upscaling, frame generation and recording
 belong to the capture card player.
 
 ## HDR
@@ -198,8 +198,8 @@ The panel covers the everyday ones. All of them live in `~/.config/console-captu
 | Key | Values | |
 | --- | --- | --- |
 | `mode` | `""` for auto, or like `"3840x2160@59.94:NV12"` | the card's mode |
-| `upscaler` | `artcnn`, `artcnn-strong`, `fsr`, `dlss`, `off` | sharpening |
-| `antialias` | `smaa`, `fxaa`, `off` | anti-aliasing before sharpening: SMAA keeps edges and text sharp, FXAA is softer |
+| `upscaler` | `artcnn`, `artcnn-strong`, `fsr`, `dlss`, `off` | upscaling to your screen |
+| `antialias` | `smaa`, `fxaa`, `off` | anti-aliasing before upscaling: SMAA keeps edges and text sharp, FXAA is softer |
 | `framegen` | `true`, `false` | frame generation |
 | `framegenMethod` | `mvtools`, `rife` | how in-between frames are made |
 | `framegenTarget` | `60`, `120` | frames per second it makes |
@@ -257,7 +257,7 @@ run VapourSynth filters, which is everything this needs.
 
 ## How it works
 
-<p align="center"><img src="screenshots/how-it-works.png" width="900" alt="How it works: the console sends 1080p60 over HDMI to the capture card, which goes over USB 3 to the Console player (mpv on the GPU). The player reads the card with no frame held back, optionally generates frames (about 50 ms in all, with RIFE 60) and sharpens 1080p to 4K (FSR 0.7 ms, ArtCNN+ 13 ms a frame) for a 4K 60 Hz screen. The card's sound goes to a Console audio stream that Discord and screen sharing hear, then to speakers. gpu-screen-recorder records the window with the card's sound, or keeps the last 30 seconds, into ~/Videos/Console."></p>
+<p align="center"><img src="screenshots/how-it-works.png" width="900" alt="How it works: the console sends 1080p60 over HDMI to the capture card, which goes over USB 3 to the Console player (mpv on the GPU). The player reads the card with no frame held back, optionally generates frames (about 50 ms in all, with RIFE 60) and upscales 1080p to 4K (FSR 0.7 ms, ArtCNN+ 13 ms a frame) for a 4K 60 Hz screen. The card's sound goes to a Console audio stream that Discord and screen sharing hear, then to speakers. gpu-screen-recorder records the window with the card's sound, or keeps the last 30 seconds, into ~/Videos/Console."></p>
 
 - `bin/console-capture`: the one helper. `status` (JSON for the panel), `play`, `open`, `quit`,
   `reconnect`, `set`, `console`, `record`, `snapshot`, `launcher`, `setup-framegen`.

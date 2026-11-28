@@ -75,7 +75,10 @@ Panel {
   // lives on pages behind the links at the bottom.
   property string page: "home"     // home, settings, remote, keys
   property string tile: ""         // the open tile on home: sharpen, edges, frames
-  function go(where) { root.page = where; root.tile = ""; root.cursor = -1 }
+  function go(where) {
+    root.page = where; root.tile = ""; root.cursor = -1
+    if (where === "remote") root.act(["remote", "scan"])  // look for consoles on the network while it is open
+  }
 
   readonly property color fg: root.bar ? root.bar.foreground : Commons.Color.foreground
   readonly property color dim: Qt.darker(fg, 1.25)  // captions stay readable on the cards
@@ -309,6 +312,130 @@ Panel {
     }
   }
 
+  // A big button, like Play on home: filled for the main action, quiet for the second one.
+  component BigButton: Rectangle {
+    id: big
+    property string target: ""
+    property string label: ""
+    property string detail: ""
+    property bool primary: true
+    property bool enabled: true
+    height: Style.space(detail !== "" ? 48 : 44)
+    radius: Style.cornerRadius + 2
+    opacity: enabled ? 1 : 0.5
+    color: primary ? Commons.Color.accent : (root.current === target ? root.hoverFill : root.track)
+    border.width: root.current === target ? 2 : 0
+    border.color: root.fg
+    Column {
+      anchors.centerIn: parent
+      Label {
+        anchors.horizontalCenter: parent.horizontalCenter
+        text: big.label
+        color: big.primary ? root.bg : root.fg
+        font.bold: big.primary
+        font.pixelSize: big.primary ? Style.font.body + 1 : Style.font.bodySmall
+      }
+      Label {
+        visible: big.detail !== ""
+        anchors.horizontalCenter: parent.horizontalCenter
+        text: big.detail
+        color: root.dim
+        font.pixelSize: Style.font.caption
+      }
+    }
+    MouseArea {
+      anchors.fill: parent
+      hoverEnabled: true
+      cursorShape: big.enabled ? Qt.PointingHandCursor : Qt.ArrowCursor
+      onContainsMouseChanged: if (containsMouse) root.point(big.target)
+      onClicked: if (big.enabled) root.activate(big.target)
+    }
+  }
+
+  // Remote Play: one card per platform, with its icon, name, state, steps and actions.
+  component PlatformCard: Rectangle {
+    id: card
+    property string glyph: ""
+    property string name: ""
+    property string line: ""
+    property color dot: root.dim
+    property var steps: []
+    property string primaryTarget: ""
+    property string primaryLabel: ""
+    property bool primaryEnabled: true
+    property string secondaryTarget: ""
+    property string secondaryLabel: ""
+    property string secondaryDetail: ""
+    width: parent ? parent.width : 0
+    height: cardCol.implicitHeight + Style.space(32)
+    radius: Style.cornerRadius + 4
+    color: root.well
+    Column {
+      id: cardCol
+      x: Style.space(16)
+      y: Style.space(16)
+      width: parent.width - Style.space(32)
+      spacing: Style.space(14)
+      Row {
+        width: parent.width
+        spacing: Style.space(12)
+        Rectangle {
+          width: Style.space(44); height: width
+          radius: Style.cornerRadius + 2
+          color: root.track
+          Label { anchors.centerIn: parent; text: card.glyph; font.pixelSize: Style.font.display }
+        }
+        Column {
+          anchors.verticalCenter: parent.verticalCenter
+          width: parent.width - Style.space(56)
+          spacing: Style.space(2)
+          Label { width: parent.width; text: card.name; font.bold: true; font.pixelSize: Style.font.heading }
+          Row {
+            width: parent.width
+            spacing: Style.space(6)
+            Rectangle { anchors.verticalCenter: parent.verticalCenter; width: Style.space(8); height: width; radius: width / 2; color: card.dot }
+            Label { width: parent.width - Style.space(14); text: card.line; color: root.dim; font.pixelSize: Style.font.bodySmall }
+          }
+        }
+      }
+      Column {
+        visible: card.steps.length > 0
+        width: parent.width
+        spacing: Style.space(8)
+        Repeater {
+          model: card.steps
+          Row {
+            required property string modelData
+            required property int index
+            width: cardCol.width
+            spacing: Style.space(10)
+            Label { id: stepNo; width: Style.space(56); text: root.t("remote.stepLabel").arg(index + 1); color: Commons.Color.accent; font.bold: true; font.pixelSize: Style.font.bodySmall }
+            Caption { width: parent.width - stepNo.width - Style.space(10); text: modelData; color: root.fg; font.pixelSize: Style.font.bodySmall }
+          }
+        }
+      }
+      Row {
+        id: cardButtons
+        width: parent.width
+        spacing: Style.space(8)
+        BigButton {
+          width: card.secondaryTarget !== "" ? (cardButtons.width - cardButtons.spacing) / 2 : cardButtons.width
+          target: card.primaryTarget
+          label: card.primaryLabel
+          enabled: card.primaryEnabled
+        }
+        BigButton {
+          visible: card.secondaryTarget !== ""
+          width: (cardButtons.width - cardButtons.spacing) / 2
+          primary: false
+          target: card.secondaryTarget
+          label: card.secondaryLabel
+          detail: card.secondaryDetail
+        }
+      }
+    }
+  }
+
   // A row with a label, optional second line and a switch or a value.
   component SettingRow: CursorSurface {
     id: row
@@ -413,6 +540,15 @@ Panel {
             text: "‹  " + (root.page === "settings" ? root.t("nav.settings") : root.page === "remote" ? root.t("remote.title") : root.t("keys.title"))
             font.pixelSize: Style.font.heading
             font.bold: true
+          }
+          Label {
+            visible: root.page === "remote"
+            anchors.right: parent.right
+            anchors.rightMargin: Style.space(4)
+            anchors.verticalCenter: parent.verticalCenter
+            text: root.t("remote.delay")
+            color: root.dim
+            font.pixelSize: Style.font.caption
           }
           MouseArea {
             anchors.fill: parent
@@ -1067,78 +1203,61 @@ Panel {
           }
         }
 
-        // ---------- Remote Play (no capture card needed) ----------
-        Card {
+        // ---------- Remote Play (Bogen "Current · Panel Remote Play page (v2)") ----------
+        // On its own page, and on home when no capture card is plugged in.
+        Item {
+          visible: root.showRemote && root.page === "home"
+          width: parent.width
+          implicitHeight: rpHomeTitle.implicitHeight
+          Label { id: rpHomeTitle; text: root.t("remote.title"); font.bold: true; font.pixelSize: Style.font.heading }
+          Label { anchors.right: parent.right; anchors.bottom: parent.bottom; text: root.t("remote.delay"); color: root.dim; font.pixelSize: Style.font.caption }
+        }
+        // PlayStation: install, then link (the three steps), then one card per linked console.
+        PlatformCard {
+          visible: root.showRemote && (!root.rp.ps.installed || root.psLinked.length === 0)
+          glyph: "󰐔"  // md-sony_playstation
+          name: root.psNearby.length > 0 ? root.psNearby[0].name : root.t("remote.ps")
+          line: !root.rp.ps.installed ? (root.rp.ps.installing ? root.t("remote.installing").arg("chiaki-ng") : root.t("remote.uses").arg("chiaki-ng"))
+            : root.psNearby.length > 0 ? root.t("remote.foundNotLinked") : root.t("remote.notLinked")
+          dot: root.rp.ps.installed ? Commons.Color.warn : root.dim
+          steps: root.rp.ps.installed ? [root.t("remote.s1"), root.t("remote.s2"), root.t("remote.s3")] : []
+          primaryTarget: root.rp.ps.installed ? "rp:ps-link" : "rp:ps-install"
+          primaryLabel: root.rp.ps.installed ? root.t("remote.link") : root.rp.ps.installing ? root.t("remote.installingShort") : root.t("remote.install")
+          primaryEnabled: root.rp.ps.installed || !root.rp.ps.installing
+        }
+        Repeater {
+          model: root.showRemote && root.rp.ps.installed ? root.psLinked : []
+          PlatformCard {
+            required property var modelData
+            glyph: "󰐔"
+            name: modelData.nickname
+            line: modelData.state === "on" ? root.t("remote.on") : modelData.state === "standby" ? root.t("remote.standby") : root.t("remote.away")
+            dot: modelData.state === "away" ? root.dim : (root.hostWidget ? root.hostWidget.green : Commons.Color.accent)
+            primaryTarget: "rp:ps-play:" + modelData.nickname
+            primaryLabel: root.t("remote.play")
+            primaryEnabled: modelData.state !== "away"
+          }
+        }
+        // Xbox: install, then Play (Greenlight shows the consoles) and Cloud Gaming.
+        PlatformCard {
           visible: root.showRemote
-          Item {
-            width: parent.width
-            implicitHeight: rpTitle.implicitHeight + Style.space(4)
-            Label { id: rpTitle; x: Style.space(8); y: Style.space(2); text: root.t("remote.title"); font.bold: true; font.pixelSize: Style.font.bodySmall }
-            Label {
-              anchors.right: parent.right
-              anchors.rightMargin: Style.space(8)
-              y: Style.space(2)
-              text: root.rp.running !== "" ? root.t("remote.running") : root.t("remote.delay")
-              color: root.rp.running !== "" ? Commons.Color.accent : root.dim
-              font.pixelSize: Style.font.caption
-            }
-          }
-          // PlayStation: install, then link (with the steps), then one row per linked console.
-          SettingRow {
-            visible: !root.rp.ps.installed
-            target: "rp:ps-install"
-            label: root.t("remote.ps")
-            detail: root.rp.ps.installing ? root.t("remote.installing").arg("chiaki-ng") : root.t("remote.uses").arg("chiaki-ng")
-            value: root.rp.ps.installing ? "" : root.t("remote.install")
-          }
-          SettingRow {
-            visible: root.rp.ps.installed && root.psLinked.length === 0
-            target: "rp:ps-link"
-            label: root.psNearby.length > 0 ? root.psNearby[0].name : root.t("remote.ps")
-            detail: root.psNearby.length > 0 ? root.t("remote.foundNotLinked") : root.t("remote.notLinked")
-            value: root.t("remote.link")
-          }
-          Column {
-            visible: root.rp.ps.installed && root.psLinked.length === 0
-            x: Style.space(8)
-            width: parent.width - Style.space(16)
-            spacing: Style.space(3)
-            bottomPadding: Style.space(4)
-            Repeater {
-              model: ["remote.step1", "remote.step2", "remote.step3"]
-              Caption { required property string modelData; width: parent.width; text: root.t(modelData) }
-            }
-          }
-          Repeater {
-            model: root.rp.ps.installed ? root.psLinked : []
-            SettingRow {
-              required property var modelData
-              target: "rp:ps-play:" + modelData.nickname
-              label: modelData.nickname
-              detail: modelData.state === "on" ? root.t("remote.on") : modelData.state === "standby" ? root.t("remote.standby") : root.t("remote.away")
-              value: modelData.state === "away" ? "" : root.t("remote.play")
-            }
-          }
-          // Xbox: install, then play (Greenlight shows the consoles; the first time it asks to sign in).
-          SettingRow {
-            target: root.rp.xbox.installed ? "rp:xbox-play" : "rp:xbox-install"
-            label: root.t("remote.xbox")
-            detail: !root.rp.xbox.installed ? (root.rp.xbox.installing ? root.t("remote.installing").arg("Greenlight") : root.t("remote.uses").arg("Greenlight")) : root.t("remote.xboxReady")
-            value: root.rp.xbox.installing ? "" : root.rp.xbox.installed ? root.t("remote.play") : root.t("remote.install")
-          }
-          SettingRow {
-            visible: root.rp.xbox.installed
-            target: "rp:cloud"
-            label: root.t("remote.cloud")
-            detail: root.t("remote.cloudDetail")
-            value: root.t("remote.open")
-          }
-          Caption {
-            x: Style.space(8)
-            width: parent.width - Style.space(16)
-            bottomPadding: Style.space(2)
-            text: root.t("remote.footer")
-          }
+          glyph: "󰖹"  // md-microsoft_xbox
+          name: root.t("remote.xbox")
+          line: !root.rp.xbox.installed ? (root.rp.xbox.installing ? root.t("remote.installing").arg("Greenlight") : root.t("remote.uses").arg("Greenlight"))
+            : root.t("remote.xboxReady")
+          dot: root.rp.xbox.installed ? (root.hostWidget ? root.hostWidget.green : Commons.Color.accent) : root.dim
+          primaryTarget: root.rp.xbox.installed ? "rp:xbox-play" : "rp:xbox-install"
+          primaryLabel: root.rp.xbox.installed ? root.t("remote.play") : root.rp.xbox.installing ? root.t("remote.installingShort") : root.t("remote.install")
+          primaryEnabled: root.rp.xbox.installed || !root.rp.xbox.installing
+          secondaryTarget: root.rp.xbox.installed ? "rp:cloud" : ""
+          secondaryLabel: root.t("remote.cloud")
+          secondaryDetail: root.t("remote.cloudShort")
+        }
+        Caption {
+          visible: root.showRemote
+          width: parent.width
+          leftPadding: Style.space(4)
+          text: root.t("remote.footer")
         }
 
         // ---------- Settings page: switches ----------
@@ -1184,13 +1303,6 @@ Panel {
         // ---------- Keys page: every key in the window ----------
         Card {
           visible: root.page === "keys"
-          Label {
-            leftPadding: Style.space(8)
-            topPadding: Style.space(2)
-            text: root.t("keys.title")
-            font.bold: true
-            font.pixelSize: Style.font.bodySmall
-          }
           Grid {
             id: keyGrid
             x: Style.space(8)
