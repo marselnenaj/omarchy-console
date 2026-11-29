@@ -346,7 +346,10 @@ def mpv_command(card, mode, s, session_path, use_framegen):
     if remote_stream:
         # Remote Play: console-remote-ps writes the console's own video (no re-encode) as NUT on
         # stdin; software decoding is ~80 ms faster here than the GPU decoders (Fable round 6).
-        cmd += ["--demuxer-lavf-format=nut", "--rebase-start-time=no", "--hwdec=no"]
+        cmd += ["--demuxer-lavf-format=nut", "--rebase-start-time=no", "--hwdec=no",
+                # A compressed network stream shows banding in skies and shadows; debanding
+                # smooths it for about 0.1 ms per frame (Fable round 4).
+                "--deband=yes"]
     elif mode:
         lavf = "video_size=%dx%d,framerate=%s" % (mode["width"], mode["height"], mode["fps"])
         if fmt in ("MJPG", "JPEG"):
