@@ -235,5 +235,14 @@
   "remote.connecting": "Kumokonekta sa %1",
   "remote.waking": "Ino-on ang PS5, 10 hanggang 30 segundo",
   "remote.connectingBody": "Lalabas ang larawan sa sandaling ito",
-  "remote.sessionEnded": "Natapos ang Remote Play mula sa panig ng console"
+  "remote.sessionEnded": "Natapos ang Remote Play mula sa panig ng console",
+  "remote.sessionMeta": "Remote Play, %1",
+  "remote.psInstallLine": "Tumatakbo sa Console window, parang may capture card",
+  "remote.psInstallNote": "Ginagawa ng Install ang bahagi ng Remote Play sa computer na ito. Ilang minuto ito at magtatanong bago mag-install ng mga package.",
+  "remote.pinSaved": "Naaalala ang passcode ng PS5",
+  "remote.pinSavedDetail": "Ang user na ito lang ang makakabasa nito; hindi na magtatanong ang PS5",
+  "remote.forget": "Kalimutan",
+  "remote.pinRemember": "R  tandaan ito sa computer na ito: %1",
+  "remote.on.short": "on",
+  "remote.off.short": "off"
 }

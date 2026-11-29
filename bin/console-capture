@@ -72,6 +72,9 @@ def live_stats():
         age = round((time.clock_gettime(time.CLOCK_MONOTONIC) - pts) * 1000)
         if age < 0 or age > 5000:
             age = None  # timestamps not on the monotonic clock
+    rs = remote_session() if current_session().get("remote") else None
+    if age is not None and rs and rs.get("rtt_ms"):
+        age += round(rs["rtt_ms"] / 2)  # the way over the network, measured at session start
     return {
         "fps": round(get("estimated-vf-fps") or 0, 2),
         "dropped": get("frame-drop-count") or 0,
@@ -114,7 +117,9 @@ def status():
         # Remote Play is offered when no capture card is plugged in (searching the network costs
         # under a second, cached for 8 s).
         "remote": remote.status(discover=card is None),
-        "remoteSession": remote_session(),
+        "remoteSession": remote_session() if is_running else None,
+        "session": {"remote": current_session().get("remote", "")} if is_running else None,
+        "remoteSetup": {"bridge": player.remote_bridge() is not None, "passcodeSaved": os.path.exists(player.passcode_path())},
         "audio": source,
         "console": s["consoles"].get(card["id"], "") if card else "",
         "running": is_running,
@@ -231,7 +236,20 @@ def remote_cmd(args):
         else:
             background("_play", "ps", args[2])  # fallback: chiaki-ng's own window
         return 0
+    if what == "forget-pin":
+        try:
+            os.remove(player.passcode_path())
+        except OSError:
+            pass
+        return 0
+    if what == "setup":
+        return run_in_terminal(os.path.join(ROOT, "bin", "console-capture-remote-setup"))
     if what == "pin" and len(args) > 1 and re.fullmatch(r"\d{4,8}", args[1]):
+        if "--remember" in args:
+            os.makedirs(os.path.dirname(player.passcode_path()), exist_ok=True)
+            fd = os.open(player.passcode_path(), os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+            os.write(fd, args[1].encode())
+            os.close(fd)
         # The console asks for the user's login passcode: hand it to the running bridge only.
         try:
             fd = os.open(player.remote_control_path(), os.O_WRONLY | os.O_NONBLOCK)
@@ -302,7 +320,18 @@ def set_value(key, value):
     return 0
 
 
+def current_session():
+    try:
+        with open(player.session_path(), encoding="utf-8") as handle:
+            return json.load(handle)
+    except (OSError, ValueError):
+        return {}
+
+
 def current_card():
+    session = current_session()
+    if session.get("remote"):
+        return session.get("card")  # a Remote Play session: its sound is the "Console" stream
     return devices.choose_card(devices.scan(), settings_mod.load()["card"])
 
 
@@ -374,7 +403,10 @@ def launcher(on):
 
 
 def setup_framegen():
-    script = os.path.join(ROOT, "bin", "console-capture-framegen-setup")
+    return run_in_terminal(os.path.join(ROOT, "bin", "console-capture-framegen-setup"))
+
+
+def run_in_terminal(script):
     for launcher_cmd in (["omarchy-launch-floating-terminal-with-presentation", script],
                          ["xdg-terminal-exec", script]):
         if shutil.which(launcher_cmd[0]):

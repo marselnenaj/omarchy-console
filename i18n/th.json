@@ -234,5 +234,14 @@
   "remote.connecting": "กำลังเชื่อมต่อกับ %1",
   "remote.waking": "กำลังเปิด PS5 ใช้เวลา 10 ถึง 30 วินาที",
   "remote.connectingBody": "ภาพจะปรากฏในอีกสักครู่",
-  "remote.sessionEnded": "Remote Play สิ้นสุดจากฝั่งคอนโซล"
+  "remote.sessionEnded": "Remote Play สิ้นสุดจากฝั่งคอนโซล",
+  "remote.sessionMeta": "Remote Play, %1",
+  "remote.psInstallLine": "เล่นในหน้าต่าง Console เหมือนใช้การ์ดจับภาพ",
+  "remote.psInstallNote": "ติดตั้งจะสร้างส่วน Remote Play บนคอมพิวเตอร์เครื่องนี้ ใช้เวลาไม่กี่นาทีและจะถามก่อนติดตั้งแพ็กเกจ",
+  "remote.pinSaved": "จำรหัสผ่าน PS5 แล้ว",
+  "remote.pinSavedDetail": "เฉพาะผู้ใช้นี้เท่านั้นที่อ่านได้ PS5 จะไม่ถามอีก",
+  "remote.forget": "ลืม",
+  "remote.pinRemember": "R  จำไว้บนคอมพิวเตอร์เครื่องนี้: %1",
+  "remote.on.short": "เปิด",
+  "remote.off.short": "ปิด"
 }

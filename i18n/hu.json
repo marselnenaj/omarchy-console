@@ -235,5 +235,14 @@
   "remote.connecting": "Csatlakozás: %1",
   "remote.waking": "A PS5 bekapcsol, 10–30 másodperc",
   "remote.connectingBody": "A kép mindjárt megjelenik",
-  "remote.sessionEnded": "A Remote Play a konzol oldalán véget ért"
+  "remote.sessionEnded": "A Remote Play a konzol oldalán véget ért",
+  "remote.sessionMeta": "Remote Play, %1",
+  "remote.psInstallLine": "A Console ablakában játszik, mint egy rögzítőkártyával",
+  "remote.psInstallNote": "A Telepítés felépíti a Remote Play részt ezen a számítógépen. Néhány percig tart, és csomagok telepítése előtt rákérdez.",
+  "remote.pinSaved": "A PS5 jelkódja megjegyezve",
+  "remote.pinSavedDetail": "Csak ez a felhasználó olvashatja; a PS5 nem kérdez újra",
+  "remote.forget": "Elfelejtés",
+  "remote.pinRemember": "R  jegyezd meg ezen a számítógépen: %1",
+  "remote.on.short": "be",
+  "remote.off.short": "ki"
 }

@@ -31,6 +31,7 @@ DEFAULTS = {
     "lagGuard": True,
     "replay": False,
     "hdr": False,
+    "remoteBitrate": 30,   # Mbit/s for PlayStation Remote Play at 1080p60 (the console's maximum)
 }
 
 
@@ -62,6 +63,8 @@ def clean(raw):
         s["antialias"] = aa
     elif isinstance(aa, bool):  # before 0.2: on meant FXAA; SMAA is the better default now
         s["antialias"] = "smaa" if aa else "off"
+    if isinstance(raw.get("remoteBitrate"), int) and 2 <= raw["remoteBitrate"] <= 100:
+        s["remoteBitrate"] = raw["remoteBitrate"]
     if raw.get("framegenMethod") in FRAMEGEN_METHODS:
         s["framegenMethod"] = raw["framegenMethod"]
     if raw.get("framegenTarget") in (60, 120):

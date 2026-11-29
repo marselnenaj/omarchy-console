@@ -235,5 +235,14 @@
   "remote.connecting": "%1 ga ulanmoqda",
   "remote.waking": "PS5 yoqilmoqda, 10 dan 30 soniyagacha",
   "remote.connectingBody": "Tasvir bir zumda paydo boʻladi",
-  "remote.sessionEnded": "Remote Play konsol tomonidan tugatildi"
+  "remote.sessionEnded": "Remote Play konsol tomonidan tugatildi",
+  "remote.sessionMeta": "Remote Play, %1",
+  "remote.psInstallLine": "Tasvir olish kartasidagi kabi Console oynasida oʻynaydi",
+  "remote.psInstallNote": "Oʻrnatish bu kompyuterda Remote Play qismini quradi. Bir necha daqiqa oladi va paketlarni oʻrnatishdan oldin soʻraydi.",
+  "remote.pinSaved": "PS5 paroli eslab qolindi",
+  "remote.pinSavedDetail": "Uni faqat shu foydalanuvchi oʻqiy oladi; PS5 qayta soʻramaydi",
+  "remote.forget": "Unutish",
+  "remote.pinRemember": "R  bu kompyuterda eslab qolish: %1",
+  "remote.on.short": "yoqiq",
+  "remote.off.short": "oʻchiq"
 }

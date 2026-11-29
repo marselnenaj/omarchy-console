@@ -235,5 +235,14 @@
   "remote.connecting": "%1에 연결하는 중",
   "remote.waking": "PS5를 켜는 중, 10~30초",
   "remote.connectingBody": "잠시 후 화면이 나타납니다",
-  "remote.sessionEnded": "Remote Play가 콘솔 쪽에서 종료되었습니다"
+  "remote.sessionEnded": "Remote Play가 콘솔 쪽에서 종료되었습니다",
+  "remote.sessionMeta": "Remote Play, %1",
+  "remote.psInstallLine": "캡처 카드처럼 Console 창에서 재생됩니다",
+  "remote.psInstallNote": "설치하면 이 컴퓨터에서 Remote Play 부분을 빌드합니다. 몇 분 걸리며 패키지를 설치하기 전에 먼저 묻습니다.",
+  "remote.pinSaved": "PS5 패스코드를 기억함",
+  "remote.pinSavedDetail": "이 사용자만 읽을 수 있으며 PS5는 다시 묻지 않습니다",
+  "remote.forget": "잊기",
+  "remote.pinRemember": "R  이 컴퓨터에 기억: %1",
+  "remote.on.short": "켬",
+  "remote.off.short": "끔"
 }

@@ -236,5 +236,14 @@
   "remote.connecting": "Savienojas ar %1",
   "remote.waking": "PS5 tiek ieslēgta, 10 līdz 30 sekundes",
   "remote.connectingBody": "Attēls parādīsies pēc brīža",
-  "remote.sessionEnded": "Remote Play beidzās konsoles pusē"
+  "remote.sessionEnded": "Remote Play beidzās konsoles pusē",
+  "remote.sessionMeta": "Remote Play, %1",
+  "remote.psInstallLine": "Darbojas Console logā, kā ar tveršanas karti",
+  "remote.psInstallNote": "Uzstādīt uzbūvē Remote Play daļu šajā datorā. Tas aizņem dažas minūtes un pirms pakotņu uzstādīšanas pajautā.",
+  "remote.pinSaved": "PS5 piekļuves kods atcerēts",
+  "remote.pinSavedDetail": "Tikai šis lietotājs to var izlasīt; PS5 vairs nejautā",
+  "remote.forget": "Aizmirst",
+  "remote.pinRemember": "R  atcerēties šajā datorā: %1",
+  "remote.on.short": "ieslēgts",
+  "remote.off.short": "izslēgts"
 }

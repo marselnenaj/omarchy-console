@@ -235,5 +235,14 @@
   "remote.connecting": "Ühendan: %1",
   "remote.waking": "PS5 lülitub sisse, 10 kuni 30 sekundit",
   "remote.connectingBody": "Pilt ilmub hetke pärast",
-  "remote.sessionEnded": "Remote Play lõppes konsooli poolel"
+  "remote.sessionEnded": "Remote Play lõppes konsooli poolel",
+  "remote.sessionMeta": "Remote Play, %1",
+  "remote.psInstallLine": "Mängib Console'i aknas, nagu salvestuskaardiga",
+  "remote.psInstallNote": "Paigaldamine ehitab Remote Play osa sellel arvutil. See võtab mõne minuti ja küsib enne pakettide paigaldamist.",
+  "remote.pinSaved": "PS5 pääsukood on meelde jäetud",
+  "remote.pinSavedDetail": "Seda saab lugeda ainult see kasutaja; PS5 ei küsi enam",
+  "remote.forget": "Unusta",
+  "remote.pinRemember": "R  jäta see sellel arvutil meelde: %1",
+  "remote.on.short": "sees",
+  "remote.off.short": "väljas"
 }

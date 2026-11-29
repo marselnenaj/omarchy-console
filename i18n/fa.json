@@ -235,5 +235,14 @@
   "remote.connecting": "در حال اتصال به %1",
   "remote.waking": "PS5 در حال روشن شدن است، ۱۰ تا ۳۰ ثانیه",
   "remote.connectingBody": "تصویر چند لحظه دیگر ظاهر می‌شود",
-  "remote.sessionEnded": "Remote Play از سمت کنسول پایان یافت"
+  "remote.sessionEnded": "Remote Play از سمت کنسول پایان یافت",
+  "remote.sessionMeta": "Remote Play، %1",
+  "remote.psInstallLine": "در پنجره Console پخش می‌شود، مثل کارت کپچر",
+  "remote.psInstallNote": "نصب، بخش Remote Play را روی این رایانه می‌سازد. چند دقیقه طول می‌کشد و پیش از نصب بسته‌ها می‌پرسد.",
+  "remote.pinSaved": "رمز PS5 به خاطر سپرده شد",
+  "remote.pinSavedDetail": "فقط همین کاربر می‌تواند آن را بخواند؛ PS5 دیگر نمی‌پرسد",
+  "remote.forget": "فراموش کن",
+  "remote.pinRemember": "R  آن را روی این رایانه به خاطر بسپار: %1",
+  "remote.on.short": "روشن",
+  "remote.off.short": "خاموش"
 }

@@ -68,6 +68,8 @@ def capture_target():
 
 
 def _sound(card):
+    if card and card.get("remote"):
+        return "app:Console"  # the bridge plays the game's sound as its own "Console" stream
     source = audio.match_source(audio.list_sources(), card.get("usbPath", "")) if card else None
     return source or "default_output"
 

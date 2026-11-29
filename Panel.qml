@@ -144,7 +144,11 @@ Panel {
       "switch-2": "Switch 2", "switch": "Switch", "steam-deck": "Steam Deck", "pc": "PC"}
     return names[id] || (id === "camera" ? t("device.camera") : t("device.other"))
   }
+  // A Remote Play session runs in the Console window: it takes the place of the card.
+  readonly property string remoteSession: playing && s.session && s.session.remote ? s.session.remote : ""
+  readonly property bool psInstalled: (s.remoteSetup && s.remoteSetup.bridge) || (rp.ps && rp.ps.installed)
   readonly property string title: {
+    if (remoteSession !== "") return remoteSession
     var name = consoleName(s.console || "")
     if (name !== "" && s.console !== "other") return name
     return hasCard ? s.card.name : t("title")
@@ -159,6 +163,7 @@ Panel {
   function fps(value) { return Commons.I18n.formatNumber ? Commons.I18n.formatNumber(value) : String(value) }
   readonly property string modeLine: s.mode ? t("mode.line").arg(s.mode.width).arg(s.mode.height).arg(fps(s.mode.fps)) : ""
   readonly property string meta: {
+    if (remoteSession !== "") return t("remote.sessionMeta").arg(live && live.since ? duration(live.since) : t("state.starting"))
     if (!hasCard) return t("state.nocard")
     if (playing && live && live.since) return duration(live.since)
     if (playing) return t("state.starting")
@@ -182,7 +187,7 @@ Panel {
       return list
     }
     if (showRemote) {
-      if (!rp.ps.installed) list.push("rp:ps-install")
+      if (!psInstalled) list.push("rp:ps-setup")
       else if (psLinked.length === 0) list.push("rp:ps-link")
       else for (var r = 0; r < psLinked.length; r++) {
         list.push("rp:ps-play:" + psLinked[r].nickname)
@@ -192,7 +197,7 @@ Panel {
       if (rp.xbox.installed) list.push("rp:cloud")
     }
     if (page === "home" && rp.running !== "") list.push("rp:fullscreen", "rp:stop")
-    if (page === "home" && hasCard) {
+    if (page === "home" && (hasCard || remoteSession !== "")) {
       list.push("primary")
       if (playing) {
         if (rec.available) list.push("record", "save")
@@ -220,6 +225,7 @@ Panel {
       }
       list.push("hdr")
       if (rec.available) list.push("replay")
+      if (s.remoteSetup && s.remoteSetup.passcodeSaved) list.push("rp:forget-pin")
       list.push("autoOpen", "launcher")
       if (playing) list.push("reconnect")
     }
@@ -239,7 +245,8 @@ Panel {
     else if (id === "back") root.go(root.page === "link" ? "remote" : "home")
     else if (id.indexOf("nav:") === 0) root.go(id.slice(4))
     else if (id.indexOf("tile:") === 0) root.tile = root.tile === id.slice(5) ? "" : id.slice(5)
-    else if (id === "rp:ps-install" && !rp.ps.installing) root.act(["remote", "install", "ps"])
+    else if (id === "rp:ps-setup") root.act(["remote", "setup"])
+    else if (id === "rp:forget-pin") root.act(["remote", "forget-pin"])
     else if (id === "rp:ps-link") root.startLink()
     else if (id === "link:next") root.linkStep = root.accountKnown ? 3 : 2
     else if (id === "link:login") root.act(["remote", "login"])
@@ -851,7 +858,7 @@ Panel {
 
         // ---------- Home: the one big action, and what to do while playing ----------
         Rectangle {
-          visible: root.page === "home" && root.hasCard
+          visible: root.page === "home" && (root.hasCard || root.remoteSession !== "")
           width: parent.width
           height: Style.space(52)
           radius: Style.cornerRadius + 2
@@ -920,7 +927,7 @@ Panel {
                 Label {
                   id: playBtnLabel
                   text: playBtn.modelData === "save" ? root.t("record.save")
-                    : playBtn.modelData === "quit" ? root.t("action.quit")
+                    : playBtn.modelData === "quit" ? (root.remoteSession !== "" ? root.t("remote.stop") : root.t("action.quit"))
                     : playBtn.recording ? root.t("record.stop").arg(root.clock(root.rec.since)) : root.t("record.start")
                   color: playBtn.recording ? Commons.Color.urgent : root.fg
                   font.pixelSize: Style.font.bodySmall
@@ -1455,19 +1462,18 @@ Panel {
         }
         // PlayStation: install, then link (the three steps), then one card per linked console.
         PlatformCard {
-          visible: root.showRemote && (!root.rp.ps.installed || root.psLinked.length === 0)
+          visible: root.showRemote && (!root.psInstalled || root.psLinked.length === 0)
           glyph: "󰐔"  // md-sony_playstation
           name: root.psNearby.length > 0 ? root.psNearby[0].name : root.t("remote.ps")
-          line: !root.rp.ps.installed ? (root.rp.ps.installing ? root.t("remote.installing").arg("chiaki-ng") : root.t("remote.uses").arg("chiaki-ng"))
+          line: !root.psInstalled ? root.t("remote.psInstallLine")
             : root.psNearby.length > 0 ? root.t("remote.foundNotLinked") : root.t("remote.notLinked")
-          dot: root.rp.ps.installed ? Commons.Color.warn : root.dim
-          steps: root.rp.ps.installed ? [root.t("remote.s1"), root.t("remote.s2"), root.t("remote.s3")] : []
-          primaryTarget: root.rp.ps.installed ? "rp:ps-link" : "rp:ps-install"
-          primaryLabel: root.rp.ps.installed ? root.t("remote.link") : root.rp.ps.installing ? root.t("remote.installingShort") : root.t("remote.install")
-          primaryEnabled: root.rp.ps.installed || !root.rp.ps.installing
+          dot: root.psInstalled ? Commons.Color.warn : root.dim
+          note: root.psInstalled ? "" : root.t("remote.psInstallNote")
+          primaryTarget: root.psInstalled ? "rp:ps-link" : "rp:ps-setup"
+          primaryLabel: root.psInstalled ? root.t("remote.link") : root.t("remote.install")
         }
         Repeater {
-          model: root.showRemote && root.rp.ps.installed ? root.psLinked : []
+          model: root.showRemote && root.psInstalled ? root.psLinked : []
           PlatformCard {
             required property var modelData
             glyph: "󰐔"
@@ -1533,6 +1539,13 @@ Panel {
             detail: root.t("replay.detail")
             showSwitch: true
             checked: root.conf.replay === true
+          }
+          SettingRow {
+            visible: root.s.remoteSetup && root.s.remoteSetup.passcodeSaved === true
+            target: "rp:forget-pin"
+            label: root.t("remote.pinSaved")
+            detail: root.t("remote.pinSavedDetail")
+            value: root.t("remote.forget")
           }
           SettingRow {
             target: "autoOpen"

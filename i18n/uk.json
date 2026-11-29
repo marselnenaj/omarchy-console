@@ -237,5 +237,14 @@
   "remote.connecting": "Підключення до %1",
   "remote.waking": "Вмикаємо PS5, 10–30 секунд",
   "remote.connectingBody": "Зображення з'явиться за мить",
-  "remote.sessionEnded": "Remote Play завершено з боку консолі"
+  "remote.sessionEnded": "Remote Play завершено з боку консолі",
+  "remote.sessionMeta": "Remote Play, %1",
+  "remote.psInstallLine": "Грає у вікні Console, як із картою захоплення",
+  "remote.psInstallNote": "Встановити збирає частину Remote Play на цьому комп'ютері. Це триває кілька хвилин і перед встановленням пакетів питає дозвіл.",
+  "remote.pinSaved": "Код доступу PS5 запам'ятано",
+  "remote.pinSavedDetail": "Прочитати його може лише цей користувач; PS5 більше не питає",
+  "remote.forget": "Забути",
+  "remote.pinRemember": "R  запам'ятати на цьому комп'ютері: %1",
+  "remote.on.short": "увімк.",
+  "remote.off.short": "вимк."
 }

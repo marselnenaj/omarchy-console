@@ -237,5 +237,14 @@
   "remote.connecting": "Povezovanje z %1",
   "remote.waking": "Vklapljanje PS5, 10 do 30 sekund",
   "remote.connectingBody": "Slika se bo kmalu prikazala",
-  "remote.sessionEnded": "Remote Play se je končal na strani konzole"
+  "remote.sessionEnded": "Remote Play se je končal na strani konzole",
+  "remote.sessionMeta": "Remote Play, %1",
+  "remote.psInstallLine": "Predvaja v oknu Console, kot z zajemalno kartico",
+  "remote.psInstallNote": "Namesti zgradi del Remote Play na tem računalniku. Traja nekaj minut in vpraša, preden namesti pakete.",
+  "remote.pinSaved": "Geslo za PS5 je zapomnjeno",
+  "remote.pinSavedDetail": "Preberati ga zmore samo ta uporabnik; PS5 ne vpraša več",
+  "remote.forget": "Pozabi",
+  "remote.pinRemember": "R  zapomni si na tem računalniku: %1",
+  "remote.on.short": "vklopljeno",
+  "remote.off.short": "izklopljeno"
 }

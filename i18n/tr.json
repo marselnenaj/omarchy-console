@@ -235,5 +235,14 @@
   "remote.connecting": "%1 ile bağlantı kuruluyor",
   "remote.waking": "PS5 açılıyor, 10 ila 30 saniye",
   "remote.connectingBody": "Görüntü birazdan gelir",
-  "remote.sessionEnded": "Remote Play konsol tarafında sona erdi"
+  "remote.sessionEnded": "Remote Play konsol tarafında sona erdi",
+  "remote.sessionMeta": "Remote Play, %1",
+  "remote.psInstallLine": "Yakalama kartında olduğu gibi Console penceresinde oynar",
+  "remote.psInstallNote": "Kur, Remote Play kısmını bu bilgisayarda derler. Birkaç dakika sürer ve paketleri kurmadan önce sorar.",
+  "remote.pinSaved": "PS5 parolası hatırlanıyor",
+  "remote.pinSavedDetail": "Yalnızca bu kullanıcı okuyabilir; PS5 bir daha sormaz",
+  "remote.forget": "Unut",
+  "remote.pinRemember": "R  bu bilgisayarda hatırla: %1",
+  "remote.on.short": "açık",
+  "remote.off.short": "kapalı"
 }

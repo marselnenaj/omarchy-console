@@ -235,5 +235,14 @@
   "remote.connecting": "Verbinden met %1",
   "remote.waking": "De PS5 wordt aangezet, 10 tot 30 seconden",
   "remote.connectingBody": "Het beeld verschijnt zo",
-  "remote.sessionEnded": "Remote Play is beëindigd aan de kant van de console"
+  "remote.sessionEnded": "Remote Play is beëindigd aan de kant van de console",
+  "remote.sessionMeta": "Remote Play, %1",
+  "remote.psInstallLine": "Speelt in het Console-venster, zoals met een capturekaart",
+  "remote.psInstallNote": "Installeren bouwt het Remote Play-deel op deze computer. Dat duurt een paar minuten en vraagt toestemming voordat pakketten worden geïnstalleerd.",
+  "remote.pinSaved": "PS5-toegangscode onthouden",
+  "remote.pinSavedDetail": "Alleen deze gebruiker kan hem lezen; de PS5 vraagt er niet meer naar",
+  "remote.forget": "Vergeten",
+  "remote.pinRemember": "R  onthouden op deze computer: %1",
+  "remote.on.short": "aan",
+  "remote.off.short": "uit"
 }

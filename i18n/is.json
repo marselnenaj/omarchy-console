@@ -235,5 +235,14 @@
   "remote.connecting": "Tengist %1",
   "remote.waking": "Kveikt á PS5, 10 til 30 sekúndur",
   "remote.connectingBody": "Myndin birtist eftir smástund",
-  "remote.sessionEnded": "Remote Play lauk frá hlið leikjatölvunnar"
+  "remote.sessionEnded": "Remote Play lauk frá hlið leikjatölvunnar",
+  "remote.sessionMeta": "Remote Play, %1",
+  "remote.psInstallLine": "Spilar í Console-glugganum, eins og með upptökukorti",
+  "remote.psInstallNote": "Uppsetning smíðar Remote Play hlutann á þessari tölvu. Það tekur nokkrar mínútur og spyr áður en pakkar eru settir upp.",
+  "remote.pinSaved": "Aðgangskóði PS5 geymdur",
+  "remote.pinSavedDetail": "Aðeins þessi notandi getur lesið hann; PS5 spyr ekki aftur",
+  "remote.forget": "Gleyma",
+  "remote.pinRemember": "R  muna á þessari tölvu: %1",
+  "remote.on.short": "á",
+  "remote.off.short": "af"
 }

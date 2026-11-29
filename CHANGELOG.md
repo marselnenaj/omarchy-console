@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- PlayStation Remote Play in the Console window (a bridge on chiaki-ng's library,
+  AGPL, built by Install): the window's overlay, keys, upscaling, frame generation
+  and recording work as with a capture card; 1080p60 at 30 Mbit/s; the login
+  passcode is typed into the window and can be remembered; clips record only the
+  game's sound.
 - Remote Play without a capture card: PlayStation 5 and 4 through chiaki-ng, Xbox
   and Xbox Cloud Gaming through Greenlight, installed by Console (pinned releases,
   SHA-256 checked), with a guided link in the panel and wake from rest mode.

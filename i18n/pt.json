@@ -236,5 +236,14 @@
   "remote.connecting": "A ligar a %1",
   "remote.waking": "A ligar a PS5, 10 a 30 segundos",
   "remote.connectingBody": "A imagem aparece daqui a pouco",
-  "remote.sessionEnded": "O Remote Play foi terminado pela consola"
+  "remote.sessionEnded": "O Remote Play foi terminado pela consola",
+  "remote.sessionMeta": "Remote Play, %1",
+  "remote.psInstallLine": "Corre na janela do Console, como com placa de captura",
+  "remote.psInstallNote": "Instalar compila a parte do Remote Play neste computador. Demora alguns minutos e pergunta antes de instalar pacotes.",
+  "remote.pinSaved": "Código de acesso da PS5 memorizado",
+  "remote.pinSavedDetail": "Só este utilizador o pode ler; a PS5 não volta a perguntar",
+  "remote.forget": "Esquecer",
+  "remote.pinRemember": "R  memorizar neste computador: %1",
+  "remote.on.short": "ligado",
+  "remote.off.short": "desligado"
 }

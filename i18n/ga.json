@@ -238,5 +238,14 @@
   "remote.connecting": "Ag nascadh le %1",
   "remote.waking": "Ag cur an PS5 air, 10 go 30 soicind",
   "remote.connectingBody": "Beidh an pictiúr le feiceáil i gceann nóiméid",
-  "remote.sessionEnded": "Chríochnaigh Remote Play ar thaobh an chonsóil"
+  "remote.sessionEnded": "Chríochnaigh Remote Play ar thaobh an chonsóil",
+  "remote.sessionMeta": "Remote Play, %1",
+  "remote.psInstallLine": "Seinntear i bhfuinneog Console, mar a bheadh cárta gabhála ann",
+  "remote.psInstallNote": "Tógann Suiteáil an chuid Remote Play ar an ríomhaire seo. Tógann sé cúpla nóiméad agus fiafraíonn sé sula suiteálann sé pacáistí.",
+  "remote.pinSaved": "Cuimhnítear paschód an PS5",
+  "remote.pinSavedDetail": "Is féidir leis an úsáideoir seo amháin é a léamh; ní fhiafraíonn an PS5 arís",
+  "remote.forget": "Déan dearmad",
+  "remote.pinRemember": "R  cuimhnigh air ar an ríomhaire seo: %1",
+  "remote.on.short": "air",
+  "remote.off.short": "as"
 }

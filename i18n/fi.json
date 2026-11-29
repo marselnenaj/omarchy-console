@@ -235,5 +235,14 @@
   "remote.connecting": "Yhdistetään: %1",
   "remote.waking": "PS5 käynnistyy, 10–30 sekuntia",
   "remote.connectingBody": "Kuva ilmestyy hetken kuluttua",
-  "remote.sessionEnded": "Remote Play päättyi konsolin puolelta"
+  "remote.sessionEnded": "Remote Play päättyi konsolin puolelta",
+  "remote.sessionMeta": "Remote Play, %1",
+  "remote.psInstallLine": "Toistuu Console-ikkunassa, kuten kaappauskortilla",
+  "remote.psInstallNote": "Asennus rakentaa Remote Play -osan tälle tietokoneelle. Se kestää muutaman minuutin ja kysyy ennen pakettien asentamista.",
+  "remote.pinSaved": "PS5:n pääsykoodi muistetaan",
+  "remote.pinSavedDetail": "Vain tämä käyttäjä voi lukea sen; PS5 ei kysy enää",
+  "remote.forget": "Unohda",
+  "remote.pinRemember": "R  muista se tällä tietokoneella: %1",
+  "remote.on.short": "päällä",
+  "remote.off.short": "pois"
 }

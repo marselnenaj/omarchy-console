@@ -236,5 +236,14 @@
   "remote.connecting": "Pripája sa k %1",
   "remote.waking": "Zapína sa PS5, 10 až 30 sekúnd",
   "remote.connectingBody": "Obraz sa zjaví o chvíľu",
-  "remote.sessionEnded": "Remote Play skončil na strane konzoly"
+  "remote.sessionEnded": "Remote Play skončil na strane konzoly",
+  "remote.sessionMeta": "Remote Play, %1",
+  "remote.psInstallLine": "Hrá sa v okne Console, ako so záznamovou kartou",
+  "remote.psInstallNote": "Inštalovať zostaví časť Remote Play na tomto počítači. Trvá to niekoľko minút a pred inštaláciou balíkov sa opýta.",
+  "remote.pinSaved": "Prístupový kód PS5 je zapamätaný",
+  "remote.pinSavedDetail": "Prečítať ho môže len tento používateľ; PS5 sa už nepýta",
+  "remote.forget": "Zabudnúť",
+  "remote.pinRemember": "R  zapamätať na tomto počítači: %1",
+  "remote.on.short": "zap.",
+  "remote.off.short": "vyp."
 }

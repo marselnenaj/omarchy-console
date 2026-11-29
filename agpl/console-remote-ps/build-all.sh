@@ -25,7 +25,7 @@ cmake -Wno-dev -G Ninja -S "$WORK/chiaki-ng" -B "$WORK/build-chiaki" -DCMAKE_BUI
   -DCHIAKI_ENABLE_SPEEX=OFF -DCHIAKI_ENABLE_STEAM_SHORTCUT=OFF -DCHIAKI_USE_SYSTEM_CURL=ON > "$WORK/cmake.log" 2>&1
 ninja -C "$WORK/build-chiaki" > "$WORK/ninja.log" 2>&1
 B="$WORK/build-chiaki"
-cc -O2 -Wall -Wextra -Wno-unused-parameter -o "$DEST/console-remote-ps" "$HERE/src/console-remote-ps.c" \
+cc -O2 -Wall -Wextra -Wno-unused-parameter -o "$DEST/console-remote-ps" "$HERE/console-remote-ps.c" \
   -I"$WORK/chiaki-ng/lib/include" -I"$B/lib/include" \
   "$B/lib/libchiaki.a" "$B/third-party/libjerasure.a" "$B/third-party/libgf_complete.a" "$B/third-party/nanopb/libprotobuf-nanopb.a" \
   $(pkg-config --cflags --libs libavformat libavcodec libavutil sdl2 opus openssl json-c miniupnpc libcurl libevent libevent_pthreads) -lpthread -lm

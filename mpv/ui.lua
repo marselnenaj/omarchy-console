@@ -436,7 +436,8 @@ render = function()
     -- The PlayStation asks for the login passcode of its user: typed here, sent only to the console.
     local dots = {}
     for i = 1, 4 do dots[i] = i <= #st.pin and "●" or "○" end
-    centreCard(nil, t("remote.pinTitle"), { t("remote.pinBody"), table.concat(dots, "  ") }, nil)
+    centreCard(nil, t("remote.pinTitle"), { t("remote.pinBody"), table.concat(dots, "  "),
+      fill(t("remote.pinRemember"), st.remember and t("remote.on.short") or t("remote.off.short")) }, nil)
   elseif not st.first and session.remote then
     centreCard(nil, fill(t("remote.connecting"), session.card or "PlayStation"),
       { rs.phase == "waking" and t("remote.waking") or t("remote.connectingBody") }, nil)
@@ -614,10 +615,11 @@ end
 
 -- Remote Play: the passcode the PlayStation asks for, typed with the number keys.
 st.pin = ""
+st.remember = false
 local pinKeys = false
 local function sendPin()
   if #st.pin < 4 then return end
-  helper({ "remote", "pin", st.pin })
+  helper(st.remember and { "remote", "pin", st.pin, "--remember" } or { "remote", "pin", st.pin })
   st.pin = ""
 end
 local function setPinKeys(on)
@@ -636,8 +638,10 @@ local function setPinKeys(on)
   if on then
     mp.add_forced_key_binding("BS", "console-pin-bs", function() st.pin = st.pin:sub(1, -2); render() end)
     mp.add_forced_key_binding("ENTER", "console-pin-enter", function() sendPin(); render() end)
+    mp.add_forced_key_binding("r", "console-pin-remember", function() st.remember = not st.remember; render() end)
   else
     mp.remove_key_binding("console-pin-bs"); mp.remove_key_binding("console-pin-enter")
+    mp.remove_key_binding("console-pin-remember")
   end
 end
 if session.remote then

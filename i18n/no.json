@@ -235,5 +235,14 @@
   "remote.connecting": "Kobler til %1",
   "remote.waking": "Slår på PS5-en, 10 til 30 sekunder",
   "remote.connectingBody": "Bildet vises om et øyeblikk",
-  "remote.sessionEnded": "Remote Play ble avsluttet fra konsollens side"
+  "remote.sessionEnded": "Remote Play ble avsluttet fra konsollens side",
+  "remote.sessionMeta": "Remote Play, %1",
+  "remote.psInstallLine": "Spilles i Console-vinduet, som med opptakskort",
+  "remote.psInstallNote": "Installer bygger Remote Play-delen på denne datamaskinen. Det tar noen minutter og spør før pakker installeres.",
+  "remote.pinSaved": "PS5-tilgangskode husket",
+  "remote.pinSavedDetail": "Bare denne brukeren kan lese den; PS5-en spør ikke igjen",
+  "remote.forget": "Glem",
+  "remote.pinRemember": "R  husk den på denne datamaskinen: %1",
+  "remote.on.short": "på",
+  "remote.off.short": "av"
 }

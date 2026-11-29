@@ -234,5 +234,14 @@
   "remote.connecting": "%1 に接続中",
   "remote.waking": "PS5 の電源を入れています。10 秒から 30 秒かかります",
   "remote.connectingBody": "まもなく映像が表示されます",
-  "remote.sessionEnded": "Remote Play はゲーム機側で終了しました"
+  "remote.sessionEnded": "Remote Play はゲーム機側で終了しました",
+  "remote.sessionMeta": "Remote Play、%1",
+  "remote.psInstallLine": "キャプチャカードのように Console のウィンドウで再生します",
+  "remote.psInstallNote": "インストールすると、このコンピューターで Remote Play の部分をビルドします。数分かかり、パッケージをインストールする前に確認します。",
+  "remote.pinSaved": "PS5 のパスコードを記憶しました",
+  "remote.pinSavedDetail": "このユーザーだけが読めます。PS5 はもう確認しません",
+  "remote.forget": "忘れる",
+  "remote.pinRemember": "R  このコンピューターに記憶: %1",
+  "remote.on.short": "オン",
+  "remote.off.short": "オフ"
 }

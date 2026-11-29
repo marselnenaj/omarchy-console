@@ -235,5 +235,14 @@
   "remote.connecting": "Σύνδεση με %1",
   "remote.waking": "Το PS5 ενεργοποιείται, 10 έως 30 δευτερόλεπτα",
   "remote.connectingBody": "Η εικόνα εμφανίζεται σε λίγο",
-  "remote.sessionEnded": "Το Remote Play τερματίστηκε από την πλευρά της κονσόλας"
+  "remote.sessionEnded": "Το Remote Play τερματίστηκε από την πλευρά της κονσόλας",
+  "remote.sessionMeta": "Remote Play, %1",
+  "remote.psInstallLine": "Παίζει στο παράθυρο του Console, όπως με κάρτα λήψης",
+  "remote.psInstallNote": "Η εγκατάσταση χτίζει το τμήμα Remote Play σε αυτόν τον υπολογιστή. Παίρνει μερικά λεπτά και ρωτά πριν εγκαταστήσει πακέτα.",
+  "remote.pinSaved": "Ο κωδικός του PS5 αποθηκεύτηκε",
+  "remote.pinSavedDetail": "Μόνο αυτός ο χρήστης μπορεί να τον διαβάσει· το PS5 δεν ρωτά ξανά",
+  "remote.forget": "Διαγραφή",
+  "remote.pinRemember": "R  να τον θυμάσαι σε αυτόν τον υπολογιστή: %1",
+  "remote.on.short": "ναι",
+  "remote.off.short": "όχι"
 }

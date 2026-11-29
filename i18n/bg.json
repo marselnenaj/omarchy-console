@@ -235,5 +235,14 @@
   "remote.connecting": "Свързване с %1",
   "remote.waking": "PS5 се включва, 10 до 30 секунди",
   "remote.connectingBody": "Картината се появява след малко",
-  "remote.sessionEnded": "Remote Play приключи от страна на конзолата"
+  "remote.sessionEnded": "Remote Play приключи от страна на конзолата",
+  "remote.sessionMeta": "Remote Play, %1",
+  "remote.psInstallLine": "Играе се в прозореца на Console, като с карта за заснемане",
+  "remote.psInstallNote": "Инсталирането изгражда частта Remote Play на този компютър. Отнема няколко минути и пита, преди да инсталира пакети.",
+  "remote.pinSaved": "Кодът на PS5 е запомнен",
+  "remote.pinSavedDetail": "Само този потребител може да го чете; PS5 не пита отново",
+  "remote.forget": "Забрави",
+  "remote.pinRemember": "R  запомни го на този компютър: %1",
+  "remote.on.short": "вкл.",
+  "remote.off.short": "изкл."
 }

@@ -235,5 +235,14 @@
   "remote.connecting": "Connecting to %1",
   "remote.waking": "Turning the PS5 on, 10 to 30 seconds",
   "remote.connectingBody": "The picture appears in a moment",
-  "remote.sessionEnded": "Remote Play ended on the console's side"
+  "remote.sessionEnded": "Remote Play ended on the console's side",
+  "remote.sessionMeta": "Remote Play, %1",
+  "remote.psInstallLine": "Plays in the Console window, like a capture card",
+  "remote.psInstallNote": "Install builds the Remote Play part on this computer. It takes a few minutes and asks before it installs packages.",
+  "remote.pinSaved": "PS5 passcode remembered",
+  "remote.pinSavedDetail": "Only this user can read it; the PS5 does not ask again",
+  "remote.forget": "Forget",
+  "remote.pinRemember": "R  remember it on this computer: %1",
+  "remote.on.short": "on",
+  "remote.off.short": "off"
 }

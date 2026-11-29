@@ -162,8 +162,10 @@ generation) are the equivalents that run everywhere.
 No card? Console plays your console over the network instead. With no card plugged in, the
 panel shows **Remote Play**; with a card, open it from **Play over your network**.
 
-- **PlayStation 5 and 4** through [chiaki-ng](https://github.com/streetpea/chiaki-ng). Press
-  **Install**, then **Link**: the panel walks you through it. Turn on Remote Play on the
+- **PlayStation 5 and 4**, in the same Console window as a capture card: overlay, keys, full
+  screen, upscaling, anti-aliasing, frame generation and recording all work. Press **Install**
+  (it builds the Remote Play part once, from chiaki-ng's library), then **Link**: the panel walks
+  you through it. Turn on Remote Play on the
   console, sign in to PlayStation Network once (skipped when chiaki-ng already knows your
   account), choose Link Device and type its 8-digit code into the panel. After that **Play**
   wakes the console from rest mode and streams it. Turn your controller on connected to this
@@ -173,7 +175,12 @@ panel shows **Remote Play**; with a card, open it from **Play over your network*
   **Play** opens it on your consoles; the first time, sign in with your Microsoft account.
 - **Xbox Cloud Gaming**: Game Pass games with no console at all, from the same app.
 
-Console installs both clients for you, as fixed releases checked against their SHA-256, into
+The stream is 1080p at 60 fps (the PS5's own Remote Play maximum) at 30 Mbit/s, set with
+`remoteBitrate`. When the PS5 asks for its user's login passcode, type it into the window; with
+`R` it is remembered for this user only (`~/.config/console-capture/ps5-passcode`, readable by
+nobody else), and Settings can forget it.
+
+Console installs the Xbox client for you, as a fixed release checked against its SHA-256, into
 `~/.local/opt/console-capture/remote`; a chiaki-ng or Greenlight you installed yourself is used
 as is. Over the network the picture is about 40 to 80 ms behind, depending on your network (a
 cable helps); with a capture card it is about 20 ms. Upscaling, frame generation and recording

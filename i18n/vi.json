@@ -234,5 +234,14 @@
   "remote.connecting": "Đang kết nối với %1",
   "remote.waking": "Đang bật PS5, 10 đến 30 giây",
   "remote.connectingBody": "Hình ảnh sẽ hiện ra trong giây lát",
-  "remote.sessionEnded": "Remote Play đã kết thúc từ phía máy console"
+  "remote.sessionEnded": "Remote Play đã kết thúc từ phía máy console",
+  "remote.sessionMeta": "Remote Play, %1",
+  "remote.psInstallLine": "Chạy trong cửa sổ Console, như với thẻ ghi hình",
+  "remote.psInstallNote": "Cài đặt sẽ xây dựng phần Remote Play trên máy tính này. Mất vài phút và sẽ hỏi trước khi cài các gói.",
+  "remote.pinSaved": "Đã nhớ mật mã PS5",
+  "remote.pinSavedDetail": "Chỉ người dùng này đọc được; PS5 không hỏi lại",
+  "remote.forget": "Quên",
+  "remote.pinRemember": "R  ghi nhớ trên máy tính này: %1",
+  "remote.on.short": "bật",
+  "remote.off.short": "tắt"
 }

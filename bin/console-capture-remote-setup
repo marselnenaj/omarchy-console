@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# Builds console-remote-ps, the PlayStation Remote Play part of Console: it streams a linked
+# PS5 or PS4 into Console's own window. It links libchiaki from chiaki-ng (AGPL-3.0; source in
+# agpl/console-remote-ps), pinned to one commit. Installs into ~/.local/opt/console-capture/remote.
+#
+# Packages (asks before installing): git, cmake, ninja, protobuf, python-protobuf, ffmpeg, sdl2,
+# opus, openssl, json-c, miniupnpc, curl, libevent.
+set -euo pipefail
+
+root="$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)"
+dest="$HOME/.local/opt/console-capture/remote"
+work="${XDG_CACHE_HOME:-$HOME/.cache}/console-capture/remote-build"
+
+say() { printf '\n\033[1m%s\033[0m\n' "$*"; }
+finish() { printf '\nPress Enter to close.'; read -r _ || true; }
+trap finish EXIT
+
+say "Remote Play setup"
+echo "This builds the part that streams a PlayStation into the Console window."
+
+need=()
+for pkg in git cmake ninja protobuf python-protobuf ffmpeg sdl2 opus openssl json-c miniupnpc curl libevent; do
+  pacman -Q "$pkg" >/dev/null 2>&1 || need+=("$pkg")
+done
+if ((${#need[@]})); then
+  say "Missing packages: ${need[*]}"
+  read -r -p "Install them with pacman now? [y/N] " answer
+  [[ "$answer" =~ ^[Yy]$ ]] || { echo "Nothing changed."; exit 1; }
+  sudo pacman -S --needed "${need[@]}"
+fi
+
+say "Building (a few minutes)"
+mkdir -p "$work" "$dest"
+bash "$root/agpl/console-remote-ps/build-all.sh" "$work" "$work"
+install -m 755 "$work/console-remote-ps" "$dest/console-remote-ps"
+say "Done. Remote Play opens in the Console window now: Remote Play, Link, then Play."

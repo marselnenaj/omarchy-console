@@ -236,5 +236,14 @@
   "remote.connecting": "Jungiamasi prie %1",
   "remote.waking": "Įjungiama PS5, 10–30 sekundžių",
   "remote.connectingBody": "Vaizdas pasirodys netrukus",
-  "remote.sessionEnded": "Remote Play baigtas konsolės pusėje"
+  "remote.sessionEnded": "Remote Play baigtas konsolės pusėje",
+  "remote.sessionMeta": "Remote Play, %1",
+  "remote.psInstallLine": "Rodoma Console lange, kaip su gaudymo plokšte",
+  "remote.psInstallNote": "Įdiegti sukuria Remote Play dalį šiame kompiuteryje. Tai užtrunka kelias minutes ir paklausia prieš diegiant paketus.",
+  "remote.pinSaved": "PS5 prieigos kodas įsimintas",
+  "remote.pinSavedDetail": "Tik šis vartotojas gali jį perskaityti; PS5 daugiau neklausia",
+  "remote.forget": "Pamiršti",
+  "remote.pinRemember": "R  įsiminti šiame kompiuteryje: %1",
+  "remote.on.short": "įj.",
+  "remote.off.short": "išj."
 }

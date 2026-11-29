@@ -234,5 +234,14 @@
   "remote.connecting": "Menyambung ke %1",
   "remote.waking": "Menyalakan PS5, 10 hingga 30 detik",
   "remote.connectingBody": "Gambar akan muncul sebentar lagi",
-  "remote.sessionEnded": "Remote Play berakhir dari sisi konsol"
+  "remote.sessionEnded": "Remote Play berakhir dari sisi konsol",
+  "remote.sessionMeta": "Remote Play, %1",
+  "remote.psInstallLine": "Diputar di jendela Console, seperti dengan kartu tangkap",
+  "remote.psInstallNote": "Pasang membangun bagian Remote Play di komputer ini. Butuh beberapa menit dan bertanya sebelum memasang paket.",
+  "remote.pinSaved": "Kode sandi PS5 diingat",
+  "remote.pinSavedDetail": "Hanya pengguna ini yang bisa membacanya; PS5 tidak bertanya lagi",
+  "remote.forget": "Lupakan",
+  "remote.pinRemember": "R  ingat di komputer ini: %1",
+  "remote.on.short": "aktif",
+  "remote.off.short": "nonaktif"
 }

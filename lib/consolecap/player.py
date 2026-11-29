@@ -218,7 +218,7 @@ def theme_colours():
 
 
 UI_STRINGS = (
-    "remote.pinTitle", "remote.pinBody", "remote.connecting", "remote.waking", "remote.connectingBody",
+    "remote.pinTitle", "remote.pinBody", "remote.pinRemember", "remote.on.short", "remote.off.short", "remote.connecting", "remote.waking", "remote.connectingBody",
     "ui.fullscreen", "ui.window", "ui.sharpen", "ui.frames", "ui.framesOff", "ui.record", "ui.stop",
     "ui.save", "ui.sound", "ui.muted", "ui.menu", "ui.quit", "ui.menuClose", "ui.menuNav", "ui.allKeys",
     "ui.keysTitle", "ui.keysClose", "ui.soundFrom", "ui.toastClip", "ui.toastRecording", "ui.openFolder",
@@ -431,6 +431,15 @@ def remote_bridge():
     return path if os.access(path, os.X_OK) else None
 
 
+def session_path():
+    return os.path.join(runtime_dir(), "session.json")
+
+
+def passcode_path():
+    """The PS5 login passcode, when the person chose to remember it (0600, read by the bridge)."""
+    return os.path.join(settings_mod.config_dir(), "ps5-passcode")
+
+
 def remote_control_path():
     return os.path.join(runtime_dir(), "remote-in")
 
@@ -439,7 +448,7 @@ def remote_status_path():
     return os.path.join(runtime_dir(), "remote-session.json")
 
 
-def _start_bridge(host, nickname):
+def _start_bridge(host, nickname, bitrate=30):
     """Start the bridge for one session. Its stdout carries the stream to mpv; its stdin is a
     FIFO the helper writes to (`pin DIGITS` when the console asks for the login passcode)."""
     control = remote_control_path()
@@ -458,8 +467,11 @@ def _start_bridge(host, nickname):
         os.remove(remote_status_path())
     except OSError:
         pass
-    bridge = subprocess.Popen([remote_bridge(), "--host", host, "--nickname", nickname,
-                               "--status", remote_status_path()],
+    args = [remote_bridge(), "--host", host, "--nickname", nickname, "--status", remote_status_path(),
+            "--resolution", "1080", "--bitrate", str(bitrate)]
+    if os.path.exists(passcode_path()):
+        args += ["--passcode-file", passcode_path()]
+    bridge = subprocess.Popen(args,
                               stdin=fd, stdout=subprocess.PIPE, stderr=log)
     os.close(fd)
     return bridge
@@ -524,6 +536,9 @@ def play(remote_nick=None):
     signal.signal(signal.SIGTERM, finish)
     signal.signal(signal.SIGINT, finish)
 
+    with open(session_path(), "w", encoding="utf-8") as handle:
+        json.dump({"remote": remote_nick or "", "card": card}, handle)
+
     shader_fallback = False
     first_start = True
     try:
@@ -554,7 +569,7 @@ def play(remote_nick=None):
                 env["VKLayer_DLSS5"] = "1"  # the DLSSNR implicit layer picks up mpv's Vulkan swapchain
             with open(os.path.join(state_dir(), "mpv.log"), "w") as log:
                 if remote_nick:
-                    bridge = _start_bridge(host, remote_nick)
+                    bridge = _start_bridge(host, remote_nick, s.get("remoteBitrate", 30))
                 proc = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=log, env=env,
                                         stdin=bridge.stdout if bridge else None)
                 if bridge:
@@ -617,6 +632,10 @@ def play(remote_nick=None):
         recorder.record_stop()
         recorder.replay_stop()
         units.release()
+        try:
+            os.remove(session_path())
+        except OSError:
+            pass
         _set_closing(False)
 
 

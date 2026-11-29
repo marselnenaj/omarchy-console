@@ -235,5 +235,14 @@
   "remote.connecting": "%1 உடன் இணைக்கிறது",
   "remote.waking": "PS5 ஐ இயக்குகிறது, 10 முதல் 30 வினாடிகள்",
   "remote.connectingBody": "படம் சிறிது நேரத்தில் தோன்றும்",
-  "remote.sessionEnded": "கன்சோல் பக்கத்தில் Remote Play முடிந்தது"
+  "remote.sessionEnded": "கன்சோல் பக்கத்தில் Remote Play முடிந்தது",
+  "remote.sessionMeta": "Remote Play, %1",
+  "remote.psInstallLine": "கேப்சர் கார்டு போல Console சாளரத்தில் இயங்கும்",
+  "remote.psInstallNote": "நிறுவு இந்தக் கணினியில் Remote Play பகுதியை உருவாக்கும். இதற்கு சில நிமிடங்கள் ஆகும், தொகுப்புகளை நிறுவும் முன் கேட்கும்.",
+  "remote.pinSaved": "PS5 கடவுக்குறியீடு நினைவில் உள்ளது",
+  "remote.pinSavedDetail": "இந்தப் பயனர் மட்டுமே அதைப் படிக்க முடியும்; PS5 மீண்டும் கேட்காது",
+  "remote.forget": "மற",
+  "remote.pinRemember": "R  இந்தக் கணினியில் நினைவில் வை: %1",
+  "remote.on.short": "இயக்கம்",
+  "remote.off.short": "அணைவு"
 }

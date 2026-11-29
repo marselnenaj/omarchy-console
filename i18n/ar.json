@@ -239,5 +239,14 @@
   "remote.connecting": "جارٍ الاتصال بـ %1",
   "remote.waking": "جارٍ تشغيل PS5، من 10 إلى 30 ثانية",
   "remote.connectingBody": "ستظهر الصورة بعد لحظة",
-  "remote.sessionEnded": "انتهى Remote Play من جهة وحدة الألعاب"
+  "remote.sessionEnded": "انتهى Remote Play من جهة وحدة الألعاب",
+  "remote.sessionMeta": "Remote Play، %1",
+  "remote.psInstallLine": "يعمل داخل نافذة Console، مثل بطاقة التقاط",
+  "remote.psInstallNote": "التثبيت يبني جزء Remote Play على هذا الكمبيوتر. يستغرق بضع دقائق ويسأل قبل تثبيت الحزم.",
+  "remote.pinSaved": "تم حفظ رمز مرور PS5",
+  "remote.pinSavedDetail": "يستطيع هذا المستخدم وحده قراءته؛ لن تسأل PS5 مرة أخرى",
+  "remote.forget": "نسيان",
+  "remote.pinRemember": "R  تذكّره على هذا الكمبيوتر: %1",
+  "remote.on.short": "مفعّل",
+  "remote.off.short": "متوقف"
 }

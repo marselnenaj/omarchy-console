@@ -235,5 +235,14 @@
   "remote.connecting": "Inaunganisha na %1",
   "remote.waking": "Inawasha PS5, sekunde 10 hadi 30",
   "remote.connectingBody": "Picha itaonekana baada ya muda mfupi",
-  "remote.sessionEnded": "Remote Play ilimalizika upande wa kiweko"
+  "remote.sessionEnded": "Remote Play ilimalizika upande wa kiweko",
+  "remote.sessionMeta": "Remote Play, %1",
+  "remote.psInstallLine": "Huchezwa kwenye dirisha la Console, kama kwa kadi ya kunasa",
+  "remote.psInstallNote": "Sakinisha hujenga sehemu ya Remote Play kwenye kompyuta hii. Huchukua dakika chache na huuliza kabla ya kusakinisha vifurushi.",
+  "remote.pinSaved": "Nambari ya siri ya PS5 imekumbukwa",
+  "remote.pinSavedDetail": "Mtumiaji huyu pekee anaweza kuisoma; PS5 haiulizi tena",
+  "remote.forget": "Sahau",
+  "remote.pinRemember": "R  ikumbuke kwenye kompyuta hii: %1",
+  "remote.on.short": "imewashwa",
+  "remote.off.short": "imezimwa"
 }

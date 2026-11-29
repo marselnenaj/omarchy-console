@@ -235,5 +235,14 @@
   "remote.connecting": "%1 වෙත සම්බන්ධ වෙමින්",
   "remote.waking": "PS5 ක්‍රියාත්මක කරමින්, තත්පර 10 සිට 30 දක්වා",
   "remote.connectingBody": "රූපය මොහොතකින් පෙනේ",
-  "remote.sessionEnded": "කොන්සෝලය පැත්තෙන් Remote Play අවසන් විය"
+  "remote.sessionEnded": "කොන්සෝලය පැත්තෙන් Remote Play අවසන් විය",
+  "remote.sessionMeta": "Remote Play, %1",
+  "remote.psInstallLine": "Console කවුළුවේ වාදනය වේ, අල්ලා ගැනීමේ කාඩ්පතක් මෙන්",
+  "remote.psInstallNote": "ස්ථාපනය මෙම පරිගණකයේ Remote Play කොටස ගොඩනඟයි. මිනිත්තු කිහිපයක් ගත වන අතර පැකේජ ස්ථාපනයට පෙර අසයි.",
+  "remote.pinSaved": "PS5 මුරකේතය මතක තබාගත්තා",
+  "remote.pinSavedDetail": "මෙම පරිශීලකයාට පමණක් එය කියවිය හැක; PS5 නැවත අසන්නේ නැත",
+  "remote.forget": "අමතක කරන්න",
+  "remote.pinRemember": "R  මෙම පරිගණකයේ මතක තබාගන්න: %1",
+  "remote.on.short": "සක්‍රිය",
+  "remote.off.short": "අක්‍රිය"
 }

@@ -234,5 +234,14 @@
   "remote.connecting": "正在連線至 %1",
   "remote.waking": "正在開啟 PS5，需 10 到 30 秒",
   "remote.connectingBody": "畫面稍後出現",
-  "remote.sessionEnded": "Remote Play 已在主機端結束"
+  "remote.sessionEnded": "Remote Play 已在主機端結束",
+  "remote.sessionMeta": "Remote Play，%1",
+  "remote.psInstallLine": "在 Console 視窗中遊玩，就像使用擷取卡",
+  "remote.psInstallNote": "安裝會在這台電腦上建置 Remote Play 部分。需要幾分鐘，並會在安裝套件前詢問。",
+  "remote.pinSaved": "已記住 PS5 密碼",
+  "remote.pinSavedDetail": "只有此使用者可以讀取；PS5 不會再詢問",
+  "remote.forget": "忘記",
+  "remote.pinRemember": "R  在這台電腦上記住：%1",
+  "remote.on.short": "開",
+  "remote.off.short": "關"
 }

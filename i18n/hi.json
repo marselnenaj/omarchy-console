@@ -235,5 +235,14 @@
   "remote.connecting": "%1 से कनेक्ट हो रहा है",
   "remote.waking": "PS5 चालू हो रहा है, 10 से 30 सेकंड",
   "remote.connectingBody": "तस्वीर कुछ ही पल में दिखेगी",
-  "remote.sessionEnded": "कंसोल की ओर से Remote Play खत्म हो गया"
+  "remote.sessionEnded": "कंसोल की ओर से Remote Play खत्म हो गया",
+  "remote.sessionMeta": "Remote Play, %1",
+  "remote.psInstallLine": "Console विंडो में चलता है, कैप्चर कार्ड की तरह",
+  "remote.psInstallNote": "इंस्टॉल इस कंप्यूटर पर Remote Play वाला हिस्सा बनाता है। इसमें कुछ मिनट लगते हैं और पैकेज इंस्टॉल करने से पहले पूछता है।",
+  "remote.pinSaved": "PS5 का पासकोड याद रखा गया",
+  "remote.pinSavedDetail": "सिर्फ़ यही उपयोगकर्ता इसे पढ़ सकता है; PS5 दोबारा नहीं पूछता",
+  "remote.forget": "भूलें",
+  "remote.pinRemember": "R  इस कंप्यूटर पर याद रखें: %1",
+  "remote.on.short": "चालू",
+  "remote.off.short": "बंद"
 }

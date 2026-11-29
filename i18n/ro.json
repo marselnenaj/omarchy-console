@@ -236,5 +236,14 @@
   "remote.connecting": "Se conectează la %1",
   "remote.waking": "Se pornește PS5, 10 până la 30 de secunde",
   "remote.connectingBody": "Imaginea apare imediat",
-  "remote.sessionEnded": "Remote Play s-a încheiat din partea consolei"
+  "remote.sessionEnded": "Remote Play s-a încheiat din partea consolei",
+  "remote.sessionMeta": "Remote Play, %1",
+  "remote.psInstallLine": "Rulează în fereastra Console, ca la o placă de captură",
+  "remote.psInstallNote": "Instalează construiește partea Remote Play pe acest computer. Durează câteva minute și întreabă înainte să instaleze pachete.",
+  "remote.pinSaved": "Codul de acces PS5 este reținut",
+  "remote.pinSavedDetail": "Doar acest utilizator îl poate citi; PS5 nu mai întreabă",
+  "remote.forget": "Uită",
+  "remote.pinRemember": "R  reține pe acest computer: %1",
+  "remote.on.short": "pornit",
+  "remote.off.short": "oprit"
 }
