@@ -10,8 +10,10 @@
 // found by SDL2 are sent to the console. It ends when stdout closes or on SIGTERM/SIGINT.
 //
 // This program links libchiaki of chiaki-ng (https://github.com/streetpea/chiaki-ng, AGPL-3.0
-// only with an OpenSSL exception) and follows its gui/src/controllermanager.cpp for the
-// controller mapping, so it carries the same licence. It is a separate program; the MIT-licensed
+// only with an OpenSSL exception) and follows its gui/src/controllermanager.cpp and
+// gui/src/streamsession.cpp for the controller mapping and the DualSense features (adaptive
+// triggers, haptics, light bar), so it carries the same licence. The DualSense effect report
+// layout is from SDL2's test/testgamecontroller.c (zlib licence, Sam Lantinga). It is a separate program; the MIT-licensed
 // Console plugin only starts it.
 //
 // Keys from Chiaki.conf are never printed.
@@ -26,6 +28,7 @@
 
 #include <libavformat/avformat.h>
 #include <libavutil/opt.h>
+#include <math.h>
 #include <SDL2/SDL.h>
 #include <opus/opus.h>
 #include <poll.h>
@@ -47,8 +50,6 @@
 #include <time.h>
 #include <unistd.h>
 
-#define PS_TOUCHPAD_MAX_X 1920
-#define PS_TOUCHPAD_MAX_Y 1079
 #define MAX_PADS 4
 
 enum { EXIT_OK = 0, EXIT_USAGE = 2, EXIT_NOT_LINKED = 3, EXIT_UNREACHABLE = 4, EXIT_SESSION = 5, EXIT_PIN = 6 };
@@ -58,7 +59,8 @@ static struct
 	const char *host, *nickname, *conf, *status_path, *format, *passcode_file, *selftest_hold;
 	int width, height, fps, bitrate;
 	ChiakiCodec codec;
-	bool no_audio, no_pads, verbose, sleep_on_exit, no_wake, motion, probe;
+	bool no_audio, no_pads, verbose, sleep_on_exit, no_wake, motion, probe, no_haptics, list_pads;
+	const char *selftest_effects;
 	const char *selftest_video, *selftest_audio;
 	const char *audio_mode;   // "play" (through pacat, as the capture path does), "mux" (into the stream) or "off"
 	int wake_timeout;
@@ -572,15 +574,421 @@ typedef struct
 	ChiakiControllerState state;
 	ChiakiOrientationTracker orient; ChiakiAccelNewZero accel_zero, real_accel;
 	int8_t touch_id[2]; bool touch_used[2];
+	// what it is
+	bool used, fake;                 // fake: a made-up pad of the effect self-test, nothing is sent
+	char name[64];
+	const char *type;                // dualsense, dualsense-edge, dualshock4, xbox, other
+	const char *connection;          // usb, bluetooth, unknown
+	bool dualsense, edge, has_led;
+	Uint16 firmware;
+	float touch_w, touch_h;
 } Pad;
 static Pad pads[MAX_PADS];
 static int pad_count = 0;
-static volatile int rumble_left = -1, rumble_right = -1;
+
+// The DualSense output ("effects") report as SDL sends it: rumble, trigger effects, lights.
+typedef struct
+{
+	Uint8 ucEnableBits1;                /* 0 */
+	Uint8 ucEnableBits2;                /* 1 */
+	Uint8 ucRumbleRight;                /* 2 */
+	Uint8 ucRumbleLeft;                 /* 3 */
+	Uint8 ucHeadphoneVolume;            /* 4 */
+	Uint8 ucSpeakerVolume;              /* 5 */
+	Uint8 ucMicrophoneVolume;           /* 6 */
+	Uint8 ucAudioEnableBits;            /* 7 */
+	Uint8 ucMicLightMode;               /* 8 */
+	Uint8 ucAudioMuteBits;              /* 9 */
+	Uint8 rgucRightTriggerEffect[11];   /* 10 */
+	Uint8 rgucLeftTriggerEffect[11];    /* 21 */
+	Uint8 rgucUnknown1[6];              /* 32 */
+	Uint8 ucEnableBits3;                /* 38 */
+	Uint8 rgucUnknown2[2];              /* 39 */
+	Uint8 ucLedAnim;                    /* 41 */
+	Uint8 ucLedBrightness;              /* 42 */
+	Uint8 ucPadLights;                  /* 43 */
+	Uint8 ucLedRed;                     /* 44 */
+	Uint8 ucLedGreen;                   /* 45 */
+	Uint8 ucLedBlue;                    /* 46 */
+} DS5EffectsState_t;
+
+// What the console asked for; written by libchiaki's threads, applied to the pads by the main
+// loop (SDL wants one thread).
+static struct
+{
+	bool rumble_dirty; uint8_t rumble_l, rumble_r;
+	bool trigger_dirty; uint8_t trigger_type_l, trigger_type_r, trigger_l[10], trigger_r[10];
+	bool led_dirty; uint8_t led[3];
+	bool player_dirty; uint8_t player;
+	int rumble_intensity, trigger_intensity;     // -1 = switched off on the console, else the report bits
+	float rumble_multiplier;
+	// rumble made from the haptics stream, for pads without the haptics audio device
+	uint32_t hr_queue[32]; int hr_count; bool hr_on; int64_t hr_last;
+	uint64_t haptic_packets, trigger_events;
+} fx = { .rumble_multiplier = 1.0f };
+
+static bool dualsense_mode = false;              // the console was told a DualSense is attached
+static SDL_AudioDeviceID haptics_dev = 0;        // the DualSense's own audio device (USB): actuators on channels 3 and 4
+static SDL_AudioCVT haptics_cvt;
+static bool haptics_cvt_ok = false;
+static FILE *haptics_file = NULL;                // self-test: the resampled haptics go here instead
+static const char *haptics_how = "off";          // audio, rumble or off
+
+// usb or bluetooth, from the kernel's bus id of the device SDL opened
+static const char *pad_connection(SDL_GameController *c)
+{
+	const char *path = SDL_GameControllerPath(c);
+	char sys[256], line[256];
+	FILE *f = NULL;
+	if(path && !strncmp(path, "/dev/hidraw", 11))
+	{
+		snprintf(sys, sizeof(sys), "/sys/class/hidraw/%s/device/uevent", path + 5);
+		if((f = fopen(sys, "r")))
+		{
+			unsigned bus = 0;
+			while(fgets(line, sizeof(line), f))
+				if(sscanf(line, "HID_ID=%x:", &bus) == 1)
+					break;
+			fclose(f);
+			if(bus == 3) return "usb";
+			if(bus == 5) return "bluetooth";
+		}
+	}
+	else if(path && !strncmp(path, "/dev/input/", 11))
+	{
+		snprintf(sys, sizeof(sys), "/sys/class/input/%s/device/id/bustype", path + 11);
+		if((f = fopen(sys, "r")))
+		{
+			unsigned bus = 0;
+			if(fgets(line, sizeof(line), f)) sscanf(line, "%x", &bus);
+			fclose(f);
+			if(bus == 3) return "usb";
+			if(bus == 5) return "bluetooth";
+		}
+	}
+	switch(SDL_JoystickCurrentPowerLevel(SDL_GameControllerGetJoystick(c)))
+	{
+		case SDL_JOYSTICK_POWER_WIRED: return "usb";
+		case SDL_JOYSTICK_POWER_EMPTY: case SDL_JOYSTICK_POWER_LOW: case SDL_JOYSTICK_POWER_MEDIUM: case SDL_JOYSTICK_POWER_FULL: return "bluetooth";
+		default: return "unknown";
+	}
+}
+
+static void pad_describe(Pad *p, SDL_GameController *c)
+{
+	Uint16 vendor = SDL_GameControllerGetVendor(c), product = SDL_GameControllerGetProduct(c);
+	SDL_GameControllerType t = SDL_GameControllerGetType(c);
+	snprintf(p->name, sizeof(p->name), "%s", SDL_GameControllerName(c) ? SDL_GameControllerName(c) : "controller");
+	for(char *q = p->name; *q; q++)
+		if(*q == '"' || *q == '\\' || (unsigned char)*q < 0x20) *q = ' ';
+	p->dualsense = vendor == 0x054c && product == 0x0ce6;
+	p->edge = vendor == 0x054c && product == 0x0df2;
+	p->type = p->edge ? "dualsense-edge" : p->dualsense ? "dualsense" : t == SDL_CONTROLLER_TYPE_PS5 ? "dualsense"
+		: t == SDL_CONTROLLER_TYPE_PS4 ? "dualshock4" : (t == SDL_CONTROLLER_TYPE_XBOX360 || t == SDL_CONTROLLER_TYPE_XBOXONE) ? "xbox" : "other";
+	p->connection = pad_connection(c);
+	p->has_led = SDL_GameControllerHasLED(c);
+	p->firmware = SDL_GameControllerGetFirmwareVersion(c);
+	// DualSense touchpad is 1919 x 1079, DualShock 4 is 1920 x 942
+	p->touch_w = t == SDL_CONTROLLER_TYPE_PS4 ? 1920.0f : 1919.0f;
+	p->touch_h = t == SDL_CONTROLLER_TYPE_PS4 ? 942.0f : 1079.0f;
+}
+
+static bool is_ds(const Pad *p) { return p->dualsense || p->edge; }
+
+static void ds_send(Pad *p, const DS5EffectsState_t *st, const char *what)
+{
+	if(p->fake)
+	{
+		const Uint8 *b = (const Uint8 *)st;
+		fprintf(stderr, "effect %-9s", what);
+		for(size_t i = 0; i < sizeof(*st); i++) fprintf(stderr, " %02x", b[i]);
+		fputc('\n', stderr);
+		return;
+	}
+	SDL_GameControllerSendEffect(p->pad, st, sizeof(*st));
+}
+
+static Uint8 ds_intensity(void)
+{
+	Uint8 trigger = fx.trigger_intensity < 0 ? 0xF0 : (Uint8)fx.trigger_intensity;
+	Uint8 rumble = fx.rumble_intensity < 0 ? 0x0F : (Uint8)fx.rumble_intensity;
+	return trigger | rumble;
+}
+
+// chiaki-ng Controller::SetDualSenseRumble
+static void ds_rumble(Pad *p, uint8_t left, uint8_t right)
+{
+	DS5EffectsState_t st;
+	SDL_zero(st);
+	// as SDL's DualSense driver: the Edge and firmware 0 (often all that is read over Bluetooth)
+	// take the current rumble bits, which newer firmware needs to rumble at all
+	if(!p->edge && p->firmware != 0 && p->firmware < 0x0224)
+	{
+		st.ucEnableBits1 |= 0x01;
+		st.ucRumbleLeft = left >> 1;
+		st.ucRumbleRight = right >> 1;
+	}
+	else
+	{
+		st.ucEnableBits3 |= 0x04;
+		st.ucRumbleLeft = left;
+		st.ucRumbleRight = right;
+	}
+	st.rgucUnknown1[4] = ds_intensity();
+	st.ucEnableBits2 |= 0x40;
+	st.ucEnableBits1 |= 0x02;
+	ds_send(p, &st, "rumble");
+}
+
+static void pad_rumble(Pad *p, uint8_t left, uint8_t right)
+{
+	if(is_ds(p))
+		ds_rumble(p, left, right);
+	else if(p->fake)
+		fprintf(stderr, "effect rumble    plain %u %u\n", (unsigned)(left * fx.rumble_multiplier), (unsigned)(right * fx.rumble_multiplier));
+	else
+		SDL_GameControllerRumble(p->pad, (Uint16)((Uint16)(left * fx.rumble_multiplier) << 8), (Uint16)((Uint16)(right * fx.rumble_multiplier) << 8), 5000);
+}
+
+// chiaki-ng Controller::SetHapticRumble: strength from the haptics stream, 16 bit
+static void pad_haptic_rumble(Pad *p, uint16_t strength)
+{
+	if(is_ds(p))
+		ds_rumble(p, (uint8_t)(strength >> 8), (uint8_t)(strength >> 8));
+	else if(p->fake)
+		fprintf(stderr, "effect rumble    plain16 %u\n", strength);
+	else
+		SDL_GameControllerRumble(p->pad, strength, strength, 5000);
+}
+
+// chiaki-ng Controller::SetTriggerEffects
+static void ds_triggers(Pad *p, uint8_t type_l, const uint8_t *l, uint8_t type_r, const uint8_t *r)
+{
+	if(!is_ds(p))
+		return;
+	DS5EffectsState_t st;
+	SDL_zero(st);
+	st.rgucUnknown1[4] = ds_intensity();
+	st.ucEnableBits2 |= 0x40;
+	st.ucEnableBits1 |= (0x04 /* left trigger */ | 0x08 /* right trigger */);
+	st.rgucLeftTriggerEffect[0] = type_l;
+	memcpy(st.rgucLeftTriggerEffect + 1, l, 10);
+	st.rgucRightTriggerEffect[0] = type_r;
+	memcpy(st.rgucRightTriggerEffect + 1, r, 10);
+	ds_send(p, &st, "triggers");
+}
+
+// chiaki-ng Controller::SetDualsenseMic: the orange light under the mute button. This program
+// sends no microphone, so the light is switched on for the session: the mic is not live.
+static void ds_mic_light(Pad *p, bool muted)
+{
+	if(!is_ds(p))
+		return;
+	DS5EffectsState_t st;
+	SDL_zero(st);
+	st.ucEnableBits2 |= 0x01 /* mic light */ | 0x02 /* mic */;
+	st.ucMicLightMode = muted ? 0x01 : 0x00;
+	st.ucAudioMuteBits = muted ? 0x08 : 0x00;
+	ds_send(p, &st, "mic-light");
+}
+
+static void pad_led(Pad *p, const uint8_t *rgb)
+{
+	if(p->fake) { fprintf(stderr, "effect led       %u %u %u\n", rgb[0], rgb[1], rgb[2]); return; }
+	if(p->has_led)
+		SDL_GameControllerSetLED(p->pad, rgb[0], rgb[1], rgb[2]);
+}
+
+static void pad_player(Pad *p, uint8_t index)
+{
+	if(p->fake) { fprintf(stderr, "effect player    %u\n", index); return; }
+	SDL_GameControllerSetPlayerIndex(p->pad, index);
+}
+
+// The haptics stream: stereo, 16 bit, 3 kHz, 10 ms per packet (libchiaki's haptics sink).
+// With the DualSense's audio device (USB) it is played on channels 3 and 4, where the actuators
+// are; without it (Bluetooth, other pads) its loudness becomes rumble. After chiaki-ng's
+// StreamSession::PushHapticsFrame.
+static void haptics_frame_cb(uint8_t *buf, size_t size, void *user)
+{
+	(void)user;
+	if(!size || size % 4 || size > 960)
+		return;
+	pthread_mutex_lock(&lock);
+	fx.haptic_packets++;
+	int intensity = fx.rumble_intensity;
+	bool audio = haptics_dev || haptics_file;
+	pthread_mutex_unlock(&lock);
+	if(intensity < 0)
+		return;   // vibration is switched off in the console's settings
+	if(!audio)
+	{
+		uint32_t suml = 0, sumr = 0;
+		size_t n = size / 4;
+		for(size_t i = 0; i < n; i++)
+		{
+			int16_t l, r;
+			memcpy(&l, buf + i * 4, 2);
+			memcpy(&r, buf + i * 4 + 2, 2);
+			suml += (uint32_t)abs(l) * 2;
+			sumr += (uint32_t)abs(r) * 2;
+		}
+		uint32_t left = suml / n, right = sumr / n;
+		left = left > 100 ? left : 0;     // HAPTIC_RUMBLE_MIN_STRENGTH
+		right = right > 100 ? right : 0;
+		if(!left && !right)
+			return;
+		if(left > 65535) left = 65535;
+		if(right > 65535) right = 65535;
+		// at least 1 << 9, for pads that shift the value down by 9 bits
+		left = (left > 0 && left < (1 << 9)) ? (1 << 9) : left;
+		right = (right > 0 && right < (1 << 9)) ? (1 << 9) : right;
+		pthread_mutex_lock(&lock);
+		if(fx.hr_count < 32)
+			fx.hr_queue[fx.hr_count++] = left > right ? left : right;
+		pthread_mutex_unlock(&lock);
+		return;
+	}
+	if(!haptics_cvt_ok)
+		return;
+	// 2 channels at 3 kHz -> 4 channels (1 and 2 silent, 3 and 4 the actuators) -> 48 kHz
+	static uint8_t work[960 * 2 * 32];
+	SDL_AudioCVT cvt = haptics_cvt;
+	cvt.len = (int)size * 2;
+	cvt.buf = work;
+	if((size_t)cvt.len * (size_t)cvt.len_mult > sizeof(work))
+		return;
+	for(size_t i = 0; i < size; i += 4)
+	{
+		memset(work + i * 2, 0, 4);
+		memcpy(work + i * 2 + 4, buf + i, 4);
+	}
+	if(SDL_ConvertAudio(&cvt) != 0)
+		return;
+	if(haptics_file)
+	{
+		fwrite(cvt.buf, 1, (size_t)cvt.len_cvt, haptics_file);
+		return;
+	}
+	// at most 60 ms queued, so the haptics never fall behind the game after a network stall
+	if(SDL_GetQueuedAudioSize(haptics_dev) > 480 * 4 * sizeof(int16_t) * 6)
+		SDL_ClearQueuedAudio(haptics_dev);
+	SDL_QueueAudio(haptics_dev, cvt.buf, (Uint32)cvt.len_cvt);
+}
+
+// Open the DualSense's audio device for the haptics. Needs the pad on USB; PipeWire shows it as
+// a 4 channel output whose name contains "DualSense".
+static bool haptics_open(void)
+{
+	if(SDL_BuildAudioCVT(&haptics_cvt, AUDIO_S16SYS, 4, 3000, AUDIO_S16SYS, 4, 48000) < 0)
+		return false;
+	haptics_cvt_ok = true;
+	const char *file = getenv("CONSOLE_REMOTE_HAPTICS_FILE");   // self-test
+	if(file && *file)
+	{
+		haptics_file = fopen(file, "wb");
+		return haptics_file != NULL;
+	}
+	if(!getenv("SDL_AUDIODRIVER"))
+		SDL_setenv("SDL_AUDIODRIVER", "pipewire", 1);   // chiaki-ng: haptics work most reliably with PipeWire
+	if(SDL_InitSubSystem(SDL_INIT_AUDIO) < 0)
+	{
+		SDL_setenv("SDL_AUDIODRIVER", "", 1);
+		if(SDL_InitSubSystem(SDL_INIT_AUDIO) < 0)
+			return false;
+	}
+	SDL_AudioSpec want, have;
+	SDL_zero(want);
+	want.freq = 48000;
+	want.format = AUDIO_S16SYS;
+	want.channels = 4;
+	want.samples = 480;
+	for(int i = 0; i < SDL_GetNumAudioDevices(0); i++)
+	{
+		const char *name = SDL_GetAudioDeviceName(i, 0);
+		if(!name || !strstr(name, "DualSense"))
+			continue;
+		haptics_dev = SDL_OpenAudioDevice(name, 0, &want, &have, 0);
+		if(!haptics_dev)
+			continue;
+		if(have.channels != 4)
+		{
+			// a stereo profile has no actuator channels: leave it alone
+			say("the DualSense audio device \"%s\" has %d channels, not 4; haptics fall back to rumble", name, have.channels);
+			SDL_CloseAudioDevice(haptics_dev);
+			haptics_dev = 0;
+			continue;
+		}
+		SDL_PauseAudioDevice(haptics_dev, 0);
+		say("haptics on \"%s\"", name);
+		return true;
+	}
+	return false;
+}
+
+// Called by the main loop: bring the pads in line with what the console asked for.
+static void effects_apply(void)
+{
+	pthread_mutex_lock(&lock);
+	bool rumble = fx.rumble_dirty, trig = fx.trigger_dirty, led = fx.led_dirty, player = fx.player_dirty;
+	uint8_t rl = fx.rumble_l, rr = fx.rumble_r, tl = fx.trigger_type_l, tr = fx.trigger_type_r, dl[10], dr[10], rgb[3], pi = fx.player;
+	memcpy(dl, fx.trigger_l, 10); memcpy(dr, fx.trigger_r, 10); memcpy(rgb, fx.led, 3);
+	fx.rumble_dirty = fx.trigger_dirty = fx.led_dirty = fx.player_dirty = false;
+	int rumble_intensity = fx.rumble_intensity, trigger_intensity = fx.trigger_intensity;
+	// rumble from the haptics stream: the mean of three packets every 30 ms
+	bool hr_due = false; uint32_t hr_strength = 0;
+	int64_t t = now_us();
+	if(!haptics_dev && !haptics_file && dualsense_mode && t - fx.hr_last >= 30000)
+	{
+		fx.hr_last = t;
+		int n = fx.hr_count < 3 ? fx.hr_count : 3;
+		for(int i = 0; i < n; i++) hr_strength += fx.hr_queue[i];
+		memmove(fx.hr_queue, fx.hr_queue + n, sizeof(fx.hr_queue[0]) * (size_t)(fx.hr_count - n));
+		fx.hr_count -= n;
+		hr_strength /= 3;
+		hr_due = hr_strength > 0 || fx.hr_on;
+		fx.hr_on = hr_strength > 0;
+	}
+	pthread_mutex_unlock(&lock);
+	for(int i = 0; i < MAX_PADS; i++)
+	{
+		Pad *p = &pads[i];
+		if(!p->used)
+			continue;
+		if(rumble && rumble_intensity >= 0) pad_rumble(p, rl, rr);
+		if(hr_due) pad_haptic_rumble(p, (uint16_t)(hr_strength > 65535 ? 65535 : hr_strength));
+		if(trig && trigger_intensity >= 0) ds_triggers(p, tl, dl, tr, dr);
+		if(led) pad_led(p, rgb);
+		if(player) pad_player(p, pi);
+	}
+}
+
+// Leave the pads as they were found: triggers free, no rumble, mic light off.
+static void effects_reset(void)
+{
+	static const uint8_t none[10] = { 0 };
+	for(int i = 0; i < MAX_PADS; i++)
+	{
+		Pad *p = &pads[i];
+		if(!p->used)
+			continue;
+		if(is_ds(p) && dualsense_mode)
+		{
+			ds_triggers(p, 0x05, none, 0x05, none);
+			ds_rumble(p, 0, 0);
+			ds_mic_light(p, false);
+		}
+		else if(!p->fake)
+			SDL_GameControllerRumble(p->pad, 0, 0, 0);
+	}
+	if(haptics_dev) { SDL_CloseAudioDevice(haptics_dev); haptics_dev = 0; }
+	if(haptics_file) { fclose(haptics_file); haptics_file = NULL; }
+}
 
 static Pad *pad_by_id(SDL_JoystickID id)
 {
 	for(int i = 0; i < MAX_PADS; i++)
-		if(pads[i].pad && pads[i].id == id)
+		if(pads[i].used && pads[i].pad && pads[i].id == id)
 			return &pads[i];
 	return NULL;
 }
@@ -591,7 +999,7 @@ static void pad_open(int device)
 		return;
 	for(int i = 0; i < MAX_PADS; i++)
 	{
-		if(pads[i].pad)
+		if(pads[i].used)
 			continue;
 		SDL_GameController *c = SDL_GameControllerOpen(device);
 		if(!c)
@@ -599,6 +1007,8 @@ static void pad_open(int device)
 		Pad *p = &pads[i];
 		memset(p, 0, sizeof(*p));
 		p->pad = c;
+		p->used = true;
+		pad_describe(p, c);
 		p->id = SDL_JoystickInstanceID(SDL_GameControllerGetJoystick(c));
 		chiaki_controller_state_set_idle(&p->state);
 		chiaki_orientation_tracker_init(&p->orient);
@@ -609,8 +1019,14 @@ static void pad_open(int device)
 			if(SDL_GameControllerHasSensor(c, SDL_SENSOR_ACCEL)) SDL_GameControllerSetSensorEnabled(c, SDL_SENSOR_ACCEL, SDL_TRUE);
 			if(SDL_GameControllerHasSensor(c, SDL_SENSOR_GYRO)) SDL_GameControllerSetSensorEnabled(c, SDL_SENSOR_GYRO, SDL_TRUE);
 		}
-		pad_count++;
-		say("controller: %s", SDL_GameControllerName(c));
+		pthread_mutex_lock(&lock); pad_count++; pthread_mutex_unlock(&lock);
+		say("controller: %s (%s, %s)", p->name, p->type, p->connection);
+		if(is_ds(p) && dualsense_mode)
+		{
+			static const uint8_t none[10] = { 0 };
+			ds_triggers(p, 0x05, none, 0x05, none);   // start with free triggers, as chiaki-ng does
+			ds_mic_light(p, true);
+		}
 		return;
 	}
 }
@@ -621,8 +1037,10 @@ static void pad_close(SDL_JoystickID id)
 	if(!p)
 		return;
 	SDL_GameControllerClose(p->pad);
+	pthread_mutex_lock(&lock);
 	memset(p, 0, sizeof(*p));
 	pad_count--;
+	pthread_mutex_unlock(&lock);
 	say("controller removed");
 }
 
@@ -655,7 +1073,7 @@ static void pads_send(void)
 	ChiakiControllerState all;
 	chiaki_controller_state_set_idle(&all);
 	for(int i = 0; i < MAX_PADS; i++)
-		if(pads[i].pad)
+		if(pads[i].used)
 			chiaki_controller_state_or(&all, &all, &pads[i].state);
 	pthread_mutex_lock(&lock);
 	bool ok = session_running && session_connected;
@@ -712,7 +1130,7 @@ static bool pad_event(const SDL_Event *e)
 			if(!(p = pad_by_id(e->ctouchpad.which))) return false;
 			int f = e->ctouchpad.finger;
 			if(f < 0 || f > 1) return false;
-			uint16_t x = (uint16_t)(e->ctouchpad.x * PS_TOUCHPAD_MAX_X), y = (uint16_t)(e->ctouchpad.y * PS_TOUCHPAD_MAX_Y);
+			uint16_t x = (uint16_t)(e->ctouchpad.x * p->touch_w), y = (uint16_t)(e->ctouchpad.y * p->touch_h);
 			if(e->type == SDL_CONTROLLERTOUCHPADUP)
 			{
 				if(p->touch_used[f]) chiaki_controller_state_stop_touch(&p->state, (uint8_t)p->touch_id[f]);
@@ -766,8 +1184,56 @@ static void event_cb(ChiakiEvent *event, void *user)
 			}
 			break;
 		case CHIAKI_EVENT_RUMBLE:
-			rumble_left = event->rumble.left;
-			rumble_right = event->rumble.right;
+			pthread_mutex_lock(&lock);
+			fx.rumble_l = event->rumble.left;
+			fx.rumble_r = event->rumble.right;
+			fx.rumble_dirty = true;
+			pthread_mutex_unlock(&lock);
+			break;
+		case CHIAKI_EVENT_TRIGGER_EFFECTS:
+			pthread_mutex_lock(&lock);
+			fx.trigger_type_l = event->trigger_effects.type_left;
+			fx.trigger_type_r = event->trigger_effects.type_right;
+			memcpy(fx.trigger_l, event->trigger_effects.left, 10);
+			memcpy(fx.trigger_r, event->trigger_effects.right, 10);
+			fx.trigger_dirty = true;
+			fx.trigger_events++;
+			pthread_mutex_unlock(&lock);
+			break;
+		case CHIAKI_EVENT_LED_COLOR:
+			pthread_mutex_lock(&lock);
+			memcpy(fx.led, event->led_state, 3);
+			fx.led_dirty = true;
+			pthread_mutex_unlock(&lock);
+			break;
+		case CHIAKI_EVENT_PLAYER_INDEX:
+			pthread_mutex_lock(&lock);
+			fx.player = event->player_index;
+			fx.player_dirty = true;
+			pthread_mutex_unlock(&lock);
+			break;
+		case CHIAKI_EVENT_HAPTIC_INTENSITY:
+			// the console's vibration setting: off, weak, medium, strong
+			pthread_mutex_lock(&lock);
+			switch(event->intensity)
+			{
+				case Off: fx.rumble_intensity = -1; fx.rumble_multiplier = 0; break;
+				case Strong: fx.rumble_intensity = 0x00; fx.rumble_multiplier = 1.0f; break;
+				case Weak: fx.rumble_intensity = 0x03; fx.rumble_multiplier = 0.33f; break;
+				case Medium: fx.rumble_intensity = 0x02; fx.rumble_multiplier = 0.5f; break;
+			}
+			pthread_mutex_unlock(&lock);
+			break;
+		case CHIAKI_EVENT_TRIGGER_INTENSITY:
+			pthread_mutex_lock(&lock);
+			switch(event->intensity)
+			{
+				case Off: fx.trigger_intensity = -1; break;
+				case Strong: fx.trigger_intensity = 0x00; break;
+				case Weak: fx.trigger_intensity = 0x90; break;
+				case Medium: fx.trigger_intensity = 0x60; break;
+			}
+			pthread_mutex_unlock(&lock);
 			break;
 		case CHIAKI_EVENT_QUIT:
 		{
@@ -905,9 +1371,22 @@ static void status_write(void)
 	if(!opt.status_path)
 		return;
 	static uint64_t last_frames = 0, last_bytes = 0; static int64_t last_t = 0;
-	char tmp[512], body[1024];
+	char tmp[512], body[2560], padlist[1024] = "";
 	pthread_mutex_lock(&lock);
 	actual_size();
+	size_t off = 0;
+	for(int i = 0; i < MAX_PADS && off < sizeof(padlist) - 200; i++)
+	{
+		const Pad *p = &pads[i];
+		if(!p->used)
+			continue;
+		bool ds = (p->dualsense || p->edge) && dualsense_mode;
+		off += (size_t)snprintf(padlist + off, sizeof(padlist) - off,
+			"%s{\"name\": \"%s\", \"type\": \"%s\", \"connection\": \"%s\", \"haptics\": \"%s\", \"triggers\": %s, \"lights\": %s}",
+			off ? ", " : "", p->name, p->type, p->connection,
+			!dualsense_mode ? "rumble" : (ds && (haptics_dev || haptics_file) && !strcmp(p->connection, "usb")) ? "audio" : "rumble",
+			ds ? "true" : "false", p->has_led ? "true" : "false");
+	}
 	int64_t t = now_us();
 	double dt = last_t ? (t - last_t) / 1e6 : 0;
 	double fps = dt > 0 ? (mux.video_frames - last_frames) / dt : 0;
@@ -919,7 +1398,8 @@ static void status_write(void)
 		"\"frames\": %llu, \"keyframes\": %llu, \"frames_lost\": %llu, \"audio_packets\": %llu, \"controllers\": %d, "
 		"\"codec\": \"%s\", \"width\": %d, \"height\": %d, \"since_last_frame_ms\": %.0f, \"login_pin_wanted\": %s, "
 		"\"audio\": \"%s\", \"audio_dropped\": %llu, \"first_frame_monotonic\": %.6f, \"login_pin_wrong\": %s, "
-		"\"asked_width\": %d, \"asked_height\": %d, \"asked_mbit\": %.1f, \"asked_fps\": %d}\n",
+		"\"asked_width\": %d, \"asked_height\": %d, \"asked_mbit\": %.1f, \"asked_fps\": %d, "
+		"\"dualsense\": %s, \"haptics\": \"%s\", \"haptic_packets\": %llu, \"trigger_events\": %llu, \"pads\": [%s]}\n",
 		session_ended ? "ended" : phase, session_ended ? "true" : "false", end_is_error ? "true" : "false", end_reason, rtt_ms, fps, mbit,
 		(unsigned long long)mux.video_frames, (unsigned long long)mux.keyframes, (unsigned long long)mux.frames_lost,
 		(unsigned long long)mux.audio_packets, pad_count,
@@ -927,7 +1407,8 @@ static void status_write(void)
 		opt.selftest_video ? opt.width : sent_width, opt.selftest_video ? opt.height : sent_height,
 		mux.last_video_us ? (t - mux.last_video_us) / 1000.0 : -1.0, pin_requested ? "true" : "false",
 		player.fd >= 0 ? "play" : mux.audio ? "mux" : "off", (unsigned long long)player.dropped, mux.first_video_us / 1e6,
-		pin_wrong ? "true" : "false", asked_width, asked_height, asked_kbit / 1000.0, opt.fps);
+		pin_wrong ? "true" : "false", asked_width, asked_height, asked_kbit / 1000.0, opt.fps,
+		dualsense_mode ? "true" : "false", haptics_how, (unsigned long long)fx.haptic_packets, (unsigned long long)fx.trigger_events, padlist);
 	pthread_mutex_unlock(&lock);
 	snprintf(tmp, sizeof(tmp), "%s.tmp", opt.status_path);
 	FILE *f = fopen(tmp, "w");
@@ -1069,6 +1550,9 @@ static void usage(void)
 		"  --probe              only print whether the console is on, rest or silent\n"
 		"  --audio MODE         play (default: sound through pacat as \"Console\", the stream is video only),\n"
 		"                       mux (Opus inside the stream, for the player to play) or off\n"
+		"  --no-haptics         do not tell the console a DualSense is attached: no haptics and no adaptive\n"
+		"                       triggers, plain rumble instead (they are on by default with a DualSense)\n"
+		"  --list-controllers   print the game controllers as JSON and exit (opens them, sends nothing)\n"
 		"  --no-audio  --no-controllers  --no-motion  --no-wake  --wake-timeout S  --sleep-on-exit  --verbose\n"
 		"stdin takes the lines: quit, pin DIGITS, sleep, home\n", stderr);
 }
@@ -1079,7 +1563,7 @@ int main(int argc, char **argv)
 		{ "host", 1, 0, 'h' }, { "nickname", 1, 0, 'n' }, { "conf", 1, 0, 'c' }, { "resolution", 1, 0, 'r' }, { "fps", 1, 0, 'f' },
 		{ "codec", 1, 0, 'C' }, { "bitrate", 1, 0, 'b' }, { "format", 1, 0, 'F' }, { "status", 1, 0, 's' }, { "passcode-file", 1, 0, 'p' },
 		{ "no-audio", 0, 0, 1 }, { "no-controllers", 0, 0, 2 }, { "verbose", 0, 0, 3 }, { "sleep-on-exit", 0, 0, 4 }, { "no-wake", 0, 0, 5 },
-		{ "wake-timeout", 1, 0, 6 }, { "no-motion", 0, 0, 7 }, { "help", 0, 0, 8 }, { "probe", 0, 0, 9 }, { "selftest-video", 1, 0, 10 }, { "selftest-audio", 1, 0, 11 }, { "audio", 1, 0, 12 }, { "selftest-hold", 1, 0, 13 }, { 0, 0, 0, 0 } };
+		{ "wake-timeout", 1, 0, 6 }, { "no-motion", 0, 0, 7 }, { "help", 0, 0, 8 }, { "probe", 0, 0, 9 }, { "selftest-video", 1, 0, 10 }, { "selftest-audio", 1, 0, 11 }, { "audio", 1, 0, 12 }, { "selftest-hold", 1, 0, 13 }, { "no-haptics", 0, 0, 14 }, { "selftest-effects", 1, 0, 15 }, { "list-controllers", 0, 0, 16 }, { 0, 0, 0, 0 } };
 	bool codec_given = false;
 	for(int c; (c = getopt_long(argc, argv, "", longopts, NULL)) != -1; )
 	{
@@ -1108,6 +1592,9 @@ int main(int argc, char **argv)
 			case 10: opt.selftest_video = optarg; opt.host = "selftest"; break;
 			case 11: opt.selftest_audio = optarg; break;
 			case 13: opt.selftest_hold = optarg; opt.host = "selftest"; break;
+			case 14: opt.no_haptics = true; break;
+			case 15: opt.selftest_effects = optarg; opt.host = "selftest"; break;
+			case 16: opt.list_pads = true; opt.host = "list"; break;
 			default: usage(); return EXIT_USAGE;
 		}
 	}
@@ -1158,6 +1645,90 @@ int main(int argc, char **argv)
 	}
 	LinkedHost linked;
 	memset(&linked, 0, sizeof(linked));
+	if(opt.list_pads)
+	{
+		// what is attached, as the status file would describe it; nothing is sent to the pads
+		SDL_SetHint(SDL_HINT_JOYSTICK_ALLOW_BACKGROUND_EVENTS, "1");
+		SDL_SetHint(SDL_HINT_NO_SIGNAL_HANDLERS, "1");
+		if(SDL_Init(SDL_INIT_GAMECONTROLLER | SDL_INIT_EVENTS) < 0)
+			return EXIT_SESSION;
+		SDL_Event e;
+		SDL_PumpEvents();
+		while(SDL_PollEvent(&e))
+			if(e.type == SDL_CONTROLLERDEVICEADDED)
+				pad_open(e.cdevice.which);
+		printf("[");
+		bool first = true;
+		for(int i = 0; i < MAX_PADS; i++)
+			if(pads[i].used)
+			{
+				printf("%s{\"name\": \"%s\", \"type\": \"%s\", \"connection\": \"%s\", \"lights\": %s}", first ? "" : ", ",
+					pads[i].name, pads[i].type, pads[i].connection, pads[i].has_led ? "true" : "false");
+				first = false;
+			}
+		printf("]\n");
+		fflush(stdout);
+		_exit(EXIT_OK);
+	}
+	if(opt.selftest_effects)
+	{
+		// --selftest-effects usb|bluetooth|dualshock4: a made-up pad; every report that would go to
+		// it is printed, and with CONSOLE_REMOTE_HAPTICS_FILE the resampled haptics are written there.
+		Pad *p = &pads[0];
+		memset(p, 0, sizeof(*p));
+		p->used = p->fake = true;
+		bool ds4 = !strcmp(opt.selftest_effects, "dualshock4");
+		p->dualsense = !ds4;
+		p->type = ds4 ? "dualshock4" : "dualsense";
+		p->connection = !strcmp(opt.selftest_effects, "bluetooth") ? "bluetooth" : "usb";
+		p->firmware = 0x0630;
+		p->has_led = true;
+		snprintf(p->name, sizeof(p->name), "self-test pad");
+		pad_count = 1;
+		dualsense_mode = true;
+		if(!ds4 && !strcmp(p->connection, "usb"))
+			haptics_how = haptics_open() ? "audio" : "rumble";
+		else
+			haptics_how = "rumble";
+		static const uint8_t none[10] = { 0 };
+		ds_triggers(p, 0x05, none, 0x05, none);
+		ds_mic_light(p, true);
+		ChiakiEvent ev;
+		memset(&ev, 0, sizeof(ev));
+		ev.type = CHIAKI_EVENT_TRIGGER_INTENSITY; ev.intensity = Medium; event_cb(&ev, NULL);
+		ev.type = CHIAKI_EVENT_HAPTIC_INTENSITY; ev.intensity = Weak; event_cb(&ev, NULL);
+		memset(&ev, 0, sizeof(ev));
+		ev.type = CHIAKI_EVENT_TRIGGER_EFFECTS;
+		ev.trigger_effects.type_left = 0x21; ev.trigger_effects.type_right = 0x26;
+		for(int i = 0; i < 10; i++) { ev.trigger_effects.left[i] = (uint8_t)(0x10 + i); ev.trigger_effects.right[i] = (uint8_t)(0xa0 + i); }
+		event_cb(&ev, NULL);
+		memset(&ev, 0, sizeof(ev));
+		ev.type = CHIAKI_EVENT_RUMBLE; ev.rumble.left = 200; ev.rumble.right = 100; event_cb(&ev, NULL);
+		ev.type = CHIAKI_EVENT_LED_COLOR; ev.led_state[0] = 0; ev.led_state[1] = 0x40; ev.led_state[2] = 0xff; event_cb(&ev, NULL);
+		ev.type = CHIAKI_EVENT_PLAYER_INDEX; ev.player_index = 1; event_cb(&ev, NULL);
+		effects_apply();
+		// one second of haptics: a 150 Hz tone on the left, 60 Hz on the right, half scale
+		for(int packet = 0; packet < 100; packet++)
+		{
+			int16_t frame[60];
+			for(int i = 0; i < 30; i++)
+			{
+				double t = (packet * 30 + i) / 3000.0;
+				frame[i * 2] = (int16_t)(16000 * sin(2 * M_PI * 150 * t));
+				frame[i * 2 + 1] = (int16_t)(16000 * sin(2 * M_PI * 60 * t));
+			}
+			haptics_frame_cb((uint8_t *)frame, sizeof(frame), NULL);
+			usleep(10000);
+			effects_apply();
+		}
+		usleep(40000);
+		effects_apply();
+		opt.status_path = opt.status_path ? opt.status_path : NULL;
+		status_write();
+		effects_reset();
+		fflush(stderr);
+		_exit(EXIT_OK);
+	}
 	if(opt.selftest_hold)
 	{
 		// stays in one phase without a console, to test that the program ends from there
@@ -1313,7 +1884,38 @@ int main(int argc, char **argv)
 	opt.fps = (int)info.video_profile.max_fps;
 	info.video_profile_auto_downgrade = true;
 	info.enable_keyboard = false;
-	info.enable_dualsense = false;
+	if(!opt.no_pads)
+	{
+		// the pads that are attached now decide whether the console is told "a DualSense"
+		SDL_Event e;
+		SDL_PumpEvents();
+		while(SDL_PollEvent(&e))
+			if(e.type == SDL_CONTROLLERDEVICEADDED)
+				pad_open(e.cdevice.which);
+		bool any_ds = false, ds_usb = false;
+		for(int i = 0; i < MAX_PADS; i++)
+			if(pads[i].used && is_ds(&pads[i]))
+			{
+				any_ds = true;
+				if(!strcmp(pads[i].connection, "usb")) ds_usb = true;
+			}
+		if(any_ds && ps5 && !opt.no_haptics)
+		{
+			static const uint8_t none[10] = { 0 };
+			pthread_mutex_lock(&lock); dualsense_mode = true; pthread_mutex_unlock(&lock);
+			haptics_how = (ds_usb && haptics_open()) ? "audio" : "rumble";
+			if(ds_usb && !haptics_dev)
+				say("no 4 channel DualSense audio device found; haptics become rumble");
+			for(int i = 0; i < MAX_PADS; i++)
+				if(pads[i].used && is_ds(&pads[i]))
+				{
+					ds_triggers(&pads[i], 0x05, none, 0x05, none);
+					ds_mic_light(&pads[i], true);
+				}
+			say("DualSense features on: adaptive triggers, haptics as %s", haptics_how);
+		}
+	}
+	info.enable_dualsense = dualsense_mode;
 	info.enable_idr_on_fec_failure = true;
 	info.packet_loss_max = 0.05;
 
@@ -1335,6 +1937,11 @@ int main(int argc, char **argv)
 		ChiakiAudioSink sink = { .user = NULL, .header_cb = audio_header_cb, .frame_cb = audio_frame_cb };
 		chiaki_session_set_audio_sink(&session, &sink);
 	}
+	if(dualsense_mode)
+	{
+		ChiakiAudioSink haptics_sink = { .user = NULL, .header_cb = NULL, .frame_cb = haptics_frame_cb };
+		chiaki_session_set_haptics_sink(&session, &haptics_sink);
+	}
 	err = chiaki_session_start(&session);
 	if(err != CHIAKI_ERR_SUCCESS)
 	{
@@ -1347,7 +1954,6 @@ int main(int argc, char **argv)
 	pthread_mutex_lock(&lock); session_running = true; pthread_mutex_unlock(&lock);
 
 	int64_t last_status = 0;
-	int last_rumble_l = -1, last_rumble_r = -1;
 	while(!want_quit)
 	{
 		pthread_mutex_lock(&lock);
@@ -1365,14 +1971,7 @@ int main(int argc, char **argv)
 			}
 			if(changed)
 				pads_send();
-			int l = rumble_left, r = rumble_right;
-			if(l != last_rumble_l || r != last_rumble_r)
-			{
-				last_rumble_l = l; last_rumble_r = r;
-				for(int i = 0; i < MAX_PADS; i++)
-					if(pads[i].pad)
-						SDL_GameControllerRumble(pads[i].pad, (Uint16)(l << 8), (Uint16)(r << 8), 5000);
-			}
+			effects_apply();
 		}
 		else
 			usleep(20000);
@@ -1406,7 +2005,11 @@ int main(int argc, char **argv)
 	chiaki_session_fini(&session);
 	status_write();
 	if(!opt.no_pads)
+	{
+		effects_reset();
+		SDL_Delay(30);   // let the last reports leave
 		SDL_Quit();
+	}
 	fflush(stderr);
 	_exit(wanted_pin ? EXIT_PIN : error ? EXIT_SESSION : EXIT_OK);
 }
