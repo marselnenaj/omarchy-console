@@ -243,5 +243,14 @@
   "remote.forget": "Lupakan",
   "remote.pinRemember": "R  ingat di komputer ini: %1",
   "remote.on.short": "aktif",
-  "remote.off.short": "nonaktif"
+  "remote.off.short": "nonaktif",
+  "nocard.short": "Tidak ada kartu tangkap. Colokkan satu untuk 11 ms, bukan 40.",
+  "capture.title": "Kartu tangkap",
+  "capture.auto": "Otomatis",
+  "capture.on": "Aktif",
+  "capture.off": "Nonaktif",
+  "capture.detail.auto": "Tersembunyi sampai satu dicolokkan sekali",
+  "capture.detail.on": "Selalu tampil, juga saat tidak dicolokkan",
+  "capture.detail.off": "Hanya Remote Play",
+  "remote.waitingBody": "PS5 masih melepas stream terakhir, mencoba lagi"
 }

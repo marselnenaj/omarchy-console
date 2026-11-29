@@ -244,5 +244,14 @@
   "remote.forget": "Kalimutan",
   "remote.pinRemember": "R  tandaan ito sa computer na ito: %1",
   "remote.on.short": "on",
-  "remote.off.short": "off"
+  "remote.off.short": "off",
+  "nocard.short": "Walang capture card. Magsaksak ng isa para sa 11 ms sa halip na 40.",
+  "capture.title": "Capture card",
+  "capture.auto": "Auto",
+  "capture.on": "On",
+  "capture.off": "Off",
+  "capture.detail.auto": "Nakatago hanggang may maisaksak nang isang beses",
+  "capture.detail.on": "Palaging nakikita, kahit hindi nakasaksak",
+  "capture.detail.off": "Remote Play lang",
+  "remote.waitingBody": "Binibitawan pa ng PS5 ang huling stream, sinusubukan muli"
 }

@@ -244,5 +244,14 @@
   "remote.forget": "Unohda",
   "remote.pinRemember": "R  muista se tällä tietokoneella: %1",
   "remote.on.short": "päällä",
-  "remote.off.short": "pois"
+  "remote.off.short": "pois",
+  "nocard.short": "Ei kaappauskorttia. Liitä sellainen: 11 ms 40 sijaan.",
+  "capture.title": "Kaappauskortti",
+  "capture.auto": "Auto",
+  "capture.on": "Päällä",
+  "capture.off": "Pois",
+  "capture.detail.auto": "Piilossa, kunnes sellainen on liitetty kerran",
+  "capture.detail.on": "Näkyy aina, myös irrotettuna",
+  "capture.detail.off": "Vain Remote Play",
+  "remote.waitingBody": "PS5 päästää vielä irti edellisestä suoratoistosta, yritetään uudelleen"
 }

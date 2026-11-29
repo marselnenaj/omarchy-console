@@ -243,5 +243,14 @@
   "remote.forget": "Quên",
   "remote.pinRemember": "R  ghi nhớ trên máy tính này: %1",
   "remote.on.short": "bật",
-  "remote.off.short": "tắt"
+  "remote.off.short": "tắt",
+  "nocard.short": "Không có thẻ ghi hình. Cắm một thẻ để còn 11 ms thay vì 40.",
+  "capture.title": "Thẻ ghi hình",
+  "capture.auto": "Tự động",
+  "capture.on": "Bật",
+  "capture.off": "Tắt",
+  "capture.detail.auto": "Ẩn cho đến khi được cắm một lần",
+  "capture.detail.on": "Luôn hiển thị, kể cả khi chưa cắm",
+  "capture.detail.off": "Chỉ Remote Play",
+  "remote.waitingBody": "PS5 vẫn đang nhả luồng trước, đang thử lại"
 }

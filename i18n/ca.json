@@ -245,5 +245,14 @@
   "remote.forget": "Oblida",
   "remote.pinRemember": "R  recorda'l en aquest ordinador: %1",
   "remote.on.short": "activat",
-  "remote.off.short": "desactivat"
+  "remote.off.short": "desactivat",
+  "nocard.short": "Cap targeta de captura. Connecta'n una per 11 ms en lloc de 40.",
+  "capture.title": "Targeta de captura",
+  "capture.auto": "Auto",
+  "capture.on": "Activada",
+  "capture.off": "Desactivada",
+  "capture.detail.auto": "Amagada fins que se'n connecta una",
+  "capture.detail.on": "Sempre visible, també desconnectada",
+  "capture.detail.off": "Només Remote Play",
+  "remote.waitingBody": "La PS5 encara allibera l'última transmissió, tornant-ho a provar"
 }

@@ -244,5 +244,14 @@
   "remote.forget": "Unusta",
   "remote.pinRemember": "R  jäta see sellel arvutil meelde: %1",
   "remote.on.short": "sees",
-  "remote.off.short": "väljas"
+  "remote.off.short": "väljas",
+  "nocard.short": "Salvestuskaarti pole. Ühenda üks, et saada 11 ms 40 asemel.",
+  "capture.title": "Salvestuskaart",
+  "capture.auto": "Auto",
+  "capture.on": "Sees",
+  "capture.off": "Väljas",
+  "capture.detail.auto": "Peidetud, kuni see korra ühendatakse",
+  "capture.detail.on": "Alati nähtav, ka ühendamata",
+  "capture.detail.off": "Ainult Remote Play",
+  "remote.waitingBody": "PS5 vabastab veel eelmist voogu, proovin uuesti"
 }

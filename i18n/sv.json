@@ -244,5 +244,14 @@
   "remote.forget": "Glöm",
   "remote.pinRemember": "R  kom ihåg på den här datorn: %1",
   "remote.on.short": "på",
-  "remote.off.short": "av"
+  "remote.off.short": "av",
+  "nocard.short": "Inget capture-kort. Anslut ett för 11 ms i stället för 40.",
+  "capture.title": "Capture-kort",
+  "capture.auto": "Auto",
+  "capture.on": "På",
+  "capture.off": "Av",
+  "capture.detail.auto": "Dolt tills ett har anslutits en gång",
+  "capture.detail.on": "Visas alltid, även när det inte är anslutet",
+  "capture.detail.off": "Bara Remote Play",
+  "remote.waitingBody": "PS5 släpper fortfarande den senaste strömmen, försöker igen"
 }

@@ -243,5 +243,14 @@
   "remote.forget": "忘記",
   "remote.pinRemember": "R  在這台電腦上記住：%1",
   "remote.on.short": "開",
-  "remote.off.short": "關"
+  "remote.off.short": "關",
+  "nocard.short": "沒有擷取卡。插上一張，延遲可從 40 ms 降到 11 ms。",
+  "capture.title": "擷取卡",
+  "capture.auto": "自動",
+  "capture.on": "開",
+  "capture.off": "關",
+  "capture.detail.auto": "插過一次之前保持隱藏",
+  "capture.detail.on": "一律顯示，未插入時也顯示",
+  "capture.detail.off": "僅 Remote Play",
+  "remote.waitingBody": "PS5 仍在釋放上一個串流，正在重試"
 }

@@ -245,5 +245,14 @@
   "remote.forget": "Zaboravi",
   "remote.pinRemember": "R  zapamti ga na ovom računalu: %1",
   "remote.on.short": "uklj.",
-  "remote.off.short": "isklj."
+  "remote.off.short": "isklj.",
+  "nocard.short": "Nema kartice za snimanje. Uključi je za 11 ms umjesto 40.",
+  "capture.title": "Kartica za snimanje",
+  "capture.auto": "Auto",
+  "capture.on": "Uključeno",
+  "capture.off": "Isključeno",
+  "capture.detail.auto": "Skriveno dok se jednom ne uključi",
+  "capture.detail.on": "Uvijek prikazano, i kad nije uključena",
+  "capture.detail.off": "Samo Remote Play",
+  "remote.waitingBody": "PS5 još oslobađa prethodni stream, pokušavam ponovno"
 }

@@ -244,5 +244,14 @@
   "remote.forget": "Unut",
   "remote.pinRemember": "R  bu bilgisayarda hatırla: %1",
   "remote.on.short": "açık",
-  "remote.off.short": "kapalı"
+  "remote.off.short": "kapalı",
+  "nocard.short": "Yakalama kartı yok. 40 yerine 11 ms için bir tane tak.",
+  "capture.title": "Yakalama kartı",
+  "capture.auto": "Otomatik",
+  "capture.on": "Açık",
+  "capture.off": "Kapalı",
+  "capture.detail.auto": "Bir kez takılana kadar gizli",
+  "capture.detail.on": "Takılı olmasa da her zaman gösterilir",
+  "capture.detail.off": "Yalnızca Remote Play",
+  "remote.waitingBody": "PS5 son yayını hâlâ bırakıyor, yeniden deneniyor"
 }

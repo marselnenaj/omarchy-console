@@ -245,5 +245,14 @@
   "remote.forget": "Заборави",
   "remote.pinRemember": "R  запамти на овом рачунару: %1",
   "remote.on.short": "укљ.",
-  "remote.off.short": "искљ."
+  "remote.off.short": "искљ.",
+  "nocard.short": "Нема картице за снимање. Прикључи је за 11 ms уместо 40.",
+  "capture.title": "Картица за снимање",
+  "capture.auto": "Ауто",
+  "capture.on": "Укључено",
+  "capture.off": "Искључено",
+  "capture.detail.auto": "Скривена док се једном не прикључи",
+  "capture.detail.on": "Увек приказана, и када није прикључена",
+  "capture.detail.off": "Само Remote Play",
+  "remote.waitingBody": "PS5 још пушта последњи стрим, покушавам поново"
 }

@@ -248,5 +248,14 @@
   "remote.forget": "نسيان",
   "remote.pinRemember": "R  تذكّره على هذا الكمبيوتر: %1",
   "remote.on.short": "مفعّل",
-  "remote.off.short": "متوقف"
+  "remote.off.short": "متوقف",
+  "nocard.short": "لا توجد بطاقة التقاط. وصّل واحدة لتحصل على 11 ms بدل 40.",
+  "capture.title": "بطاقة الالتقاط",
+  "capture.auto": "تلقائي",
+  "capture.on": "تشغيل",
+  "capture.off": "إيقاف",
+  "capture.detail.auto": "مخفية حتى توصيل واحدة مرة واحدة",
+  "capture.detail.on": "تظهر دائمًا، حتى عند فصلها",
+  "capture.detail.off": "Remote Play فقط",
+  "remote.waitingBody": "لا تزال PS5 تُنهي البث الأخير، وتتم المحاولة مرة أخرى"
 }

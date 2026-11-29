@@ -246,5 +246,14 @@
   "remote.forget": "Забути",
   "remote.pinRemember": "R  запам'ятати на цьому комп'ютері: %1",
   "remote.on.short": "увімк.",
-  "remote.off.short": "вимк."
+  "remote.off.short": "вимк.",
+  "nocard.short": "Немає карти захоплення. Підключіть її, щоб затримка була 11 ms замість 40.",
+  "capture.title": "Карта захоплення",
+  "capture.auto": "Авто",
+  "capture.on": "Увімк.",
+  "capture.off": "Вимк.",
+  "capture.detail.auto": "Прихована, доки її не підключать один раз",
+  "capture.detail.on": "Завжди показана, навіть якщо не підключена",
+  "capture.detail.off": "Лише Remote Play",
+  "remote.waitingBody": "PS5 ще звільняє останній потік, пробуємо знову"
 }

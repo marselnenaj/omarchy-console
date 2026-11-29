@@ -455,6 +455,49 @@ def remote_status_path():
     return os.path.join(runtime_dir(), "remote-session.json")
 
 
+def _route_device(host):
+    try:
+        out = subprocess.run(["ip", "route", "get", host], capture_output=True, text=True, timeout=2).stdout
+    except (OSError, subprocess.TimeoutExpired):
+        return ""
+    m = re.search(r"\bdev (\S+)", out)
+    return m.group(1) if m else ""
+
+
+def _ping_p95(host, count=40):
+    """95th percentile round trip in ms over about a second, or None."""
+    try:
+        out = subprocess.run(["ping", "-n", "-c", str(count), "-i", "0.025", "-W", "1", host],
+                             capture_output=True, text=True, timeout=count * 0.025 + 4).stdout
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    times = sorted(float(t) for t in re.findall(r"time=([0-9.]+)", out))
+    if len(times) < count // 2:
+        return None  # many lost: treat as a bad link
+    return times[min(len(times) - 1, int(len(times) * 0.95))]
+
+
+def auto_bitrate(host):
+    """Pick the Remote Play bitrate from the path to the console (the PS5 keeps it for the
+    whole session): cable 100 (the bridge maximum), Tailscale 30, Wi-Fi by its jitter.
+    Wi-Fi delivers in bursts; a high bitrate there turns every stall into lost frames."""
+    dev = _route_device(host)
+    if dev.startswith("tailscale"):
+        return 30, "tailscale"
+    if not os.path.exists("/sys/class/net/%s/wireless" % dev):
+        return 100, "cable"
+    p95 = _ping_p95(host)
+    if p95 is None:
+        return 10, "wifi-bad"
+    if p95 < 6:
+        return 50, "wifi %.0f ms" % p95
+    if p95 < 25:
+        return 30, "wifi %.0f ms" % p95
+    if p95 < 50:
+        return 15, "wifi %.0f ms" % p95
+    return 10, "wifi %.0f ms" % p95
+
+
 def _start_bridge(host, nickname, bitrate=100):
     """Start the bridge for one session. Its stdout carries the stream to mpv; its stdin is a
     FIFO the helper writes to (`pin DIGITS` when the console asks for the login passcode)."""
@@ -576,7 +619,12 @@ def play(remote_nick=None):
                 env["VKLayer_DLSS5"] = "1"  # the DLSSNR implicit layer picks up mpv's Vulkan swapchain
             with open(os.path.join(state_dir(), "mpv.log"), "w") as log:
                 if remote_nick:
-                    bridge = _start_bridge(host, remote_nick, s.get("remoteBitrate", 100))
+                    rate = s.get("remoteBitrate", "auto")
+                    if rate == "auto":
+                        rate, why = auto_bitrate(host)
+                        with open(os.path.join(state_dir(), "remote-bitrate.txt"), "w") as note:
+                            note.write("%d Mbit/s, %s\n" % (rate, why))
+                    bridge = _start_bridge(host, remote_nick, rate)
                 proc = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=log, env=env,
                                         stdin=bridge.stdout if bridge else None)
                 if bridge:

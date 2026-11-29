@@ -244,5 +244,14 @@
   "remote.forget": "잊기",
   "remote.pinRemember": "R  이 컴퓨터에 기억: %1",
   "remote.on.short": "켬",
-  "remote.off.short": "끔"
+  "remote.off.short": "끔",
+  "nocard.short": "캡처 카드가 없습니다. 연결하면 40 ms 대신 11 ms입니다.",
+  "capture.title": "캡처 카드",
+  "capture.auto": "자동",
+  "capture.on": "켬",
+  "capture.off": "끔",
+  "capture.detail.auto": "한 번 연결될 때까지 숨김",
+  "capture.detail.on": "항상 표시, 연결되지 않아도",
+  "capture.detail.off": "Remote Play만",
+  "remote.waitingBody": "PS5가 아직 이전 스트림을 놓는 중입니다. 다시 시도합니다"
 }

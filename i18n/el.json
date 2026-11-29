@@ -244,5 +244,14 @@
   "remote.forget": "Διαγραφή",
   "remote.pinRemember": "R  να τον θυμάσαι σε αυτόν τον υπολογιστή: %1",
   "remote.on.short": "ναι",
-  "remote.off.short": "όχι"
+  "remote.off.short": "όχι",
+  "nocard.short": "Δεν υπάρχει κάρτα λήψης. Σύνδεσε μία για 11 ms αντί για 40.",
+  "capture.title": "Κάρτα λήψης",
+  "capture.auto": "Αυτόματο",
+  "capture.on": "Ενεργό",
+  "capture.off": "Ανενεργό",
+  "capture.detail.auto": "Κρυφή μέχρι να συνδεθεί μία φορά",
+  "capture.detail.on": "Πάντα ορατή, ακόμη και αποσυνδεδεμένη",
+  "capture.detail.off": "Μόνο Remote Play",
+  "remote.waitingBody": "Το PS5 ελευθερώνει ακόμη την τελευταία ροή, δοκιμή ξανά"
 }

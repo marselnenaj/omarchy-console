@@ -244,5 +244,14 @@
   "remote.forget": "மற",
   "remote.pinRemember": "R  இந்தக் கணினியில் நினைவில் வை: %1",
   "remote.on.short": "இயக்கம்",
-  "remote.off.short": "அணைவு"
+  "remote.off.short": "அணைவு",
+  "nocard.short": "கேப்சர் கார்டு இல்லை. 40 க்கு பதிலாக 11 ms க்கு ஒன்றை இணைக்கவும்.",
+  "capture.title": "கேப்சர் கார்டு",
+  "capture.auto": "தானியங்கி",
+  "capture.on": "இயக்கம்",
+  "capture.off": "அணைவு",
+  "capture.detail.auto": "ஒருமுறை இணைக்கும் வரை மறைக்கப்படும்",
+  "capture.detail.on": "இணைக்கப்படாதபோதும் எப்போதும் காட்டப்படும்",
+  "capture.detail.off": "Remote Play மட்டும்",
+  "remote.waitingBody": "PS5 கடைசி ஸ்ட்ரீமை இன்னும் விடுவிக்கிறது, மீண்டும் முயல்கிறது"
 }

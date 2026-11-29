@@ -244,5 +244,14 @@
   "remote.forget": "भूलें",
   "remote.pinRemember": "R  इस कंप्यूटर पर याद रखें: %1",
   "remote.on.short": "चालू",
-  "remote.off.short": "बंद"
+  "remote.off.short": "बंद",
+  "nocard.short": "कोई कैप्चर कार्ड नहीं। 40 की जगह 11 ms के लिए एक लगाएँ।",
+  "capture.title": "कैप्चर कार्ड",
+  "capture.auto": "ऑटो",
+  "capture.on": "चालू",
+  "capture.off": "बंद",
+  "capture.detail.auto": "एक बार लगाने तक छिपा रहता है",
+  "capture.detail.on": "हमेशा दिखता है, निकालने पर भी",
+  "capture.detail.off": "सिर्फ़ Remote Play",
+  "remote.waitingBody": "PS5 अभी पिछली स्ट्रीम छोड़ रहा है, फिर कोशिश हो रही है"
 }

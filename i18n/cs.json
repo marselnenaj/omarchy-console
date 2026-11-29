@@ -245,5 +245,14 @@
   "remote.forget": "Zapomenout",
   "remote.pinRemember": "R  zapamatovat na tomto počítači: %1",
   "remote.on.short": "zap.",
-  "remote.off.short": "vyp."
+  "remote.off.short": "vyp.",
+  "nocard.short": "Žádná záznamová karta. Připoj ji pro 11 ms místo 40.",
+  "capture.title": "Záznamová karta",
+  "capture.auto": "Auto",
+  "capture.on": "Zapnuto",
+  "capture.off": "Vypnuto",
+  "capture.detail.auto": "Skryto, dokud se jednou nepřipojí",
+  "capture.detail.on": "Vždy zobrazeno, i když není připojena",
+  "capture.detail.off": "Jen Remote Play",
+  "remote.waitingBody": "PS5 ještě uvolňuje poslední stream, zkouším znovu"
 }

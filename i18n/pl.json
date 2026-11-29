@@ -246,5 +246,14 @@
   "remote.forget": "Zapomnij",
   "remote.pinRemember": "R  zapamiętaj na tym komputerze: %1",
   "remote.on.short": "wł.",
-  "remote.off.short": "wył."
+  "remote.off.short": "wył.",
+  "nocard.short": "Brak karty przechwytującej. Podłącz ją, a opóźnienie spadnie z 40 do 11 ms.",
+  "capture.title": "Karta przechwytująca",
+  "capture.auto": "Auto",
+  "capture.on": "Wł.",
+  "capture.off": "Wył.",
+  "capture.detail.auto": "Ukryta, dopóki raz nie zostanie podłączona",
+  "capture.detail.on": "Zawsze widoczna, także po odłączeniu",
+  "capture.detail.off": "Tylko Remote Play",
+  "remote.waitingBody": "PS5 wciąż zwalnia ostatni strumień, próbuję ponownie"
 }

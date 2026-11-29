@@ -245,5 +245,14 @@
   "remote.forget": "Dimentica",
   "remote.pinRemember": "R  ricordalo su questo computer: %1",
   "remote.on.short": "sì",
-  "remote.off.short": "no"
+  "remote.off.short": "no",
+  "nocard.short": "Nessuna scheda di acquisizione. Collegane una per 11 ms invece di 40.",
+  "capture.title": "Scheda di acquisizione",
+  "capture.auto": "Auto",
+  "capture.on": "Attiva",
+  "capture.off": "Disattivata",
+  "capture.detail.auto": "Nascosta finché non ne viene collegata una",
+  "capture.detail.on": "Sempre visibile, anche scollegata",
+  "capture.detail.off": "Solo Remote Play",
+  "remote.waitingBody": "La PS5 sta ancora rilasciando l'ultimo stream, riprovo"
 }

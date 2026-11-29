@@ -244,5 +244,14 @@
   "remote.forget": "අමතක කරන්න",
   "remote.pinRemember": "R  මෙම පරිගණකයේ මතක තබාගන්න: %1",
   "remote.on.short": "සක්‍රිය",
-  "remote.off.short": "අක්‍රිය"
+  "remote.off.short": "අක්‍රිය",
+  "nocard.short": "අල්ලා ගැනීමේ කාඩ්පතක් නැත. 40 වෙනුවට ms 11 සඳහා එකක් සම්බන්ධ කරන්න.",
+  "capture.title": "අල්ලා ගැනීමේ කාඩ්පත",
+  "capture.auto": "ස්වයං",
+  "capture.on": "සක්‍රිය",
+  "capture.off": "අක්‍රිය",
+  "capture.detail.auto": "එකක් වරක් සම්බන්ධ කරන තුරු සඟවයි",
+  "capture.detail.on": "සම්බන්ධ කර නැති විටත් සැමවිටම පෙන්වයි",
+  "capture.detail.off": "Remote Play පමණි",
+  "remote.waitingBody": "PS5 තවමත් අවසන් ප්‍රවාහය මුදා හරිමින් සිටී, නැවත උත්සාහ කරමින්"
 }

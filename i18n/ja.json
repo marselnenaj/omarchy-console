@@ -243,5 +243,14 @@
   "remote.forget": "忘れる",
   "remote.pinRemember": "R  このコンピューターに記憶: %1",
   "remote.on.short": "オン",
-  "remote.off.short": "オフ"
+  "remote.off.short": "オフ",
+  "nocard.short": "キャプチャカードがありません。接続すると 40 ms が 11 ms になります。",
+  "capture.title": "キャプチャカード",
+  "capture.auto": "自動",
+  "capture.on": "オン",
+  "capture.off": "オフ",
+  "capture.detail.auto": "一度接続されるまで非表示",
+  "capture.detail.on": "常に表示、未接続でも",
+  "capture.detail.off": "Remote Play のみ",
+  "remote.waitingBody": "PS5 がまだ前のストリームを解放中です。再試行しています"
 }

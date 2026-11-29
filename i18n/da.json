@@ -244,5 +244,14 @@
   "remote.forget": "Glem",
   "remote.pinRemember": "R  husk den på denne computer: %1",
   "remote.on.short": "til",
-  "remote.off.short": "fra"
+  "remote.off.short": "fra",
+  "nocard.short": "Intet optagekort. Sæt et i for 11 ms i stedet for 40.",
+  "capture.title": "Optagekort",
+  "capture.auto": "Auto",
+  "capture.on": "Til",
+  "capture.off": "Fra",
+  "capture.detail.auto": "Skjult, indtil et er sat i én gang",
+  "capture.detail.on": "Altid vist, også når det ikke er sat i",
+  "capture.detail.off": "Kun Remote Play",
+  "remote.waitingBody": "PS5 slipper stadig den sidste stream, prøver igen"
 }

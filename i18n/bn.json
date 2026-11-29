@@ -244,5 +244,14 @@
   "remote.forget": "ভুলে যান",
   "remote.pinRemember": "R  এই কম্পিউটারে মনে রাখুন: %1",
   "remote.on.short": "চালু",
-  "remote.off.short": "বন্ধ"
+  "remote.off.short": "বন্ধ",
+  "nocard.short": "ক্যাপচার কার্ড নেই। 40-এর বদলে 11 ms পেতে একটি লাগান।",
+  "capture.title": "ক্যাপচার কার্ড",
+  "capture.auto": "অটো",
+  "capture.on": "চালু",
+  "capture.off": "বন্ধ",
+  "capture.detail.auto": "একবার লাগানো না হওয়া পর্যন্ত লুকানো",
+  "capture.detail.on": "সবসময় দেখানো হয়, খুলে রাখলেও",
+  "capture.detail.off": "শুধু Remote Play",
+  "remote.waitingBody": "PS5 এখনও আগের স্ট্রিম ছাড়ছে, আবার চেষ্টা করা হচ্ছে"
 }

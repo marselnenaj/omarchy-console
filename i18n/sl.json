@@ -246,5 +246,14 @@
   "remote.forget": "Pozabi",
   "remote.pinRemember": "R  zapomni si na tem računalniku: %1",
   "remote.on.short": "vklopljeno",
-  "remote.off.short": "izklopljeno"
+  "remote.off.short": "izklopljeno",
+  "nocard.short": "Ni zajemalne kartice. Priključi jo za 11 ms namesto 40.",
+  "capture.title": "Zajemalna kartica",
+  "capture.auto": "Samodejno",
+  "capture.on": "Vklopljeno",
+  "capture.off": "Izklopljeno",
+  "capture.detail.auto": "Skrito, dokler je enkrat ne priključiš",
+  "capture.detail.on": "Vedno prikazano, tudi ko ni priključena",
+  "capture.detail.off": "Samo Remote Play",
+  "remote.waitingBody": "PS5 še sprošča zadnji pretok, poskušam znova"
 }

@@ -244,5 +244,14 @@
   "remote.forget": "Sahau",
   "remote.pinRemember": "R  ikumbuke kwenye kompyuta hii: %1",
   "remote.on.short": "imewashwa",
-  "remote.off.short": "imezimwa"
+  "remote.off.short": "imezimwa",
+  "nocard.short": "Hakuna kadi ya kunasa. Chomeka moja kwa ms 11 badala ya 40.",
+  "capture.title": "Kadi ya kunasa",
+  "capture.auto": "Otomatiki",
+  "capture.on": "Imewashwa",
+  "capture.off": "Imezimwa",
+  "capture.detail.auto": "Imefichwa hadi ichomekwe mara moja",
+  "capture.detail.on": "Huonyeshwa kila mara, hata isipochomekwa",
+  "capture.detail.off": "Remote Play pekee",
+  "remote.waitingBody": "PS5 bado inaachilia mtiririko wa mwisho, inajaribu tena"
 }

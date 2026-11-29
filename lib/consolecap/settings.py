@@ -33,7 +33,9 @@ DEFAULTS = {
     "replay": False,
     "hdr": False,
     "captureCard": "auto",  # auto: Remote Play only until a capture card has been seen once
-    "remoteBitrate": 100,  # Mbit/s for PlayStation Remote Play at 1080p60 (the bridge maximum; the PS5 accepted it)
+    # Mbit/s for PlayStation Remote Play at 1080p60, or "auto": measured before each start
+    # (cable 100, the bridge maximum; Wi-Fi 10 to 50 by its jitter; Tailscale 30).
+    "remoteBitrate": "auto",
 }
 
 
@@ -67,7 +69,7 @@ def clean(raw):
         s["antialias"] = "smaa" if aa else "off"
     if raw.get("captureCard") in CAPTURE_CARD:
         s["captureCard"] = raw["captureCard"]
-    if isinstance(raw.get("remoteBitrate"), int) and 2 <= raw["remoteBitrate"] <= 100:
+    if raw.get("remoteBitrate") == "auto" or (isinstance(raw.get("remoteBitrate"), int) and 2 <= raw["remoteBitrate"] <= 100):
         s["remoteBitrate"] = raw["remoteBitrate"]
     if raw.get("framegenMethod") in FRAMEGEN_METHODS:
         s["framegenMethod"] = raw["framegenMethod"]
@@ -108,6 +110,8 @@ def set_value(settings, key, value):
         settings[key] = "smaa" if value == "on" else value
     elif key in ("framegen", "fullscreen", "autoOpen", "lagGuard", "replay", "hdr") and value in ("on", "off"):
         settings[key] = value == "on"
+    elif key == "remoteBitrate" and (value == "auto" or (value.isdigit() and 2 <= int(value) <= 100)):
+        settings[key] = value if value == "auto" else int(value)
     elif key == "captureCard" and value in CAPTURE_CARD:
         settings[key] = value
     elif key == "framegenMethod" and value in FRAMEGEN_METHODS:

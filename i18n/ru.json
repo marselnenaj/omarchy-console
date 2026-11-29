@@ -246,5 +246,14 @@
   "remote.forget": "Забыть",
   "remote.pinRemember": "R  запомнить на этом компьютере: %1",
   "remote.on.short": "вкл.",
-  "remote.off.short": "выкл."
+  "remote.off.short": "выкл.",
+  "nocard.short": "Нет карты захвата. Подключите её, чтобы задержка была 11 ms вместо 40.",
+  "capture.title": "Карта захвата",
+  "capture.auto": "Авто",
+  "capture.on": "Вкл.",
+  "capture.off": "Выкл.",
+  "capture.detail.auto": "Скрыта, пока её не подключат один раз",
+  "capture.detail.on": "Всегда показана, даже если не подключена",
+  "capture.detail.off": "Только Remote Play",
+  "remote.waitingBody": "PS5 ещё освобождает последний поток, пробуем снова"
 }

@@ -245,5 +245,14 @@
   "remote.forget": "שכח",
   "remote.pinRemember": "R  זכור אותו במחשב הזה: %1",
   "remote.on.short": "פועל",
-  "remote.off.short": "כבוי"
+  "remote.off.short": "כבוי",
+  "nocard.short": "אין כרטיס לכידה. חבר אחד ותקבל 11 ms במקום 40.",
+  "capture.title": "כרטיס לכידה",
+  "capture.auto": "אוטומטי",
+  "capture.on": "פועל",
+  "capture.off": "כבוי",
+  "capture.detail.auto": "מוסתר עד שמחברים אחד פעם אחת",
+  "capture.detail.on": "מוצג תמיד, גם כשהוא מנותק",
+  "capture.detail.off": "Remote Play בלבד",
+  "remote.waitingBody": "ה-PS5 עדיין משחררת את השידור האחרון, מנסה שוב"
 }

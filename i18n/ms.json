@@ -243,5 +243,14 @@
   "remote.forget": "Lupakan",
   "remote.pinRemember": "R  ingat pada komputer ini: %1",
   "remote.on.short": "hidup",
-  "remote.off.short": "mati"
+  "remote.off.short": "mati",
+  "nocard.short": "Tiada kad tangkapan. Palamkan satu untuk 11 ms dan bukannya 40.",
+  "capture.title": "Kad tangkapan",
+  "capture.auto": "Auto",
+  "capture.on": "Hidup",
+  "capture.off": "Mati",
+  "capture.detail.auto": "Tersembunyi sehingga dipalamkan sekali",
+  "capture.detail.on": "Sentiasa ditunjukkan, juga apabila tidak dipalamkan",
+  "capture.detail.off": "Remote Play sahaja",
+  "remote.waitingBody": "PS5 masih melepaskan strim terakhir, mencuba lagi"
 }

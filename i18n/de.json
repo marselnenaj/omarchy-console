@@ -244,5 +244,14 @@
   "remote.forget": "Vergessen",
   "remote.pinRemember": "R  auf diesem Computer merken: %1",
   "remote.on.short": "an",
-  "remote.off.short": "aus"
+  "remote.off.short": "aus",
+  "nocard.short": "Keine Capture-Karte. Mit einer sind es 11 ms statt 40.",
+  "capture.title": "Capture-Karte",
+  "capture.auto": "Auto",
+  "capture.on": "An",
+  "capture.off": "Aus",
+  "capture.detail.auto": "Versteckt, bis einmal eine eingesteckt war",
+  "capture.detail.on": "Immer sichtbar, auch ohne Karte",
+  "capture.detail.off": "Nur Remote Play",
+  "remote.waitingBody": "Die PS5 gibt den letzten Stream noch frei, neuer Versuch"
 }

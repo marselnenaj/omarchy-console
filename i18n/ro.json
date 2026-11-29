@@ -245,5 +245,14 @@
   "remote.forget": "Uită",
   "remote.pinRemember": "R  reține pe acest computer: %1",
   "remote.on.short": "pornit",
-  "remote.off.short": "oprit"
+  "remote.off.short": "oprit",
+  "nocard.short": "Nicio placă de captură. Conectează una pentru 11 ms în loc de 40.",
+  "capture.title": "Placă de captură",
+  "capture.auto": "Auto",
+  "capture.on": "Activată",
+  "capture.off": "Dezactivată",
+  "capture.detail.auto": "Ascunsă până când este conectată o dată",
+  "capture.detail.on": "Afișată mereu, chiar și deconectată",
+  "capture.detail.off": "Doar Remote Play",
+  "remote.waitingBody": "PS5 încă eliberează ultima transmisie, se încearcă din nou"
 }

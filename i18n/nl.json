@@ -244,5 +244,14 @@
   "remote.forget": "Vergeten",
   "remote.pinRemember": "R  onthouden op deze computer: %1",
   "remote.on.short": "aan",
-  "remote.off.short": "uit"
+  "remote.off.short": "uit",
+  "nocard.short": "Geen capturekaart. Sluit er een aan voor 11 ms in plaats van 40.",
+  "capture.title": "Capturekaart",
+  "capture.auto": "Auto",
+  "capture.on": "Aan",
+  "capture.off": "Uit",
+  "capture.detail.auto": "Verborgen tot er één is aangesloten",
+  "capture.detail.on": "Altijd getoond, ook als hij niet is aangesloten",
+  "capture.detail.off": "Alleen Remote Play",
+  "remote.waitingBody": "De PS5 laat de vorige stream nog los, opnieuw proberen"
 }

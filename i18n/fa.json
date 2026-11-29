@@ -244,5 +244,14 @@
   "remote.forget": "فراموش کن",
   "remote.pinRemember": "R  آن را روی این رایانه به خاطر بسپار: %1",
   "remote.on.short": "روشن",
-  "remote.off.short": "خاموش"
+  "remote.off.short": "خاموش",
+  "nocard.short": "کارت کپچر وجود ندارد. یکی وصل کن تا به‌جای ۴۰ فقط ۱۱ ms تأخیر داشته باشی.",
+  "capture.title": "کارت کپچر",
+  "capture.auto": "خودکار",
+  "capture.on": "روشن",
+  "capture.off": "خاموش",
+  "capture.detail.auto": "پنهان تا وقتی یک بار وصل شود",
+  "capture.detail.on": "همیشه نمایش داده می‌شود، حتی بدون اتصال",
+  "capture.detail.off": "فقط Remote Play",
+  "remote.waitingBody": "PS5 هنوز پخش قبلی را رها می‌کند، دوباره تلاش می‌شود"
 }

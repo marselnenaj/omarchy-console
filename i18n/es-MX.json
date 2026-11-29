@@ -245,5 +245,14 @@
   "remote.forget": "Olvidar",
   "remote.pinRemember": "R  recordarlo en esta computadora: %1",
   "remote.on.short": "sí",
-  "remote.off.short": "no"
+  "remote.off.short": "no",
+  "nocard.short": "Sin tarjeta de captura. Conecta una para 11 ms en lugar de 40.",
+  "capture.title": "Tarjeta de captura",
+  "capture.auto": "Auto",
+  "capture.on": "Activada",
+  "capture.off": "Desactivada",
+  "capture.detail.auto": "Oculta hasta que se conecta una vez",
+  "capture.detail.on": "Siempre visible, también desconectada",
+  "capture.detail.off": "Solo Remote Play",
+  "remote.waitingBody": "La PS5 aún está liberando la última transmisión, reintentando"
 }

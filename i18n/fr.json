@@ -245,5 +245,14 @@
   "remote.forget": "Oublier",
   "remote.pinRemember": "R  le mémoriser sur cet ordinateur : %1",
   "remote.on.short": "activé",
-  "remote.off.short": "désactivé"
+  "remote.off.short": "désactivé",
+  "nocard.short": "Pas de carte de capture. Branche-en une pour 11 ms au lieu de 40.",
+  "capture.title": "Carte de capture",
+  "capture.auto": "Auto",
+  "capture.on": "Activée",
+  "capture.off": "Désactivée",
+  "capture.detail.auto": "Masquée tant qu'aucune n'a été branchée",
+  "capture.detail.on": "Toujours affichée, même débranchée",
+  "capture.detail.off": "Remote Play seulement",
+  "remote.waitingBody": "La PS5 libère encore le dernier flux, nouvel essai"
 }

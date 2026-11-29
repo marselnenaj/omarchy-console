@@ -243,5 +243,14 @@
   "remote.forget": "ลืม",
   "remote.pinRemember": "R  จำไว้บนคอมพิวเตอร์เครื่องนี้: %1",
   "remote.on.short": "เปิด",
-  "remote.off.short": "ปิด"
+  "remote.off.short": "ปิด",
+  "nocard.short": "ไม่มีการ์ดจับภาพ เสียบสักตัวเพื่อให้ได้ 11 ms แทน 40",
+  "capture.title": "การ์ดจับภาพ",
+  "capture.auto": "อัตโนมัติ",
+  "capture.on": "เปิด",
+  "capture.off": "ปิด",
+  "capture.detail.auto": "ซ่อนไว้จนกว่าจะเสียบสักครั้ง",
+  "capture.detail.on": "แสดงเสมอ แม้ไม่ได้เสียบ",
+  "capture.detail.off": "Remote Play เท่านั้น",
+  "remote.waitingBody": "PS5 ยังปล่อยสตรีมล่าสุดไม่เสร็จ กำลังลองอีกครั้ง"
 }

@@ -244,5 +244,14 @@
   "remote.forget": "Забрави",
   "remote.pinRemember": "R  запомни го на този компютър: %1",
   "remote.on.short": "вкл.",
-  "remote.off.short": "изкл."
+  "remote.off.short": "изкл.",
+  "nocard.short": "Няма карта за заснемане. Включи една за 11 ms вместо 40.",
+  "capture.title": "Карта за заснемане",
+  "capture.auto": "Авто",
+  "capture.on": "Вкл.",
+  "capture.off": "Изкл.",
+  "capture.detail.auto": "Скрита, докато не бъде включена веднъж",
+  "capture.detail.on": "Винаги показана, и когато не е включена",
+  "capture.detail.off": "Само Remote Play",
+  "remote.waitingBody": "PS5 още освобождава последния стрийм, опитвам отново"
 }

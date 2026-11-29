@@ -245,5 +245,14 @@
   "remote.forget": "Aizmirst",
   "remote.pinRemember": "R  atcerēties šajā datorā: %1",
   "remote.on.short": "ieslēgts",
-  "remote.off.short": "izslēgts"
+  "remote.off.short": "izslēgts",
+  "nocard.short": "Nav tveršanas kartes. Pievieno to, lai aizkave būtu 11 ms, nevis 40.",
+  "capture.title": "Tveršanas karte",
+  "capture.auto": "Auto",
+  "capture.on": "Ieslēgta",
+  "capture.off": "Izslēgta",
+  "capture.detail.auto": "Paslēpta, līdz tā tiek pievienota vienreiz",
+  "capture.detail.on": "Vienmēr redzama, arī atvienota",
+  "capture.detail.off": "Tikai Remote Play",
+  "remote.waitingBody": "PS5 vēl atlaiž pēdējo straumi, mēģina vēlreiz"
 }

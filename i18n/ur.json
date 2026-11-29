@@ -244,5 +244,14 @@
   "remote.forget": "بھول جائیں",
   "remote.pinRemember": "R  اس کمپیوٹر پر یاد رکھیں: %1",
   "remote.on.short": "آن",
-  "remote.off.short": "آف"
+  "remote.off.short": "آف",
+  "nocard.short": "کوئی کیپچر کارڈ نہیں۔ 40 کے بجائے 11 ms کے لیے ایک لگائیں۔",
+  "capture.title": "کیپچر کارڈ",
+  "capture.auto": "خودکار",
+  "capture.on": "آن",
+  "capture.off": "آف",
+  "capture.detail.auto": "ایک بار لگنے تک چھپا رہتا ہے",
+  "capture.detail.on": "ہمیشہ دکھایا جاتا ہے، لگا نہ ہو تب بھی",
+  "capture.detail.off": "صرف Remote Play",
+  "remote.waitingBody": "PS5 ابھی آخری اسٹریم چھوڑ رہا ہے، دوبارہ کوشش ہو رہی ہے"
 }

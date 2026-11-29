@@ -244,5 +244,14 @@
   "remote.forget": "Gleyma",
   "remote.pinRemember": "R  muna á þessari tölvu: %1",
   "remote.on.short": "á",
-  "remote.off.short": "af"
+  "remote.off.short": "af",
+  "nocard.short": "Ekkert upptökukort. Tengdu eitt fyrir 11 ms í stað 40.",
+  "capture.title": "Upptökukort",
+  "capture.auto": "Sjálfvirkt",
+  "capture.on": "Á",
+  "capture.off": "Af",
+  "capture.detail.auto": "Falið þar til eitt er tengt einu sinni",
+  "capture.detail.on": "Alltaf sýnt, líka þegar það er ótengt",
+  "capture.detail.off": "Aðeins Remote Play",
+  "remote.waitingBody": "PS5 er enn að sleppa síðasta straumi, reyni aftur"
 }

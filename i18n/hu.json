@@ -244,5 +244,14 @@
   "remote.forget": "Elfelejtés",
   "remote.pinRemember": "R  jegyezd meg ezen a számítógépen: %1",
   "remote.on.short": "be",
-  "remote.off.short": "ki"
+  "remote.off.short": "ki",
+  "nocard.short": "Nincs rögzítőkártya. Csatlakoztass egyet: 11 ms 40 helyett.",
+  "capture.title": "Rögzítőkártya",
+  "capture.auto": "Auto",
+  "capture.on": "Be",
+  "capture.off": "Ki",
+  "capture.detail.auto": "Rejtve, amíg egyszer be nem dugják",
+  "capture.detail.on": "Mindig látszik, kihúzva is",
+  "capture.detail.off": "Csak Remote Play",
+  "remote.waitingBody": "A PS5 még elengedi az előző közvetítést, újrapróbálom"
 }

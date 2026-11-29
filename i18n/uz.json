@@ -244,5 +244,14 @@
   "remote.forget": "Unutish",
   "remote.pinRemember": "R  bu kompyuterda eslab qolish: %1",
   "remote.on.short": "yoqiq",
-  "remote.off.short": "oʻchiq"
+  "remote.off.short": "oʻchiq",
+  "nocard.short": "Tasvir olish kartasi yoʻq. 40 oʻrniga 11 ms uchun bittasini ulang.",
+  "capture.title": "Tasvir olish kartasi",
+  "capture.auto": "Avto",
+  "capture.on": "Yoqilgan",
+  "capture.off": "Oʻchirilgan",
+  "capture.detail.auto": "Bir marta ulanmaguncha yashirin",
+  "capture.detail.on": "Doim koʻrsatiladi, ulanmagan boʻlsa ham",
+  "capture.detail.off": "Faqat Remote Play",
+  "remote.waitingBody": "PS5 hali oxirgi translyatsiyani qoʻyib yubormoqda, qayta urinilmoqda"
 }
