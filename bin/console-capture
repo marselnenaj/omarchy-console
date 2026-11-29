@@ -87,10 +87,28 @@ def live_stats():
     }
 
 
+def seen_card_path():
+    return os.path.join(player.state_dir(), "seen-capture-card")
+
+
+def remote_only(s, card):
+    """Remote Play only: switched off, or (auto) on a computer that has never had a capture card."""
+    if s["captureCard"] == "off":
+        return True
+    if s["captureCard"] == "on" or card is not None:
+        return False
+    return not os.path.exists(seen_card_path())
+
+
 def status():
     s = settings_mod.load()
-    cards = devices.scan()
+    cards = [] if s["captureCard"] == "off" else devices.scan()
     card = devices.choose_card(cards, s["card"])
+    if card is not None and not os.path.exists(seen_card_path()):
+        try:
+            open(seen_card_path(), "a").close()
+        except OSError:
+            pass
     mode = None
     choices = []
     source = ""
@@ -120,6 +138,7 @@ def status():
         "remote": remote.status(discover=card is None),
         "remoteSession": remote_session() if is_running else None,
         "session": {"remote": current_session().get("remote", "")} if is_running else None,
+        "remoteOnly": remote_only(s, card),
         "remoteSetup": {"bridge": player.remote_bridge() is not None, "passcodeSaved": os.path.exists(player.passcode_path())},
         "audio": source,
         "console": s["consoles"].get(card["id"], "") if card else "",

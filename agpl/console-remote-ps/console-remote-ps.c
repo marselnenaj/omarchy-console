@@ -76,6 +76,7 @@ static char passcode[32] = "";   // from --passcode-file; never printed, wiped a
 static int exit_code_hint = 0;
 static char end_reason[160] = "";
 static bool end_is_error = false;
+static bool rp_in_use = false;   // the console still holds the last stream (it lets go within about a minute)
 static const char *phase = "starting";
 
 static ChiakiSession session;
@@ -1152,6 +1153,17 @@ static bool pad_event(const SDL_Event *e)
 // ---------------------------------------------------------------------------------------------
 // session
 
+
+// Sends the stored login passcode once the session thread waits for it (see the event below).
+static void *send_stored_pin(void *arg)
+{
+	char *pin = arg;
+	chiaki_session_set_login_pin(&session, (const uint8_t *)pin, strlen(pin));
+	memset(pin, 0, strlen(pin));
+	free(pin);
+	return NULL;
+}
+
 static void event_cb(ChiakiEvent *event, void *user)
 {
 	(void)user;
@@ -1168,9 +1180,24 @@ static void event_cb(ChiakiEvent *event, void *user)
 		case CHIAKI_EVENT_LOGIN_PIN_REQUEST:
 			if(passcode[0] && !event->login_pin_request.pin_incorrect)
 			{
-				chiaki_session_set_login_pin(&session, (const uint8_t *)passcode, strlen(passcode));
+				// Not from here: libchiaki calls this with its state lock held, and
+				// chiaki_session_set_login_pin takes the same lock (it would wait forever).
+				char *copy = strdup(passcode);
 				memset(passcode, 0, sizeof(passcode));
-				say("the console asked for the login passcode; sent the stored one");
+				pthread_t pin_thread;
+				if(copy && pthread_create(&pin_thread, NULL, send_stored_pin, copy) == 0)
+				{
+					pthread_detach(pin_thread);
+					say("the console asked for the login passcode; sending the stored one");
+				}
+				else
+				{
+					if(copy) { memset(copy, 0, strlen(copy)); free(copy); }
+					pthread_mutex_lock(&lock);
+					pin_requested = true;
+					phase = "login_pin";
+					pthread_mutex_unlock(&lock);
+				}
 			}
 			else
 			{
@@ -1241,6 +1268,10 @@ static void event_cb(ChiakiEvent *event, void *user)
 			bool error = chiaki_quit_reason_is_error(event->quit.reason);
 			snprintf(text, sizeof(text), "%s%s%s", chiaki_quit_reason_string(event->quit.reason),
 				event->quit.reason_str ? ": " : "", event->quit.reason_str ? event->quit.reason_str : "");
+			if(event->quit.reason == CHIAKI_QUIT_REASON_SESSION_REQUEST_RP_IN_USE)
+			{
+				pthread_mutex_lock(&lock); rp_in_use = true; pthread_mutex_unlock(&lock);
+			}
 			say("session ended: %s", text);
 			set_end(text, error);
 			break;
@@ -1919,6 +1950,13 @@ int main(int argc, char **argv)
 	info.enable_idr_on_fec_failure = true;
 	info.packet_loss_max = 0.05;
 
+	// A restart right after the last stream finds the console still holding it ("Remote Play is
+	// already in use"); it lets go within about a minute, so wait and ask again.
+	ChiakiConnectInfo info_keep = info;
+	int in_use_tries = 0;
+	bool session_done = false;
+start_session:
+	info = info_keep;
 	pthread_mutex_lock(&lock); phase = "connecting"; pthread_mutex_unlock(&lock);
 	status_write();
 	ChiakiErrorCode err = chiaki_session_init(&session, &info, &log);
@@ -1983,6 +2021,33 @@ int main(int argc, char **argv)
 		}
 	}
 
+	pthread_mutex_lock(&lock);
+	bool retry = rp_in_use && !session_connected && in_use_tries < 15;
+	pthread_mutex_unlock(&lock);
+	if(retry && !want_quit)
+	{
+		in_use_tries++;
+		chiaki_session_stop(&session);
+		chiaki_session_join(&session);
+		chiaki_session_fini(&session);
+		pthread_mutex_lock(&lock);
+		session_running = false;
+		session_ended = false;
+		rp_in_use = false;
+		end_is_error = false;
+		end_reason[0] = 0;
+		phase = "waiting";
+		pthread_mutex_unlock(&lock);
+		say("the console is still closing the last stream; asking again in 4 s");
+		status_write();
+		for(int i = 0; i < 40 && !want_quit; i++)
+			usleep(100000);
+		if(!want_quit)
+			goto start_session;
+		session_done = true;
+	}
+	memset(&info_keep, 0, sizeof(info_keep));
+
 	exit_code_hint = pin_requested ? EXIT_PIN : (session_ended && end_is_error) ? EXIT_SESSION : EXIT_OK;
 	status_write();
 	say("stopping");
@@ -1991,8 +2056,11 @@ int main(int argc, char **argv)
 		chiaki_session_goto_bed(&session);
 		usleep(300000);
 	}
-	chiaki_session_stop(&session);
-	chiaki_session_join(&session);
+	if(!session_done)
+	{
+		chiaki_session_stop(&session);
+		chiaki_session_join(&session);
+	}
 	pthread_mutex_lock(&lock);
 	session_running = false;
 	if(mux.header_written && !mux.failed)
@@ -2002,7 +2070,8 @@ int main(int argc, char **argv)
 	if(!session_ended) { session_ended = true; snprintf(end_reason, sizeof(end_reason), "stopped"); }
 	player_stop();
 	pthread_mutex_unlock(&lock);
-	chiaki_session_fini(&session);
+	if(!session_done)
+		chiaki_session_fini(&session);
 	status_write();
 	if(!opt.no_pads)
 	{

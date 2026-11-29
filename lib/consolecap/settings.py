@@ -4,6 +4,7 @@ import os
 import tempfile
 
 UPSCALERS = ("artcnn", "artcnn-strong", "fsr", "dlss", "off")
+CAPTURE_CARD = ("auto", "on", "off")  # off: Remote Play only, nothing about capture cards shows
 ANTIALIAS = ("off", "fxaa", "smaa")  # SMAA keeps edges and text sharp; FXAA is softer
 FRAMEGEN_METHODS = ("mvtools", "rife")
 CONSOLES = ("playstation-5", "playstation-4", "xbox-series", "xbox-one", "switch-2", "switch",
@@ -31,6 +32,7 @@ DEFAULTS = {
     "lagGuard": True,
     "replay": False,
     "hdr": False,
+    "captureCard": "auto",  # auto: Remote Play only until a capture card has been seen once
     "remoteBitrate": 100,  # Mbit/s for PlayStation Remote Play at 1080p60 (the bridge maximum; the PS5 accepted it)
 }
 
@@ -63,6 +65,8 @@ def clean(raw):
         s["antialias"] = aa
     elif isinstance(aa, bool):  # before 0.2: on meant FXAA; SMAA is the better default now
         s["antialias"] = "smaa" if aa else "off"
+    if raw.get("captureCard") in CAPTURE_CARD:
+        s["captureCard"] = raw["captureCard"]
     if isinstance(raw.get("remoteBitrate"), int) and 2 <= raw["remoteBitrate"] <= 100:
         s["remoteBitrate"] = raw["remoteBitrate"]
     if raw.get("framegenMethod") in FRAMEGEN_METHODS:
@@ -104,6 +108,8 @@ def set_value(settings, key, value):
         settings[key] = "smaa" if value == "on" else value
     elif key in ("framegen", "fullscreen", "autoOpen", "lagGuard", "replay", "hdr") and value in ("on", "off"):
         settings[key] = value == "on"
+    elif key == "captureCard" and value in CAPTURE_CARD:
+        settings[key] = value
     elif key == "framegenMethod" and value in FRAMEGEN_METHODS:
         settings[key] = value
     elif key == "framegenTarget" and value in ("60", "120"):

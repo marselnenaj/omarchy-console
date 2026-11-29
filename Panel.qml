@@ -62,6 +62,19 @@ Panel {
   // Remote Play: on its own page, and on home when no capture card is plugged in.
   readonly property var rp: s.remote || ({ ps: { installed: false, linked: [], nearby: [] }, xbox: { installed: false }, running: "" })
   readonly property bool showRemote: page === "remote" || (!hasCard && page === "home")
+  // Remote Play only (setting "Capture card": off, or auto on a computer that never had one):
+  // nothing about capture cards shows.
+  readonly property bool remoteOnly: s.remoteOnly === true
+  // No card in use and a linked PlayStation: it becomes the big picture on home, with Play
+  // (Bogen "Current · Panel remote only (v2, fits 1000 px screens)").
+  readonly property var heroPs: page === "home" && !hasCard && !playing && rp.running === ""
+    && psInstalled && psLinked.length > 0 ? psLinked[0] : null
+  readonly property bool psHero: heroPs !== null
+  function psLine(c) {
+    return (c.state === "on" ? t("remote.on") : c.state === "standby" ? t("remote.standby") : t("remote.away"))
+      + (c.via ? "  ·  " + t("remote.viaTailscale").arg(c.via) : "")
+  }
+  readonly property string captureMode: conf.captureCard || "auto"
   readonly property var psLinked: rp.ps && rp.ps.linked ? rp.ps.linked : []
   readonly property var psNearby: rp.ps && rp.ps.nearby ? rp.ps.nearby : []
   // Settings from before 0.2 said true or false.
@@ -149,6 +162,7 @@ Panel {
   readonly property bool psInstalled: (s.remoteSetup && s.remoteSetup.bridge) || (rp.ps && rp.ps.installed)
   readonly property string title: {
     if (remoteSession !== "") return remoteSession
+    if (heroPs) return heroPs.nickname
     var name = consoleName(s.console || "")
     if (name !== "" && s.console !== "other") return name
     return hasCard ? s.card.name : t("title")
@@ -164,7 +178,8 @@ Panel {
   readonly property string modeLine: s.mode ? t("mode.line").arg(s.mode.width).arg(s.mode.height).arg(fps(s.mode.fps)) : ""
   readonly property string meta: {
     if (remoteSession !== "") return t("remote.sessionMeta").arg(live && live.since ? duration(live.since) : t("state.starting"))
-    if (!hasCard) return t("state.nocard")
+    if (heroPs) return psLine(heroPs)
+    if (!hasCard) return remoteOnly ? t("remote.title") : t("state.nocard")
     if (playing && live && live.since) return duration(live.since)
     if (playing) return t("state.starting")
     return title === s.card.name ? t("state.ready") : t("state.readyOn").arg(s.card.name)
@@ -189,7 +204,7 @@ Panel {
     if (showRemote) {
       if (!psInstalled) list.push("rp:ps-setup")
       else if (psLinked.length === 0) list.push("rp:ps-link")
-      else for (var r = 0; r < psLinked.length; r++) {
+      else if (!psHero || page !== "home") for (var r = 0; r < psLinked.length; r++) {
         list.push("rp:ps-play:" + psLinked[r].nickname)
         if (psLinked[r].state === "standby") list.push("rp:ps-wake:" + psLinked[r].nickname)
       }
@@ -197,6 +212,10 @@ Panel {
       if (rp.xbox.installed) list.push("rp:cloud")
     }
     if (page === "home" && rp.running !== "") list.push("rp:fullscreen", "rp:stop")
+    if (psHero) {
+      // The hero's Play comes first, before the other platforms.
+      list.unshift("primary")
+    }
     if (page === "home" && (hasCard || remoteSession !== "")) {
       list.push("primary")
       if (playing) {
@@ -214,6 +233,7 @@ Panel {
       }
     }
     if (page === "home") list.push("nav:settings", "nav:remote", "nav:keys")
+    if (page === "settings") list.push("capture")
     if (page === "settings" && hasCard) {
       list.push("device")
       if (devicesOpen) for (var i = 0; i < consoleIds.length; i++) list.push("console:" + consoleIds[i])
@@ -240,8 +260,13 @@ Panel {
     root.cursor = Math.max(0, Math.min(root.targets.length - 1, root.cursor + step))
   }
 
+  // Starting a game or bringing its window up: the window takes over, the panel gets out of the way.
+  readonly property var closesPanel: ["primary", "link:play", "rp:xbox-play", "rp:cloud", "rp:fullscreen"]
   function activate(id) {
-    if (id === "primary") root.act(["open"])
+    if (closesPanel.indexOf(id) >= 0 || id.indexOf("rp:ps-play:") === 0) Qt.callLater(root.close)
+    if (id === "primary" && root.psHero) root.act(["remote", "play", "ps", root.heroPs.nickname])
+    else if (id === "primary") root.act(["open"])
+    else if (id === "capture") root.act(["set", "captureCard", root.captureMode === "auto" ? "on" : root.captureMode === "on" ? "off" : "auto"])
     else if (id === "back") root.go(root.page === "link" ? "remote" : "home")
     else if (id.indexOf("nav:") === 0) root.go(id.slice(4))
     else if (id.indexOf("tile:") === 0) root.tile = root.tile === id.slice(5) ? "" : id.slice(5)
@@ -579,9 +604,18 @@ Panel {
       onMoveRequested: function(dx, dy) { root.move(dy !== 0 ? dy : dx) }
       onActivateRequested: root.activate(root.current !== "" ? root.current : "primary")
 
+      // Small screens (a 13" laptop): the card stops at the screen edge and the content scrolls.
+      Flickable {
+        id: scroller
+        anchors.fill: parent
+        contentWidth: width
+        contentHeight: column.implicitHeight
+        clip: true
+        interactive: contentHeight > height + 1
+        boundsBehavior: Flickable.StopAtBounds
       Column {
         id: column
-        width: parent.width
+        width: scroller.width
         spacing: Style.space(14)
 
         // ---------- Subpages: back to home ----------
@@ -646,7 +680,7 @@ Panel {
         // ---------- Home: the picture (live while playing, drawn while not), name and state ----------
         Rectangle {
           id: hero
-          visible: root.page === "home"
+          visible: root.page === "home" && (root.hasCard || root.playing || root.psHero || !root.remoteOnly)
           width: parent.width
           height: heroPic.height + heroCap.implicitHeight + Style.space(28)
           radius: Style.cornerRadius + 4
@@ -654,7 +688,7 @@ Panel {
         ClippingRectangle {
           id: heroPic
           width: parent.width
-          height: Math.round(width * 9 / 16)
+          height: root.psHero ? Math.round(width * 0.34) : Math.round(width * 9 / 16)
           radius: Style.cornerRadius + 4
           color: root.track
 
@@ -759,9 +793,24 @@ Panel {
             }
           }
 
+          // Remote Play: the linked PlayStation, drawn.
+          DeviceDrawing {
+            visible: root.psHero
+            anchors.centerIn: parent
+            height: parent.height - Style.space(24)
+            width: height * 72 / 92
+            kind: "playstation-5"
+            fg: root.fg
+            dark: Qt.darker(root.bg, 1.35)
+            well: root.well
+            accent: Commons.Color.accent
+            good: root.hostWidget ? root.hostWidget.green : Commons.Color.accent
+            urgent: Commons.Color.urgent
+          }
+
           // No card: what to plug in where.
           Column {
-            visible: !root.hasCard
+            visible: !root.hasCard && !root.psHero && !root.playing
             anchors.centerIn: parent
             width: parent.width - Style.space(48)
             spacing: Style.space(8)
@@ -846,7 +895,7 @@ Panel {
             Row {
               spacing: Style.space(6)
               Rectangle {
-                visible: root.hasCard
+                visible: root.hasCard || (root.psHero && root.heroPs.state !== "away")
                 anchors.verticalCenter: parent.verticalCenter
                 width: Style.space(8); height: width; radius: width / 2
                 color: root.hostWidget ? root.hostWidget.green : Commons.Color.accent
@@ -858,7 +907,7 @@ Panel {
 
         // ---------- Home: the one big action, and what to do while playing ----------
         Rectangle {
-          visible: root.page === "home" && (root.hasCard || root.remoteSession !== "")
+          visible: root.page === "home" && (root.hasCard || root.remoteSession !== "" || root.psHero)
           width: parent.width
           height: Style.space(52)
           radius: Style.cornerRadius + 2
@@ -1454,7 +1503,7 @@ Panel {
         // ---------- Remote Play (Bogen "Current · Panel Remote Play page (v2)") ----------
         // On its own page, and on home when no capture card is plugged in.
         Item {
-          visible: root.showRemote && root.page === "home"
+          visible: root.showRemote && root.page === "home" && !root.psHero
           width: parent.width
           implicitHeight: rpHomeTitle.implicitHeight
           Label { id: rpHomeTitle; text: root.t("remote.title"); font.bold: true; font.pixelSize: Style.font.heading }
@@ -1473,7 +1522,7 @@ Panel {
           primaryLabel: root.psInstalled ? root.t("remote.link") : root.t("remote.install")
         }
         Repeater {
-          model: root.showRemote && root.psInstalled ? root.psLinked : []
+          model: root.showRemote && root.psInstalled && !(root.psHero && root.page === "home") ? root.psLinked : []
           PlatformCard {
             required property var modelData
             glyph: "󰐔"
@@ -1508,17 +1557,35 @@ Panel {
         }
         Caption {
           // Away from home: Tailscale runs, but no device shares the home network yet.
-          visible: root.showRemote && root.rp.tailscale && root.rp.tailscale.running && (root.rp.tailscale.routes || []).length === 0
+          visible: root.showRemote && !root.psHero && root.rp.tailscale && root.rp.tailscale.running && (root.rp.tailscale.routes || []).length === 0
           width: parent.width
           leftPadding: Style.space(4)
           color: root.fg
           text: root.t("remote.tsHint")
         }
         Caption {
-          visible: root.showRemote
+          visible: root.page === "remote"
           width: parent.width
           leftPadding: Style.space(4)
           text: root.t("remote.footer")
+        }
+        // Home with the PlayStation as the picture, capture cards not hidden: one quiet line.
+        Caption {
+          visible: root.psHero && !root.remoteOnly
+          width: parent.width
+          leftPadding: Style.space(4)
+          text: root.t("nocard.short")
+        }
+
+        // ---------- Settings page: capture card or Remote Play only ----------
+        Card {
+          visible: root.page === "settings"
+          SettingRow {
+            target: "capture"
+            label: root.t("capture.title")
+            detail: root.t("capture.detail." + root.captureMode)
+            value: root.t("capture." + root.captureMode)
+          }
         }
 
         // ---------- Settings page: switches ----------
@@ -1649,6 +1716,7 @@ Panel {
             }
           }
         }
+      }
       }
     }
   }

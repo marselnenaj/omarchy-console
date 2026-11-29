@@ -244,5 +244,14 @@
   "remote.forget": "Forget",
   "remote.pinRemember": "R  remember it on this computer: %1",
   "remote.on.short": "on",
-  "remote.off.short": "off"
+  "remote.off.short": "off",
+  "nocard.short": "No capture card. Plug one in for 11 ms instead of 40.",
+  "capture.title": "Capture card",
+  "capture.auto": "Auto",
+  "capture.on": "On",
+  "capture.off": "Off",
+  "capture.detail.auto": "Hidden until one is plugged in once",
+  "capture.detail.on": "Always shown, also when unplugged",
+  "capture.detail.off": "Remote Play only",
+  "remote.waitingBody": "The PS5 is still letting go of the last stream, trying again"
 }
