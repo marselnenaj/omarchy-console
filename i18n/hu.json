@@ -253,5 +253,6 @@
   "capture.detail.auto": "Rejtve, amíg egyszer be nem dugják",
   "capture.detail.on": "Mindig látszik, kihúzva is",
   "capture.detail.off": "Csak Remote Play",
-  "remote.waitingBody": "A PS5 még elengedi az előző közvetítést, újrapróbálom"
+  "remote.waitingBody": "A PS5 még elengedi az előző közvetítést, újrapróbálom",
+  "remote.reconnectingBody": "A kapcsolat megszakadt, újracsatlakozás"
 }

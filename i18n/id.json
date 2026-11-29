@@ -252,5 +252,6 @@
   "capture.detail.auto": "Tersembunyi sampai satu dicolokkan sekali",
   "capture.detail.on": "Selalu tampil, juga saat tidak dicolokkan",
   "capture.detail.off": "Hanya Remote Play",
-  "remote.waitingBody": "PS5 masih melepas stream terakhir, mencoba lagi"
+  "remote.waitingBody": "PS5 masih melepas stream terakhir, mencoba lagi",
+  "remote.reconnectingBody": "Koneksi terputus, menyambung lagi"
 }

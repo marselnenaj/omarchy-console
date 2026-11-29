@@ -254,5 +254,6 @@
   "capture.detail.auto": "Masquée tant qu'aucune n'a été branchée",
   "capture.detail.on": "Toujours affichée, même débranchée",
   "capture.detail.off": "Remote Play seulement",
-  "remote.waitingBody": "La PS5 libère encore le dernier flux, nouvel essai"
+  "remote.waitingBody": "La PS5 libère encore le dernier flux, nouvel essai",
+  "remote.reconnectingBody": "La connexion a été coupée, reconnexion en cours"
 }

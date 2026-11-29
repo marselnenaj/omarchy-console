@@ -254,5 +254,6 @@
   "capture.detail.auto": "Skrytá, kým sa raz nepripojí",
   "capture.detail.on": "Vždy zobrazená, aj keď nie je pripojená",
   "capture.detail.off": "Len Remote Play",
-  "remote.waitingBody": "PS5 ešte uvoľňuje posledný prenos, skúšam znova"
+  "remote.waitingBody": "PS5 ešte uvoľňuje posledný prenos, skúšam znova",
+  "remote.reconnectingBody": "Spojenie sa prerušilo, pripájam znova"
 }

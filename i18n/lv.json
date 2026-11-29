@@ -254,5 +254,6 @@
   "capture.detail.auto": "Paslēpta, līdz tā tiek pievienota vienreiz",
   "capture.detail.on": "Vienmēr redzama, arī atvienota",
   "capture.detail.off": "Tikai Remote Play",
-  "remote.waitingBody": "PS5 vēl atlaiž pēdējo straumi, mēģina vēlreiz"
+  "remote.waitingBody": "PS5 vēl atlaiž pēdējo straumi, mēģina vēlreiz",
+  "remote.reconnectingBody": "Savienojums pārtrūka, savienojas vēlreiz"
 }

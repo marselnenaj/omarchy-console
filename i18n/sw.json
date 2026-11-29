@@ -253,5 +253,6 @@
   "capture.detail.auto": "Imefichwa hadi ichomekwe mara moja",
   "capture.detail.on": "Huonyeshwa kila mara, hata isipochomekwa",
   "capture.detail.off": "Remote Play pekee",
-  "remote.waitingBody": "PS5 bado inaachilia mtiririko wa mwisho, inajaribu tena"
+  "remote.waitingBody": "PS5 bado inaachilia mtiririko wa mwisho, inajaribu tena",
+  "remote.reconnectingBody": "Muunganisho umekatika, inaunganisha tena"
 }

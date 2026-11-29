@@ -253,5 +253,6 @@
   "capture.detail.auto": "Falið þar til eitt er tengt einu sinni",
   "capture.detail.on": "Alltaf sýnt, líka þegar það er ótengt",
   "capture.detail.off": "Aðeins Remote Play",
-  "remote.waitingBody": "PS5 er enn að sleppa síðasta straumi, reyni aftur"
+  "remote.waitingBody": "PS5 er enn að sleppa síðasta straumi, reyni aftur",
+  "remote.reconnectingBody": "Tengingin rofnaði, tengist aftur"
 }

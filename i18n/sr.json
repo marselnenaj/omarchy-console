@@ -254,5 +254,6 @@
   "capture.detail.auto": "Скривена док се једном не прикључи",
   "capture.detail.on": "Увек приказана, и када није прикључена",
   "capture.detail.off": "Само Remote Play",
-  "remote.waitingBody": "PS5 још пушта последњи стрим, покушавам поново"
+  "remote.waitingBody": "PS5 још пушта последњи стрим, покушавам поново",
+  "remote.reconnectingBody": "Веза је прекинута, повезујем поново"
 }

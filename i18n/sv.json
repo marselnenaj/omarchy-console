@@ -253,5 +253,6 @@
   "capture.detail.auto": "Dolt tills ett har anslutits en gång",
   "capture.detail.on": "Visas alltid, även när det inte är anslutet",
   "capture.detail.off": "Bara Remote Play",
-  "remote.waitingBody": "PS5 släpper fortfarande den senaste strömmen, försöker igen"
+  "remote.waitingBody": "PS5 släpper fortfarande den senaste strömmen, försöker igen",
+  "remote.reconnectingBody": "Anslutningen föll, ansluter igen"
 }

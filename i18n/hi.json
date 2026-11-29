@@ -253,5 +253,6 @@
   "capture.detail.auto": "एक बार लगाने तक छिपा रहता है",
   "capture.detail.on": "हमेशा दिखता है, निकालने पर भी",
   "capture.detail.off": "सिर्फ़ Remote Play",
-  "remote.waitingBody": "PS5 अभी पिछली स्ट्रीम छोड़ रहा है, फिर कोशिश हो रही है"
+  "remote.waitingBody": "PS5 अभी पिछली स्ट्रीम छोड़ रहा है, फिर कोशिश हो रही है",
+  "remote.reconnectingBody": "कनेक्शन टूट गया, फिर से कनेक्ट हो रहा है"
 }

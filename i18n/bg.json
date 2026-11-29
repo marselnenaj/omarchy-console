@@ -253,5 +253,6 @@
   "capture.detail.auto": "Скрита, докато не бъде включена веднъж",
   "capture.detail.on": "Винаги показана, и когато не е включена",
   "capture.detail.off": "Само Remote Play",
-  "remote.waitingBody": "PS5 още освобождава последния стрийм, опитвам отново"
+  "remote.waitingBody": "PS5 още освобождава последния стрийм, опитвам отново",
+  "remote.reconnectingBody": "Връзката прекъсна, свързвам отново"
 }

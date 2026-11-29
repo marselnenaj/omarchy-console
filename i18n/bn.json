@@ -253,5 +253,6 @@
   "capture.detail.auto": "একবার লাগানো না হওয়া পর্যন্ত লুকানো",
   "capture.detail.on": "সবসময় দেখানো হয়, খুলে রাখলেও",
   "capture.detail.off": "শুধু Remote Play",
-  "remote.waitingBody": "PS5 এখনও আগের স্ট্রিম ছাড়ছে, আবার চেষ্টা করা হচ্ছে"
+  "remote.waitingBody": "PS5 এখনও আগের স্ট্রিম ছাড়ছে, আবার চেষ্টা করা হচ্ছে",
+  "remote.reconnectingBody": "সংযোগ ছিঁড়ে গেছে, আবার সংযোগ হচ্ছে"
 }

@@ -253,5 +253,6 @@
   "capture.detail.auto": "Bir kez takılana kadar gizli",
   "capture.detail.on": "Takılı olmasa da her zaman gösterilir",
   "capture.detail.off": "Yalnızca Remote Play",
-  "remote.waitingBody": "PS5 son yayını hâlâ bırakıyor, yeniden deneniyor"
+  "remote.waitingBody": "PS5 son yayını hâlâ bırakıyor, yeniden deneniyor",
+  "remote.reconnectingBody": "Bağlantı koptu, yeniden bağlanılıyor"
 }

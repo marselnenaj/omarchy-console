@@ -253,5 +253,6 @@
   "capture.detail.auto": "Skjult, indtil et er sat i én gang",
   "capture.detail.on": "Altid vist, også når det ikke er sat i",
   "capture.detail.off": "Kun Remote Play",
-  "remote.waitingBody": "PS5 slipper stadig den sidste stream, prøver igen"
+  "remote.waitingBody": "PS5 slipper stadig den sidste stream, prøver igen",
+  "remote.reconnectingBody": "Forbindelsen blev afbrudt, forbinder igen"
 }

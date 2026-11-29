@@ -253,5 +253,6 @@
   "capture.detail.auto": "Bir marta ulanmaguncha yashirin",
   "capture.detail.on": "Doim koʻrsatiladi, ulanmagan boʻlsa ham",
   "capture.detail.off": "Faqat Remote Play",
-  "remote.waitingBody": "PS5 hali oxirgi translyatsiyani qoʻyib yubormoqda, qayta urinilmoqda"
+  "remote.waitingBody": "PS5 hali oxirgi translyatsiyani qoʻyib yubormoqda, qayta urinilmoqda",
+  "remote.reconnectingBody": "Aloqa uzildi, qayta ulanmoqda"
 }

@@ -253,5 +253,6 @@
   "capture.detail.auto": "Versteckt, bis einmal eine eingesteckt war",
   "capture.detail.on": "Immer sichtbar, auch ohne Karte",
   "capture.detail.off": "Nur Remote Play",
-  "remote.waitingBody": "Die PS5 gibt den letzten Stream noch frei, neuer Versuch"
+  "remote.waitingBody": "Die PS5 gibt den letzten Stream noch frei, neuer Versuch",
+  "remote.reconnectingBody": "Verbindung abgerissen, verbinde neu"
 }

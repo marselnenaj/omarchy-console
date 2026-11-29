@@ -253,5 +253,6 @@
   "capture.detail.auto": "Peidetud, kuni see korra ühendatakse",
   "capture.detail.on": "Alati nähtav, ka ühendamata",
   "capture.detail.off": "Ainult Remote Play",
-  "remote.waitingBody": "PS5 vabastab veel eelmist voogu, proovin uuesti"
+  "remote.waitingBody": "PS5 vabastab veel eelmist voogu, proovin uuesti",
+  "remote.reconnectingBody": "Ühendus katkes, ühendan uuesti"
 }

@@ -253,5 +253,6 @@
   "capture.detail.auto": "پنهان تا وقتی یک بار وصل شود",
   "capture.detail.on": "همیشه نمایش داده می‌شود، حتی بدون اتصال",
   "capture.detail.off": "فقط Remote Play",
-  "remote.waitingBody": "PS5 هنوز پخش قبلی را رها می‌کند، دوباره تلاش می‌شود"
+  "remote.waitingBody": "PS5 هنوز پخش قبلی را رها می‌کند، دوباره تلاش می‌شود",
+  "remote.reconnectingBody": "اتصال قطع شد، دوباره متصل می‌شود"
 }

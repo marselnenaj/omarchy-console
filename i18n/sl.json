@@ -255,5 +255,6 @@
   "capture.detail.auto": "Skrito, dokler je enkrat ne priključiš",
   "capture.detail.on": "Vedno prikazano, tudi ko ni priključena",
   "capture.detail.off": "Samo Remote Play",
-  "remote.waitingBody": "PS5 še sprošča zadnji pretok, poskušam znova"
+  "remote.waitingBody": "PS5 še sprošča zadnji pretok, poskušam znova",
+  "remote.reconnectingBody": "Povezava je prekinjena, ponovno povezovanje"
 }

@@ -255,5 +255,6 @@
   "capture.detail.auto": "Ukryta, dopóki raz nie zostanie podłączona",
   "capture.detail.on": "Zawsze widoczna, także po odłączeniu",
   "capture.detail.off": "Tylko Remote Play",
-  "remote.waitingBody": "PS5 wciąż zwalnia ostatni strumień, próbuję ponownie"
+  "remote.waitingBody": "PS5 wciąż zwalnia ostatni strumień, próbuję ponownie",
+  "remote.reconnectingBody": "Połączenie zostało przerwane, łączę ponownie"
 }

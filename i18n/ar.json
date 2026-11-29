@@ -257,5 +257,6 @@
   "capture.detail.auto": "مخفية حتى توصيل واحدة مرة واحدة",
   "capture.detail.on": "تظهر دائمًا، حتى عند فصلها",
   "capture.detail.off": "Remote Play فقط",
-  "remote.waitingBody": "لا تزال PS5 تُنهي البث الأخير، وتتم المحاولة مرة أخرى"
+  "remote.waitingBody": "لا تزال PS5 تُنهي البث الأخير، وتتم المحاولة مرة أخرى",
+  "remote.reconnectingBody": "انقطع الاتصال، تتم إعادة الاتصال"
 }

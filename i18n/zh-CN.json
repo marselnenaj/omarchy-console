@@ -252,5 +252,6 @@
   "capture.detail.auto": "插过一次之前保持隐藏",
   "capture.detail.on": "始终显示，未插入时也显示",
   "capture.detail.off": "仅 Remote Play",
-  "remote.waitingBody": "PS5 仍在释放上一个串流，正在重试"
+  "remote.waitingBody": "PS5 仍在释放上一个串流，正在重试",
+  "remote.reconnectingBody": "连接已断开，正在重新连接"
 }

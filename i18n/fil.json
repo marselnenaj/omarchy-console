@@ -253,5 +253,6 @@
   "capture.detail.auto": "Nakatago hanggang may maisaksak nang isang beses",
   "capture.detail.on": "Palaging nakikita, kahit hindi nakasaksak",
   "capture.detail.off": "Remote Play lang",
-  "remote.waitingBody": "Binibitawan pa ng PS5 ang huling stream, sinusubukan muli"
+  "remote.waitingBody": "Binibitawan pa ng PS5 ang huling stream, sinusubukan muli",
+  "remote.reconnectingBody": "Naputol ang koneksyon, kumokonekta muli"
 }

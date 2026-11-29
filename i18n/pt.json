@@ -254,5 +254,6 @@
   "capture.detail.auto": "Oculta até ser ligada uma vez",
   "capture.detail.on": "Sempre visível, mesmo desligada",
   "capture.detail.off": "Só Remote Play",
-  "remote.waitingBody": "A PS5 ainda está a libertar a última transmissão, a tentar de novo"
+  "remote.waitingBody": "A PS5 ainda está a libertar a última transmissão, a tentar de novo",
+  "remote.reconnectingBody": "A ligação caiu, a ligar de novo"
 }

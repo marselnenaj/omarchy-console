@@ -254,5 +254,6 @@
   "capture.detail.auto": "Ascunsă până când este conectată o dată",
   "capture.detail.on": "Afișată mereu, chiar și deconectată",
   "capture.detail.off": "Doar Remote Play",
-  "remote.waitingBody": "PS5 încă eliberează ultima transmisie, se încearcă din nou"
+  "remote.waitingBody": "PS5 încă eliberează ultima transmisie, se încearcă din nou",
+  "remote.reconnectingBody": "Conexiunea s-a pierdut, se reconectează"
 }

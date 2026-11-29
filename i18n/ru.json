@@ -255,5 +255,6 @@
   "capture.detail.auto": "Скрыта, пока её не подключат один раз",
   "capture.detail.on": "Всегда показана, даже если не подключена",
   "capture.detail.off": "Только Remote Play",
-  "remote.waitingBody": "PS5 ещё освобождает последний поток, пробуем снова"
+  "remote.waitingBody": "PS5 ещё освобождает последний поток, пробуем снова",
+  "remote.reconnectingBody": "Соединение прервалось, подключаемся снова"
 }

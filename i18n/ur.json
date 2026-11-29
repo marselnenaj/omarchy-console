@@ -253,5 +253,6 @@
   "capture.detail.auto": "ایک بار لگنے تک چھپا رہتا ہے",
   "capture.detail.on": "ہمیشہ دکھایا جاتا ہے، لگا نہ ہو تب بھی",
   "capture.detail.off": "صرف Remote Play",
-  "remote.waitingBody": "PS5 ابھی آخری اسٹریم چھوڑ رہا ہے، دوبارہ کوشش ہو رہی ہے"
+  "remote.waitingBody": "PS5 ابھی آخری اسٹریم چھوڑ رہا ہے، دوبارہ کوشش ہو رہی ہے",
+  "remote.reconnectingBody": "کنکشن ٹوٹ گیا، دوبارہ جڑ رہا ہے"
 }

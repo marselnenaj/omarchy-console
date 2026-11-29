@@ -252,5 +252,6 @@
   "capture.detail.auto": "一度接続されるまで非表示",
   "capture.detail.on": "常に表示、未接続でも",
   "capture.detail.off": "Remote Play のみ",
-  "remote.waitingBody": "PS5 がまだ前のストリームを解放中です。再試行しています"
+  "remote.waitingBody": "PS5 がまだ前のストリームを解放中です。再試行しています",
+  "remote.reconnectingBody": "接続が切れました。再接続しています"
 }

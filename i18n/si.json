@@ -253,5 +253,6 @@
   "capture.detail.auto": "එකක් වරක් සම්බන්ධ කරන තුරු සඟවයි",
   "capture.detail.on": "සම්බන්ධ කර නැති විටත් සැමවිටම පෙන්වයි",
   "capture.detail.off": "Remote Play පමණි",
-  "remote.waitingBody": "PS5 තවමත් අවසන් ප්‍රවාහය මුදා හරිමින් සිටී, නැවත උත්සාහ කරමින්"
+  "remote.waitingBody": "PS5 තවමත් අවසන් ප්‍රවාහය මුදා හරිමින් සිටී, නැවත උත්සාහ කරමින්",
+  "remote.reconnectingBody": "සම්බන්ධතාව බිඳ වැටුණා, නැවත සම්බන්ධ වෙමින්"
 }

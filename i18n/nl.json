@@ -253,5 +253,6 @@
   "capture.detail.auto": "Verborgen tot er één is aangesloten",
   "capture.detail.on": "Altijd getoond, ook als hij niet is aangesloten",
   "capture.detail.off": "Alleen Remote Play",
-  "remote.waitingBody": "De PS5 laat de vorige stream nog los, opnieuw proberen"
+  "remote.waitingBody": "De PS5 laat de vorige stream nog los, opnieuw proberen",
+  "remote.reconnectingBody": "De verbinding viel weg, opnieuw verbinden"
 }

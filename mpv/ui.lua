@@ -438,9 +438,9 @@ render = function()
     for i = 1, 4 do dots[i] = i <= #st.pin and "●" or "○" end
     centreCard(nil, t("remote.pinTitle"), { t("remote.pinBody"), table.concat(dots, "  "),
       fill(t("remote.pinRemember"), st.remember and t("remote.on.short") or t("remote.off.short")) }, nil)
-  elseif not st.first and session.remote then
+  elseif session.remote and (not st.first or rs.phase == "reconnecting") then
     centreCard(nil, fill(t("remote.connecting"), session.card or "PlayStation"),
-      { rs.phase == "waking" and t("remote.waking") or rs.phase == "waiting" and t("remote.waitingBody") or t("remote.connectingBody") }, nil)
+      { rs.phase == "waking" and t("remote.waking") or rs.phase == "waiting" and t("remote.waitingBody") or rs.phase == "reconnecting" and t("remote.reconnectingBody") or t("remote.connectingBody") }, nil)
   elseif not st.first then
     local fg = session.framegen
     centreCard(nil, fg and t("ui.startingFramegen") or t("ui.starting"),

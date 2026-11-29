@@ -1183,8 +1183,7 @@ static void event_cb(ChiakiEvent *event, void *user)
 			{
 				// Not from here: libchiaki calls this with its state lock held, and
 				// chiaki_session_set_login_pin takes the same lock (it would wait forever).
-				char *copy = strdup(passcode);
-				memset(passcode, 0, sizeof(passcode));
+				char *copy = strdup(passcode);   // kept in passcode for a reconnect; wiped at exit
 				pthread_t pin_thread;
 				if(copy && pthread_create(&pin_thread, NULL, send_stored_pin, copy) == 0)
 				{
@@ -1962,7 +1961,7 @@ int main(int argc, char **argv)
 	// A restart right after the last stream finds the console still holding it ("Remote Play is
 	// already in use"); it lets go within about a minute, so wait and ask again.
 	ChiakiConnectInfo info_keep = info;
-	int in_use_tries = 0;
+	int in_use_tries = 0, reconnects = 0;
 	bool session_done = false;
 start_session:
 	info = info_keep;
@@ -2032,7 +2031,37 @@ start_session:
 
 	pthread_mutex_lock(&lock);
 	bool retry = rp_in_use && !session_connected && in_use_tries < 15;
+	// The stream was running and the link dropped it (Wi-Fi stall, the console's own
+	// timeout): connect again in the same window instead of ending. The video keeps going
+	// into the same NUT stream; the console starts the new stream with a key frame.
+	bool reconnect = !retry && session_connected && session_ended && end_is_error && !rp_in_use
+		&& reconnects < 5 && !strstr(end_reason, "shutting down");
 	pthread_mutex_unlock(&lock);
+	if(reconnect && !want_quit)
+	{
+		reconnects++;
+		chiaki_session_stop(&session);
+		chiaki_session_join(&session);
+		chiaki_session_fini(&session);
+		pthread_mutex_lock(&lock);
+		session_running = false;
+		session_ended = false;
+		session_connected = false;
+		end_is_error = false;
+		end_reason[0] = 0;
+		phase = "reconnecting";
+		pthread_mutex_unlock(&lock);
+		// On a lossy link (Wi-Fi, the internet) come back a third lower, not below 10 Mbit/s.
+		if(opt.loss_report_max > 0.05 && info_keep.video_profile.bitrate > 10000)
+			info_keep.video_profile.bitrate = info_keep.video_profile.bitrate * 2 / 3 < 10000 ? 10000 : info_keep.video_profile.bitrate * 2 / 3;
+		say("the stream dropped; connecting again (%d) at %u Mbit/s", reconnects, info_keep.video_profile.bitrate / 1000);
+		status_write();
+		for(int i = 0; i < 10 && !want_quit; i++)
+			usleep(100000);
+		if(!want_quit)
+			goto start_session;
+		session_done = true;
+	}
 	if(retry && !want_quit)
 	{
 		in_use_tries++;
@@ -2056,6 +2085,7 @@ start_session:
 		session_done = true;
 	}
 	memset(&info_keep, 0, sizeof(info_keep));
+	memset(passcode, 0, sizeof(passcode));
 
 	exit_code_hint = pin_requested ? EXIT_PIN : (session_ended && end_is_error) ? EXIT_SESSION : EXIT_OK;
 	status_write();

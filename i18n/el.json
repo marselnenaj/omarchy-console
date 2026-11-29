@@ -253,5 +253,6 @@
   "capture.detail.auto": "Κρυφή μέχρι να συνδεθεί μία φορά",
   "capture.detail.on": "Πάντα ορατή, ακόμη και αποσυνδεδεμένη",
   "capture.detail.off": "Μόνο Remote Play",
-  "remote.waitingBody": "Το PS5 ελευθερώνει ακόμη την τελευταία ροή, δοκιμή ξανά"
+  "remote.waitingBody": "Το PS5 ελευθερώνει ακόμη την τελευταία ροή, δοκιμή ξανά",
+  "remote.reconnectingBody": "Η σύνδεση διακόπηκε, γίνεται νέα σύνδεση"
 }

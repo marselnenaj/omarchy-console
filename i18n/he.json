@@ -254,5 +254,6 @@
   "capture.detail.auto": "מוסתר עד שמחברים אחד פעם אחת",
   "capture.detail.on": "מוצג תמיד, גם כשהוא מנותק",
   "capture.detail.off": "Remote Play בלבד",
-  "remote.waitingBody": "ה-PS5 עדיין משחררת את השידור האחרון, מנסה שוב"
+  "remote.waitingBody": "ה-PS5 עדיין משחררת את השידור האחרון, מנסה שוב",
+  "remote.reconnectingBody": "החיבור נותק, מתחבר מחדש"
 }

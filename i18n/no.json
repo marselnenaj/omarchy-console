@@ -253,5 +253,6 @@
   "capture.detail.auto": "Skjult til ett er koblet til én gang",
   "capture.detail.on": "Alltid vist, også når det ikke er tilkoblet",
   "capture.detail.off": "Bare Remote Play",
-  "remote.waitingBody": "PS5-en slipper fortsatt forrige strøm, prøver igjen"
+  "remote.waitingBody": "PS5-en slipper fortsatt forrige strøm, prøver igjen",
+  "remote.reconnectingBody": "Forbindelsen falt ut, kobler til igjen"
 }
