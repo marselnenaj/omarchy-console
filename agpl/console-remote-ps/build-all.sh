@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/usr/bin/env bash
 # Build console-remote-ps from scratch. Usage: build-all.sh [WORK_DIR] [INSTALL_DIR]
 #   WORK_DIR     where chiaki-ng is cloned and built (default: this directory)
 #   INSTALL_DIR  where the program goes (default: WORK_DIR)
