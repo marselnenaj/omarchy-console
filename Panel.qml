@@ -1461,7 +1461,8 @@ Panel {
             required property var modelData
             glyph: "󰐔"
             name: modelData.nickname
-            line: modelData.state === "on" ? root.t("remote.on") : modelData.state === "standby" ? root.t("remote.standby") : root.t("remote.away")
+            line: (modelData.state === "on" ? root.t("remote.on") : modelData.state === "standby" ? root.t("remote.standby") : root.t("remote.away"))
+              + (modelData.via ? "  ·  " + root.t("remote.viaTailscale").arg(modelData.via) : "")
             dot: modelData.state === "away" ? root.dim : (root.hostWidget ? root.hostWidget.green : Commons.Color.accent)
             primaryTarget: "rp:ps-play:" + modelData.nickname
             primaryLabel: root.t("remote.play")
@@ -1482,6 +1483,14 @@ Panel {
           secondaryTarget: root.rp.xbox.installed ? "rp:cloud" : ""
           secondaryLabel: root.t("remote.cloud")
           secondaryDetail: root.t("remote.cloudShort")
+        }
+        Caption {
+          // Away from home: Tailscale runs, but no device shares the home network yet.
+          visible: root.showRemote && root.rp.tailscale && root.rp.tailscale.running && (root.rp.tailscale.routes || []).length === 0
+          width: parent.width
+          leftPadding: Style.space(4)
+          color: root.fg
+          text: root.t("remote.tsHint")
         }
         Caption {
           visible: root.showRemote

@@ -171,7 +171,7 @@
   "remote.step3": "Шаг 3: Нажмите Привязать. В открывшемся окне войдите в PlayStation Network и введите код.",
   "remote.on": "Включена и готова",
   "remote.standby": "В режиме покоя. Игра её разбудит",
-  "remote.away": "Не в этой сети",
+  "remote.away": "Выключена или недоступна",
   "remote.xboxReady": "Готово. Один раз войдите через Microsoft",
   "remote.running": "Remote Play запущен",
   "remote.show": "Играйте по сети",
@@ -224,5 +224,7 @@
   "link.err.wrong_account": "Эта учётная запись PlayStation Network не та, что на PS5.",
   "link.err.network": "Не удалось связаться с PS5 в этой сети.",
   "link.err.no_address": "В буфере обмена пока нет адреса входа. Сначала скопируйте адрес пустой страницы.",
-  "link.err.other": "Привязать не удалось. Попробуйте снова."
+  "link.err.other": "Привязать не удалось. Попробуйте снова.",
+  "remote.viaTailscale": "через Tailscale (%1)",
+  "remote.tsHint": "Не дома? Пусть устройство, которое остаётся дома, раздаёт вашу домашнюю сеть через Tailscale, и Remote Play заработает откуда угодно. Как это сделать, показано в README."
 }

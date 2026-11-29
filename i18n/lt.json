@@ -170,7 +170,7 @@
   "remote.step3": "3 žingsnis: Spustelėkite Susieti. Atsidariusiame lange prisijunkite prie PlayStation Network ir įveskite kodą.",
   "remote.on": "Įjungta ir paruošta",
   "remote.standby": "Miega. Žaidimas ją pažadina",
-  "remote.away": "Ne šiame tinkle",
+  "remote.away": "Išjungta arba nepasiekiama",
   "remote.xboxReady": "Paruošta. Vieną kartą prisijunkite su Microsoft",
   "remote.running": "Remote Play veikia",
   "remote.show": "Žaiskite per tinklą",
@@ -223,5 +223,7 @@
   "link.err.wrong_account": "Ši PlayStation Network paskyra nėra ta, kuri yra PS5.",
   "link.err.network": "Šiame tinkle PS5 pasiekti nepavyko.",
   "link.err.no_address": "Iškarpinėje dar nėra prisijungimo adreso. Pirmiausia nukopijuokite tuščio puslapio adresą.",
-  "link.err.other": "Susieti nepavyko. Bandykite dar kartą."
+  "link.err.other": "Susieti nepavyko. Bandykite dar kartą.",
+  "remote.viaTailscale": "per Tailscale (%1)",
+  "remote.tsHint": "Ne namuose? Leiskite namuose likusiam įrenginiui bendrinti jūsų namų tinklą per Tailscale, ir Remote Play veiks iš bet kur. README parodo, kaip."
 }

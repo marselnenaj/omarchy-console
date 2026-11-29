@@ -169,7 +169,7 @@
   "remote.step3": "Стъпка 3: Натисни Свържи. В прозореца, който се отваря, влез в PlayStation Network и въведи кода.",
   "remote.on": "Включена и готова",
   "remote.standby": "В режим на почивка. Играта я събужда",
-  "remote.away": "Не е в тази мрежа",
+  "remote.away": "Изключена или недостижима",
   "remote.xboxReady": "Готово. Влез веднъж с Microsoft",
   "remote.running": "Remote Play работи",
   "remote.show": "Игра през мрежата",
@@ -222,5 +222,7 @@
   "link.err.wrong_account": "Този акаунт в PlayStation Network не е този на PS5.",
   "link.err.network": "PS5 не може да бъде достигната в тази мрежа.",
   "link.err.no_address": "Още няма адрес за вход в клипборда. Първо копирай адреса на празната страница.",
-  "link.err.other": "Свързването не се получи. Опитай пак."
+  "link.err.other": "Свързването не се получи. Опитай пак.",
+  "remote.viaTailscale": "през Tailscale (%1)",
+  "remote.tsHint": "Далеч от дома? Остави устройство, което е вкъщи, да споделя домашната ти мрежа в Tailscale и Remote Play ще работи отвсякъде. README показва как."
 }

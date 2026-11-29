@@ -169,7 +169,7 @@
   "remote.step3": "Schritt 3: Verbinden drücken. Im Fenster, das aufgeht, beim PlayStation Network anmelden und den Code eingeben.",
   "remote.on": "An und bereit",
   "remote.standby": "Im Ruhemodus. Spielen weckt sie",
-  "remote.away": "Nicht in diesem Netzwerk",
+  "remote.away": "Aus oder nicht erreichbar",
   "remote.xboxReady": "Bereit. Einmal mit Microsoft anmelden",
   "remote.running": "Remote Play läuft",
   "remote.show": "Übers Netzwerk spielen",
@@ -222,5 +222,7 @@
   "link.err.wrong_account": "Dieses PlayStation-Network-Konto ist nicht das auf der PS5.",
   "link.err.network": "Die PS5 ist in diesem Netzwerk nicht erreichbar.",
   "link.err.no_address": "Noch keine Anmeldeadresse in der Zwischenablage. Erst die Adresse der leeren Seite kopieren.",
-  "link.err.other": "Verbinden hat nicht geklappt. Bitte erneut versuchen."
+  "link.err.other": "Verbinden hat nicht geklappt. Bitte erneut versuchen.",
+  "remote.viaTailscale": "über Tailscale (%1)",
+  "remote.tsHint": "Unterwegs? Ein Gerät, das zu Hause bleibt, teilt dein Heimnetz in Tailscale, dann klappt Remote Play von überall. Wie, steht in der README."
 }

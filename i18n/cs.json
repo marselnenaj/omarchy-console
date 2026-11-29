@@ -170,7 +170,7 @@
   "remote.step3": "Krok 3: Stiskni Propojit. V okně, které se otevře, se přihlas do PlayStation Network a zadej kód.",
   "remote.on": "Zapnuto a připraveno",
   "remote.standby": "V klidovém režimu. Hraní ji probudí",
-  "remote.away": "Není v této síti",
+  "remote.away": "Vypnuto nebo mimo dosah",
   "remote.xboxReady": "Připraveno. Jednou se přihlas účtem Microsoft",
   "remote.running": "Remote Play běží",
   "remote.show": "Hraj přes síť",
@@ -223,5 +223,7 @@
   "link.err.wrong_account": "Tento účet PlayStation Network není ten na PS5.",
   "link.err.network": "PS5 se v této síti nepodařilo zastihnout.",
   "link.err.no_address": "Ve schránce zatím není adresa přihlášení. Nejdřív zkopíruj adresu prázdné stránky.",
-  "link.err.other": "Propojení se nepovedlo. Zkus to znovu."
+  "link.err.other": "Propojení se nepovedlo. Zkus to znovu.",
+  "remote.viaTailscale": "přes Tailscale (%1)",
+  "remote.tsHint": "Jsi pryč z domova? Nech zařízení, které zůstává doma, sdílet tvou domácí síť v Tailscale a Remote Play poběží odkudkoli. README ukazuje jak."
 }

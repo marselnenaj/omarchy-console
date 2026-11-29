@@ -226,13 +226,50 @@ def _last_discovery(max_age=300):
     return []
 
 
+def tailscale():
+    """Tailscale on this computer: running, which home networks devices share (subnet routes)
+    and whether this computer accepts them. Away from home, a PlayStation is reached through
+    such a shared network by its home address."""
+    if not shutil.which("tailscale"):
+        return {"running": False, "routes": []}
+    try:
+        d = json.loads(subprocess.run(["tailscale", "status", "--json"], capture_output=True, text=True,
+                                      timeout=2).stdout or "{}")
+    except (OSError, ValueError, subprocess.TimeoutExpired):
+        return {"running": False, "routes": []}
+    routes = []
+    for peer in (d.get("Peer") or {}).values():
+        for route in peer.get("PrimaryRoutes") or []:
+            if ":" not in route and not route.startswith("0.0.0.0"):
+                routes.append({"route": route, "via": peer.get("HostName", ""), "online": bool(peer.get("Online"))})
+    return {"running": d.get("BackendState") == "Running", "routes": routes}
+
+
+def _covered(ip, routes):
+    import ipaddress
+    try:
+        address = ipaddress.ip_address(ip)
+        return next((r for r in routes if address in ipaddress.ip_network(r["route"], strict=False)), None)
+    except ValueError:
+        return None
+
+
+def _local(ip):
+    """Is the address on a network this computer is directly part of (not through Tailscale)?"""
+    out = subprocess.run(["ip", "-4", "route", "get", ip], capture_output=True, text=True, check=False).stdout
+    return "tailscale" not in out and " via " not in out.split("\n")[0]
+
+
 def status(discover=True):
     discover = discover or _wanted() or bool(ps_linked())  # a linked console is worth a look
     nearby = _discover_cached() if discover else _last_discovery()
     linked = ps_linked()
+    ts = tailscale()
     for host in linked:
         match = next((n for n in nearby if n["name"] == host["nickname"]), None)
         host.update(host=match["host"] if match else "", state=match["state"] if match else "away")
+        route = _covered(host["host"], ts["routes"]) if host["host"] else None
+        host["via"] = route["via"] if route and not _local(host["host"]) else ""
     return {
         "ps": {"installed": bool(find_app("ps")), "installing": installing("ps"), "linked": linked,
                "nearby": nearby, "version": APPS["ps"]["version"], "accountKnown": account_known(),
@@ -240,6 +277,7 @@ def status(discover=True):
         "xbox": {"installed": bool(find_app("xbox")), "installing": installing("xbox"),
                  "version": APPS["xbox"]["version"]},
         "running": running(),
+        "tailscale": ts,
     }
 
 

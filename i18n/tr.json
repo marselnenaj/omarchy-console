@@ -169,7 +169,7 @@
   "remote.step3": "Adım 3: Eşleştir'e bas. Açılan pencerede PlayStation Network'e giriş yap ve kodu yaz.",
   "remote.on": "Açık ve hazır",
   "remote.standby": "Dinleniyor. Oyna onu uyandırır",
-  "remote.away": "Bu ağda değil",
+  "remote.away": "Kapalı veya erişilemiyor",
   "remote.xboxReady": "Hazır. Microsoft ile bir kez giriş yap",
   "remote.running": "Remote Play çalışıyor",
   "remote.show": "Ağ üzerinden oyna",
@@ -222,5 +222,7 @@
   "link.err.wrong_account": "Bu PlayStation Network hesabı PS5'tekiyle aynı değil.",
   "link.err.network": "Bu ağda PS5'e ulaşılamadı.",
   "link.err.no_address": "Panoda henüz giriş adresi yok. Önce boş sayfanın adresini kopyala.",
-  "link.err.other": "Eşleştirme işe yaramadı. Yeniden dene."
+  "link.err.other": "Eşleştirme işe yaramadı. Yeniden dene.",
+  "remote.viaTailscale": "Tailscale üzerinden (%1)",
+  "remote.tsHint": "Evden uzakta mısın? Evde kalan bir aygıtın ev ağını Tailscale'de paylaşmasını sağla, Remote Play her yerden çalışır. README nasıl yapılacağını gösterir."
 }

@@ -168,7 +168,7 @@
   "remote.step3": "Bước 3: Nhấn Liên kết. Trong cửa sổ mở ra, đăng nhập PlayStation Network và nhập mã.",
   "remote.on": "Đang bật và sẵn sàng",
   "remote.standby": "Đang nghỉ. Chơi sẽ đánh thức máy",
-  "remote.away": "Không có trên mạng này",
+  "remote.away": "Tắt hoặc ngoài tầm với",
   "remote.xboxReady": "Sẵn sàng. Đăng nhập một lần bằng Microsoft",
   "remote.running": "Remote Play đang chạy",
   "remote.show": "Chơi qua mạng của bạn",
@@ -221,5 +221,7 @@
   "link.err.wrong_account": "Tài khoản PlayStation Network này không phải tài khoản trên PS5.",
   "link.err.network": "Không thể kết nối tới PS5 trên mạng này.",
   "link.err.no_address": "Chưa có địa chỉ đăng nhập trong bảng nhớ tạm. Hãy sao chép địa chỉ của trang trống trước.",
-  "link.err.other": "Liên kết không thành công. Hãy thử lại."
+  "link.err.other": "Liên kết không thành công. Hãy thử lại.",
+  "remote.viaTailscale": "qua Tailscale (%1)",
+  "remote.tsHint": "Đang ở xa nhà? Hãy để một thiết bị ở nhà chia sẻ mạng gia đình của bạn trong Tailscale, rồi Remote Play chạy được ở mọi nơi. README chỉ cách làm."
 }

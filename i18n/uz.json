@@ -169,7 +169,7 @@
   "remote.step3": "3-qadam: Bogʻlash ni bosing. Ochilgan oynada PlayStation Network ga kiring va kodni yozing.",
   "remote.on": "Yoqilgan va tayyor",
   "remote.standby": "Uyqu rejimida. Oʻynash uni uygʻotadi",
-  "remote.away": "Bu tarmoqda emas",
+  "remote.away": "Oʻchiq yoki yetib boʻlmaydi",
   "remote.xboxReady": "Tayyor. Microsoft bilan bir marta kiring",
   "remote.running": "Remote Play ishlamoqda",
   "remote.show": "Tarmoq orqali oʻynang",
@@ -222,5 +222,7 @@
   "link.err.wrong_account": "Bu PlayStation Network hisobi PS5 dagi hisob emas.",
   "link.err.network": "Bu tarmoqda PS5 ga yetib boʻlmadi.",
   "link.err.no_address": "Almashish buferida hali kirish manzili yoʻq. Avval boʻsh sahifaning manzilini nusxalang.",
-  "link.err.other": "Bogʻlash ishlamadi. Qayta urining."
+  "link.err.other": "Bogʻlash ishlamadi. Qayta urining.",
+  "remote.viaTailscale": "Tailscale orqali (%1)",
+  "remote.tsHint": "Uydan uzoqdamisiz? Uyda qoladigan qurilma uy tarmogʻingizni Tailscale da ulashsin, shunda Remote Play istalgan joydan ishlaydi. README qanday qilishni koʻrsatadi."
 }

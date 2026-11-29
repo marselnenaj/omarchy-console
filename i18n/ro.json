@@ -170,7 +170,7 @@
   "remote.step3": "Pasul 3: Apasă Asociază. În fereastra care se deschide, autentifică-te în PlayStation Network și introdu codul.",
   "remote.on": "Pornită și gata",
   "remote.standby": "În repaus. Jocul o trezește",
-  "remote.away": "Nu este în această rețea",
+  "remote.away": "Oprit sau în afara razei",
   "remote.xboxReady": "Gata. Autentifică-te o dată cu Microsoft",
   "remote.running": "Remote Play rulează",
   "remote.show": "Joacă prin rețea",
@@ -223,5 +223,7 @@
   "link.err.wrong_account": "Acest cont PlayStation Network nu este cel de pe PS5.",
   "link.err.network": "PS5 nu a putut fi accesată în această rețea.",
   "link.err.no_address": "Încă nu există nicio adresă de autentificare în clipboard. Copiază mai întâi adresa paginii goale.",
-  "link.err.other": "Asocierea nu a mers. Încearcă din nou."
+  "link.err.other": "Asocierea nu a mers. Încearcă din nou.",
+  "remote.viaTailscale": "prin Tailscale (%1)",
+  "remote.tsHint": "Departe de casă? Lasă un dispozitiv care rămâne acasă să îți partajeze rețeaua de acasă în Tailscale, iar Remote Play funcționează de oriunde. README arată cum."
 }

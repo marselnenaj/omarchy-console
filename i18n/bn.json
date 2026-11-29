@@ -169,7 +169,7 @@
   "remote.step3": "ধাপ 3: যুক্ত করুন চাপুন। যে উইন্ডো খোলে সেখানে PlayStation Network-এ সাইন ইন করে কোডটি লিখুন।",
   "remote.on": "চালু ও প্রস্তুত",
   "remote.standby": "বিশ্রামে আছে। খেললে জেগে ওঠে",
-  "remote.away": "এই নেটওয়ার্কে নেই",
+  "remote.away": "বন্ধ বা নাগালের বাইরে",
   "remote.xboxReady": "প্রস্তুত। একবার Microsoft দিয়ে সাইন ইন করুন",
   "remote.running": "Remote Play চলছে",
   "remote.show": "নেটওয়ার্কে খেলুন",
@@ -222,5 +222,7 @@
   "link.err.wrong_account": "এই PlayStation Network অ্যাকাউন্ট PS5-এর অ্যাকাউন্ট নয়।",
   "link.err.network": "এই নেটওয়ার্কে PS5-এ পৌঁছানো যায়নি।",
   "link.err.no_address": "ক্লিপবোর্ডে এখনও সাইন-ইনের ঠিকানা নেই। আগে ফাঁকা পাতার ঠিকানা কপি করুন।",
-  "link.err.other": "যুক্ত করা কাজ করেনি। আবার চেষ্টা করুন।"
+  "link.err.other": "যুক্ত করা কাজ করেনি। আবার চেষ্টা করুন।",
+  "remote.viaTailscale": "Tailscale-এর মাধ্যমে (%1)",
+  "remote.tsHint": "বাড়ির বাইরে? বাড়িতে থাকা একটি ডিভাইসকে Tailscale-এ আপনার হোম নেটওয়ার্ক শেয়ার করতে দিন, তখন Remote Play যেকোনো জায়গা থেকে চলবে। README-এ কীভাবে তা আছে।"
 }

@@ -169,7 +169,7 @@
   "remote.step3": "Stap 3: Druk op Koppelen. Log in het venster dat opent in bij PlayStation Network en typ de code.",
   "remote.on": "Aan en klaar",
   "remote.standby": "In rust. Spelen maakt hem wakker",
-  "remote.away": "Niet op dit netwerk",
+  "remote.away": "Uit of onbereikbaar",
   "remote.xboxReady": "Klaar. Log eenmalig in met Microsoft",
   "remote.running": "Remote Play draait",
   "remote.show": "Spelen via je netwerk",
@@ -222,5 +222,7 @@
   "link.err.wrong_account": "Dit PlayStation Network-account is niet het account op de PS5.",
   "link.err.network": "De PS5 was op dit netwerk niet bereikbaar.",
   "link.err.no_address": "Nog geen inlogadres op het klembord. Kopieer eerst het adres van de lege pagina.",
-  "link.err.other": "Koppelen is niet gelukt. Probeer opnieuw."
+  "link.err.other": "Koppelen is niet gelukt. Probeer opnieuw.",
+  "remote.viaTailscale": "via Tailscale (%1)",
+  "remote.tsHint": "Onderweg? Laat een apparaat dat thuisblijft je thuisnetwerk delen in Tailscale, dan werkt Remote Play overal. De README laat zien hoe."
 }

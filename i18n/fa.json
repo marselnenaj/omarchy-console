@@ -169,7 +169,7 @@
   "remote.step3": "مرحله ۳: اتصال را بزن. در پنجره‌ای که باز می‌شود، وارد PlayStation Network شو و کد را بنویس.",
   "remote.on": "روشن و آماده",
   "remote.standby": "در حالت استراحت. بازی کردن بیدارش می‌کند",
-  "remote.away": "در این شبکه نیست",
+  "remote.away": "خاموش یا خارج از دسترس",
   "remote.xboxReady": "آماده. یک بار با Microsoft وارد شو",
   "remote.running": "Remote Play در حال اجراست",
   "remote.show": "بازی از طریق شبکه",
@@ -222,5 +222,7 @@
   "link.err.wrong_account": "این حساب PlayStation Network همان حساب PS5 نیست.",
   "link.err.network": "در این شبکه به PS5 دسترسی پیدا نشد.",
   "link.err.no_address": "هنوز نشانی ورودی در کلیپ‌بورد نیست. اول نشانی صفحه خالی را کپی کن.",
-  "link.err.other": "اتصال انجام نشد. دوباره تلاش کن."
+  "link.err.other": "اتصال انجام نشد. دوباره تلاش کن.",
+  "remote.viaTailscale": "از طریق Tailscale (%1)",
+  "remote.tsHint": "بیرون از خانه‌ای؟ بگذار دستگاهی که در خانه می‌ماند شبکه خانگی تو را در Tailscale به اشتراک بگذارد، آن‌وقت Remote Play از هر جا کار می‌کند. README نشان می‌دهد چطور."
 }

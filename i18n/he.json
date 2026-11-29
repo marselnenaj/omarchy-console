@@ -170,7 +170,7 @@
   "remote.step3": "שלב 3: לחץ על קישור. בחלון שנפתח, היכנס ל-PlayStation Network והקלד את הקוד.",
   "remote.on": "דולקת ומוכנה",
   "remote.standby": "במצב מנוחה. משחק מעיר אותה",
-  "remote.away": "לא ברשת הזו",
+  "remote.away": "כבויה או מחוץ לטווח",
   "remote.xboxReady": "מוכן. היכנס פעם אחת עם Microsoft",
   "remote.running": "Remote Play פועל",
   "remote.show": "שחק דרך הרשת",
@@ -223,5 +223,7 @@
   "link.err.wrong_account": "חשבון PlayStation Network זה אינו החשבון שב-PS5.",
   "link.err.network": "לא ניתן להגיע ל-PS5 ברשת הזו.",
   "link.err.no_address": "עדיין אין כתובת כניסה בלוח. קודם העתק את הכתובת של הדף הריק.",
-  "link.err.other": "הקישור לא הצליח. נסה שוב."
+  "link.err.other": "הקישור לא הצליח. נסה שוב.",
+  "remote.viaTailscale": "דרך Tailscale (%1)",
+  "remote.tsHint": "הרחק מהבית? תן להתקן שנשאר בבית לשתף את רשת הבית שלך ב-Tailscale, ואז Remote Play עובד מכל מקום. ה-README מראה איך."
 }

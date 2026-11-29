@@ -179,6 +179,47 @@ as is. Over the network the picture is about 40 to 80 ms behind, depending on yo
 cable helps); with a capture card it is about 20 ms. Upscaling, frame generation and recording
 belong to the capture card player.
 
+### Away from home, with Tailscale
+
+The PlayStation cannot run Tailscale itself, but a device that stays at home (a Raspberry Pi, a
+home server) can make it reachable in your tailnet. Share only the console, not your home
+network, and only its Remote Play ports:
+
+1. **Give the console a fixed address** in your router (a DHCP reservation), for example
+   `192.168.1.25`.
+2. **On the device at home**, share that one address (a /32 route) and approve it in the
+   Tailscale admin console:
+
+   ```sh
+   sudo tailscale set --advertise-routes=192.168.1.25/32
+   ```
+
+3. **Allow only your devices, only Remote Play**, in the tailnet policy file:
+
+   ```json
+   "grants": [
+     {
+       "src": ["autogroup:member"],
+       "dst": ["192.168.1.25/32"],
+       "ip": ["tcp:9295", "udp:9295-9304", "udp:987"]
+     }
+   ]
+   ```
+
+   Narrow `src` to yourself (your login or a group) if others share the tailnet.
+4. **On the computer you take with you**, accept the route:
+
+   ```sh
+   sudo tailscale set --accept-routes
+   ```
+
+   Leave it off on computers that stay at home: Linux would send the stream the long way
+   through the device at home.
+
+Console then reaches the console by its home address (it remembers it from home), wakes it and
+streams it; the panel shows "via Tailscale". Expect more delay than at home, and look for a direct
+Tailscale connection (`tailscale ping` the device at home) rather than a relay.
+
 ## HDR
 
 Turn on **HDR** in the panel. What you get depends on the card:

@@ -170,7 +170,7 @@
   "remote.step3": "Pas 3: Prem Enllaça. A la finestra que s'obre, inicia la sessió a PlayStation Network i escriu el codi.",
   "remote.on": "Encesa i a punt",
   "remote.standby": "En repòs. Jugar la desperta",
-  "remote.away": "No és en aquesta xarxa",
+  "remote.away": "Apagada o fora d'abast",
   "remote.xboxReady": "Llesta. Inicia la sessió una vegada amb Microsoft",
   "remote.running": "Remote Play s'està executant",
   "remote.show": "Juga per la xarxa",
@@ -223,5 +223,7 @@
   "link.err.wrong_account": "Aquest compte de PlayStation Network no és el de la PS5.",
   "link.err.network": "No s'ha pogut arribar a la PS5 en aquesta xarxa.",
   "link.err.no_address": "Encara no hi ha cap adreça d'inici de sessió al porta-retalls. Copia primer l'adreça de la pàgina en blanc.",
-  "link.err.other": "L'enllaç no ha funcionat. Torna-ho a provar."
+  "link.err.other": "L'enllaç no ha funcionat. Torna-ho a provar.",
+  "remote.viaTailscale": "via Tailscale (%1)",
+  "remote.tsHint": "Fora de casa? Deixa que un dispositiu que es quedi a casa comparteixi la teva xarxa domèstica a Tailscale i Remote Play funcionarà des de qualsevol lloc. El README t'ensenya com."
 }

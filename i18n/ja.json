@@ -168,7 +168,7 @@
   "remote.step3": "ステップ 3: リンクを押します。開いたウィンドウで PlayStation Network にサインインし、コードを入力します。",
   "remote.on": "オンで準備完了",
   "remote.standby": "レストモードです。プレイすると復帰します",
-  "remote.away": "このネットワークにありません",
+  "remote.away": "オフ、または届きません",
   "remote.xboxReady": "準備完了。初回だけ Microsoft でサインイン",
   "remote.running": "Remote Play は実行中です",
   "remote.show": "ネットワーク経由でプレイ",
@@ -221,5 +221,7 @@
   "link.err.wrong_account": "この PlayStation Network アカウントは PS5 のアカウントと異なります。",
   "link.err.network": "このネットワークでは PS5 に接続できませんでした。",
   "link.err.no_address": "クリップボードにサインイン用のアドレスがまだありません。先に空白ページのアドレスをコピーしてください。",
-  "link.err.other": "リンクできませんでした。もう一度お試しください。"
+  "link.err.other": "リンクできませんでした。もう一度お試しください。",
+  "remote.viaTailscale": "Tailscale 経由 (%1)",
+  "remote.tsHint": "外出中ですか? 自宅に置いたデバイスに Tailscale でホームネットワークを共有させれば、Remote Play はどこからでも使えます。方法は README をご覧ください。"
 }

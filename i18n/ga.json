@@ -172,7 +172,7 @@
   "remote.step3": "Céim 3: Brúigh Nasc. San fhuinneog a osclaíonn, sínigh isteach i PlayStation Network agus clóscríobh an cód.",
   "remote.on": "Air agus réidh",
   "remote.standby": "Ag scíth. Músclaíonn an imirt é",
-  "remote.away": "Níl ar an líonra seo",
+  "remote.away": "As nó as raon",
   "remote.xboxReady": "Réidh. Sínigh isteach uair amháin le Microsoft",
   "remote.running": "Tá Remote Play ag rith",
   "remote.show": "Imir thar do líonra",
@@ -225,5 +225,7 @@
   "link.err.wrong_account": "Ní hé an cuntas PlayStation Network seo an ceann ar an PS5.",
   "link.err.network": "Níorbh fhéidir teacht ar an PS5 ar an líonra seo.",
   "link.err.no_address": "Níl seoladh síniú isteach sa ghearrthaisce go fóill. Cóipeáil seoladh an leathanaigh bháin ar dtús.",
-  "link.err.other": "Níor oibrigh an nascadh. Triail arís."
+  "link.err.other": "Níor oibrigh an nascadh. Triail arís.",
+  "remote.viaTailscale": "trí Tailscale (%1)",
+  "remote.tsHint": "Ar shiúl ón mbaile? Lig do ghléas a fhanann sa bhaile do líonra baile a roinnt i Tailscale, agus oibreoidh Remote Play ó áit ar bith. Taispeánann an README conas."
 }

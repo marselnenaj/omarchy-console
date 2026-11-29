@@ -170,7 +170,7 @@
   "remote.step3": "Étape 3 : Appuie sur Associer. Dans la fenêtre qui s'ouvre, connecte-toi au PlayStation Network et saisis le code.",
   "remote.on": "Allumée et prête",
   "remote.standby": "En veille. Jouer la réveille",
-  "remote.away": "Pas sur ce réseau",
+  "remote.away": "Éteinte ou hors de portée",
   "remote.xboxReady": "Prête. Connecte-toi une fois avec Microsoft",
   "remote.running": "Remote Play est en cours",
   "remote.show": "Jouer via le réseau",
@@ -223,5 +223,7 @@
   "link.err.wrong_account": "Ce compte PlayStation Network n'est pas celui de la PS5.",
   "link.err.network": "La PS5 est injoignable sur ce réseau.",
   "link.err.no_address": "Aucune adresse de connexion dans le presse-papiers. Copie d'abord l'adresse de la page blanche.",
-  "link.err.other": "L'association a échoué. Réessaie."
+  "link.err.other": "L'association a échoué. Réessaie.",
+  "remote.viaTailscale": "via Tailscale (%1)",
+  "remote.tsHint": "Loin de chez toi ? Laisse un appareil qui reste à la maison partager ton réseau local dans Tailscale, et Remote Play marche de partout. Le README explique comment."
 }

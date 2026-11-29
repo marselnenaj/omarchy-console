@@ -169,7 +169,7 @@
   "remote.step3": "Vaihe 3: Paina Yhdistä. Avautuvassa ikkunassa kirjaudu PlayStation Networkiin ja kirjoita koodi.",
   "remote.on": "Päällä ja valmis",
   "remote.standby": "Lepotilassa. Pelaaminen herättää sen",
-  "remote.away": "Ei tässä verkossa",
+  "remote.away": "Pois päältä tai tavoittamattomissa",
   "remote.xboxReady": "Valmis. Kirjaudu kerran Microsoftilla",
   "remote.running": "Remote Play on käynnissä",
   "remote.show": "Pelaa verkon yli",
@@ -222,5 +222,7 @@
   "link.err.wrong_account": "Tämä PlayStation Network -tili ei ole PS5:n tili.",
   "link.err.network": "PS5:een ei saatu yhteyttä tässä verkossa.",
   "link.err.no_address": "Leikepöydällä ei ole vielä kirjautumisosoitetta. Kopioi ensin tyhjän sivun osoite.",
-  "link.err.other": "Yhdistäminen ei onnistunut. Yritä uudelleen."
+  "link.err.other": "Yhdistäminen ei onnistunut. Yritä uudelleen.",
+  "remote.viaTailscale": "Tailscalen kautta (%1)",
+  "remote.tsHint": "Poissa kotoa? Anna kotiin jäävän laitteen jakaa kotiverkkosi Tailscalessa, niin Remote Play toimii mistä tahansa. README näyttää miten."
 }

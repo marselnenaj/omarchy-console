@@ -169,7 +169,7 @@
   "remote.step3": "Hatua ya 3: Bonyeza Unganisha. Kwenye dirisha linalofunguka, ingia kwenye PlayStation Network na uandike msimbo.",
   "remote.on": "Imewashwa na tayari",
   "remote.standby": "Imepumzika. Kucheza kunaiamsha",
-  "remote.away": "Haipo kwenye mtandao huu",
+  "remote.away": "Imezimwa au haipatikani",
   "remote.xboxReady": "Tayari. Ingia mara moja kwa Microsoft",
   "remote.running": "Remote Play inafanya kazi",
   "remote.show": "Cheza kupitia mtandao wako",
@@ -222,5 +222,7 @@
   "link.err.wrong_account": "Akaunti hii ya PlayStation Network si ile iliyo kwenye PS5.",
   "link.err.network": "PS5 haikuweza kufikiwa kwenye mtandao huu.",
   "link.err.no_address": "Bado hakuna anwani ya kuingia kwenye ubao wa kunakili. Nakili kwanza anwani ya ukurasa mtupu.",
-  "link.err.other": "Kuunganisha hakukufanya kazi. Jaribu tena."
+  "link.err.other": "Kuunganisha hakukufanya kazi. Jaribu tena.",
+  "remote.viaTailscale": "kupitia Tailscale (%1)",
+  "remote.tsHint": "Uko mbali na nyumbani? Acha kifaa kinachobaki nyumbani kishiriki mtandao wako wa nyumbani kwenye Tailscale, kisha Remote Play inafanya kazi popote. README inaonyesha jinsi."
 }

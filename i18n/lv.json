@@ -170,7 +170,7 @@
   "remote.step3": "3. solis: Nospied Savienot. Atvērtajā logā pieraksties PlayStation Network un ievadi kodu.",
   "remote.on": "Ieslēgta un gatava",
   "remote.standby": "Gaidstāve. Spēlēšana to pamodina",
-  "remote.away": "Nav šajā tīklā",
+  "remote.away": "Izslēgts vai nesasniedzams",
   "remote.xboxReady": "Gatavs. Vienreiz piesakies ar Microsoft",
   "remote.running": "Remote Play darbojas",
   "remote.show": "Spēlē caur tīklu",
@@ -223,5 +223,7 @@
   "link.err.wrong_account": "Šis PlayStation Network konts nav tas, kas ir PS5.",
   "link.err.network": "PS5 šajā tīklā nevarēja sasniegt.",
   "link.err.no_address": "Starpliktuvē vēl nav pierakstīšanās adreses. Vispirms nokopē tukšās lapas adresi.",
-  "link.err.other": "Savienošana neizdevās. Mēģini vēlreiz."
+  "link.err.other": "Savienošana neizdevās. Mēģini vēlreiz.",
+  "remote.viaTailscale": "caur Tailscale (%1)",
+  "remote.tsHint": "Prom no mājām? Ļauj mājās palikušai ierīcei koplietot tavu mājas tīklu pakalpojumā Tailscale, tad Remote Play darbosies no jebkurienes. README parāda, kā."
 }

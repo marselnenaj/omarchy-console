@@ -169,7 +169,7 @@
   "remote.step3": "مرحلہ 3: لنک دبائیں۔ کھلنے والی ونڈو میں PlayStation Network میں سائن ان کریں اور کوڈ لکھیں۔",
   "remote.on": "آن اور تیار",
   "remote.standby": "آرام میں۔ کھیلنے سے جاگ جاتا ہے",
-  "remote.away": "اس نیٹ ورک پر نہیں",
+  "remote.away": "بند یا پہنچ سے باہر",
   "remote.xboxReady": "تیار۔ Microsoft سے ایک بار سائن ان کریں",
   "remote.running": "Remote Play چل رہا ہے",
   "remote.show": "اپنے نیٹ ورک پر کھیلیں",
@@ -222,5 +222,7 @@
   "link.err.wrong_account": "یہ PlayStation Network اکاؤنٹ وہ نہیں جو PS5 پر ہے۔",
   "link.err.network": "اس نیٹ ورک پر PS5 تک رسائی نہیں ہو سکی۔",
   "link.err.no_address": "کلپ بورڈ میں ابھی سائن ان ایڈریس نہیں ہے۔ پہلے خالی صفحے کا ایڈریس کاپی کریں۔",
-  "link.err.other": "لنک کرنا کام نہیں کیا۔ دوبارہ کوشش کریں۔"
+  "link.err.other": "لنک کرنا کام نہیں کیا۔ دوبارہ کوشش کریں۔",
+  "remote.viaTailscale": "Tailscale کے ذریعے (%1)",
+  "remote.tsHint": "گھر سے دور ہیں؟ گھر پر رہنے والے ڈیوائس کو اپنا ہوم نیٹ ورک Tailscale میں شیئر کرنے دیں، پھر Remote Play کہیں سے بھی کام کرتا ہے۔ README میں طریقہ دکھایا گیا ہے۔"
 }

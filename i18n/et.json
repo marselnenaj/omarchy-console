@@ -169,7 +169,7 @@
   "remote.step3": "Samm 3: Vajuta Seo. Avanevas aknas logi sisse PlayStation Networki ja sisesta kood.",
   "remote.on": "Sees ja valmis",
   "remote.standby": "Puhkerežiimis. Mängimine äratab selle",
-  "remote.away": "Pole selles võrgus",
+  "remote.away": "Väljas või kättesaamatu",
   "remote.xboxReady": "Valmis. Logi korra sisse Microsoftiga",
   "remote.running": "Remote Play töötab",
   "remote.show": "Mängi võrgu kaudu",
@@ -222,5 +222,7 @@
   "link.err.wrong_account": "See PlayStation Networki konto pole PS5 oma.",
   "link.err.network": "PS5-ni ei jõutud selles võrgus.",
   "link.err.no_address": "Lõikelaual pole veel sisselogimisaadressi. Kopeeri esmalt tühja lehe aadress.",
-  "link.err.other": "Sidumine ei õnnestunud. Proovi uuesti."
+  "link.err.other": "Sidumine ei õnnestunud. Proovi uuesti.",
+  "remote.viaTailscale": "Tailscale'i kaudu (%1)",
+  "remote.tsHint": "Kodust ära? Lase kodus püsival seadmel jagada sinu kodivõrku Tailscale'is, siis töötab Remote Play kõikjalt. README näitab, kuidas."
 }

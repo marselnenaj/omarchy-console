@@ -168,7 +168,7 @@
   "remote.step3": "步骤 3：点按关联。在打开的窗口中登录 PlayStation Network 并输入代码。",
   "remote.on": "已开机，随时可玩",
   "remote.standby": "休眠中。开玩会唤醒它",
-  "remote.away": "不在此网络中",
+  "remote.away": "已关机或无法连接",
   "remote.xboxReady": "已就绪。用 Microsoft 登录一次",
   "remote.running": "Remote Play 正在运行",
   "remote.show": "通过网络游玩",
@@ -221,5 +221,7 @@
   "link.err.wrong_account": "这个 PlayStation Network 账号不是 PS5 上的账号。",
   "link.err.network": "在此网络中无法连接到 PS5。",
   "link.err.no_address": "剪贴板中还没有登录地址。请先复制空白页的地址。",
-  "link.err.other": "关联没有成功。请重试。"
+  "link.err.other": "关联没有成功。请重试。",
+  "remote.viaTailscale": "通过 Tailscale（%1）",
+  "remote.tsHint": "不在家？让留在家里的设备在 Tailscale 中共享你的家庭网络，Remote Play 就能随处使用。README 里有具体做法。"
 }

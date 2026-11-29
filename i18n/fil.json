@@ -169,7 +169,7 @@
   "remote.step3": "Hakbang 3: Pindutin ang I-link. Sa window na bubukas, mag-sign in sa PlayStation Network at i-type ang code.",
   "remote.on": "Naka-on at handa",
   "remote.standby": "Nagpapahinga. Gigisingin ito ng paglalaro",
-  "remote.away": "Wala sa network na ito",
+  "remote.away": "Naka-off o hindi maabot",
   "remote.xboxReady": "Handa na. Mag-sign in nang isang beses gamit ang Microsoft",
   "remote.running": "Tumatakbo ang Remote Play",
   "remote.show": "Maglaro sa network",
@@ -222,5 +222,7 @@
   "link.err.wrong_account": "Hindi ito ang PlayStation Network account na nasa PS5.",
   "link.err.network": "Hindi maabot ang PS5 sa network na ito.",
   "link.err.no_address": "Wala pang sign-in address sa clipboard. Kopyahin muna ang address ng blangkong pahina.",
-  "link.err.other": "Hindi gumana ang pag-link. Subukan muli."
+  "link.err.other": "Hindi gumana ang pag-link. Subukan muli.",
+  "remote.viaTailscale": "sa pamamagitan ng Tailscale (%1)",
+  "remote.tsHint": "Wala sa bahay? Hayaang ibahagi ng isang device na nananatili sa bahay ang home network mo sa Tailscale, at gagana ang Remote Play kahit saan. Ipinapakita ng README kung paano."
 }

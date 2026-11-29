@@ -169,7 +169,7 @@
   "remote.step3": "3. lépés: Nyomd meg a Társítás gombot. A megnyíló ablakban jelentkezz be a PlayStation Networkbe, és írd be a kódot.",
   "remote.on": "Bekapcsolva és kész",
   "remote.standby": "Pihenő módban. A játék felébreszti",
-  "remote.away": "Nincs ezen a hálózaton",
+  "remote.away": "Ki van kapcsolva, vagy nem elérhető",
   "remote.xboxReady": "Kész. Egyszer jelentkezz be Microsofttal",
   "remote.running": "A Remote Play fut",
   "remote.show": "Játék a hálózaton át",
@@ -222,5 +222,7 @@
   "link.err.wrong_account": "Ez a PlayStation Network-fiók nem az, ami a PS5-ön van.",
   "link.err.network": "A PS5 nem érhető el ezen a hálózaton.",
   "link.err.no_address": "A vágólapon még nincs bejelentkezési cím. Először másold ki az üres oldal címét.",
-  "link.err.other": "A társítás nem sikerült. Próbáld újra."
+  "link.err.other": "A társítás nem sikerült. Próbáld újra.",
+  "remote.viaTailscale": "Tailscale-en át (%1)",
+  "remote.tsHint": "Nem vagy otthon? Egy otthon maradó eszköz ossza meg az otthoni hálózatodat a Tailscale-ben, és a Remote Play bárhonnan működik. A README megmutatja, hogyan."
 }

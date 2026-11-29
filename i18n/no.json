@@ -169,7 +169,7 @@
   "remote.step3": "Trinn 3: Trykk Koble til. Logg inn på PlayStation Network i vinduet som åpnes, og skriv inn koden.",
   "remote.on": "På og klar",
   "remote.standby": "Hviler. Spill vekker den",
-  "remote.away": "Ikke på dette nettverket",
+  "remote.away": "Av eller utenfor rekkevidde",
   "remote.xboxReady": "Klar. Logg inn én gang med Microsoft",
   "remote.running": "Remote Play kjører",
   "remote.show": "Spill over nettverket",
@@ -222,5 +222,7 @@
   "link.err.wrong_account": "Denne PlayStation Network-kontoen er ikke den på PS5-en.",
   "link.err.network": "PS5-en kunne ikke nås på dette nettverket.",
   "link.err.no_address": "Ingen innloggingsadresse på utklippstavlen ennå. Kopier adressen til den tomme siden først.",
-  "link.err.other": "Tilkoblingen fungerte ikke. Prøv igjen."
+  "link.err.other": "Tilkoblingen fungerte ikke. Prøv igjen.",
+  "remote.viaTailscale": "via Tailscale (%1)",
+  "remote.tsHint": "Borte fra hjemmet? La en enhet som blir hjemme dele hjemmenettverket ditt i Tailscale, så fungerer Remote Play overalt. README viser hvordan."
 }

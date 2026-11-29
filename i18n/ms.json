@@ -168,7 +168,7 @@
   "remote.step3": "Langkah 3: Tekan Pautkan. Dalam tetingkap yang terbuka, log masuk ke PlayStation Network dan taip kod itu.",
   "remote.on": "Hidup dan sedia",
   "remote.standby": "Berehat. Bermain akan membangunkannya",
-  "remote.away": "Tiada pada rangkaian ini",
+  "remote.away": "Mati atau di luar jangkauan",
   "remote.xboxReady": "Sedia. Log masuk sekali dengan Microsoft",
   "remote.running": "Remote Play sedang berjalan",
   "remote.show": "Main melalui rangkaian anda",
@@ -221,5 +221,7 @@
   "link.err.wrong_account": "Akaun PlayStation Network ini bukan akaun pada PS5.",
   "link.err.network": "PS5 tidak dapat dicapai pada rangkaian ini.",
   "link.err.no_address": "Belum ada alamat log masuk dalam papan keratan. Salin dahulu alamat halaman kosong itu.",
-  "link.err.other": "Pemautan tidak berjaya. Cuba lagi."
+  "link.err.other": "Pemautan tidak berjaya. Cuba lagi.",
+  "remote.viaTailscale": "melalui Tailscale (%1)",
+  "remote.tsHint": "Jauh dari rumah? Biarkan peranti yang kekal di rumah berkongsi rangkaian rumah anda dalam Tailscale, maka Remote Play berfungsi dari mana-mana. README menunjukkan caranya."
 }

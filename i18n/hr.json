@@ -170,7 +170,7 @@
   "remote.step3": "Korak 3: Pritisni Poveži. U prozoru koji se otvori prijavi se na PlayStation Network i upiši kod.",
   "remote.on": "Uključena i spremna",
   "remote.standby": "U stanju mirovanja. Igranje je budi",
-  "remote.away": "Nije na ovoj mreži",
+  "remote.away": "Isključena ili izvan dosega",
   "remote.xboxReady": "Spremno. Prijavi se jednom Microsoftom",
   "remote.running": "Remote Play radi",
   "remote.show": "Igraj preko mreže",
@@ -223,5 +223,7 @@
   "link.err.wrong_account": "Ovaj PlayStation Network račun nije onaj na PS5.",
   "link.err.network": "PS5 nije dostupna na ovoj mreži.",
   "link.err.no_address": "U međuspremniku još nema adrese za prijavu. Prvo kopiraj adresu prazne stranice.",
-  "link.err.other": "Povezivanje nije uspjelo. Pokušaj ponovno."
+  "link.err.other": "Povezivanje nije uspjelo. Pokušaj ponovno.",
+  "remote.viaTailscale": "preko Tailscalea (%1)",
+  "remote.tsHint": "Daleko od kuće? Neka uređaj koji ostaje kod kuće dijeli tvoju kućnu mrežu u Tailscaleu, pa Remote Play radi odasvud. README pokazuje kako."
 }

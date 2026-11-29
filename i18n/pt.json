@@ -170,7 +170,7 @@
   "remote.step3": "Passo 3: Prime Associar. Na janela que abrir, inicia sessão na PlayStation Network e escreve o código.",
   "remote.on": "Ligada e pronta",
   "remote.standby": "Em repouso. Jogar acorda-a",
-  "remote.away": "Não está nesta rede",
+  "remote.away": "Desligado ou fora de alcance",
   "remote.xboxReady": "Pronto. Inicia sessão uma vez com a Microsoft",
   "remote.running": "O Remote Play está em execução",
   "remote.show": "Joga pela tua rede",
@@ -223,5 +223,7 @@
   "link.err.wrong_account": "Esta conta da PlayStation Network não é a da PS5.",
   "link.err.network": "Não foi possível chegar à PS5 nesta rede.",
   "link.err.no_address": "Ainda não há endereço de início de sessão na área de transferência. Copia primeiro o endereço da página em branco.",
-  "link.err.other": "A associação não funcionou. Tenta de novo."
+  "link.err.other": "A associação não funcionou. Tenta de novo.",
+  "remote.viaTailscale": "através do Tailscale (%1)",
+  "remote.tsHint": "Fora de casa? Deixa um dispositivo que fica em casa partilhar a tua rede doméstica no Tailscale, e o Remote Play funciona de qualquer lugar. O README mostra como."
 }
