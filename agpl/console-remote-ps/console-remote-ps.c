@@ -18,6 +18,9 @@
 //
 // Keys from Chiaki.conf are never printed.
 
+#ifndef _GNU_SOURCE
+#define _GNU_SOURCE   // pthread_timedjoin_np
+#endif
 #include <chiaki/session.h>
 #include <chiaki/discovery.h>
 #include <chiaki/controller.h>
@@ -255,22 +258,108 @@ static bool load_linked_host(const char *path, const char *want_nickname, Linked
 // ---------------------------------------------------------------------------------------------
 // the stream on stdout
 
-static int stdout_write(void *opaque, const uint8_t *buf, int size)
+// The stream goes to the player through a queue: the network thread only copies into memory,
+// a writer thread does the blocking write. Before, a player busy for a moment (opening its
+// window, a slow GPU) blocked the network thread through the pipe, the socket overflowed and
+// the console's packets were lost (841 drops at the start on a MacBook Air M1).
+static struct {
+	pthread_mutex_t m;
+	pthread_cond_t c;
+	uint8_t *buf;
+	size_t cap, len, head;      // ring buffer
+	bool failed, closing, started;
+	int err;
+	pthread_t thread;
+} outq = { PTHREAD_MUTEX_INITIALIZER, PTHREAD_COND_INITIALIZER };
+#define OUTQ_MAX ((size_t)96 << 20)   // 96 MB, half a minute at 30 Mbit/s
+
+static void *outq_writer(void *arg)
 {
-	(void)opaque;
-	int done = 0;
-	while(done < size)
+	(void)arg;
+	pthread_mutex_lock(&outq.m);
+	for(;;)
 	{
-		ssize_t r = write(STDOUT_FILENO, buf + done, (size_t)(size - done));
+		while(!outq.len && !outq.closing)
+			pthread_cond_wait(&outq.c, &outq.m);
+		if(!outq.len && outq.closing)
+			break;
+		size_t n = outq.len, first = outq.cap - outq.head < n ? outq.cap - outq.head : n;
+		uint8_t *at = outq.buf + outq.head;
+		pthread_mutex_unlock(&outq.m);
+		ssize_t r = write(STDOUT_FILENO, at, first);
+		pthread_mutex_lock(&outq.m);
 		if(r < 0)
 		{
 			if(errno == EINTR)
 				continue;
-			return AVERROR(errno);   // EPIPE: the player is gone
+			outq.failed = true;   // EPIPE: the player is gone
+			outq.err = errno;
+			outq.len = 0;
+			pthread_cond_broadcast(&outq.c);
+			break;
 		}
-		done += (int)r;
+		outq.head = (outq.head + (size_t)r) % outq.cap;
+		outq.len -= (size_t)r;
+		pthread_cond_broadcast(&outq.c);
 	}
+	pthread_mutex_unlock(&outq.m);
+	return NULL;
+}
+
+static int stdout_write(void *opaque, const uint8_t *buf, int size)
+{
+	(void)opaque;
+	pthread_mutex_lock(&outq.m);
+	if(!outq.started)
+	{
+		outq.cap = 8 << 20;
+		outq.buf = malloc(outq.cap);
+		outq.started = outq.buf && pthread_create(&outq.thread, NULL, outq_writer, NULL) == 0;
+		if(!outq.started) { pthread_mutex_unlock(&outq.m); return AVERROR(ENOMEM); }
+	}
+	if(outq.failed) { int e = outq.err; pthread_mutex_unlock(&outq.m); return AVERROR(e ? e : EPIPE); }
+	size_t need = outq.len + (size_t)size;
+	if(need > outq.cap && need <= OUTQ_MAX)
+	{
+		// grow: unroll the ring into a larger buffer
+		size_t ncap = outq.cap;
+		while(ncap < need) ncap *= 2;
+		if(ncap > OUTQ_MAX) ncap = OUTQ_MAX;
+		uint8_t *nb = malloc(ncap);
+		if(nb)
+		{
+			size_t first = outq.cap - outq.head < outq.len ? outq.cap - outq.head : outq.len;
+			memcpy(nb, outq.buf + outq.head, first);
+			memcpy(nb + first, outq.buf, outq.len - first);
+			free(outq.buf);
+			outq.buf = nb; outq.cap = ncap; outq.head = 0;
+		}
+	}
+	while(outq.len + (size_t)size > outq.cap && !outq.failed)
+		pthread_cond_wait(&outq.c, &outq.m);   // only past 96 MB: the player is stuck for good
+	if(outq.failed) { int e = outq.err; pthread_mutex_unlock(&outq.m); return AVERROR(e ? e : EPIPE); }
+	size_t tail = (outq.head + outq.len) % outq.cap, first = outq.cap - tail < (size_t)size ? outq.cap - tail : (size_t)size;
+	memcpy(outq.buf + tail, buf, first);
+	memcpy(outq.buf, buf + first, (size_t)size - first);
+	outq.len += (size_t)size;
+	pthread_cond_signal(&outq.c);
+	pthread_mutex_unlock(&outq.m);
 	return size;
+}
+
+// Lets the writer hand the rest to the player (up to a second), then stops it.
+static void outq_finish(void)
+{
+	pthread_mutex_lock(&outq.m);
+	if(!outq.started) { pthread_mutex_unlock(&outq.m); return; }
+	outq.closing = true;
+	pthread_cond_broadcast(&outq.c);
+	pthread_mutex_unlock(&outq.m);
+	struct timespec until;
+	clock_gettime(CLOCK_REALTIME, &until);
+	until.tv_sec += 1;
+	if(pthread_timedjoin_np(outq.thread, NULL, &until) != 0)
+		pthread_cancel(outq.thread);
 }
 
 static void status_write(void);
@@ -1821,6 +1910,7 @@ int main(int argc, char **argv)
 		if(mux.header_written && !mux.failed) av_write_trailer(mux.ctx);
 		player_stop();
 		pthread_mutex_unlock(&lock);
+		outq_finish();
 		status_write();
 		return EXIT_OK;
 	}
@@ -2113,6 +2203,7 @@ start_session:
 	if(!session_ended) { session_ended = true; snprintf(end_reason, sizeof(end_reason), "stopped"); }
 	player_stop();
 	pthread_mutex_unlock(&lock);
+	outq_finish();
 	if(!session_done)
 		chiaki_session_fini(&session);
 	status_write();
