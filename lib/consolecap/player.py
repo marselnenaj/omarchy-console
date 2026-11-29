@@ -230,7 +230,12 @@ UI_STRINGS = (
     "antialias", "framegen.title", "framegen.for30", "framegen.off", "framegen.fps",
     "framegen.method.mvtools", "framegen.method.rife", "record.title", "record.start", "record.stop",
     "record.save", "replay.title", "latency.value", "live.fps", "tip.hdcp.playstation-5",
-    "tip.hdcp.playstation-4", "tip.hdcp.other")
+    "tip.hdcp.playstation-4", "tip.hdcp.other"
+    "remote.waitingBody",
+    "remote.reconnectingBody",
+    "remote.stalledTitle",
+    "remote.stalledBody",
+)
 
 
 def write_session(card, mode, source, s, strings, show_keys=False):
@@ -365,7 +370,9 @@ def mpv_command(card, mode, s, session_path, use_framegen):
         elif fmt == "P010":
             lavf += ",input_format=p010le"
         cmd.append("--demuxer-lavf-o=" + lavf)
-    if s["lagGuard"]:
+    # Remote Play: the lag guard restarts the player, which would end the console's session
+    # (and the next start finds it still busy); the bridge keeps the latency down itself.
+    if s["lagGuard"] and not remote_stream:
         cmd.append("--script=" + os.path.join(ROOT, "mpv", "lagguard.lua"))
     if s["monitor"]:
         cmd += ["--screen-name=" + s["monitor"], "--fs-screen-name=" + s["monitor"]]

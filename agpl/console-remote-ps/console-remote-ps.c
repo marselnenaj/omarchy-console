@@ -80,7 +80,13 @@ static char passcode[32] = "";   // from --passcode-file; never printed, wiped a
 static int exit_code_hint = 0;
 static char end_reason[160] = "";
 static bool end_is_error = false;
-static bool rp_in_use = false;   // the console still holds the last stream (it lets go within about a minute)
+static bool rp_in_use = false;
+// Latency guard: when the player falls behind and the output queue holds more than about a
+// quarter second, drop frames until a fresh key frame (asked for from the main loop; libchiaki
+// must not be called from its own callback) instead of showing everything late.
+static bool drop_until_key = false, want_idr = false;
+static int64_t last_idr_request_us = 0;
+static uint64_t frames_skipped = 0;   // the console still holds the last stream (it lets go within about a minute)
 static const char *phase = "starting";
 
 static ChiakiSession session;
@@ -542,6 +548,30 @@ static bool video_cb(uint8_t *buf, size_t size, int32_t frames_lost, bool recove
 	mux.video_frames++;
 	mux.video_bytes += size;
 	if(key) mux.keyframes++;
+	{
+		size_t limit = (size_t)(opt.bitrate > 0 ? opt.bitrate : 30) * 1000000 / 8 / 4;   // a quarter second
+		if(limit < (256 << 10)) limit = 256 << 10;
+		pthread_mutex_lock(&outq.m);
+		size_t queued = outq.len;
+		pthread_mutex_unlock(&outq.m);
+		if(!drop_until_key && queued > limit)
+		{
+			drop_until_key = true;
+			want_idr = true;
+		}
+		if(drop_until_key)
+		{
+			if(key && queued < limit / 2)
+				drop_until_key = false;   // caught up: carry on from this key frame
+			else
+			{
+				frames_skipped++;
+				if(t - last_idr_request_us > 500000) want_idr = true;
+				pthread_mutex_unlock(&lock);
+				return true;
+			}
+		}
+	}
 	mux.last_video_us = t;
 	if(!mux.first_video_us) mux.first_video_us = t;
 	if(!mux.failed && mux_open())
@@ -2116,6 +2146,12 @@ start_session:
 		else
 			usleep(20000);
 		int64_t t = now_us();
+		pthread_mutex_lock(&lock);
+		bool idr = want_idr && session_connected;
+		if(idr) { want_idr = false; last_idr_request_us = t; }
+		pthread_mutex_unlock(&lock);
+		if(idr)
+			chiaki_session_request_idr(&session);
 		if(t - last_status > 1000000)
 		{
 			last_status = t;
@@ -2124,7 +2160,7 @@ start_session:
 	}
 
 	pthread_mutex_lock(&lock);
-	bool retry = rp_in_use && !session_connected && in_use_tries < 15;
+	bool retry = rp_in_use && !session_connected && in_use_tries < 60;
 	// The stream was running and the link dropped it (Wi-Fi stall, the console's own
 	// timeout): connect again in the same window instead of ending. The video keeps going
 	// into the same NUT stream; the console starts the new stream with a key frame.
@@ -2170,9 +2206,9 @@ start_session:
 		end_reason[0] = 0;
 		phase = "waiting";
 		pthread_mutex_unlock(&lock);
-		say("the console is still closing the last stream; asking again in 4 s");
+		say("the console is still closing the last stream; asking again in 1 s");
 		status_write();
-		for(int i = 0; i < 40 && !want_quit; i++)
+		for(int i = 0; i < 10 && !want_quit; i++)
 			usleep(100000);
 		if(!want_quit)
 			goto start_session;
