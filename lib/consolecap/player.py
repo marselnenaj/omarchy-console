@@ -489,8 +489,8 @@ def auto_bitrate(host):
     p95 = _ping_p95(host)
     if p95 is None:
         return 10, "wifi-bad"
-    if p95 < 6:
-        return 50, "wifi %.0f ms" % p95
+    # Not more than 30 on Wi-Fi: a link that pings 6 ms when idle still lost two thirds of
+    # the frames at 50 once the stream ran (MacBook Air M1, 2026-11-29).
     if p95 < 25:
         return 30, "wifi %.0f ms" % p95
     if p95 < 50:

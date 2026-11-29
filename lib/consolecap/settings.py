@@ -34,7 +34,7 @@ DEFAULTS = {
     "hdr": False,
     "captureCard": "auto",  # auto: Remote Play only until a capture card has been seen once
     # Mbit/s for PlayStation Remote Play at 1080p60, or "auto": measured before each start
-    # (cable 100, the bridge maximum; Wi-Fi 10 to 50 by its jitter; Tailscale 30).
+    # (cable 100, the bridge maximum; Wi-Fi 10 to 30 by its jitter; Tailscale 30).
     "remoteBitrate": "auto",
 }
 
