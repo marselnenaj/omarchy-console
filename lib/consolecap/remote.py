@@ -260,6 +260,69 @@ def _local(ip):
     return "tailscale" not in out and " via " not in out.split("\n")[0]
 
 
+def _lan_device():
+    """The interface of the default route in the main table (Wi-Fi or cable, never Tailscale)."""
+    out = subprocess.run(["ip", "-4", "route", "show", "table", "main", "default"], capture_output=True,
+                         text=True, check=False).stdout
+    m = re.search(r"\bdev (\S+)", out)
+    return m.group(1) if m and not m.group(1).startswith("tailscale") else ""
+
+
+def console_on_lan(host, timeout=0.6):
+    """Does the console answer on the local network itself? The question goes out of the Wi-Fi
+    or cable interface directly (SO_BINDTODEVICE), never through a Tailscale route, so an
+    answer means this computer is at home with the console."""
+    dev = _lan_device()
+    if not dev:
+        return False
+    try:
+        sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        sock.setsockopt(socket.SOL_SOCKET, socket.SO_BINDTODEVICE, dev.encode())
+        sock.settimeout(0.15)
+        for port in DISCOVERY_PORTS:
+            try:
+                sock.sendto(SEARCH, (host, port))
+            except OSError:
+                pass
+        end = time.monotonic() + timeout
+        while time.monotonic() < end:
+            try:
+                _, (addr, _) = sock.recvfrom(2048)
+            except socket.timeout:
+                continue
+            if addr == host:
+                sock.close()
+                return True
+        sock.close()
+    except OSError:
+        pass
+    return False
+
+
+def prefer_direct(host):
+    """At home, reach the console directly instead of through a Tailscale subnet route: on Linux
+    an accepted route wins over the local network, so the stream would go through the device
+    that shares the home network (a Pi) for nothing. Away, accept the routes again. Changes
+    only this computer's "accept routes" setting, and only when this user may (Tailscale
+    operator); returns "direct", "tailscale" or "" when nothing was decided."""
+    if not shutil.which("tailscale"):
+        return ""
+    try:
+        prefs = json.loads(subprocess.run(["tailscale", "debug", "prefs"], capture_output=True, text=True,
+                                          timeout=2).stdout or "{}")
+    except (OSError, ValueError, subprocess.TimeoutExpired):
+        return ""
+    accepting = bool(prefs.get("RouteAll"))
+    if console_on_lan(host):
+        if accepting:
+            subprocess.run(["tailscale", "set", "--accept-routes=false"], capture_output=True, timeout=5, check=False)
+        return "direct"
+    if not accepting and _covered(host, tailscale()["routes"]):
+        subprocess.run(["tailscale", "set", "--accept-routes=true"], capture_output=True, timeout=5, check=False)
+        return "tailscale"
+    return "tailscale" if accepting and _covered(host, tailscale()["routes"]) else ""
+
+
 def status(discover=True):
     discover = discover or _wanted() or bool(ps_linked())  # a linked console is worth a look
     nearby = _discover_cached() if discover else _last_discovery()

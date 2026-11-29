@@ -659,6 +659,8 @@ def play(remote_nick=None):
                 env["VKLayer_DLSS5"] = "1"  # the DLSSNR implicit layer picks up mpv's Vulkan swapchain
             with open(os.path.join(state_dir(), "mpv.log"), "w") as log:
                 if remote_nick:
+                    from . import remote as remote_mod
+                    remote_mod.prefer_direct(host)   # at home directly, away through Tailscale
                     rate = s.get("remoteBitrate", "auto")
                     if rate == "auto":
                         rate, why = auto_bitrate(host)
