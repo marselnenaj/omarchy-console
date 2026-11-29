@@ -224,5 +224,10 @@
   "link.err.no_address": "Ingen inloggningsadress i urklippet ännu. Kopiera adressen till den tomma sidan först.",
   "link.err.other": "Länkningen fungerade inte. Försök igen.",
   "remote.viaTailscale": "via Tailscale (%1)",
-  "remote.tsHint": "Borta hemifrån? Låt en enhet som stannar hemma dela ditt hemnätverk i Tailscale, så fungerar Remote Play var som helst. README visar hur."
+  "remote.tsHint": "Borta hemifrån? Låt en enhet som stannar hemma dela ditt hemnätverk i Tailscale, så fungerar Remote Play var som helst. README visar hur.",
+  "remote.turnOn": "Slå på",
+  "remote.turnOnDetail": "ingen ström ännu",
+  "remote.offHint": "Helt avstängd? För att kunna slå på den härifrån, tillåt det en gång på PS5: Inställningar, System, Strömsparläge, Funktioner tillgängliga i vänteläge, och slå på Förbli ansluten till internet och Aktivera start av PS5 från nätverk. Ställ den i vänteläge i stället för att stänga av den.",
+  "remote.wokeUp": "PlayStation är på",
+  "remote.wakeFailed": "PlayStation startade inte. Är start från nätverket tillåten i inställningarna för vänteläge?"
 }

@@ -223,5 +223,10 @@
   "link.err.no_address": "Chưa có địa chỉ đăng nhập trong bảng nhớ tạm. Hãy sao chép địa chỉ của trang trống trước.",
   "link.err.other": "Liên kết không thành công. Hãy thử lại.",
   "remote.viaTailscale": "qua Tailscale (%1)",
-  "remote.tsHint": "Đang ở xa nhà? Hãy để một thiết bị ở nhà chia sẻ mạng gia đình của bạn trong Tailscale, rồi Remote Play chạy được ở mọi nơi. README chỉ cách làm."
+  "remote.tsHint": "Đang ở xa nhà? Hãy để một thiết bị ở nhà chia sẻ mạng gia đình của bạn trong Tailscale, rồi Remote Play chạy được ở mọi nơi. README chỉ cách làm.",
+  "remote.turnOn": "Bật",
+  "remote.turnOnDetail": "chưa có luồng",
+  "remote.offHint": "Tắt hẳn rồi? Để bật nó từ đây, hãy cho phép một lần trên PS5: Cài đặt, Hệ thống, Tiết kiệm điện, Các tính năng khả dụng ở chế độ nghỉ, rồi bật Duy trì kết nối Internet và Bật cho phép bật PS5 từ mạng. Hãy đặt nó vào chế độ nghỉ thay vì tắt hẳn.",
+  "remote.wokeUp": "PlayStation đã bật",
+  "remote.wakeFailed": "PlayStation không bật. Cài đặt chế độ nghỉ có cho phép bật từ mạng không?"
 }

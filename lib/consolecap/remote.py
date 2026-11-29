@@ -482,6 +482,23 @@ def _focus(kind):
             return
 
 
+def wake_ps(nickname):
+    """Turn a linked PlayStation on from rest mode (it must allow that: Settings, System, Power
+    Saving, Features Available in Rest Mode). Returns True once it answers as on."""
+    app = find_app("ps")
+    host = next((h for h in status()["ps"]["linked"] if h["nickname"] == nickname), None)
+    if not app or not host or not host["host"]:
+        return False
+    if host["state"] == "on":
+        return True
+    subprocess.run([app, "wakeup", nickname, host["host"]], capture_output=True, timeout=20, check=False)
+    for _ in range(40):  # 10 to 30 s out of rest mode
+        time.sleep(1)
+        if any(n["host"] == host["host"] and n["state"] == "on" for n in ps_discover()):
+            return True
+    return False
+
+
 def play_ps(nickname, fullscreen=False):
     """Wake the linked PlayStation if it rests, then stream it. False when it is not on this network."""
     app = find_app("ps")

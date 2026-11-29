@@ -227,5 +227,10 @@
   "link.err.no_address": "Níl seoladh síniú isteach sa ghearrthaisce go fóill. Cóipeáil seoladh an leathanaigh bháin ar dtús.",
   "link.err.other": "Níor oibrigh an nascadh. Triail arís.",
   "remote.viaTailscale": "trí Tailscale (%1)",
-  "remote.tsHint": "Ar shiúl ón mbaile? Lig do ghléas a fhanann sa bhaile do líonra baile a roinnt i Tailscale, agus oibreoidh Remote Play ó áit ar bith. Taispeánann an README conas."
+  "remote.tsHint": "Ar shiúl ón mbaile? Lig do ghléas a fhanann sa bhaile do líonra baile a roinnt i Tailscale, agus oibreoidh Remote Play ó áit ar bith. Taispeánann an README conas.",
+  "remote.turnOn": "Cuir air",
+  "remote.turnOnDetail": "gan sruth fós",
+  "remote.offHint": "As go hiomlán? Chun é a chur air as seo, ceadaigh é uair amháin ar an PS5: Socruithe, Córas, Sábháil Cumhachta, Gnéithe atá ar fáil sa Mhodh Scíthe, agus cuir Fan Ceangailte leis an Idirlíon agus Cumasaigh PS5 a Chur Air ón Líonra air. Cuir i modh scíthe é in ionad é a mhúchadh.",
+  "remote.wokeUp": "Tá an PlayStation air",
+  "remote.wakeFailed": "Níor chuir an PlayStation air. An bhfuil cead é a chur air ón líonra ina shocruithe modh scíthe?"
 }

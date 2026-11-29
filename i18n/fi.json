@@ -224,5 +224,10 @@
   "link.err.no_address": "Leikepöydällä ei ole vielä kirjautumisosoitetta. Kopioi ensin tyhjän sivun osoite.",
   "link.err.other": "Yhdistäminen ei onnistunut. Yritä uudelleen.",
   "remote.viaTailscale": "Tailscalen kautta (%1)",
-  "remote.tsHint": "Poissa kotoa? Anna kotiin jäävän laitteen jakaa kotiverkkosi Tailscalessa, niin Remote Play toimii mistä tahansa. README näyttää miten."
+  "remote.tsHint": "Poissa kotoa? Anna kotiin jäävän laitteen jakaa kotiverkkosi Tailscalessa, niin Remote Play toimii mistä tahansa. README näyttää miten.",
+  "remote.turnOn": "Kytke päälle",
+  "remote.turnOnDetail": "ei vielä suoratoistoa",
+  "remote.offHint": "Kokonaan pois? Jotta sen voi kytkeä päälle täältä, salli se kerran PS5:llä: Asetukset, Järjestelmä, Virransäästö, Lepotilassa käytettävissä olevat toiminnot, ja kytke päälle Pysy yhteydessä internetiin ja Salli PS5:n käynnistys verkosta. Laita se lepotilaan sammuttamisen sijaan.",
+  "remote.wokeUp": "PlayStation on päällä",
+  "remote.wakeFailed": "PlayStation ei käynnistynyt. Onko verkosta käynnistys sallittu sen lepotila-asetuksissa?"
 }

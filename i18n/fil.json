@@ -224,5 +224,10 @@
   "link.err.no_address": "Wala pang sign-in address sa clipboard. Kopyahin muna ang address ng blangkong pahina.",
   "link.err.other": "Hindi gumana ang pag-link. Subukan muli.",
   "remote.viaTailscale": "sa pamamagitan ng Tailscale (%1)",
-  "remote.tsHint": "Wala sa bahay? Hayaang ibahagi ng isang device na nananatili sa bahay ang home network mo sa Tailscale, at gagana ang Remote Play kahit saan. Ipinapakita ng README kung paano."
+  "remote.tsHint": "Wala sa bahay? Hayaang ibahagi ng isang device na nananatili sa bahay ang home network mo sa Tailscale, at gagana ang Remote Play kahit saan. Ipinapakita ng README kung paano.",
+  "remote.turnOn": "I-on",
+  "remote.turnOnDetail": "wala pang stream",
+  "remote.offHint": "Ganap na naka-off? Para ma-on ito mula rito, payagan ito nang isang beses sa PS5: Settings, System, Power Saving, Features Available in Rest Mode, at i-on ang Stay Connected to the Internet at Enable Turning On PS5 from Network. Ilagay ito sa rest mode sa halip na i-off.",
+  "remote.wokeUp": "Naka-on ang PlayStation",
+  "remote.wakeFailed": "Hindi nag-on ang PlayStation. Pinapayagan ba ang pag-on mula sa network sa rest mode settings nito?"
 }

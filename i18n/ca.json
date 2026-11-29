@@ -225,5 +225,10 @@
   "link.err.no_address": "Encara no hi ha cap adreça d'inici de sessió al porta-retalls. Copia primer l'adreça de la pàgina en blanc.",
   "link.err.other": "L'enllaç no ha funcionat. Torna-ho a provar.",
   "remote.viaTailscale": "via Tailscale (%1)",
-  "remote.tsHint": "Fora de casa? Deixa que un dispositiu que es quedi a casa comparteixi la teva xarxa domèstica a Tailscale i Remote Play funcionarà des de qualsevol lloc. El README t'ensenya com."
+  "remote.tsHint": "Fora de casa? Deixa que un dispositiu que es quedi a casa comparteixi la teva xarxa domèstica a Tailscale i Remote Play funcionarà des de qualsevol lloc. El README t'ensenya com.",
+  "remote.turnOn": "Encén",
+  "remote.turnOnDetail": "encara sense transmissió",
+  "remote.offHint": "Apagada del tot? Per encendre-la des d'aquí, permet-ho una vegada a la PS5: Configuració, Sistema, Estalvi d'energia, Funcions disponibles en mode de repòs, i activa Mantén la connexió a Internet i Permet encendre la PS5 des de la xarxa. Posa-la en mode de repòs en lloc d'apagar-la.",
+  "remote.wokeUp": "La PlayStation és encesa",
+  "remote.wakeFailed": "La PlayStation no s'ha encès. Està permès encendre-la des de la xarxa a la configuració del mode de repòs?"
 }

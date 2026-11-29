@@ -224,5 +224,10 @@
   "link.err.no_address": "Panoda henüz giriş adresi yok. Önce boş sayfanın adresini kopyala.",
   "link.err.other": "Eşleştirme işe yaramadı. Yeniden dene.",
   "remote.viaTailscale": "Tailscale üzerinden (%1)",
-  "remote.tsHint": "Evden uzakta mısın? Evde kalan bir aygıtın ev ağını Tailscale'de paylaşmasını sağla, Remote Play her yerden çalışır. README nasıl yapılacağını gösterir."
+  "remote.tsHint": "Evden uzakta mısın? Evde kalan bir aygıtın ev ağını Tailscale'de paylaşmasını sağla, Remote Play her yerden çalışır. README nasıl yapılacağını gösterir.",
+  "remote.turnOn": "Aç",
+  "remote.turnOnDetail": "henüz yayın yok",
+  "remote.offHint": "Tamamen kapalı mı? Buradan açabilmek için PS5'te bir kez izin ver: Ayarlar, Sistem, Güç Tasarrufu, Dinlenme Modunda Kullanılabilir Özellikler, ardından İnternete Bağlı Kal ve PS5'i Ağdan Açmayı Etkinleştir'i aç. Kapatmak yerine dinlenme moduna al.",
+  "remote.wokeUp": "PlayStation açık",
+  "remote.wakeFailed": "PlayStation açılmadı. Dinlenme modu ayarlarında ağdan açmaya izin veriliyor mu?"
 }

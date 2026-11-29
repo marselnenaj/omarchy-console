@@ -224,5 +224,10 @@
   "link.err.no_address": "Engin innskráningarslóð er á klippiborðinu enn. Afritaðu fyrst slóð auðu síðunnar.",
   "link.err.other": "Tengingin tókst ekki. Reyndu aftur.",
   "remote.viaTailscale": "í gegnum Tailscale (%1)",
-  "remote.tsHint": "Ertu að heiman? Láttu tæki sem er áfram heima deila heimanetinu þínu í Tailscale, þá virkar Remote Play hvaðan sem er. README sýnir hvernig."
+  "remote.tsHint": "Ertu að heiman? Láttu tæki sem er áfram heima deila heimanetinu þínu í Tailscale, þá virkar Remote Play hvaðan sem er. README sýnir hvernig.",
+  "remote.turnOn": "Kveikja",
+  "remote.turnOnDetail": "enginn straumur enn",
+  "remote.offHint": "Alveg slökkt? Til að kveikja á henni héðan skaltu leyfa það einu sinni á PS5: Stillingar, Kerfi, Orkusparnaður, Eiginleikar í boði í hvíldarstillingu, og kveikja á Vera áfram tengd við internetið og Leyfa að kveikja á PS5 í gegnum netið. Settu hana í hvíldarstillingu í stað þess að slökkva.",
+  "remote.wokeUp": "Kveikt er á PlayStation",
+  "remote.wakeFailed": "Ekki kviknaði á PlayStation. Er leyft að kveikja í gegnum netið í hvíldarstillingum hennar?"
 }

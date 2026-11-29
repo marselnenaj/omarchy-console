@@ -224,5 +224,10 @@
   "link.err.no_address": "A vágólapon még nincs bejelentkezési cím. Először másold ki az üres oldal címét.",
   "link.err.other": "A társítás nem sikerült. Próbáld újra.",
   "remote.viaTailscale": "Tailscale-en át (%1)",
-  "remote.tsHint": "Nem vagy otthon? Egy otthon maradó eszköz ossza meg az otthoni hálózatodat a Tailscale-ben, és a Remote Play bárhonnan működik. A README megmutatja, hogyan."
+  "remote.tsHint": "Nem vagy otthon? Egy otthon maradó eszköz ossza meg az otthoni hálózatodat a Tailscale-ben, és a Remote Play bárhonnan működik. A README megmutatja, hogyan.",
+  "remote.turnOn": "Bekapcsolás",
+  "remote.turnOnDetail": "még nincs közvetítés",
+  "remote.offHint": "Teljesen ki van kapcsolva? Hogy innen be lehessen kapcsolni, engedélyezd egyszer a PS5-ön: Beállítások, Rendszer, Energiatakarékosság, Pihenő módban elérhető funkciók, majd kapcsold be az Internetkapcsolat megtartása és a PS5 bekapcsolásának engedélyezése hálózatról opciót. Kikapcsolás helyett tedd pihenő módba.",
+  "remote.wokeUp": "A PlayStation be van kapcsolva",
+  "remote.wakeFailed": "A PlayStation nem kapcsolt be. Engedélyezve van a hálózatról történő bekapcsolás a pihenő mód beállításaiban?"
 }

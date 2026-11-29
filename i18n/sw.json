@@ -224,5 +224,10 @@
   "link.err.no_address": "Bado hakuna anwani ya kuingia kwenye ubao wa kunakili. Nakili kwanza anwani ya ukurasa mtupu.",
   "link.err.other": "Kuunganisha hakukufanya kazi. Jaribu tena.",
   "remote.viaTailscale": "kupitia Tailscale (%1)",
-  "remote.tsHint": "Uko mbali na nyumbani? Acha kifaa kinachobaki nyumbani kishiriki mtandao wako wa nyumbani kwenye Tailscale, kisha Remote Play inafanya kazi popote. README inaonyesha jinsi."
+  "remote.tsHint": "Uko mbali na nyumbani? Acha kifaa kinachobaki nyumbani kishiriki mtandao wako wa nyumbani kwenye Tailscale, kisha Remote Play inafanya kazi popote. README inaonyesha jinsi.",
+  "remote.turnOn": "Washa",
+  "remote.turnOnDetail": "bado hakuna mtiririko",
+  "remote.offHint": "Imezimwa kabisa? Ili kuiwasha kutoka hapa, ruhusu mara moja kwenye PS5: Mipangilio, Mfumo, Kuokoa Nishati, Vipengele Vinavyopatikana katika Hali ya Kupumzika, kisha washa Kaa Umeunganishwa kwenye Intaneti na Washa Kuwasha PS5 kutoka Mtandaoni. Iweke kwenye hali ya kupumzika badala ya kuizima.",
+  "remote.wokeUp": "PlayStation imewashwa",
+  "remote.wakeFailed": "PlayStation haikuwaka. Je, kuwasha kutoka mtandaoni kunaruhusiwa kwenye mipangilio ya hali ya kupumzika?"
 }

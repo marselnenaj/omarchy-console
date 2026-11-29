@@ -226,5 +226,10 @@
   "link.err.no_address": "V odložišču še ni naslova za prijavo. Najprej kopiraj naslov prazne strani.",
   "link.err.other": "Povezovanje ni uspelo. Poskusi znova.",
   "remote.viaTailscale": "prek Tailscale (%1)",
-  "remote.tsHint": "Ste stran od doma? Naj naprava, ki ostane doma, deli tvoje domače omrežje v Tailscale, pa bo Remote Play deloval od koderkoli. README pokaže, kako."
+  "remote.tsHint": "Ste stran od doma? Naj naprava, ki ostane doma, deli tvoje domače omrežje v Tailscale, pa bo Remote Play deloval od koderkoli. README pokaže, kako.",
+  "remote.turnOn": "Vklopi",
+  "remote.turnOnDetail": "še brez pretoka",
+  "remote.offHint": "Popolnoma izklopljena? Da jo lahko vklopiš od tu, to enkrat dovoli na PS5: Nastavitve, Sistem, Varčevanje z energijo, Funkcije, na voljo v načinu mirovanja, in vklopi Ostani povezan z internetom in Omogoči vklop PS5 iz omrežja. Namesto izklopa jo daj v način mirovanja.",
+  "remote.wokeUp": "PlayStation je vklopljena",
+  "remote.wakeFailed": "PlayStation se ni vklopila. Ali je vklop iz omrežja dovoljen v nastavitvah načina mirovanja?"
 }

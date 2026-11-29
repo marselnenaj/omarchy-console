@@ -223,5 +223,10 @@
   "link.err.no_address": "剪貼簿中還沒有登入網址。請先複製空白頁的網址。",
   "link.err.other": "連結沒有成功。請重試。",
   "remote.viaTailscale": "透過 Tailscale（%1）",
-  "remote.tsHint": "不在家？讓留在家裡的裝置在 Tailscale 中分享你的家用網路，Remote Play 就能隨處使用。README 裡有做法。"
+  "remote.tsHint": "不在家？讓留在家裡的裝置在 Tailscale 中分享你的家用網路，Remote Play 就能隨處使用。README 裡有做法。",
+  "remote.turnOn": "開機",
+  "remote.turnOnDetail": "尚無串流",
+  "remote.offHint": "已完全關機？要從這裡開機，請先在 PS5 上允許一次：設定、系統、省電設定、休息模式中可用的功能，然後開啟保持連線至網際網路和啟用從網路開啟 PS5。請讓它進入休息模式，而不是關機。",
+  "remote.wokeUp": "PlayStation 已開機",
+  "remote.wakeFailed": "PlayStation 沒有開機。休息模式設定中是否允許從網路開機？"
 }

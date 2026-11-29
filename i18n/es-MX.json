@@ -225,5 +225,10 @@
   "link.err.no_address": "Aún no hay una dirección de inicio de sesión en el portapapeles. Primero copia la dirección de la página en blanco.",
   "link.err.other": "La vinculación no funcionó. Inténtalo de nuevo.",
   "remote.viaTailscale": "por Tailscale (%1)",
-  "remote.tsHint": "¿Fuera de casa? Deja que un dispositivo que se quede en casa comparta tu red doméstica en Tailscale y Remote Play funcionará desde cualquier lugar. El README explica cómo."
+  "remote.tsHint": "¿Fuera de casa? Deja que un dispositivo que se quede en casa comparta tu red doméstica en Tailscale y Remote Play funcionará desde cualquier lugar. El README explica cómo.",
+  "remote.turnOn": "Encender",
+  "remote.turnOnDetail": "aún sin transmisión",
+  "remote.offHint": "¿Apagada del todo? Para encenderla desde aquí, permítelo una vez en la PS5: Configuración, Sistema, Ahorro de energía, Funciones disponibles en modo de reposo, y activa Permanecer conectado a Internet y Habilitar el encendido de PS5 desde la red. Ponla en modo de reposo en lugar de apagarla.",
+  "remote.wokeUp": "La PlayStation está encendida",
+  "remote.wakeFailed": "La PlayStation no se encendió. ¿Está permitido el encendido desde la red en su configuración del modo de reposo?"
 }

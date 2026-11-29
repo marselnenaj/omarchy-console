@@ -223,5 +223,10 @@
   "link.err.no_address": "Belum ada alamat masuk di papan klip. Salin dulu alamat halaman kosong.",
   "link.err.other": "Penautan tidak berhasil. Coba lagi.",
   "remote.viaTailscale": "lewat Tailscale (%1)",
-  "remote.tsHint": "Sedang di luar rumah? Biarkan perangkat yang tetap di rumah membagikan jaringan rumahmu di Tailscale, lalu Remote Play berfungsi dari mana saja. README menunjukkan caranya."
+  "remote.tsHint": "Sedang di luar rumah? Biarkan perangkat yang tetap di rumah membagikan jaringan rumahmu di Tailscale, lalu Remote Play berfungsi dari mana saja. README menunjukkan caranya.",
+  "remote.turnOn": "Nyalakan",
+  "remote.turnOnDetail": "belum ada stream",
+  "remote.offHint": "Mati total? Agar bisa dinyalakan dari sini, izinkan sekali di PS5: Pengaturan, Sistem, Hemat Daya, Fitur yang Tersedia dalam Mode Istirahat, lalu aktifkan Tetap Terhubung ke Internet dan Aktifkan Menyalakan PS5 dari Jaringan. Taruh di mode istirahat, bukan dimatikan.",
+  "remote.wokeUp": "PlayStation menyala",
+  "remote.wakeFailed": "PlayStation tidak menyala. Apakah menyalakan dari jaringan diizinkan di pengaturan mode istirahatnya?"
 }

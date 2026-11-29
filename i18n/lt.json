@@ -225,5 +225,10 @@
   "link.err.no_address": "Iškarpinėje dar nėra prisijungimo adreso. Pirmiausia nukopijuokite tuščio puslapio adresą.",
   "link.err.other": "Susieti nepavyko. Bandykite dar kartą.",
   "remote.viaTailscale": "per Tailscale (%1)",
-  "remote.tsHint": "Ne namuose? Leiskite namuose likusiam įrenginiui bendrinti jūsų namų tinklą per Tailscale, ir Remote Play veiks iš bet kur. README parodo, kaip."
+  "remote.tsHint": "Ne namuose? Leiskite namuose likusiam įrenginiui bendrinti jūsų namų tinklą per Tailscale, ir Remote Play veiks iš bet kur. README parodo, kaip.",
+  "remote.turnOn": "Įjungti",
+  "remote.turnOnDetail": "dar nėra srauto",
+  "remote.offHint": "Visiškai išjungta? Kad ją būtų galima įjungti iš čia, vieną kartą leiskite tai PS5: Nustatymai, Sistema, Energijos taupymas, Funkcijos, pasiekiamos miego režimu, tada įjunkite Likti prisijungus prie interneto ir Leisti įjungti PS5 per tinklą. Vietoj išjungimo perjunkite ją į miego režimą.",
+  "remote.wokeUp": "PlayStation įjungta",
+  "remote.wakeFailed": "PlayStation neįsijungė. Ar miego režimo nustatymuose leidžiama įjungti per tinklą?"
 }

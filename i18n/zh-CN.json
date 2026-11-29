@@ -223,5 +223,10 @@
   "link.err.no_address": "剪贴板中还没有登录地址。请先复制空白页的地址。",
   "link.err.other": "关联没有成功。请重试。",
   "remote.viaTailscale": "通过 Tailscale（%1）",
-  "remote.tsHint": "不在家？让留在家里的设备在 Tailscale 中共享你的家庭网络，Remote Play 就能随处使用。README 里有具体做法。"
+  "remote.tsHint": "不在家？让留在家里的设备在 Tailscale 中共享你的家庭网络，Remote Play 就能随处使用。README 里有具体做法。",
+  "remote.turnOn": "开机",
+  "remote.turnOnDetail": "尚无串流",
+  "remote.offHint": "已完全关机？要从这里开机，请先在 PS5 上允许一次：设置、系统、节能、休息模式下可用的功能，然后打开保持连接互联网和启用从网络开启 PS5。请让它进入休息模式，而不是关机。",
+  "remote.wokeUp": "PlayStation 已开机",
+  "remote.wakeFailed": "PlayStation 没有开机。休息模式设置中是否允许从网络开机？"
 }

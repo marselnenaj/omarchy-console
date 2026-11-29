@@ -223,5 +223,10 @@
   "link.err.no_address": "Belum ada alamat log masuk dalam papan keratan. Salin dahulu alamat halaman kosong itu.",
   "link.err.other": "Pemautan tidak berjaya. Cuba lagi.",
   "remote.viaTailscale": "melalui Tailscale (%1)",
-  "remote.tsHint": "Jauh dari rumah? Biarkan peranti yang kekal di rumah berkongsi rangkaian rumah anda dalam Tailscale, maka Remote Play berfungsi dari mana-mana. README menunjukkan caranya."
+  "remote.tsHint": "Jauh dari rumah? Biarkan peranti yang kekal di rumah berkongsi rangkaian rumah anda dalam Tailscale, maka Remote Play berfungsi dari mana-mana. README menunjukkan caranya.",
+  "remote.turnOn": "Hidupkan",
+  "remote.turnOnDetail": "belum ada strim",
+  "remote.offHint": "Mati sepenuhnya? Untuk menghidupkannya dari sini, benarkan sekali pada PS5: Tetapan, Sistem, Penjimatan Kuasa, Ciri Tersedia dalam Mod Rehat, kemudian hidupkan Kekal Bersambung ke Internet dan Dayakan Menghidupkan PS5 daripada Rangkaian. Letakkan dalam mod rehat dan bukannya mematikannya.",
+  "remote.wokeUp": "PlayStation sudah hidup",
+  "remote.wakeFailed": "PlayStation tidak hidup. Adakah menghidupkan daripada rangkaian dibenarkan dalam tetapan mod rehatnya?"
 }

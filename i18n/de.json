@@ -224,5 +224,10 @@
   "link.err.no_address": "Noch keine Anmeldeadresse in der Zwischenablage. Erst die Adresse der leeren Seite kopieren.",
   "link.err.other": "Verbinden hat nicht geklappt. Bitte erneut versuchen.",
   "remote.viaTailscale": "über Tailscale (%1)",
-  "remote.tsHint": "Unterwegs? Ein Gerät, das zu Hause bleibt, teilt dein Heimnetz in Tailscale, dann klappt Remote Play von überall. Wie, steht in der README."
+  "remote.tsHint": "Unterwegs? Ein Gerät, das zu Hause bleibt, teilt dein Heimnetz in Tailscale, dann klappt Remote Play von überall. Wie, steht in der README.",
+  "remote.turnOn": "Einschalten",
+  "remote.turnOnDetail": "noch ohne Stream",
+  "remote.offHint": "Ganz aus? Damit sie sich von hier einschalten lässt, einmal auf der PS5 erlauben: Einstellungen, System, Energiesparmodus, Im Ruhemodus verfügbare Funktionen, dort Mit dem Internet verbunden bleiben und Einschalten der PS5 über das Netzwerk aktivieren. Dann in den Ruhemodus statt ausschalten.",
+  "remote.wokeUp": "Die PlayStation ist an",
+  "remote.wakeFailed": "Die PlayStation ist nicht angegangen. Ist Einschalten über das Netzwerk im Ruhemodus erlaubt?"
 }

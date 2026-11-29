@@ -225,5 +225,10 @@
   "link.err.no_address": "Aucune adresse de connexion dans le presse-papiers. Copie d'abord l'adresse de la page blanche.",
   "link.err.other": "L'association a échoué. Réessaie.",
   "remote.viaTailscale": "via Tailscale (%1)",
-  "remote.tsHint": "Loin de chez toi ? Laisse un appareil qui reste à la maison partager ton réseau local dans Tailscale, et Remote Play marche de partout. Le README explique comment."
+  "remote.tsHint": "Loin de chez toi ? Laisse un appareil qui reste à la maison partager ton réseau local dans Tailscale, et Remote Play marche de partout. Le README explique comment.",
+  "remote.turnOn": "Allumer",
+  "remote.turnOnDetail": "pas encore de flux",
+  "remote.offHint": "Complètement éteinte ? Pour l'allumer d'ici, autorise-le une fois sur la PS5 : Paramètres, Système, Économie d'énergie, Fonctionnalités disponibles en mode repos, puis active Rester connecté à Internet et Activer la mise sous tension de la PS5 à partir du réseau. Mets-la en mode repos plutôt que de l'éteindre.",
+  "remote.wokeUp": "La PlayStation est allumée",
+  "remote.wakeFailed": "La PlayStation ne s'est pas allumée. L'allumage depuis le réseau est-il autorisé dans ses réglages du mode repos ?"
 }

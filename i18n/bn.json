@@ -224,5 +224,10 @@
   "link.err.no_address": "ক্লিপবোর্ডে এখনও সাইন-ইনের ঠিকানা নেই। আগে ফাঁকা পাতার ঠিকানা কপি করুন।",
   "link.err.other": "যুক্ত করা কাজ করেনি। আবার চেষ্টা করুন।",
   "remote.viaTailscale": "Tailscale-এর মাধ্যমে (%1)",
-  "remote.tsHint": "বাড়ির বাইরে? বাড়িতে থাকা একটি ডিভাইসকে Tailscale-এ আপনার হোম নেটওয়ার্ক শেয়ার করতে দিন, তখন Remote Play যেকোনো জায়গা থেকে চলবে। README-এ কীভাবে তা আছে।"
+  "remote.tsHint": "বাড়ির বাইরে? বাড়িতে থাকা একটি ডিভাইসকে Tailscale-এ আপনার হোম নেটওয়ার্ক শেয়ার করতে দিন, তখন Remote Play যেকোনো জায়গা থেকে চলবে। README-এ কীভাবে তা আছে।",
+  "remote.turnOn": "চালু করুন",
+  "remote.turnOnDetail": "এখনও স্ট্রিম নেই",
+  "remote.offHint": "পুরোপুরি বন্ধ? এখান থেকে চালু করতে PS5-এ একবার অনুমতি দিন: Settings, System, Power Saving, Features Available in Rest Mode, তারপর Stay Connected to the Internet ও Enable Turning On PS5 from Network চালু করুন। বন্ধ না করে রেস্ট মোডে রাখুন।",
+  "remote.wokeUp": "PlayStation চালু আছে",
+  "remote.wakeFailed": "PlayStation চালু হয়নি। এর রেস্ট মোড সেটিংসে নেটওয়ার্ক থেকে চালু করার অনুমতি আছে কি?"
 }

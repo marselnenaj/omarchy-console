@@ -224,5 +224,10 @@
   "link.err.no_address": "هنوز نشانی ورودی در کلیپ‌بورد نیست. اول نشانی صفحه خالی را کپی کن.",
   "link.err.other": "اتصال انجام نشد. دوباره تلاش کن.",
   "remote.viaTailscale": "از طریق Tailscale (%1)",
-  "remote.tsHint": "بیرون از خانه‌ای؟ بگذار دستگاهی که در خانه می‌ماند شبکه خانگی تو را در Tailscale به اشتراک بگذارد، آن‌وقت Remote Play از هر جا کار می‌کند. README نشان می‌دهد چطور."
+  "remote.tsHint": "بیرون از خانه‌ای؟ بگذار دستگاهی که در خانه می‌ماند شبکه خانگی تو را در Tailscale به اشتراک بگذارد، آن‌وقت Remote Play از هر جا کار می‌کند. README نشان می‌دهد چطور.",
+  "remote.turnOn": "روشن کردن",
+  "remote.turnOnDetail": "هنوز پخشی نیست",
+  "remote.offHint": "کاملاً خاموش است؟ برای روشن کردن از اینجا، یک بار روی PS5 اجازه بده: Settings, System, Power Saving, Features Available in Rest Mode، سپس Stay Connected to the Internet و Enable Turning On PS5 from Network را روشن کن. به‌جای خاموش کردن، آن را در حالت استراحت بگذار.",
+  "remote.wokeUp": "PlayStation روشن است",
+  "remote.wakeFailed": "PlayStation روشن نشد. آیا روشن شدن از شبکه در تنظیمات حالت استراحتش مجاز است؟"
 }

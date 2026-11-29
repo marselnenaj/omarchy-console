@@ -224,5 +224,10 @@
   "link.err.no_address": "Nog geen inlogadres op het klembord. Kopieer eerst het adres van de lege pagina.",
   "link.err.other": "Koppelen is niet gelukt. Probeer opnieuw.",
   "remote.viaTailscale": "via Tailscale (%1)",
-  "remote.tsHint": "Onderweg? Laat een apparaat dat thuisblijft je thuisnetwerk delen in Tailscale, dan werkt Remote Play overal. De README laat zien hoe."
+  "remote.tsHint": "Onderweg? Laat een apparaat dat thuisblijft je thuisnetwerk delen in Tailscale, dan werkt Remote Play overal. De README laat zien hoe.",
+  "remote.turnOn": "Inschakelen",
+  "remote.turnOnDetail": "nog geen stream",
+  "remote.offHint": "Helemaal uit? Om hem van hieruit aan te zetten, sta het eenmalig toe op de PS5: Instellingen, Systeem, Energiebesparing, Functies beschikbaar in rustmodus, en zet daar Verbonden blijven met internet en Inschakelen van PS5 via netwerk toestaan aan. Zet hem in rustmodus in plaats van uit.",
+  "remote.wokeUp": "De PlayStation staat aan",
+  "remote.wakeFailed": "De PlayStation ging niet aan. Is inschakelen via het netwerk toegestaan in de instellingen voor rustmodus?"
 }

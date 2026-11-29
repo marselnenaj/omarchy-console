@@ -223,5 +223,10 @@
   "link.err.no_address": "クリップボードにサインイン用のアドレスがまだありません。先に空白ページのアドレスをコピーしてください。",
   "link.err.other": "リンクできませんでした。もう一度お試しください。",
   "remote.viaTailscale": "Tailscale 経由 (%1)",
-  "remote.tsHint": "外出中ですか? 自宅に置いたデバイスに Tailscale でホームネットワークを共有させれば、Remote Play はどこからでも使えます。方法は README をご覧ください。"
+  "remote.tsHint": "外出中ですか? 自宅に置いたデバイスに Tailscale でホームネットワークを共有させれば、Remote Play はどこからでも使えます。方法は README をご覧ください。",
+  "remote.turnOn": "電源オン",
+  "remote.turnOnDetail": "まだ配信なし",
+  "remote.offHint": "完全にオフですか? ここから電源を入れるには、PS5 で一度許可してください。設定、システム、省電力設定、レストモード中に使える機能を開き、「インターネットに接続したままにする」と「ネットワークから PS5 の電源を入れられるようにする」をオンにします。電源を切らずにレストモードにしてください。",
+  "remote.wokeUp": "PlayStation はオンです",
+  "remote.wakeFailed": "PlayStation の電源が入りませんでした。レストモードの設定でネットワークからの電源オンが許可されていますか?"
 }

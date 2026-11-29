@@ -204,6 +204,13 @@ def remote_cmd(args):
         return 1 if error else 0
     if what == "link" and kind in remote.APPS:
         return 0 if remote.link(kind) else 1
+    if what == "wake" and kind == "ps" and len(args) > 2:
+        background("_wake", "ps", args[2])
+        return 0
+    if what == "_wake" and kind == "ps":
+        ok = remote.wake_ps(args[2])
+        player.notify(strings.t("remote.wokeUp") if ok else strings.t("remote.wakeFailed"))
+        return 0 if ok else 1
     if what == "play" and kind == "ps" and len(args) > 2:
         background("_play", "ps", args[2])
         return 0

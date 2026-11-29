@@ -225,5 +225,10 @@
   "link.err.no_address": "V schránke zatiaľ nie je prihlasovacia adresa. Najprv skopíruj adresu prázdnej stránky.",
   "link.err.other": "Prepojenie sa nepodarilo. Skús znova.",
   "remote.viaTailscale": "cez Tailscale (%1)",
-  "remote.tsHint": "Mimo domova? Nechaj zariadenie, ktoré zostáva doma, zdieľať tvoju domácu sieť v Tailscale, a Remote Play bude fungovať odkiaľkoľvek. README ukazuje ako."
+  "remote.tsHint": "Mimo domova? Nechaj zariadenie, ktoré zostáva doma, zdieľať tvoju domácu sieť v Tailscale, a Remote Play bude fungovať odkiaľkoľvek. README ukazuje ako.",
+  "remote.turnOn": "Zapnúť",
+  "remote.turnOnDetail": "zatiaľ bez prenosu",
+  "remote.offHint": "Úplne vypnutá? Aby sa dala zapnúť odtiaľto, raz to povoľ na PS5: Nastavenia, Systém, Úspora energie, Funkcie dostupné v režime odpočinku, a zapni Zostať pripojený k internetu a Povoliť zapnutie PS5 zo siete. Namiesto vypnutia ju prepni do režimu odpočinku.",
+  "remote.wokeUp": "PlayStation je zapnutá",
+  "remote.wakeFailed": "PlayStation sa nezapla. Je zapnutie zo siete povolené v nastaveniach režimu odpočinku?"
 }

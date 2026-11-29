@@ -226,5 +226,10 @@
   "link.err.no_address": "W schowku nie ma jeszcze adresu logowania. Najpierw skopiuj adres pustej strony.",
   "link.err.other": "Powiązanie nie powiodło się. Spróbuj ponownie.",
   "remote.viaTailscale": "przez Tailscale (%1)",
-  "remote.tsHint": "Poza domem? Niech urządzenie, które zostaje w domu, udostępni Twoją sieć domową w Tailscale, a Remote Play zadziała z każdego miejsca. README pokazuje, jak to zrobić."
+  "remote.tsHint": "Poza domem? Niech urządzenie, które zostaje w domu, udostępni Twoją sieć domową w Tailscale, a Remote Play zadziała z każdego miejsca. README pokazuje, jak to zrobić.",
+  "remote.turnOn": "Włącz",
+  "remote.turnOnDetail": "brak jeszcze strumienia",
+  "remote.offHint": "Całkiem wyłączona? Aby włączyć ją stąd, zezwól na to raz na PS5: Ustawienia, System, Oszczędzanie energii, Funkcje dostępne w trybie spoczynku, a potem włącz Pozostań połączony z internetem i Włącz opcję włączania PS5 z sieci. Zamiast wyłączać, przełącz ją w tryb spoczynku.",
+  "remote.wokeUp": "PlayStation jest włączona",
+  "remote.wakeFailed": "PlayStation się nie włączyła. Czy w ustawieniach trybu spoczynku jest dozwolone włączanie z sieci?"
 }

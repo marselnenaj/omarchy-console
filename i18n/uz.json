@@ -224,5 +224,10 @@
   "link.err.no_address": "Almashish buferida hali kirish manzili yoʻq. Avval boʻsh sahifaning manzilini nusxalang.",
   "link.err.other": "Bogʻlash ishlamadi. Qayta urining.",
   "remote.viaTailscale": "Tailscale orqali (%1)",
-  "remote.tsHint": "Uydan uzoqdamisiz? Uyda qoladigan qurilma uy tarmogʻingizni Tailscale da ulashsin, shunda Remote Play istalgan joydan ishlaydi. README qanday qilishni koʻrsatadi."
+  "remote.tsHint": "Uydan uzoqdamisiz? Uyda qoladigan qurilma uy tarmogʻingizni Tailscale da ulashsin, shunda Remote Play istalgan joydan ishlaydi. README qanday qilishni koʻrsatadi.",
+  "remote.turnOn": "Yoqish",
+  "remote.turnOnDetail": "hali translyatsiya yoʻq",
+  "remote.offHint": "Butunlay oʻchiqmi? Uni bu yerdan yoqish uchun PS5 da bir marta ruxsat bering: Sozlamalar, Tizim, Quvvat tejash, Dam olish rejimida mavjud funksiyalar, soʻng Internetga ulangan holda qolish va PS5 ni tarmoqdan yoqishga ruxsat berish ni yoqing. Oʻchirish oʻrniga uni dam olish rejimiga qoʻying.",
+  "remote.wokeUp": "PlayStation yoqilgan",
+  "remote.wakeFailed": "PlayStation yoqilmadi. Dam olish rejimi sozlamalarida tarmoqdan yoqishga ruxsat berilganmi?"
 }

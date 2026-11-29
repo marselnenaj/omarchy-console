@@ -224,5 +224,10 @@
   "link.err.no_address": "Lõikelaual pole veel sisselogimisaadressi. Kopeeri esmalt tühja lehe aadress.",
   "link.err.other": "Sidumine ei õnnestunud. Proovi uuesti.",
   "remote.viaTailscale": "Tailscale'i kaudu (%1)",
-  "remote.tsHint": "Kodust ära? Lase kodus püsival seadmel jagada sinu kodivõrku Tailscale'is, siis töötab Remote Play kõikjalt. README näitab, kuidas."
+  "remote.tsHint": "Kodust ära? Lase kodus püsival seadmel jagada sinu kodivõrku Tailscale'is, siis töötab Remote Play kõikjalt. README näitab, kuidas.",
+  "remote.turnOn": "Lülita sisse",
+  "remote.turnOnDetail": "voogu veel pole",
+  "remote.offHint": "Täiesti väljas? Et saaksid selle siit sisse lülitada, luba see ühe korra PS5-l: Seaded, Süsteem, Energiasääst, Puhkerežiimis saadaval olevad funktsioonid, ja lülita sisse Püsi internetiga ühendatud ning Luba PS5 sisselülitamine võrgust. Pane see väljalülitamise asemel puhkerežiimi.",
+  "remote.wokeUp": "PlayStation on sees",
+  "remote.wakeFailed": "PlayStation ei lülitunud sisse. Kas võrgust sisselülitamine on selle puhkerežiimi seadetes lubatud?"
 }

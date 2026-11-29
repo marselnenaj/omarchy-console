@@ -184,7 +184,10 @@ Panel {
     if (showRemote) {
       if (!rp.ps.installed) list.push("rp:ps-install")
       else if (psLinked.length === 0) list.push("rp:ps-link")
-      else for (var r = 0; r < psLinked.length; r++) list.push("rp:ps-play:" + psLinked[r].nickname)
+      else for (var r = 0; r < psLinked.length; r++) {
+        list.push("rp:ps-play:" + psLinked[r].nickname)
+        if (psLinked[r].state === "standby") list.push("rp:ps-wake:" + psLinked[r].nickname)
+      }
       list.push(rp.xbox.installed ? "rp:xbox-play" : "rp:xbox-install")
       if (rp.xbox.installed) list.push("rp:cloud")
     }
@@ -244,6 +247,7 @@ Panel {
     else if (id === "link:submit") root.submitPin()
     else if (id === "link:play") { root.act(["remote", "play", "ps", root.psLinked.length > 0 ? root.psLinked[0].nickname : root.linkName]); root.go("home") }
     else if (id.indexOf("rp:ps-play:") === 0) root.act(["remote", "play", "ps", id.slice(11)])
+    else if (id.indexOf("rp:ps-wake:") === 0) root.act(["remote", "wake", "ps", id.slice(11)])
     else if (id === "rp:xbox-install" && !rp.xbox.installing) root.act(["remote", "install", "xbox"])
     else if (id === "rp:xbox-play") root.act(["remote", "play", "xbox"])
     else if (id === "rp:cloud") root.act(["remote", "cloud"])
@@ -403,6 +407,7 @@ Panel {
     property string line: ""
     property color dot: root.dim
     property var steps: []
+    property string note: ""
     property string primaryTarget: ""
     property string primaryLabel: ""
     property bool primaryEnabled: true
@@ -456,6 +461,12 @@ Panel {
             Caption { width: parent.width - stepNo.width - Style.space(10); text: modelData; color: root.fg; font.pixelSize: Style.font.bodySmall }
           }
         }
+      }
+      Caption {
+        visible: card.note !== ""
+        width: parent.width
+        font.pixelSize: Style.font.bodySmall
+        text: card.note
       }
       Row {
         id: cardButtons
@@ -1467,6 +1478,11 @@ Panel {
             primaryTarget: "rp:ps-play:" + modelData.nickname
             primaryLabel: root.t("remote.play")
             primaryEnabled: modelData.state !== "away"
+            // Resting: wake it without starting a stream.
+            secondaryTarget: modelData.state === "standby" ? "rp:ps-wake:" + modelData.nickname : ""
+            secondaryLabel: root.t("remote.turnOn")
+            secondaryDetail: root.t("remote.turnOnDetail")
+            note: modelData.state === "away" ? root.t("remote.offHint") : ""
           }
         }
         // Xbox: install, then Play (Greenlight shows the consoles) and Cloud Gaming.

@@ -224,5 +224,10 @@
   "link.err.no_address": "Ingen login-adresse i udklipsholderen endnu. Kopiér først adressen på den tomme side.",
   "link.err.other": "Forbindelsen virkede ikke. Prøv igen.",
   "remote.viaTailscale": "via Tailscale (%1)",
-  "remote.tsHint": "Væk hjemmefra? Lad en enhed, der bliver hjemme, dele dit hjemmenetværk i Tailscale, så virker Remote Play alle steder fra. README'en viser hvordan."
+  "remote.tsHint": "Væk hjemmefra? Lad en enhed, der bliver hjemme, dele dit hjemmenetværk i Tailscale, så virker Remote Play alle steder fra. README'en viser hvordan.",
+  "remote.turnOn": "Tænd",
+  "remote.turnOnDetail": "endnu ingen stream",
+  "remote.offHint": "Helt slukket? For at tænde den herfra skal du tillade det én gang på PS5: Indstillinger, System, Strømbesparelse, Funktioner tilgængelige i hvilemode, og slå Forbliv forbundet til internettet og Aktivér tænding af PS5 fra netværket til. Sæt den i hvilemode i stedet for at slukke.",
+  "remote.wokeUp": "PlayStation er tændt",
+  "remote.wakeFailed": "PlayStation blev ikke tændt. Er tænding fra netværket tilladt i dens indstillinger for hvilemode?"
 }

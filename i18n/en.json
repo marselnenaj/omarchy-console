@@ -224,5 +224,10 @@
   "link.err.no_address": "No sign-in address in the clipboard yet. Copy the address of the blank page first.",
   "link.err.other": "Linking did not work. Try again.",
   "remote.viaTailscale": "via Tailscale (%1)",
-  "remote.tsHint": "Away from home? Let a device that stays at home share your home network in Tailscale, then Remote Play works from anywhere. The README shows how."
+  "remote.tsHint": "Away from home? Let a device that stays at home share your home network in Tailscale, then Remote Play works from anywhere. The README shows how.",
+  "remote.turnOn": "Turn on",
+  "remote.turnOnDetail": "no stream yet",
+  "remote.offHint": "Off completely? To turn it on from here, allow it once on the PS5: Settings, System, Power Saving, Features Available in Rest Mode, then switch on Stay Connected to the Internet and Enable Turning On PS5 from Network. Put it in rest mode instead of turning it off.",
+  "remote.wokeUp": "The PlayStation is on",
+  "remote.wakeFailed": "The PlayStation did not turn on. Is turning on from the network allowed in its rest mode settings?"
 }

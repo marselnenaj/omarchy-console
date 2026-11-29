@@ -225,5 +225,10 @@
   "link.err.no_address": "Starpliktuvē vēl nav pierakstīšanās adreses. Vispirms nokopē tukšās lapas adresi.",
   "link.err.other": "Savienošana neizdevās. Mēģini vēlreiz.",
   "remote.viaTailscale": "caur Tailscale (%1)",
-  "remote.tsHint": "Prom no mājām? Ļauj mājās palikušai ierīcei koplietot tavu mājas tīklu pakalpojumā Tailscale, tad Remote Play darbosies no jebkurienes. README parāda, kā."
+  "remote.tsHint": "Prom no mājām? Ļauj mājās palikušai ierīcei koplietot tavu mājas tīklu pakalpojumā Tailscale, tad Remote Play darbosies no jebkurienes. README parāda, kā.",
+  "remote.turnOn": "Ieslēgt",
+  "remote.turnOnDetail": "vēl nav straumes",
+  "remote.offHint": "Pilnībā izslēgta? Lai to varētu ieslēgt no šejienes, vienreiz atļauj to PS5: Iestatījumi, Sistēma, Enerģijas taupīšana, Funkcijas, kas pieejamas atpūtas režīmā, un ieslēdz Palikt savienotam ar internetu un Iespējot PS5 ieslēgšanu no tīkla. Izslēgšanas vietā pārslēdz to atpūtas režīmā.",
+  "remote.wokeUp": "PlayStation ir ieslēgta",
+  "remote.wakeFailed": "PlayStation neieslēdzās. Vai atpūtas režīma iestatījumos ir atļauta ieslēgšana no tīkla?"
 }

@@ -225,5 +225,10 @@
   "link.err.no_address": "Ainda não há endereço de início de sessão na área de transferência. Copia primeiro o endereço da página em branco.",
   "link.err.other": "A associação não funcionou. Tenta de novo.",
   "remote.viaTailscale": "através do Tailscale (%1)",
-  "remote.tsHint": "Fora de casa? Deixa um dispositivo que fica em casa partilhar a tua rede doméstica no Tailscale, e o Remote Play funciona de qualquer lugar. O README mostra como."
+  "remote.tsHint": "Fora de casa? Deixa um dispositivo que fica em casa partilhar a tua rede doméstica no Tailscale, e o Remote Play funciona de qualquer lugar. O README mostra como.",
+  "remote.turnOn": "Ligar",
+  "remote.turnOnDetail": "ainda sem transmissão",
+  "remote.offHint": "Completamente desligada? Para a ligar a partir daqui, permite isso uma vez na PS5: Definições, Sistema, Poupança de Energia, Funcionalidades Disponíveis em Modo de Repouso, e ativa Manter Ligação à Internet e Ativar Ligar a PS5 a partir da Rede. Coloca-a em modo de repouso em vez de a desligar.",
+  "remote.wokeUp": "A PlayStation está ligada",
+  "remote.wakeFailed": "A PlayStation não ligou. Ligar a partir da rede está permitido nas definições do modo de repouso?"
 }
