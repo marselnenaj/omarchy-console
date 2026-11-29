@@ -330,6 +330,10 @@ def mpv_command(card, mode, s, session_path, use_framegen):
            # scaler saves about 0.8 ms of GPU per frame at 4K.
            "--scale=ewa_lanczossharp", "--cscale=" + ("catmull_rom" if upscaling else "ewa_lanczossharp"),
            "--wayland-app-id=" + APP_ID, "--title=Console", "--force-window=immediate", "--keep-open=no",
+           # mpv's own REPL console is also a script named "console": without it, our
+           # mpv/console.lua gets that name and live messages (upscaler, anti-aliasing,
+           # the lag guard) reach it instead of mpv's console.
+           "--load-console=no",
            "--osc=no", "--cursor-autohide=500", "--fullscreen=" + ("yes" if s["fullscreen"] else "no"),
            "--input-conf=" + os.path.join(ROOT, "mpv", "input.conf"),
            "--script=" + os.path.join(ROOT, "mpv", "console.lua"),

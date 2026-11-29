@@ -76,7 +76,8 @@ def live_stats():
     if age is not None and rs and rs.get("rtt_ms"):
         age += round(rs["rtt_ms"] / 2)  # the way over the network, measured at session start
     return {
-        "fps": round(get("estimated-vf-fps") or 0, 2),
+        # A Remote Play stream comes through a pipe, where mpv estimates no rate: the bridge counts it.
+        "fps": round(get("estimated-vf-fps") or (rs or {}).get("fps") or 0, 2),
         "dropped": get("frame-drop-count") or 0,
         "ageMs": age,
         "fullscreen": bool(get("fullscreen")),
