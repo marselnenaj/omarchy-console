@@ -284,6 +284,21 @@ def performance_prefix():
             cores = handle.read().strip()
     except OSError:
         pass
+    if not cores:
+        # ARM big.LITTLE (Apple M1 under Asahi): the cpufreq policies with the highest top speed.
+        try:
+            base = "/sys/devices/system/cpu/cpufreq"
+            pol = {}
+            for name in os.listdir(base):
+                if name.startswith("policy"):
+                    with open(os.path.join(base, name, "cpuinfo_max_freq")) as f1, \
+                         open(os.path.join(base, name, "related_cpus")) as f2:
+                        pol[name] = (int(f1.read()), f2.read().split())
+            top = max(v[0] for v in pol.values()) if pol else 0
+            if len({v[0] for v in pol.values()}) > 1:
+                cores = ",".join(c for v in pol.values() if v[0] == top for c in v[1])
+        except (OSError, ValueError):
+            cores = ""
     if cores and shutil.which("taskset"):
         return ["taskset", "-c", cores]
     return []
@@ -355,6 +370,11 @@ def mpv_command(card, mode, s, session_path, use_framegen):
     if remote_stream:
         # Remote Play: console-remote-ps writes the console's own video (no re-encode) as NUT on
         # stdin; software decoding is ~80 ms faster here than the GPU decoders (Fable round 6).
+        # One decoder thread (the low-latency profile) is fastest where a core decodes 1080p60
+        # HEVC with room to spare. An Apple M1 under Linux (no hardware decoder yet) fell over a
+        # second behind in busy scenes; two threads cost one frame and double the throughput.
+        if os.uname().machine in ("aarch64", "arm64"):
+            cmd.append("--vd-lavc-threads=2")
         cmd += ["--demuxer-lavf-format=nut", "--rebase-start-time=no", "--hwdec=no",
                 # A compressed network stream shows banding in skies and shadows; debanding
                 # smooths it for about 0.1 ms per frame (Fable round 4).
