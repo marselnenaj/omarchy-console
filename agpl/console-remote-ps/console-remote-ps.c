@@ -119,7 +119,7 @@ static void log_cb(ChiakiLogLevel level, const char *msg, void *user)
 	// libchiaki's hex dumps of received messages are never passed on
 	const char *p = msg;
 	while(*p == ' ') p++;
-	bool dump = p != msg && isxdigit((unsigned char)*p);
+	bool dump = (p != msg && isxdigit((unsigned char)*p)) || !strncmp(msg, "offset ", 7);
 	if(!dump && (level == CHIAKI_LOG_ERROR || level == CHIAKI_LOG_WARNING || opt.verbose))
 		fprintf(stderr, "chiaki[%c] %s\n", chiaki_log_level_char(level), msg);
 }
@@ -885,6 +885,7 @@ static bool wake_console(ChiakiLog *log, const LinkedHost *linked, bool ps5)
 }
 
 static int asked_width = 0, asked_height = 0, asked_kbit = 0;
+static int sent_width = 0, sent_height = 0;   // 0 until the console has said what it sends
 
 // What the console really sends (it may answer a request with another size).
 static void actual_size(void)
@@ -894,8 +895,8 @@ static void actual_size(void)
 	ChiakiVideoReceiver *vr = session.stream_connection.video_receiver;
 	if(vr->profile_cur >= 0 && vr->profile_cur < (int)vr->profiles_count && vr->profiles[vr->profile_cur].width)
 	{
-		opt.width = (int)vr->profiles[vr->profile_cur].width;
-		opt.height = (int)vr->profiles[vr->profile_cur].height;
+		sent_width = opt.width = (int)vr->profiles[vr->profile_cur].width;
+		sent_height = opt.height = (int)vr->profiles[vr->profile_cur].height;
 	}
 }
 
@@ -922,7 +923,8 @@ static void status_write(void)
 		session_ended ? "ended" : phase, session_ended ? "true" : "false", end_is_error ? "true" : "false", end_reason, rtt_ms, fps, mbit,
 		(unsigned long long)mux.video_frames, (unsigned long long)mux.keyframes, (unsigned long long)mux.frames_lost,
 		(unsigned long long)mux.audio_packets, pad_count,
-		opt.codec == CHIAKI_CODEC_H264 ? "h264" : opt.codec == CHIAKI_CODEC_H265 ? "hevc" : "hevc-hdr", opt.width, opt.height,
+		opt.codec == CHIAKI_CODEC_H264 ? "h264" : opt.codec == CHIAKI_CODEC_H265 ? "hevc" : "hevc-hdr",
+		opt.selftest_video ? opt.width : sent_width, opt.selftest_video ? opt.height : sent_height,
 		mux.last_video_us ? (t - mux.last_video_us) / 1000.0 : -1.0, pin_requested ? "true" : "false",
 		player.fd >= 0 ? "play" : mux.audio ? "mux" : "off", (unsigned long long)player.dropped, mux.first_video_us / 1e6,
 		pin_wrong ? "true" : "false", asked_width, asked_height, asked_kbit / 1000.0, opt.fps);
