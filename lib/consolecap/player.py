@@ -15,7 +15,7 @@ import subprocess
 import threading
 import time
 
-from . import audio, devices, recorder, screenhdr, settings as settings_mod
+from . import audio, devices, paths, recorder, screenhdr, settings as settings_mod
 from .i18n import Strings
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -29,9 +29,7 @@ AA_SHADERS = {"fxaa": "FXAA.glsl", "smaa": "SMAA.glsl"}
 
 
 def runtime_dir():
-    path = os.path.join(os.environ.get("XDG_RUNTIME_DIR") or "/tmp", APP_ID)
-    os.makedirs(path, mode=0o700, exist_ok=True)
-    return path
+    return paths.runtime_dir()
 
 
 def state_dir():
@@ -250,6 +248,7 @@ def write_session(card, mode, source, s, strings, show_keys=False):
         "card": card["name"],
         "mode": mode,
         "guardFile": os.path.join(runtime_dir(), "lagguard-last"),
+        "probeFile": os.path.join(runtime_dir(), "probe.jpg"),
         "showKeys": show_keys,
         "colours": theme_colours(),
         "device": s["consoles"].get(card.get("id", ""), "") if card else "",

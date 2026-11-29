@@ -13,7 +13,7 @@ import signal
 import subprocess
 import time
 
-from . import audio
+from . import audio, paths
 
 APP_ID = "console-capture"
 
@@ -23,9 +23,7 @@ def available():
 
 
 def _runtime():
-    path = os.path.join(os.environ.get("XDG_RUNTIME_DIR") or "/tmp", APP_ID)
-    os.makedirs(path, mode=0o700, exist_ok=True)
-    return path
+    return paths.runtime_dir()
 
 
 def videos_dir():
@@ -74,21 +72,61 @@ def _sound(card):
     return source or "default_output"
 
 
+def _identity(pid):
+    """(start time, executable name) of a process of this user, or None: a PID alone can be
+    reused by an unrelated process after the recorder died."""
+    try:
+        with open("/proc/%d/stat" % pid, encoding="utf-8") as handle:
+            fields = handle.read().rpartition(")")[2].split()
+        if os.stat("/proc/%d" % pid).st_uid != os.getuid():
+            return None
+        exe = os.path.basename(os.readlink("/proc/%d/exe" % pid)).removesuffix(" (deleted)")
+        return fields[19], exe  # field 22 of stat: start time in clock ticks since boot
+    except (OSError, ValueError, IndexError):
+        return None
+
+
+def _forget(name):
+    try:
+        os.remove(os.path.join(_runtime(), name + ".json"))
+    except OSError:
+        pass
+
+
 def _alive(name):
+    """The recorder's state, only while that very gpu-screen-recorder process still runs;
+    stale state (it exited, or its PID now belongs to something else) is removed."""
     try:
         with open(os.path.join(_runtime(), name + ".json"), encoding="utf-8") as handle:
             info = json.load(handle)
-        os.kill(int(info["pid"]), 0)
-        return info
-    except (OSError, ValueError, KeyError):
+        pid = int(info["pid"])
+    except (OSError, ValueError, KeyError, TypeError):
         return None
+    ident = _identity(pid)
+    if not ident or ident[1] != "gpu-screen-recorder" or ident[0] != info.get("start"):
+        _forget(name)
+        return None
+    return info
+
+
+def _signal(name, sig):
+    """Signal the recorder, checked again right before; False when it is not that process."""
+    info = _alive(name)
+    if not info:
+        return False
+    try:
+        os.kill(int(info["pid"]), sig)
+    except OSError:
+        return False
+    return True
 
 
 def _start(name, args, extra):
     log = open(os.path.join(_runtime(), name + ".log"), "w")
     proc = subprocess.Popen(["gpu-screen-recorder"] + args, stdout=log, stderr=log,
                             stdin=subprocess.DEVNULL, start_new_session=True)
-    info = dict(extra, pid=proc.pid, since=int(time.time()))
+    ident = _identity(proc.pid)
+    info = dict(extra, pid=proc.pid, since=int(time.time()), start=ident[0] if ident else "")
     with open(os.path.join(_runtime(), name + ".json"), "w", encoding="utf-8") as handle:
         json.dump(info, handle)
     time.sleep(0.4)
@@ -100,19 +138,15 @@ def _start(name, args, extra):
 
 def _stop(name, sig=signal.SIGINT):
     info = _alive(name)
-    if not info:
+    if not info or not _signal(name, sig):
         return False
-    os.kill(int(info["pid"]), sig)
+    pid, start = int(info["pid"]), info.get("start")
     for _ in range(50):  # the file is finished when the process exits
-        try:
-            os.kill(int(info["pid"]), 0)
-        except OSError:
+        ident = _identity(pid)
+        if not ident or ident[0] != start:
             break
         time.sleep(0.1)
-    try:
-        os.remove(os.path.join(_runtime(), name + ".json"))
-    except OSError:
-        pass
+    _forget(name)
     return True
 
 
@@ -193,7 +227,8 @@ def replay_save():
     if not info:
         return ""
     before = set(os.listdir(videos_dir()))
-    os.kill(int(info["pid"]), signal.SIGUSR1)
+    if not _signal("replay", signal.SIGUSR1):
+        return ""
     for _ in range(60):
         time.sleep(0.1)
         new = [f for f in os.listdir(videos_dir()) if f not in before and f.endswith(".mp4")]

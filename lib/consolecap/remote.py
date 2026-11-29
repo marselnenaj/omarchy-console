@@ -16,6 +16,8 @@ import tempfile
 import time
 import urllib.request
 
+from . import paths
+
 APPS = {
     "ps": {
         "name": "chiaki-ng",
@@ -46,9 +48,7 @@ def app_dir():
 
 
 def _runtime():
-    path = os.path.join(os.environ.get("XDG_RUNTIME_DIR") or "/tmp", "console-capture")
-    os.makedirs(path, mode=0o700, exist_ok=True)
-    return path
+    return paths.runtime_dir()
 
 
 def find_app(kind):

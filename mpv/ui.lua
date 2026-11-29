@@ -473,7 +473,7 @@ end
 -- so the time check below does not catch it. Every 4 s a tiny sample of the picture is taken in
 -- the background (async screenshot, shrunk to 32x18 grey by ffmpeg); three samples in a row
 -- that are dark and identical mean nothing comes in.
-local probeFile = (os.getenv("XDG_RUNTIME_DIR") or "/tmp") .. "/console-capture/probe.jpg"
+local probeFile = session.probeFile  -- in Console's private runtime directory
 local lastSample, sameDark, probing, nextProbe = nil, 0, false, 0
 local function probe()
   local now = mp.get_time()
@@ -487,7 +487,7 @@ local function probe()
     if was ~= st.nosignal then render() end
     return
   end
-  if probing or now < nextProbe or not st.first or st.menu then return end
+  if not probeFile or probing or now < nextProbe or not st.first or st.menu then return end
   probing = true
   mp.command_native_async({ name = "screenshot-to-file", filename = probeFile, flags = "video" }, function(ok)
     if not ok then probing = false; nextProbe = mp.get_time() + 15; return end

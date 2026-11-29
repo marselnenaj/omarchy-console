@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.1 (2026-11-29)
+
+- Runtime files (sockets, locks, logs, small state) stay in a private directory:
+  without `XDG_RUNTIME_DIR` Console uses `~/.cache/console-capture/run` instead of
+  `/tmp`, and refuses a directory that is a symlink or belongs to someone else.
+- Recording and replay check that the saved process is still the same
+  gpu-screen-recorder (owner, executable, start time) before every signal, so a
+  reused PID never gets one.
+
 ## 0.2.0 (2026-11-29)
 
 - PlayStation Remote Play in the Console window (a bridge on chiaki-ng's library,

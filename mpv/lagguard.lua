@@ -14,7 +14,7 @@ local options = require "mp.options"
 local opts = { session = "" }
 options.read_options(opts, "console")
 
-local guard = (os.getenv("XDG_RUNTIME_DIR") or "/tmp") .. "/console-capture/lagguard-last"
+local guard = nil  -- from the session file: Console's private runtime directory
 local reconnect_text = "Reconnecting"
 do
   local f = io.open(opts.session, "r")
@@ -32,7 +32,7 @@ local base, win_start, win_excess = nil, nil, nil
 local lightened = false
 
 local function recently_reconnected()
-  local f = io.open(guard, "r")
+  local f = guard and io.open(guard, "r")
   if not f then return false end
   local last = tonumber(f:read("*l") or "")
   f:close()
@@ -54,7 +54,7 @@ local function act(excess)
     return
   end
   if recently_reconnected() then return end
-  local f = io.open(guard, "w")
+  local f = guard and io.open(guard, "w")
   if f then f:write(tostring(os.time())); f:close() end
   mp.msg.warn(string.format("frames %.0f ms behind, reconnecting", excess * 1000))
   mp.osd_message(reconnect_text)
