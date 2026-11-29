@@ -256,5 +256,7 @@
   "capture.detail.on": "Всегда показана, даже если не подключена",
   "capture.detail.off": "Только Remote Play",
   "remote.waitingBody": "PS5 ещё освобождает последний поток, пробуем снова",
-  "remote.reconnectingBody": "Соединение прервалось, подключаемся снова"
+  "remote.reconnectingBody": "Соединение прервалось, подключаемся снова",
+  "remote.stalledTitle": "Картинка зависла",
+  "remote.stalledBody": "Wi-Fi теряет пакеты; %1 через мгновение пришлёт новую картинку"
 }

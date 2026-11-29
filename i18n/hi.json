@@ -254,5 +254,7 @@
   "capture.detail.on": "हमेशा दिखता है, निकालने पर भी",
   "capture.detail.off": "सिर्फ़ Remote Play",
   "remote.waitingBody": "PS5 अभी पिछली स्ट्रीम छोड़ रहा है, फिर कोशिश हो रही है",
-  "remote.reconnectingBody": "कनेक्शन टूट गया, फिर से कनेक्ट हो रहा है"
+  "remote.reconnectingBody": "कनेक्शन टूट गया, फिर से कनेक्ट हो रहा है",
+  "remote.stalledTitle": "तस्वीर रुकी हुई है",
+  "remote.stalledBody": "Wi-Fi पैकेट खो रहा है; %1 कुछ ही पल में नई तस्वीर भेजेगा"
 }

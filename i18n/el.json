@@ -254,5 +254,7 @@
   "capture.detail.on": "Πάντα ορατή, ακόμη και αποσυνδεδεμένη",
   "capture.detail.off": "Μόνο Remote Play",
   "remote.waitingBody": "Το PS5 ελευθερώνει ακόμη την τελευταία ροή, δοκιμή ξανά",
-  "remote.reconnectingBody": "Η σύνδεση διακόπηκε, γίνεται νέα σύνδεση"
+  "remote.reconnectingBody": "Η σύνδεση διακόπηκε, γίνεται νέα σύνδεση",
+  "remote.stalledTitle": "Η εικόνα καθυστερεί",
+  "remote.stalledBody": "Το Wi-Fi χάνει πακέτα· το %1 στέλνει νέα εικόνα σε λίγο"
 }

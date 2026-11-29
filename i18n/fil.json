@@ -254,5 +254,7 @@
   "capture.detail.on": "Palaging nakikita, kahit hindi nakasaksak",
   "capture.detail.off": "Remote Play lang",
   "remote.waitingBody": "Binibitawan pa ng PS5 ang huling stream, sinusubukan muli",
-  "remote.reconnectingBody": "Naputol ang koneksyon, kumokonekta muli"
+  "remote.reconnectingBody": "Naputol ang koneksyon, kumokonekta muli",
+  "remote.stalledTitle": "Naantala ang larawan",
+  "remote.stalledBody": "Nawawalan ng packet ang Wi-Fi; magpapadala ang %1 ng bagong larawan sa sandaling ito"
 }

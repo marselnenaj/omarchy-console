@@ -445,7 +445,11 @@ render = function()
     local fg = session.framegen
     centreCard(nil, fg and t("ui.startingFramegen") or t("ui.starting"),
       fg and { session.framegenMethod == "rife" and t("ui.startingRife") or t("ui.startingMvtools") } or {}, nil)
-  elseif (st.stalled or st.nosignal) and not st.dismissed then
+  elseif session.remote and st.stalled and not st.dismissed then
+    -- Remote Play: no HDMI here. A held picture is the network; the console sends a fresh one.
+    centreCard(nil, t("remote.stalledTitle"), { fill(t("remote.stalledBody"), session.card or "PS5") },
+      { { t("ui.reconnect") .. "  r", function() mp.command("quit 11") end, true }, { t("ui.quit") .. "  q", function() mp.command("quit 10") end } })
+  elseif not session.remote and (st.stalled or st.nosignal) and not st.dismissed then
     local tip = session.device == "playstation-5" and t("tip.hdcp.playstation-5")
       or session.device == "playstation-4" and t("tip.hdcp.playstation-4") or t("tip.hdcp.other")
     centreCard(fill(t("ui.nopicKicker"), device()), fill(t("ui.nopicTitle"), session.card or "card"),

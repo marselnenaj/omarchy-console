@@ -254,5 +254,7 @@
   "capture.detail.on": "Altijd getoond, ook als hij niet is aangesloten",
   "capture.detail.off": "Alleen Remote Play",
   "remote.waitingBody": "De PS5 laat de vorige stream nog los, opnieuw proberen",
-  "remote.reconnectingBody": "De verbinding viel weg, opnieuw verbinden"
+  "remote.reconnectingBody": "De verbinding viel weg, opnieuw verbinden",
+  "remote.stalledTitle": "Beeld loopt vast",
+  "remote.stalledBody": "De wifi verliest pakketten; %1 stuurt zo een nieuw beeld"
 }

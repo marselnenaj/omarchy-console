@@ -256,5 +256,7 @@
   "capture.detail.on": "Zawsze widoczna, także po odłączeniu",
   "capture.detail.off": "Tylko Remote Play",
   "remote.waitingBody": "PS5 wciąż zwalnia ostatni strumień, próbuję ponownie",
-  "remote.reconnectingBody": "Połączenie zostało przerwane, łączę ponownie"
+  "remote.reconnectingBody": "Połączenie zostało przerwane, łączę ponownie",
+  "remote.stalledTitle": "Obraz się zatrzymał",
+  "remote.stalledBody": "Wi-Fi gubi pakiety; %1 za chwilę wyśle nowy obraz"
 }

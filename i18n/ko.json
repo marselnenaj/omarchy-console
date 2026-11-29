@@ -254,5 +254,7 @@
   "capture.detail.on": "항상 표시, 연결되지 않아도",
   "capture.detail.off": "Remote Play만",
   "remote.waitingBody": "PS5가 아직 이전 스트림을 놓는 중입니다. 다시 시도합니다",
-  "remote.reconnectingBody": "연결이 끊어졌습니다. 다시 연결하는 중입니다"
+  "remote.reconnectingBody": "연결이 끊어졌습니다. 다시 연결하는 중입니다",
+  "remote.stalledTitle": "화면이 멈췄습니다",
+  "remote.stalledBody": "Wi-Fi에서 패킷이 손실되고 있습니다. 잠시 후 %1이(가) 새 화면을 보냅니다"
 }

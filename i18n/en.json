@@ -254,5 +254,7 @@
   "capture.detail.on": "Always shown, also when unplugged",
   "capture.detail.off": "Remote Play only",
   "remote.waitingBody": "The PS5 is still letting go of the last stream, trying again",
-  "remote.reconnectingBody": "The connection dropped, connecting again"
+  "remote.reconnectingBody": "The connection dropped, connecting again",
+  "remote.stalledTitle": "Picture held up",
+  "remote.stalledBody": "The Wi-Fi is losing packets; %1 sends a fresh picture in a moment"
 }

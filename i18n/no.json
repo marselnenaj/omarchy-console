@@ -254,5 +254,7 @@
   "capture.detail.on": "Alltid vist, også når det ikke er tilkoblet",
   "capture.detail.off": "Bare Remote Play",
   "remote.waitingBody": "PS5-en slipper fortsatt forrige strøm, prøver igjen",
-  "remote.reconnectingBody": "Forbindelsen falt ut, kobler til igjen"
+  "remote.reconnectingBody": "Forbindelsen falt ut, kobler til igjen",
+  "remote.stalledTitle": "Bildet henger",
+  "remote.stalledBody": "Wi-Fi mister pakker; %1 sender et nytt bilde om et øyeblikk"
 }

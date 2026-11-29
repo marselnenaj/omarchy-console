@@ -257,5 +257,7 @@
   "capture.detail.on": "Le feiceáil i gcónaí, fiú nuair nach bhfuil sé plugáilte isteach",
   "capture.detail.off": "Remote Play amháin",
   "remote.waitingBody": "Tá an PS5 fós ag scaoileadh an tsrutha deireanaigh, ag triail arís",
-  "remote.reconnectingBody": "Briseadh an nasc, ag nascadh arís"
+  "remote.reconnectingBody": "Briseadh an nasc, ag nascadh arís",
+  "remote.stalledTitle": "Pictiúr moillithe",
+  "remote.stalledBody": "Tá an Wi-Fi ag cailleadh paicéad; seolfaidh %1 pictiúr úr i gceann nóiméid"
 }

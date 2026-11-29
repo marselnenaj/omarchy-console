@@ -255,5 +255,7 @@
   "capture.detail.on": "Uvijek prikazano, i kad nije uključena",
   "capture.detail.off": "Samo Remote Play",
   "remote.waitingBody": "PS5 još oslobađa prethodni stream, pokušavam ponovno",
-  "remote.reconnectingBody": "Veza je prekinuta, ponovno se povezujem"
+  "remote.reconnectingBody": "Veza je prekinuta, ponovno se povezujem",
+  "remote.stalledTitle": "Slika je zastala",
+  "remote.stalledBody": "Wi-Fi gubi pakete; %1 za trenutak šalje novu sliku"
 }

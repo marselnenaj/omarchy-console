@@ -255,5 +255,7 @@
   "capture.detail.on": "Sempre visível, mesmo desconectada",
   "capture.detail.off": "Só Remote Play",
   "remote.waitingBody": "O PS5 ainda está liberando a última transmissão, tentando de novo",
-  "remote.reconnectingBody": "A conexão caiu, conectando de novo"
+  "remote.reconnectingBody": "A conexão caiu, conectando de novo",
+  "remote.stalledTitle": "Imagem travada",
+  "remote.stalledBody": "O Wi-Fi está perdendo pacotes; o %1 envia uma imagem nova em instantes"
 }

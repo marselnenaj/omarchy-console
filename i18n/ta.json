@@ -254,5 +254,7 @@
   "capture.detail.on": "இணைக்கப்படாதபோதும் எப்போதும் காட்டப்படும்",
   "capture.detail.off": "Remote Play மட்டும்",
   "remote.waitingBody": "PS5 கடைசி ஸ்ட்ரீமை இன்னும் விடுவிக்கிறது, மீண்டும் முயல்கிறது",
-  "remote.reconnectingBody": "இணைப்பு துண்டிக்கப்பட்டது, மீண்டும் இணைக்கிறது"
+  "remote.reconnectingBody": "இணைப்பு துண்டிக்கப்பட்டது, மீண்டும் இணைக்கிறது",
+  "remote.stalledTitle": "படம் தடைபட்டது",
+  "remote.stalledBody": "Wi-Fi பாக்கெட்டுகளை இழக்கிறது; %1 சிறிது நேரத்தில் புதிய படத்தை அனுப்பும்"
 }

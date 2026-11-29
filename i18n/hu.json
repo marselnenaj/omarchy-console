@@ -254,5 +254,7 @@
   "capture.detail.on": "Mindig látszik, kihúzva is",
   "capture.detail.off": "Csak Remote Play",
   "remote.waitingBody": "A PS5 még elengedi az előző közvetítést, újrapróbálom",
-  "remote.reconnectingBody": "A kapcsolat megszakadt, újracsatlakozás"
+  "remote.reconnectingBody": "A kapcsolat megszakadt, újracsatlakozás",
+  "remote.stalledTitle": "A kép megakadt",
+  "remote.stalledBody": "A Wi-Fi csomagokat veszít; a(z) %1 mindjárt friss képet küld"
 }

@@ -505,10 +505,12 @@ def auto_bitrate(host):
         return 10, "wifi-bad"
     # Not more than 30 on Wi-Fi: a link that pings 6 ms when idle still lost two thirds of
     # the frames at 50 once the stream ran (MacBook Air M1, 2026-11-29).
+    # The console lowers its bitrate on reported loss, but the first seconds at 30 overran this
+    # Wi-Fi before it did; 15 starts clean and the console raises it while the link allows.
     if p95 < 25:
-        return 30, "wifi %.0f ms" % p95
-    if p95 < 50:
         return 15, "wifi %.0f ms" % p95
+    if p95 < 50:
+        return 12, "wifi %.0f ms" % p95
     return 10, "wifi %.0f ms" % p95
 
 

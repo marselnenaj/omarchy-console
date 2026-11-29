@@ -255,5 +255,7 @@
   "capture.detail.on": "Afișată mereu, chiar și deconectată",
   "capture.detail.off": "Doar Remote Play",
   "remote.waitingBody": "PS5 încă eliberează ultima transmisie, se încearcă din nou",
-  "remote.reconnectingBody": "Conexiunea s-a pierdut, se reconectează"
+  "remote.reconnectingBody": "Conexiunea s-a pierdut, se reconectează",
+  "remote.stalledTitle": "Imaginea s-a blocat",
+  "remote.stalledBody": "Wi-Fi-ul pierde pachete; %1 trimite imediat o imagine nouă"
 }

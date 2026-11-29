@@ -254,5 +254,7 @@
   "capture.detail.on": "Doim koʻrsatiladi, ulanmagan boʻlsa ham",
   "capture.detail.off": "Faqat Remote Play",
   "remote.waitingBody": "PS5 hali oxirgi translyatsiyani qoʻyib yubormoqda, qayta urinilmoqda",
-  "remote.reconnectingBody": "Aloqa uzildi, qayta ulanmoqda"
+  "remote.reconnectingBody": "Aloqa uzildi, qayta ulanmoqda",
+  "remote.stalledTitle": "Tasvir qotib qoldi",
+  "remote.stalledBody": "Wi-Fi paketlarni yoʻqotmoqda; %1 bir zumda yangi tasvir yuboradi"
 }

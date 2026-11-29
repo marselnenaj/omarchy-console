@@ -254,5 +254,7 @@
   "capture.detail.on": "ہمیشہ دکھایا جاتا ہے، لگا نہ ہو تب بھی",
   "capture.detail.off": "صرف Remote Play",
   "remote.waitingBody": "PS5 ابھی آخری اسٹریم چھوڑ رہا ہے، دوبارہ کوشش ہو رہی ہے",
-  "remote.reconnectingBody": "کنکشن ٹوٹ گیا، دوبارہ جڑ رہا ہے"
+  "remote.reconnectingBody": "کنکشن ٹوٹ گیا، دوبارہ جڑ رہا ہے",
+  "remote.stalledTitle": "تصویر رک گئی",
+  "remote.stalledBody": "Wi-Fi پیکٹ کھو رہا ہے؛ %1 ابھی نئی تصویر بھیجے گا"
 }

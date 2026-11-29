@@ -255,5 +255,7 @@
   "capture.detail.on": "Sempre visible, també desconnectada",
   "capture.detail.off": "Només Remote Play",
   "remote.waitingBody": "La PS5 encara allibera l'última transmissió, tornant-ho a provar",
-  "remote.reconnectingBody": "S'ha perdut la connexió, tornant a connectar"
+  "remote.reconnectingBody": "S'ha perdut la connexió, tornant a connectar",
+  "remote.stalledTitle": "Imatge retinguda",
+  "remote.stalledBody": "La Wi-Fi perd paquets; %1 envia una imatge nova en un moment"
 }

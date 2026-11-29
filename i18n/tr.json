@@ -254,5 +254,7 @@
   "capture.detail.on": "Takılı olmasa da her zaman gösterilir",
   "capture.detail.off": "Yalnızca Remote Play",
   "remote.waitingBody": "PS5 son yayını hâlâ bırakıyor, yeniden deneniyor",
-  "remote.reconnectingBody": "Bağlantı koptu, yeniden bağlanılıyor"
+  "remote.reconnectingBody": "Bağlantı koptu, yeniden bağlanılıyor",
+  "remote.stalledTitle": "Görüntü takıldı",
+  "remote.stalledBody": "Wi-Fi paket kaybediyor; %1 birazdan yeni bir görüntü gönderecek"
 }

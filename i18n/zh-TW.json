@@ -253,5 +253,7 @@
   "capture.detail.on": "一律顯示，未插入時也顯示",
   "capture.detail.off": "僅 Remote Play",
   "remote.waitingBody": "PS5 仍在釋放上一個串流，正在重試",
-  "remote.reconnectingBody": "連線已中斷，正在重新連線"
+  "remote.reconnectingBody": "連線已中斷，正在重新連線",
+  "remote.stalledTitle": "畫面卡住了",
+  "remote.stalledBody": "Wi-Fi 正在遺失封包；%1 稍後會傳送新的畫面"
 }

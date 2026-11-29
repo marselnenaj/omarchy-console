@@ -254,5 +254,7 @@
   "capture.detail.on": "Näkyy aina, myös irrotettuna",
   "capture.detail.off": "Vain Remote Play",
   "remote.waitingBody": "PS5 päästää vielä irti edellisestä suoratoistosta, yritetään uudelleen",
-  "remote.reconnectingBody": "Yhteys katkesi, yhdistetään uudelleen"
+  "remote.reconnectingBody": "Yhteys katkesi, yhdistetään uudelleen",
+  "remote.stalledTitle": "Kuva jumittaa",
+  "remote.stalledBody": "Wi-Fi hukkaa paketteja; %1 lähettää hetken kuluttua uuden kuvan"
 }

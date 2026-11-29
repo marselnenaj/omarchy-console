@@ -253,5 +253,7 @@
   "capture.detail.on": "Sentiasa ditunjukkan, juga apabila tidak dipalamkan",
   "capture.detail.off": "Remote Play sahaja",
   "remote.waitingBody": "PS5 masih melepaskan strim terakhir, mencuba lagi",
-  "remote.reconnectingBody": "Sambungan terputus, menyambung semula"
+  "remote.reconnectingBody": "Sambungan terputus, menyambung semula",
+  "remote.stalledTitle": "Gambar tersekat",
+  "remote.stalledBody": "Wi-Fi kehilangan paket; %1 akan menghantar gambar baharu sebentar lagi"
 }

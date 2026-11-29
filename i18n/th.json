@@ -253,5 +253,7 @@
   "capture.detail.on": "แสดงเสมอ แม้ไม่ได้เสียบ",
   "capture.detail.off": "Remote Play เท่านั้น",
   "remote.waitingBody": "PS5 ยังปล่อยสตรีมล่าสุดไม่เสร็จ กำลังลองอีกครั้ง",
-  "remote.reconnectingBody": "การเชื่อมต่อหลุด กำลังเชื่อมต่อใหม่"
+  "remote.reconnectingBody": "การเชื่อมต่อหลุด กำลังเชื่อมต่อใหม่",
+  "remote.stalledTitle": "ภาพค้าง",
+  "remote.stalledBody": "Wi-Fi ทำแพ็กเก็ตหาย %1 จะส่งภาพใหม่ในอีกสักครู่"
 }

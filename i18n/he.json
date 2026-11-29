@@ -255,5 +255,7 @@
   "capture.detail.on": "מוצג תמיד, גם כשהוא מנותק",
   "capture.detail.off": "Remote Play בלבד",
   "remote.waitingBody": "ה-PS5 עדיין משחררת את השידור האחרון, מנסה שוב",
-  "remote.reconnectingBody": "החיבור נותק, מתחבר מחדש"
+  "remote.reconnectingBody": "החיבור נותק, מתחבר מחדש",
+  "remote.stalledTitle": "התמונה נתקעה",
+  "remote.stalledBody": "ה-Wi-Fi מאבד חבילות; %1 ישלח תמונה חדשה בעוד רגע"
 }

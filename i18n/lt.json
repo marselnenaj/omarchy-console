@@ -255,5 +255,7 @@
   "capture.detail.on": "Rodoma visada, net kai neprijungta",
   "capture.detail.off": "Tik Remote Play",
   "remote.waitingBody": "PS5 dar atleidžia paskutinį srautą, bandoma dar kartą",
-  "remote.reconnectingBody": "Ryšys nutrūko, jungiamasi iš naujo"
+  "remote.reconnectingBody": "Ryšys nutrūko, jungiamasi iš naujo",
+  "remote.stalledTitle": "Vaizdas sustojo",
+  "remote.stalledBody": "Wi-Fi praranda paketus; %1 netrukus atsiųs naują vaizdą"
 }

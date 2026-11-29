@@ -254,5 +254,7 @@
   "capture.detail.on": "Altid vist, også når det ikke er sat i",
   "capture.detail.off": "Kun Remote Play",
   "remote.waitingBody": "PS5 slipper stadig den sidste stream, prøver igen",
-  "remote.reconnectingBody": "Forbindelsen blev afbrudt, forbinder igen"
+  "remote.reconnectingBody": "Forbindelsen blev afbrudt, forbinder igen",
+  "remote.stalledTitle": "Billedet hænger",
+  "remote.stalledBody": "Wi-Fi mister pakker; %1 sender et nyt billede om et øjeblik"
 }

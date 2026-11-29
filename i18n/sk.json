@@ -255,5 +255,7 @@
   "capture.detail.on": "Vždy zobrazená, aj keď nie je pripojená",
   "capture.detail.off": "Len Remote Play",
   "remote.waitingBody": "PS5 ešte uvoľňuje posledný prenos, skúšam znova",
-  "remote.reconnectingBody": "Spojenie sa prerušilo, pripájam znova"
+  "remote.reconnectingBody": "Spojenie sa prerušilo, pripájam znova",
+  "remote.stalledTitle": "Obraz sa zasekol",
+  "remote.stalledBody": "Wi-Fi stráca pakety; %1 o chvíľu pošle nový obraz"
 }

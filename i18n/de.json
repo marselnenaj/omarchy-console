@@ -254,5 +254,7 @@
   "capture.detail.on": "Immer sichtbar, auch ohne Karte",
   "capture.detail.off": "Nur Remote Play",
   "remote.waitingBody": "Die PS5 gibt den letzten Stream noch frei, neuer Versuch",
-  "remote.reconnectingBody": "Verbindung abgerissen, verbinde neu"
+  "remote.reconnectingBody": "Verbindung abgerissen, verbinde neu",
+  "remote.stalledTitle": "Bild hängt",
+  "remote.stalledBody": "Das WLAN verliert Pakete; %1 schickt gleich ein frisches Bild"
 }

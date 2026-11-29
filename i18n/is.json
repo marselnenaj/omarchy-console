@@ -254,5 +254,7 @@
   "capture.detail.on": "Alltaf sýnt, líka þegar það er ótengt",
   "capture.detail.off": "Aðeins Remote Play",
   "remote.waitingBody": "PS5 er enn að sleppa síðasta straumi, reyni aftur",
-  "remote.reconnectingBody": "Tengingin rofnaði, tengist aftur"
+  "remote.reconnectingBody": "Tengingin rofnaði, tengist aftur",
+  "remote.stalledTitle": "Myndin hangir",
+  "remote.stalledBody": "Wi-Fi tapar pökkum; %1 sendir nýja mynd eftir smástund"
 }

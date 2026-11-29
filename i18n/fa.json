@@ -254,5 +254,7 @@
   "capture.detail.on": "همیشه نمایش داده می‌شود، حتی بدون اتصال",
   "capture.detail.off": "فقط Remote Play",
   "remote.waitingBody": "PS5 هنوز پخش قبلی را رها می‌کند، دوباره تلاش می‌شود",
-  "remote.reconnectingBody": "اتصال قطع شد، دوباره متصل می‌شود"
+  "remote.reconnectingBody": "اتصال قطع شد، دوباره متصل می‌شود",
+  "remote.stalledTitle": "تصویر متوقف شد",
+  "remote.stalledBody": "Wi-Fi بسته از دست می‌دهد؛ %1 چند لحظه دیگر تصویر تازه‌ای می‌فرستد"
 }

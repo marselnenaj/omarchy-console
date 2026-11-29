@@ -254,5 +254,7 @@
   "capture.detail.on": "සම්බන්ධ කර නැති විටත් සැමවිටම පෙන්වයි",
   "capture.detail.off": "Remote Play පමණි",
   "remote.waitingBody": "PS5 තවමත් අවසන් ප්‍රවාහය මුදා හරිමින් සිටී, නැවත උත්සාහ කරමින්",
-  "remote.reconnectingBody": "සම්බන්ධතාව බිඳ වැටුණා, නැවත සම්බන්ධ වෙමින්"
+  "remote.reconnectingBody": "සම්බන්ධතාව බිඳ වැටුණා, නැවත සම්බන්ධ වෙමින්",
+  "remote.stalledTitle": "රූපය නතර විය",
+  "remote.stalledBody": "Wi-Fi පැකට් නැති කරයි; %1 මොහොතකින් නව රූපයක් එවයි"
 }

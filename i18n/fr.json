@@ -255,5 +255,7 @@
   "capture.detail.on": "Toujours affichée, même débranchée",
   "capture.detail.off": "Remote Play seulement",
   "remote.waitingBody": "La PS5 libère encore le dernier flux, nouvel essai",
-  "remote.reconnectingBody": "La connexion a été coupée, reconnexion en cours"
+  "remote.reconnectingBody": "La connexion a été coupée, reconnexion en cours",
+  "remote.stalledTitle": "Image bloquée",
+  "remote.stalledBody": "Le Wi-Fi perd des paquets ; %1 envoie une nouvelle image dans un instant"
 }

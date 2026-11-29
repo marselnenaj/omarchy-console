@@ -253,5 +253,7 @@
   "capture.detail.on": "Luôn hiển thị, kể cả khi chưa cắm",
   "capture.detail.off": "Chỉ Remote Play",
   "remote.waitingBody": "PS5 vẫn đang nhả luồng trước, đang thử lại",
-  "remote.reconnectingBody": "Kết nối bị rớt, đang kết nối lại"
+  "remote.reconnectingBody": "Kết nối bị rớt, đang kết nối lại",
+  "remote.stalledTitle": "Hình ảnh bị đứng",
+  "remote.stalledBody": "Wi-Fi đang mất gói tin; %1 sẽ gửi hình ảnh mới trong giây lát"
 }
