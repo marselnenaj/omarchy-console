@@ -175,8 +175,9 @@ panel shows **Remote Play**; with a card, open it from **Play over your network*
   **Play** opens it on your consoles; the first time, sign in with your Microsoft account.
 - **Xbox Cloud Gaming**: Game Pass games with no console at all, from the same app.
 
-The stream is 1080p at 60 fps (the PS5's own Remote Play maximum) at 30 Mbit/s, set with
-`remoteBitrate`. When the PS5 asks for its user's login passcode, type it into the window; with
+The stream is 1080p at 60 fps (the PS5's own Remote Play maximum; it refuses 1440p and 2160p)
+at 100 Mbit/s, set with `remoteBitrate` (lower it, say to 30, over a slow connection away from
+home). When the PS5 asks for its user's login passcode, type it into the window; with
 `R` it is remembered for this user only (`~/.config/console-capture/ps5-passcode`, readable by
 nobody else), and Settings can forget it.
 

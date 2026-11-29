@@ -31,7 +31,7 @@ DEFAULTS = {
     "lagGuard": True,
     "replay": False,
     "hdr": False,
-    "remoteBitrate": 30,   # Mbit/s for PlayStation Remote Play at 1080p60 (the console's maximum)
+    "remoteBitrate": 100,  # Mbit/s for PlayStation Remote Play at 1080p60 (the bridge maximum; the PS5 accepted it)
 }
 
 

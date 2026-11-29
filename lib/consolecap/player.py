@@ -448,7 +448,7 @@ def remote_status_path():
     return os.path.join(runtime_dir(), "remote-session.json")
 
 
-def _start_bridge(host, nickname, bitrate=30):
+def _start_bridge(host, nickname, bitrate=100):
     """Start the bridge for one session. Its stdout carries the stream to mpv; its stdin is a
     FIFO the helper writes to (`pin DIGITS` when the console asks for the login passcode)."""
     control = remote_control_path()
@@ -569,7 +569,7 @@ def play(remote_nick=None):
                 env["VKLayer_DLSS5"] = "1"  # the DLSSNR implicit layer picks up mpv's Vulkan swapchain
             with open(os.path.join(state_dir(), "mpv.log"), "w") as log:
                 if remote_nick:
-                    bridge = _start_bridge(host, remote_nick, s.get("remoteBitrate", 30))
+                    bridge = _start_bridge(host, remote_nick, s.get("remoteBitrate", 100))
                 proc = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=log, env=env,
                                         stdin=bridge.stdout if bridge else None)
                 if bridge:
