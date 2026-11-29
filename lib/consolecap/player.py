@@ -452,7 +452,8 @@ def _start_bridge(host, nickname):
     # must stay open so the helper can write at any time.
     fd = os.open(control, os.O_RDWR | os.O_NONBLOCK)
     os.set_blocking(fd, True)
-    log = open(os.path.join(state_dir(), "remote-bridge.log"), "w")
+    # Only the user may read it (the bridge never writes the passcode, but sessions are private).
+    log = os.fdopen(os.open(os.path.join(state_dir(), "remote-bridge.log"), os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), "w")
     try:
         os.remove(remote_status_path())
     except OSError:
