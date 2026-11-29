@@ -229,5 +229,11 @@
   "remote.turnOnDetail": "아직 스트림 없음",
   "remote.offHint": "완전히 꺼져 있나요? 여기서 켜려면 PS5에서 한 번 허용하세요. 설정, 시스템, 절전, 휴식 모드에서 사용 가능한 기능으로 이동해 인터넷 연결 유지와 네트워크에서 PS5 켜기 활성화를 켭니다. 끄지 말고 휴식 모드로 두세요.",
   "remote.wokeUp": "PlayStation이 켜졌습니다",
-  "remote.wakeFailed": "PlayStation이 켜지지 않았습니다. 휴식 모드 설정에서 네트워크로 켜기가 허용되어 있나요?"
+  "remote.wakeFailed": "PlayStation이 켜지지 않았습니다. 휴식 모드 설정에서 네트워크로 켜기가 허용되어 있나요?",
+  "remote.pinTitle": "PS5 패스코드 입력",
+  "remote.pinBody": "콘솔에 있는 사용자의 4자리 숫자입니다. PS5로만 전송됩니다.",
+  "remote.connecting": "%1에 연결하는 중",
+  "remote.waking": "PS5를 켜는 중, 10~30초",
+  "remote.connectingBody": "잠시 후 화면이 나타납니다",
+  "remote.sessionEnded": "Remote Play가 콘솔 쪽에서 종료되었습니다"
 }

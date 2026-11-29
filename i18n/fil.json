@@ -229,5 +229,11 @@
   "remote.turnOnDetail": "wala pang stream",
   "remote.offHint": "Ganap na naka-off? Para ma-on ito mula rito, payagan ito nang isang beses sa PS5: Settings, System, Power Saving, Features Available in Rest Mode, at i-on ang Stay Connected to the Internet at Enable Turning On PS5 from Network. Ilagay ito sa rest mode sa halip na i-off.",
   "remote.wokeUp": "Naka-on ang PlayStation",
-  "remote.wakeFailed": "Hindi nag-on ang PlayStation. Pinapayagan ba ang pag-on mula sa network sa rest mode settings nito?"
+  "remote.wakeFailed": "Hindi nag-on ang PlayStation. Pinapayagan ba ang pag-on mula sa network sa rest mode settings nito?",
+  "remote.pinTitle": "I-type ang passcode ng PS5 mo",
+  "remote.pinBody": "Ang 4 na digit ng user sa console. Sa PS5 lang ito pupunta.",
+  "remote.connecting": "Kumokonekta sa %1",
+  "remote.waking": "Ino-on ang PS5, 10 hanggang 30 segundo",
+  "remote.connectingBody": "Lalabas ang larawan sa sandaling ito",
+  "remote.sessionEnded": "Natapos ang Remote Play mula sa panig ng console"
 }

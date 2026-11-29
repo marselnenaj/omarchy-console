@@ -229,5 +229,11 @@
   "remote.turnOnDetail": "henüz yayın yok",
   "remote.offHint": "Tamamen kapalı mı? Buradan açabilmek için PS5'te bir kez izin ver: Ayarlar, Sistem, Güç Tasarrufu, Dinlenme Modunda Kullanılabilir Özellikler, ardından İnternete Bağlı Kal ve PS5'i Ağdan Açmayı Etkinleştir'i aç. Kapatmak yerine dinlenme moduna al.",
   "remote.wokeUp": "PlayStation açık",
-  "remote.wakeFailed": "PlayStation açılmadı. Dinlenme modu ayarlarında ağdan açmaya izin veriliyor mu?"
+  "remote.wakeFailed": "PlayStation açılmadı. Dinlenme modu ayarlarında ağdan açmaya izin veriliyor mu?",
+  "remote.pinTitle": "PS5 parolanı yaz",
+  "remote.pinBody": "Konsoldaki kullanıcının 4 hanesi. Yalnızca PS5'e gider.",
+  "remote.connecting": "%1 ile bağlantı kuruluyor",
+  "remote.waking": "PS5 açılıyor, 10 ila 30 saniye",
+  "remote.connectingBody": "Görüntü birazdan gelir",
+  "remote.sessionEnded": "Remote Play konsol tarafında sona erdi"
 }

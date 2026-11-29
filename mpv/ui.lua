@@ -426,10 +426,21 @@ local function centreCard(kicker, title, lines, buttons)
 end
 
 -- ---------- render ----------
+local function remoteSession() return (st.status and st.status.remoteSession) or {} end
+
 render = function()
   ev, hits = {}, {}
   local now = mp.get_time()
-  if not st.first then
+  local rs = remoteSession()
+  if session.remote and rs.login_pin_wanted then
+    -- The PlayStation asks for the login passcode of its user: typed here, sent only to the console.
+    local dots = {}
+    for i = 1, 4 do dots[i] = i <= #st.pin and "●" or "○" end
+    centreCard(nil, t("remote.pinTitle"), { t("remote.pinBody"), table.concat(dots, "  ") }, nil)
+  elseif not st.first and session.remote then
+    centreCard(nil, fill(t("remote.connecting"), session.card or "PlayStation"),
+      { rs.phase == "waking" and t("remote.waking") or t("remote.connectingBody") }, nil)
+  elseif not st.first then
     local fg = session.framegen
     centreCard(nil, fg and t("ui.startingFramegen") or t("ui.starting"),
       fg and { session.framegenMethod == "rife" and t("ui.startingRife") or t("ui.startingMvtools") } or {}, nil)
@@ -599,6 +610,41 @@ setMenuKeys = function(on)
     end, { repeatable = true })
     else mp.remove_key_binding("console-ui-" .. name) end
   end
+end
+
+-- Remote Play: the passcode the PlayStation asks for, typed with the number keys.
+st.pin = ""
+local pinKeys = false
+local function sendPin()
+  if #st.pin < 4 then return end
+  helper({ "remote", "pin", st.pin })
+  st.pin = ""
+end
+local function setPinKeys(on)
+  if on == pinKeys then return end
+  pinKeys = on
+  for d = 0, 9 do
+    local key = tostring(d)
+    if on then
+      mp.add_forced_key_binding(key, "console-pin-" .. key, function()
+        if #st.pin < 8 then st.pin = st.pin .. key end
+        if #st.pin == 4 then sendPin() end
+        render()
+      end)
+    else mp.remove_key_binding("console-pin-" .. key) end
+  end
+  if on then
+    mp.add_forced_key_binding("BS", "console-pin-bs", function() st.pin = st.pin:sub(1, -2); render() end)
+    mp.add_forced_key_binding("ENTER", "console-pin-enter", function() sendPin(); render() end)
+  else
+    mp.remove_key_binding("console-pin-bs"); mp.remove_key_binding("console-pin-enter")
+  end
+end
+if session.remote then
+  mp.add_periodic_timer(1.4, function()
+    if not st.first or remoteSession().login_pin_wanted then poll() end
+    setPinKeys(remoteSession().login_pin_wanted == true)
+  end)
 end
 
 -- The helper swaps the filter chain in this window (frame generation on, off or another

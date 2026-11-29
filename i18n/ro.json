@@ -230,5 +230,11 @@
   "remote.turnOnDetail": "încă fără transmisie",
   "remote.offHint": "Complet oprită? Ca s-o pornești de aici, permite asta o dată pe PS5: Setări, Sistem, Economisire energie, Funcții disponibile în modul repaus, apoi activează Rămâi conectat la internet și Activează pornirea PS5 din rețea. Pune-o în modul repaus în loc să o oprești.",
   "remote.wokeUp": "PlayStation este pornită",
-  "remote.wakeFailed": "PlayStation nu s-a pornit. Este permisă pornirea din rețea în setările modului repaus?"
+  "remote.wakeFailed": "PlayStation nu s-a pornit. Este permisă pornirea din rețea în setările modului repaus?",
+  "remote.pinTitle": "Introdu codul de acces al PS5",
+  "remote.pinBody": "Cele 4 cifre ale utilizatorului de pe consolă. Ajung doar la PS5.",
+  "remote.connecting": "Se conectează la %1",
+  "remote.waking": "Se pornește PS5, 10 până la 30 de secunde",
+  "remote.connectingBody": "Imaginea apare imediat",
+  "remote.sessionEnded": "Remote Play s-a încheiat din partea consolei"
 }

@@ -230,5 +230,11 @@
   "remote.turnOnDetail": "zatiaľ bez prenosu",
   "remote.offHint": "Úplne vypnutá? Aby sa dala zapnúť odtiaľto, raz to povoľ na PS5: Nastavenia, Systém, Úspora energie, Funkcie dostupné v režime odpočinku, a zapni Zostať pripojený k internetu a Povoliť zapnutie PS5 zo siete. Namiesto vypnutia ju prepni do režimu odpočinku.",
   "remote.wokeUp": "PlayStation je zapnutá",
-  "remote.wakeFailed": "PlayStation sa nezapla. Je zapnutie zo siete povolené v nastaveniach režimu odpočinku?"
+  "remote.wakeFailed": "PlayStation sa nezapla. Je zapnutie zo siete povolené v nastaveniach režimu odpočinku?",
+  "remote.pinTitle": "Zadaj prístupový kód PS5",
+  "remote.pinBody": "4 číslice používateľa na konzole. Idú iba do PS5.",
+  "remote.connecting": "Pripája sa k %1",
+  "remote.waking": "Zapína sa PS5, 10 až 30 sekúnd",
+  "remote.connectingBody": "Obraz sa zjaví o chvíľu",
+  "remote.sessionEnded": "Remote Play skončil na strane konzoly"
 }

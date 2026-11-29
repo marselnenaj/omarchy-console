@@ -229,5 +229,11 @@
   "remote.turnOnDetail": "এখনও স্ট্রিম নেই",
   "remote.offHint": "পুরোপুরি বন্ধ? এখান থেকে চালু করতে PS5-এ একবার অনুমতি দিন: Settings, System, Power Saving, Features Available in Rest Mode, তারপর Stay Connected to the Internet ও Enable Turning On PS5 from Network চালু করুন। বন্ধ না করে রেস্ট মোডে রাখুন।",
   "remote.wokeUp": "PlayStation চালু আছে",
-  "remote.wakeFailed": "PlayStation চালু হয়নি। এর রেস্ট মোড সেটিংসে নেটওয়ার্ক থেকে চালু করার অনুমতি আছে কি?"
+  "remote.wakeFailed": "PlayStation চালু হয়নি। এর রেস্ট মোড সেটিংসে নেটওয়ার্ক থেকে চালু করার অনুমতি আছে কি?",
+  "remote.pinTitle": "আপনার PS5-এর পাসকোড লিখুন",
+  "remote.pinBody": "কনসোলের ব্যবহারকারীর 4 অঙ্ক। এগুলো শুধু PS5-এ যায়।",
+  "remote.connecting": "%1-এর সঙ্গে সংযোগ হচ্ছে",
+  "remote.waking": "PS5 চালু হচ্ছে, 10 থেকে 30 সেকেন্ড",
+  "remote.connectingBody": "ছবি একটু পরেই আসবে",
+  "remote.sessionEnded": "কনসোলের দিক থেকে Remote Play শেষ হয়েছে"
 }

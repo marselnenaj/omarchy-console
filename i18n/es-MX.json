@@ -230,5 +230,11 @@
   "remote.turnOnDetail": "aún sin transmisión",
   "remote.offHint": "¿Apagada del todo? Para encenderla desde aquí, permítelo una vez en la PS5: Configuración, Sistema, Ahorro de energía, Funciones disponibles en modo de reposo, y activa Permanecer conectado a Internet y Habilitar el encendido de PS5 desde la red. Ponla en modo de reposo en lugar de apagarla.",
   "remote.wokeUp": "La PlayStation está encendida",
-  "remote.wakeFailed": "La PlayStation no se encendió. ¿Está permitido el encendido desde la red en su configuración del modo de reposo?"
+  "remote.wakeFailed": "La PlayStation no se encendió. ¿Está permitido el encendido desde la red en su configuración del modo de reposo?",
+  "remote.pinTitle": "Escribe el código de acceso de tu PS5",
+  "remote.pinBody": "Los 4 dígitos del usuario en la consola. Solo van a la PS5.",
+  "remote.connecting": "Conectando con %1",
+  "remote.waking": "Encendiendo la PS5, de 10 a 30 segundos",
+  "remote.connectingBody": "La imagen aparece en un momento",
+  "remote.sessionEnded": "Remote Play terminó desde la consola"
 }

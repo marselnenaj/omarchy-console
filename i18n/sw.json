@@ -229,5 +229,11 @@
   "remote.turnOnDetail": "bado hakuna mtiririko",
   "remote.offHint": "Imezimwa kabisa? Ili kuiwasha kutoka hapa, ruhusu mara moja kwenye PS5: Mipangilio, Mfumo, Kuokoa Nishati, Vipengele Vinavyopatikana katika Hali ya Kupumzika, kisha washa Kaa Umeunganishwa kwenye Intaneti na Washa Kuwasha PS5 kutoka Mtandaoni. Iweke kwenye hali ya kupumzika badala ya kuizima.",
   "remote.wokeUp": "PlayStation imewashwa",
-  "remote.wakeFailed": "PlayStation haikuwaka. Je, kuwasha kutoka mtandaoni kunaruhusiwa kwenye mipangilio ya hali ya kupumzika?"
+  "remote.wakeFailed": "PlayStation haikuwaka. Je, kuwasha kutoka mtandaoni kunaruhusiwa kwenye mipangilio ya hali ya kupumzika?",
+  "remote.pinTitle": "Andika nambari ya siri ya PS5 yako",
+  "remote.pinBody": "Tarakimu 4 za mtumiaji kwenye kiweko. Hutumwa kwa PS5 pekee.",
+  "remote.connecting": "Inaunganisha na %1",
+  "remote.waking": "Inawasha PS5, sekunde 10 hadi 30",
+  "remote.connectingBody": "Picha itaonekana baada ya muda mfupi",
+  "remote.sessionEnded": "Remote Play ilimalizika upande wa kiweko"
 }

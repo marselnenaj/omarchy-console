@@ -230,5 +230,11 @@
   "remote.turnOnDetail": "dar nėra srauto",
   "remote.offHint": "Visiškai išjungta? Kad ją būtų galima įjungti iš čia, vieną kartą leiskite tai PS5: Nustatymai, Sistema, Energijos taupymas, Funkcijos, pasiekiamos miego režimu, tada įjunkite Likti prisijungus prie interneto ir Leisti įjungti PS5 per tinklą. Vietoj išjungimo perjunkite ją į miego režimą.",
   "remote.wokeUp": "PlayStation įjungta",
-  "remote.wakeFailed": "PlayStation neįsijungė. Ar miego režimo nustatymuose leidžiama įjungti per tinklą?"
+  "remote.wakeFailed": "PlayStation neįsijungė. Ar miego režimo nustatymuose leidžiama įjungti per tinklą?",
+  "remote.pinTitle": "Įveskite PS5 prieigos kodą",
+  "remote.pinBody": "4 skaitmenys vartotojo konsolėje. Jie siunčiami tik į PS5.",
+  "remote.connecting": "Jungiamasi prie %1",
+  "remote.waking": "Įjungiama PS5, 10–30 sekundžių",
+  "remote.connectingBody": "Vaizdas pasirodys netrukus",
+  "remote.sessionEnded": "Remote Play baigtas konsolės pusėje"
 }

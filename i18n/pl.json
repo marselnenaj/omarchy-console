@@ -231,5 +231,11 @@
   "remote.turnOnDetail": "brak jeszcze strumienia",
   "remote.offHint": "Całkiem wyłączona? Aby włączyć ją stąd, zezwól na to raz na PS5: Ustawienia, System, Oszczędzanie energii, Funkcje dostępne w trybie spoczynku, a potem włącz Pozostań połączony z internetem i Włącz opcję włączania PS5 z sieci. Zamiast wyłączać, przełącz ją w tryb spoczynku.",
   "remote.wokeUp": "PlayStation jest włączona",
-  "remote.wakeFailed": "PlayStation się nie włączyła. Czy w ustawieniach trybu spoczynku jest dozwolone włączanie z sieci?"
+  "remote.wakeFailed": "PlayStation się nie włączyła. Czy w ustawieniach trybu spoczynku jest dozwolone włączanie z sieci?",
+  "remote.pinTitle": "Wpisz kod dostępu do PS5",
+  "remote.pinBody": "4 cyfry użytkownika na konsoli. Trafiają tylko do PS5.",
+  "remote.connecting": "Łączenie z %1",
+  "remote.waking": "Włączanie PS5, 10 do 30 sekund",
+  "remote.connectingBody": "Obraz pojawi się za chwilę",
+  "remote.sessionEnded": "Remote Play zakończono po stronie konsoli"
 }

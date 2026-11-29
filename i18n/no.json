@@ -229,5 +229,11 @@
   "remote.turnOnDetail": "ingen strøm ennå",
   "remote.offHint": "Helt av? For å slå den på herfra, tillat det én gang på PS5: Innstillinger, System, Strømsparing, Funksjoner tilgjengelige i hvilemodus, og slå på Hold deg tilkoblet Internett og Aktiver å slå på PS5 fra nettverk. Sett den i hvilemodus i stedet for å slå den av.",
   "remote.wokeUp": "PlayStation er på",
-  "remote.wakeFailed": "PlayStation ble ikke slått på. Er det tillatt å slå på fra nettverket i innstillingene for hvilemodus?"
+  "remote.wakeFailed": "PlayStation ble ikke slått på. Er det tillatt å slå på fra nettverket i innstillingene for hvilemodus?",
+  "remote.pinTitle": "Skriv inn tilgangskoden til PS5-en",
+  "remote.pinBody": "De 4 sifrene til brukeren på konsollen. De sendes bare til PS5-en.",
+  "remote.connecting": "Kobler til %1",
+  "remote.waking": "Slår på PS5-en, 10 til 30 sekunder",
+  "remote.connectingBody": "Bildet vises om et øyeblikk",
+  "remote.sessionEnded": "Remote Play ble avsluttet fra konsollens side"
 }

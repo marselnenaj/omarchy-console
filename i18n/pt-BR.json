@@ -230,5 +230,11 @@
   "remote.turnOnDetail": "ainda sem transmissão",
   "remote.offHint": "Totalmente desligado? Para ligá-lo daqui, permita isso uma vez no PS5: Configurações, Sistema, Economia de Energia, Recursos Disponíveis no Modo de Repouso, e ative Manter Conexão com a Internet e Habilitar Ligar o PS5 pela Rede. Coloque-o em modo de repouso em vez de desligar.",
   "remote.wokeUp": "O PlayStation está ligado",
-  "remote.wakeFailed": "O PlayStation não ligou. Ligar pela rede está permitido nos ajustes do modo de repouso?"
+  "remote.wakeFailed": "O PlayStation não ligou. Ligar pela rede está permitido nos ajustes do modo de repouso?",
+  "remote.pinTitle": "Digite o código de acesso do seu PS5",
+  "remote.pinBody": "Os 4 dígitos do usuário no console. Eles vão só para o PS5.",
+  "remote.connecting": "Conectando a %1",
+  "remote.waking": "Ligando o PS5, de 10 a 30 segundos",
+  "remote.connectingBody": "A imagem aparece em instantes",
+  "remote.sessionEnded": "O Remote Play foi encerrado pelo console"
 }

@@ -228,5 +228,11 @@
   "remote.turnOnDetail": "尚无串流",
   "remote.offHint": "已完全关机？要从这里开机，请先在 PS5 上允许一次：设置、系统、节能、休息模式下可用的功能，然后打开保持连接互联网和启用从网络开启 PS5。请让它进入休息模式，而不是关机。",
   "remote.wokeUp": "PlayStation 已开机",
-  "remote.wakeFailed": "PlayStation 没有开机。休息模式设置中是否允许从网络开机？"
+  "remote.wakeFailed": "PlayStation 没有开机。休息模式设置中是否允许从网络开机？",
+  "remote.pinTitle": "输入 PS5 的密码",
+  "remote.pinBody": "主机上该用户的 4 位数字。它们只会发送给 PS5。",
+  "remote.connecting": "正在连接 %1",
+  "remote.waking": "正在开启 PS5，需 10 到 30 秒",
+  "remote.connectingBody": "画面稍后出现",
+  "remote.sessionEnded": "Remote Play 已在主机一侧结束"
 }

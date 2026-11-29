@@ -230,5 +230,11 @@
   "remote.turnOnDetail": "עדיין אין שידור",
   "remote.offHint": "כבויה לגמרי? כדי להדליק אותה מכאן, אפשר זאת פעם אחת ב-PS5: הגדרות, מערכת, חיסכון בחשמל, תכונות זמינות במצב מנוחה, והפעל את הישאר מחובר לאינטרנט ואת אפשר הדלקת PS5 מהרשת. העבר אותה למצב מנוחה במקום לכבות.",
   "remote.wokeUp": "ה-PlayStation דולקת",
-  "remote.wakeFailed": "ה-PlayStation לא נדלקה. האם הדלקה מהרשת מותרת בהגדרות מצב המנוחה שלה?"
+  "remote.wakeFailed": "ה-PlayStation לא נדלקה. האם הדלקה מהרשת מותרת בהגדרות מצב המנוחה שלה?",
+  "remote.pinTitle": "הקלד את קוד הגישה של ה-PS5",
+  "remote.pinBody": "4 הספרות של המשתמש בקונסולה. הן נשלחות רק ל-PS5.",
+  "remote.connecting": "מתחבר אל %1",
+  "remote.waking": "מדליק את ה-PS5, 10 עד 30 שניות",
+  "remote.connectingBody": "התמונה תופיע בעוד רגע",
+  "remote.sessionEnded": "Remote Play הסתיים מצד הקונסולה"
 }

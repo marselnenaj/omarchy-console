@@ -230,5 +230,11 @@
   "remote.turnOnDetail": "pas encore de flux",
   "remote.offHint": "Complètement éteinte ? Pour l'allumer d'ici, autorise-le une fois sur la PS5 : Paramètres, Système, Économie d'énergie, Fonctionnalités disponibles en mode repos, puis active Rester connecté à Internet et Activer la mise sous tension de la PS5 à partir du réseau. Mets-la en mode repos plutôt que de l'éteindre.",
   "remote.wokeUp": "La PlayStation est allumée",
-  "remote.wakeFailed": "La PlayStation ne s'est pas allumée. L'allumage depuis le réseau est-il autorisé dans ses réglages du mode repos ?"
+  "remote.wakeFailed": "La PlayStation ne s'est pas allumée. L'allumage depuis le réseau est-il autorisé dans ses réglages du mode repos ?",
+  "remote.pinTitle": "Saisis le code d'accès de ta PS5",
+  "remote.pinBody": "Les 4 chiffres de l'utilisateur sur la console. Ils vont uniquement à la PS5.",
+  "remote.connecting": "Connexion à %1",
+  "remote.waking": "Allumage de la PS5, 10 à 30 secondes",
+  "remote.connectingBody": "L'image apparaît dans un instant",
+  "remote.sessionEnded": "Remote Play s'est terminé du côté de la console"
 }

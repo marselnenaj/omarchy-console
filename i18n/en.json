@@ -229,5 +229,11 @@
   "remote.turnOnDetail": "no stream yet",
   "remote.offHint": "Off completely? To turn it on from here, allow it once on the PS5: Settings, System, Power Saving, Features Available in Rest Mode, then switch on Stay Connected to the Internet and Enable Turning On PS5 from Network. Put it in rest mode instead of turning it off.",
   "remote.wokeUp": "The PlayStation is on",
-  "remote.wakeFailed": "The PlayStation did not turn on. Is turning on from the network allowed in its rest mode settings?"
+  "remote.wakeFailed": "The PlayStation did not turn on. Is turning on from the network allowed in its rest mode settings?",
+  "remote.pinTitle": "Type your PS5 passcode",
+  "remote.pinBody": "The 4 digits of the user on the console. They go only to the PS5.",
+  "remote.connecting": "Connecting to %1",
+  "remote.waking": "Turning the PS5 on, 10 to 30 seconds",
+  "remote.connectingBody": "The picture appears in a moment",
+  "remote.sessionEnded": "Remote Play ended on the console's side"
 }

@@ -229,5 +229,11 @@
   "remote.turnOnDetail": "endnu ingen stream",
   "remote.offHint": "Helt slukket? For at tænde den herfra skal du tillade det én gang på PS5: Indstillinger, System, Strømbesparelse, Funktioner tilgængelige i hvilemode, og slå Forbliv forbundet til internettet og Aktivér tænding af PS5 fra netværket til. Sæt den i hvilemode i stedet for at slukke.",
   "remote.wokeUp": "PlayStation er tændt",
-  "remote.wakeFailed": "PlayStation blev ikke tændt. Er tænding fra netværket tilladt i dens indstillinger for hvilemode?"
+  "remote.wakeFailed": "PlayStation blev ikke tændt. Er tænding fra netværket tilladt i dens indstillinger for hvilemode?",
+  "remote.pinTitle": "Skriv adgangskoden til din PS5",
+  "remote.pinBody": "De 4 cifre for brugeren på konsollen. De sendes kun til PS5.",
+  "remote.connecting": "Forbinder til %1",
+  "remote.waking": "Tænder PS5, 10 til 30 sekunder",
+  "remote.connectingBody": "Billedet kommer om et øjeblik",
+  "remote.sessionEnded": "Remote Play blev afsluttet fra konsollens side"
 }

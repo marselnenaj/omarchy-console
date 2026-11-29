@@ -229,5 +229,11 @@
   "remote.turnOnDetail": "अभी स्ट्रीम नहीं",
   "remote.offHint": "पूरी तरह बंद? यहाँ से चालू करने के लिए PS5 पर एक बार अनुमति दें: Settings, System, Power Saving, Features Available in Rest Mode, फिर Stay Connected to the Internet और Enable Turning On PS5 from Network चालू करें। बंद करने की जगह उसे रेस्ट मोड में रखें।",
   "remote.wokeUp": "PlayStation चालू है",
-  "remote.wakeFailed": "PlayStation चालू नहीं हुआ। क्या उसकी रेस्ट मोड सेटिंग में नेटवर्क से चालू करने की अनुमति है?"
+  "remote.wakeFailed": "PlayStation चालू नहीं हुआ। क्या उसकी रेस्ट मोड सेटिंग में नेटवर्क से चालू करने की अनुमति है?",
+  "remote.pinTitle": "अपने PS5 का पासकोड लिखें",
+  "remote.pinBody": "कंसोल पर उपयोगकर्ता के 4 अंक। ये सिर्फ़ PS5 को जाते हैं।",
+  "remote.connecting": "%1 से कनेक्ट हो रहा है",
+  "remote.waking": "PS5 चालू हो रहा है, 10 से 30 सेकंड",
+  "remote.connectingBody": "तस्वीर कुछ ही पल में दिखेगी",
+  "remote.sessionEnded": "कंसोल की ओर से Remote Play खत्म हो गया"
 }

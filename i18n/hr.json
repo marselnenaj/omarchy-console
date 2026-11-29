@@ -230,5 +230,11 @@
   "remote.turnOnDetail": "još nema streama",
   "remote.offHint": "Potpuno isključena? Da bi je mogao uključiti odavde, dopusti to jednom na PS5: Postavke, Sustav, Štednja energije, Značajke dostupne u stanju mirovanja, pa uključi Ostani povezan s internetom i Omogući uključivanje PS5 s mreže. Stavi je u stanje mirovanja umjesto da je isključuješ.",
   "remote.wokeUp": "PlayStation je uključena",
-  "remote.wakeFailed": "PlayStation se nije uključila. Je li uključivanje s mreže dopušteno u njezinim postavkama stanja mirovanja?"
+  "remote.wakeFailed": "PlayStation se nije uključila. Je li uključivanje s mreže dopušteno u njezinim postavkama stanja mirovanja?",
+  "remote.pinTitle": "Upiši pristupni kod za PS5",
+  "remote.pinBody": "4 znamenke korisnika na konzoli. Idu samo na PS5.",
+  "remote.connecting": "Povezivanje s %1",
+  "remote.waking": "PS5 se uključuje, 10 do 30 sekundi",
+  "remote.connectingBody": "Slika se pojavljuje za trenutak",
+  "remote.sessionEnded": "Remote Play je završio sa strane konzole"
 }

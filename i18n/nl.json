@@ -229,5 +229,11 @@
   "remote.turnOnDetail": "nog geen stream",
   "remote.offHint": "Helemaal uit? Om hem van hieruit aan te zetten, sta het eenmalig toe op de PS5: Instellingen, Systeem, Energiebesparing, Functies beschikbaar in rustmodus, en zet daar Verbonden blijven met internet en Inschakelen van PS5 via netwerk toestaan aan. Zet hem in rustmodus in plaats van uit.",
   "remote.wokeUp": "De PlayStation staat aan",
-  "remote.wakeFailed": "De PlayStation ging niet aan. Is inschakelen via het netwerk toegestaan in de instellingen voor rustmodus?"
+  "remote.wakeFailed": "De PlayStation ging niet aan. Is inschakelen via het netwerk toegestaan in de instellingen voor rustmodus?",
+  "remote.pinTitle": "Typ de toegangscode van je PS5",
+  "remote.pinBody": "De 4 cijfers van de gebruiker op de console. Ze gaan alleen naar de PS5.",
+  "remote.connecting": "Verbinden met %1",
+  "remote.waking": "De PS5 wordt aangezet, 10 tot 30 seconden",
+  "remote.connectingBody": "Het beeld verschijnt zo",
+  "remote.sessionEnded": "Remote Play is beëindigd aan de kant van de console"
 }

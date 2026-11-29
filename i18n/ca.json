@@ -230,5 +230,11 @@
   "remote.turnOnDetail": "encara sense transmissió",
   "remote.offHint": "Apagada del tot? Per encendre-la des d'aquí, permet-ho una vegada a la PS5: Configuració, Sistema, Estalvi d'energia, Funcions disponibles en mode de repòs, i activa Mantén la connexió a Internet i Permet encendre la PS5 des de la xarxa. Posa-la en mode de repòs en lloc d'apagar-la.",
   "remote.wokeUp": "La PlayStation és encesa",
-  "remote.wakeFailed": "La PlayStation no s'ha encès. Està permès encendre-la des de la xarxa a la configuració del mode de repòs?"
+  "remote.wakeFailed": "La PlayStation no s'ha encès. Està permès encendre-la des de la xarxa a la configuració del mode de repòs?",
+  "remote.pinTitle": "Escriu el codi d'accés de la PS5",
+  "remote.pinBody": "Els 4 dígits de l'usuari a la consola. Només van a la PS5.",
+  "remote.connecting": "Connectant amb %1",
+  "remote.waking": "Encenent la PS5, de 10 a 30 segons",
+  "remote.connectingBody": "La imatge apareix d'aquí a un moment",
+  "remote.sessionEnded": "Remote Play ha acabat des de la consola"
 }

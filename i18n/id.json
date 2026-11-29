@@ -228,5 +228,11 @@
   "remote.turnOnDetail": "belum ada stream",
   "remote.offHint": "Mati total? Agar bisa dinyalakan dari sini, izinkan sekali di PS5: Pengaturan, Sistem, Hemat Daya, Fitur yang Tersedia dalam Mode Istirahat, lalu aktifkan Tetap Terhubung ke Internet dan Aktifkan Menyalakan PS5 dari Jaringan. Taruh di mode istirahat, bukan dimatikan.",
   "remote.wokeUp": "PlayStation menyala",
-  "remote.wakeFailed": "PlayStation tidak menyala. Apakah menyalakan dari jaringan diizinkan di pengaturan mode istirahatnya?"
+  "remote.wakeFailed": "PlayStation tidak menyala. Apakah menyalakan dari jaringan diizinkan di pengaturan mode istirahatnya?",
+  "remote.pinTitle": "Ketik kode sandi PS5-mu",
+  "remote.pinBody": "4 digit pengguna di konsol. Hanya dikirim ke PS5.",
+  "remote.connecting": "Menyambung ke %1",
+  "remote.waking": "Menyalakan PS5, 10 hingga 30 detik",
+  "remote.connectingBody": "Gambar akan muncul sebentar lagi",
+  "remote.sessionEnded": "Remote Play berakhir dari sisi konsol"
 }

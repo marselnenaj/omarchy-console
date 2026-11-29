@@ -218,6 +218,7 @@ def theme_colours():
 
 
 UI_STRINGS = (
+    "remote.pinTitle", "remote.pinBody", "remote.connecting", "remote.waking", "remote.connectingBody",
     "ui.fullscreen", "ui.window", "ui.sharpen", "ui.frames", "ui.framesOff", "ui.record", "ui.stop",
     "ui.save", "ui.sound", "ui.muted", "ui.menu", "ui.quit", "ui.menuClose", "ui.menuNav", "ui.allKeys",
     "ui.keysTitle", "ui.keysClose", "ui.soundFrom", "ui.toastClip", "ui.toastRecording", "ui.openFolder",
@@ -248,6 +249,7 @@ def write_session(card, mode, source, s, strings, show_keys=False):
         "colours": theme_colours(),
         "device": s["consoles"].get(card.get("id", ""), "") if card else "",
         "framegen": s["framegen"],
+        "remote": bool(card.get("remote")),
         "framegenMethod": s.get("framegenMethod", "mvtools"),
         "videos": os.path.join(os.path.expanduser("~/Videos"), "Console"),
         "ui": {key: strings.t(key) for key in UI_STRINGS},
@@ -319,7 +321,8 @@ def mpv_command(card, mode, s, session_path, use_framegen):
     features = mpv_features(binary) if binary != "mpv" else {"live": False, "sdr8": False, "vapoursynth": False}
     fmt = mode["format"] if mode else ""
     upscaling = s["upscaler"] in SHADERS
-    cmd = performance_prefix() + [binary or "mpv", "av://v4l2:" + card["node"],
+    remote_stream = bool(card.get("remote"))
+    cmd = performance_prefix() + [binary or "mpv", "-" if remote_stream else "av://v4l2:" + card["node"],
            "--profile=low-latency", "--no-cache", "--demuxer-readahead-secs=0",
            "--swapchain-depth=1", "--wayland-content-type=game", "--vulkan-swap-mode=mailbox",
            "--no-audio", "--vo=gpu-next", "--gpu-api=vulkan",
@@ -340,7 +343,11 @@ def mpv_command(card, mode, s, session_path, use_framegen):
         # 8-bit swapchain: Hyprland can scan the full-screen window out directly without
         # switching the monitor's bit depth (which caused a black flash).
         cmd.append("--vulkan-sdr-8bit")
-    if mode:
+    if remote_stream:
+        # Remote Play: console-remote-ps writes the console's own video (no re-encode) as NUT on
+        # stdin; software decoding is ~80 ms faster here than the GPU decoders (Fable round 6).
+        cmd += ["--demuxer-lavf-format=nut", "--rebase-start-time=no", "--hwdec=no"]
+    elif mode:
         lavf = "video_size=%dx%d,framerate=%s" % (mode["width"], mode["height"], mode["fps"])
         if fmt in ("MJPG", "JPEG"):
             lavf += ",input_format=mjpeg"
@@ -418,7 +425,46 @@ def closing():
     return os.path.exists(_closing_path())
 
 
-def play():
+def remote_bridge():
+    """console-remote-ps: the PlayStation Remote Play bridge (AGPL, its own program), if built."""
+    path = os.path.expanduser("~/.local/opt/console-capture/remote/console-remote-ps")
+    return path if os.access(path, os.X_OK) else None
+
+
+def remote_control_path():
+    return os.path.join(runtime_dir(), "remote-in")
+
+
+def remote_status_path():
+    return os.path.join(runtime_dir(), "remote-session.json")
+
+
+def _start_bridge(host, nickname):
+    """Start the bridge for one session. Its stdout carries the stream to mpv; its stdin is a
+    FIFO the helper writes to (`pin DIGITS` when the console asks for the login passcode)."""
+    control = remote_control_path()
+    try:
+        os.remove(control)
+    except OSError:
+        pass
+    os.mkfifo(control, 0o600)
+    # Open both ends ourselves: reading would block until a writer appears, and the read end
+    # must stay open so the helper can write at any time.
+    fd = os.open(control, os.O_RDWR | os.O_NONBLOCK)
+    os.set_blocking(fd, True)
+    log = open(os.path.join(state_dir(), "remote-bridge.log"), "w")
+    try:
+        os.remove(remote_status_path())
+    except OSError:
+        pass
+    bridge = subprocess.Popen([remote_bridge(), "--host", host, "--nickname", nickname,
+                               "--status", remote_status_path()],
+                              stdin=fd, stdout=subprocess.PIPE, stderr=log)
+    os.close(fd)
+    return bridge
+
+
+def play(remote_nick=None):
     strings = Strings()
     lock = open(os.path.join(runtime_dir(), "lock"), "w")
     try:
@@ -440,23 +486,39 @@ def play():
     _set_closing(False)  # a player that was killed may have left the mark behind
 
     s = settings_mod.load()
-    card = devices.choose_card(devices.scan(), s["card"])
-    if not card:
-        notify(strings.t("notify.noCard"))
-        return 1
-    source = audio.match_source(audio.list_sources(), card["usbPath"])
-    if not source:
-        notify(strings.t("notify.noSound"))
+    host = ""
+    if remote_nick:
+        # Remote Play in the same window: the bridge brings picture and sound (as its own
+        # "Console" audio stream), everything after the decoder is the capture path.
+        from . import remote
+        linked = next((h for h in remote.status()["ps"]["linked"] if h["nickname"] == remote_nick), None)
+        host = linked["host"] if linked else ""
+        if not host or not remote_bridge():
+            notify(strings.t("remote.psAway"))
+            return 1
+        card = {"name": remote_nick, "node": "-", "id": "remote:" + remote_nick, "usbPath": "", "remote": True}
+        source = ""
+    else:
+        card = devices.choose_card(devices.scan(), s["card"])
+        if not card:
+            notify(strings.t("notify.noCard"))
+            return 1
+        source = audio.match_source(audio.list_sources(), card["usbPath"])
+        if not source:
+            notify(strings.t("notify.noSound"))
     sound = Sound(source)
     units = Units(s["pauseUnits"])
     sound.start()
     units.start()
     screenhdr.restore(runtime_dir())  # a killed player may have left a screen in HDR
     proc = None
+    bridge = None
 
     def finish(*_):
         if proc and proc.poll() is None:
             proc.terminate()
+        if bridge and bridge.poll() is None:
+            bridge.terminate()
         raise SystemExit(0)
     signal.signal(signal.SIGTERM, finish)
     signal.signal(signal.SIGINT, finish)
@@ -474,7 +536,10 @@ def play():
                 screenhdr.restore(runtime_dir())
             if shader_fallback:
                 s["upscaler"], s["antialias"] = "off", "off"
-            mode = devices.choose_mode(devices.parse_formats(devices.list_formats(card["node"])), s["mode"], s["hdr"])
+            if remote_nick:
+                mode = {"format": "NUT", "width": 1920, "height": 1080, "fps": 60.0}
+            else:
+                mode = devices.choose_mode(devices.parse_formats(devices.list_formats(card["node"])), s["mode"], s["hdr"])
             session = write_session(card, mode, source, s, strings, show_keys=first_start)
             first_start = False
             cmd, framegen_on = mpv_command(card, mode, s, session, s["framegen"])
@@ -487,12 +552,32 @@ def play():
             if s["upscaler"] == "dlss" and dlss_ready():
                 env["VKLayer_DLSS5"] = "1"  # the DLSSNR implicit layer picks up mpv's Vulkan swapchain
             with open(os.path.join(state_dir(), "mpv.log"), "w") as log:
-                proc = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=log, env=env)
+                if remote_nick:
+                    bridge = _start_bridge(host, remote_nick)
+                proc = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=log, env=env,
+                                        stdin=bridge.stdout if bridge else None)
+                if bridge:
+                    bridge.stdout.close()  # mpv holds the pipe; the bridge ends when mpv quits
                 if s["replay"]:
                     # The replay buffer records the player window, so it starts once the window is up.
                     threading.Timer(2.5, lambda: recorder.replay_start(card)).start()
                 rc = proc.wait()
             proc = None
+            if bridge:
+                try:
+                    bridge.wait(timeout=3)
+                except subprocess.TimeoutExpired:
+                    bridge.terminate()
+                    try:
+                        bridge.wait(timeout=3)
+                    except subprocess.TimeoutExpired:
+                        bridge.kill()
+                bridge_rc, bridge = bridge.returncode, None
+                if rc not in (10, 11, 12) and bridge_rc not in (0, None, -15):
+                    # The session ended on the console's side (it went to sleep, someone else
+                    # took it over, the network dropped): say so and stop.
+                    notify(strings.t("remote.sessionEnded"))
+                    return 1
             if rc == 10:
                 return 0  # quit: the sound stops before the recorders finish (finally below)
             recorder.replay_stop()  # the window is gone; a restart opens a new one
@@ -514,6 +599,9 @@ def play():
             if quick and not shader_fallback and (s["upscaler"] != "off" or s["antialias"] != "off"):
                 shader_fallback = True
                 notify(strings.t("notify.shaderFailed"))
+                continue
+            if remote_nick:
+                time.sleep(1)
                 continue
             if not os.path.exists(card["node"]):
                 notify(strings.t("notify.cardGone"))

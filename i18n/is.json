@@ -229,5 +229,11 @@
   "remote.turnOnDetail": "enginn straumur enn",
   "remote.offHint": "Alveg slökkt? Til að kveikja á henni héðan skaltu leyfa það einu sinni á PS5: Stillingar, Kerfi, Orkusparnaður, Eiginleikar í boði í hvíldarstillingu, og kveikja á Vera áfram tengd við internetið og Leyfa að kveikja á PS5 í gegnum netið. Settu hana í hvíldarstillingu í stað þess að slökkva.",
   "remote.wokeUp": "Kveikt er á PlayStation",
-  "remote.wakeFailed": "Ekki kviknaði á PlayStation. Er leyft að kveikja í gegnum netið í hvíldarstillingum hennar?"
+  "remote.wakeFailed": "Ekki kviknaði á PlayStation. Er leyft að kveikja í gegnum netið í hvíldarstillingum hennar?",
+  "remote.pinTitle": "Sláðu inn aðgangskóða PS5",
+  "remote.pinBody": "4 tölustafir notandans á leikjatölvunni. Þeir fara aðeins til PS5.",
+  "remote.connecting": "Tengist %1",
+  "remote.waking": "Kveikt á PS5, 10 til 30 sekúndur",
+  "remote.connectingBody": "Myndin birtist eftir smástund",
+  "remote.sessionEnded": "Remote Play lauk frá hlið leikjatölvunnar"
 }

@@ -228,5 +228,11 @@
   "remote.turnOnDetail": "まだ配信なし",
   "remote.offHint": "完全にオフですか? ここから電源を入れるには、PS5 で一度許可してください。設定、システム、省電力設定、レストモード中に使える機能を開き、「インターネットに接続したままにする」と「ネットワークから PS5 の電源を入れられるようにする」をオンにします。電源を切らずにレストモードにしてください。",
   "remote.wokeUp": "PlayStation はオンです",
-  "remote.wakeFailed": "PlayStation の電源が入りませんでした。レストモードの設定でネットワークからの電源オンが許可されていますか?"
+  "remote.wakeFailed": "PlayStation の電源が入りませんでした。レストモードの設定でネットワークからの電源オンが許可されていますか?",
+  "remote.pinTitle": "PS5 のパスコードを入力",
+  "remote.pinBody": "コンソール上のユーザーの 4 桁の数字です。PS5 にのみ送られます。",
+  "remote.connecting": "%1 に接続中",
+  "remote.waking": "PS5 の電源を入れています。10 秒から 30 秒かかります",
+  "remote.connectingBody": "まもなく映像が表示されます",
+  "remote.sessionEnded": "Remote Play はゲーム機側で終了しました"
 }

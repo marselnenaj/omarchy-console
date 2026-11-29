@@ -229,5 +229,11 @@
   "remote.turnOnDetail": "noch ohne Stream",
   "remote.offHint": "Ganz aus? Damit sie sich von hier einschalten lässt, einmal auf der PS5 erlauben: Einstellungen, System, Energiesparmodus, Im Ruhemodus verfügbare Funktionen, dort Mit dem Internet verbunden bleiben und Einschalten der PS5 über das Netzwerk aktivieren. Dann in den Ruhemodus statt ausschalten.",
   "remote.wokeUp": "Die PlayStation ist an",
-  "remote.wakeFailed": "Die PlayStation ist nicht angegangen. Ist Einschalten über das Netzwerk im Ruhemodus erlaubt?"
+  "remote.wakeFailed": "Die PlayStation ist nicht angegangen. Ist Einschalten über das Netzwerk im Ruhemodus erlaubt?",
+  "remote.pinTitle": "Code deiner PS5 eingeben",
+  "remote.pinBody": "Die 4 Ziffern des Benutzers auf der Konsole. Sie gehen nur an die PS5.",
+  "remote.connecting": "Verbinde mit %1",
+  "remote.waking": "PS5 wird eingeschaltet, 10 bis 30 Sekunden",
+  "remote.connectingBody": "Das Bild kommt gleich",
+  "remote.sessionEnded": "Remote Play wurde von der Konsole beendet"
 }

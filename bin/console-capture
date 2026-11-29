@@ -49,6 +49,19 @@ def running():
         return True
 
 
+def remote_session():
+    """The bridge's last status line while a Remote Play session runs in the player."""
+    try:
+        with open(player.remote_status_path(), encoding="utf-8") as handle:
+            lines = [line for line in handle.read().splitlines() if line.strip()]
+        data = json.loads(lines[-1]) if lines else {}
+    except (OSError, ValueError):
+        return None
+    keep = ("phase", "ended", "reason", "rtt_ms", "fps", "mbit", "frames_lost", "controllers",
+            "login_pin_wanted", "width", "height", "codec")
+    return {k: data.get(k) for k in keep}
+
+
 def live_stats():
     def get(name):
         reply = player.ipc(["get_property", name])
@@ -101,6 +114,7 @@ def status():
         # Remote Play is offered when no capture card is plugged in (searching the network costs
         # under a second, cached for 8 s).
         "remote": remote.status(discover=card is None),
+        "remoteSession": remote_session(),
         "audio": source,
         "console": s["consoles"].get(card["id"], "") if card else "",
         "running": is_running,
@@ -212,8 +226,20 @@ def remote_cmd(args):
         player.notify(strings.t("remote.wokeUp") if ok else strings.t("remote.wakeFailed"))
         return 0 if ok else 1
     if what == "play" and kind == "ps" and len(args) > 2:
-        background("_play", "ps", args[2])
+        if player.remote_bridge():
+            start_detached(args[2])  # the same Console window as the capture card
+        else:
+            background("_play", "ps", args[2])  # fallback: chiaki-ng's own window
         return 0
+    if what == "pin" and len(args) > 1 and re.fullmatch(r"\d{4,8}", args[1]):
+        # The console asks for the user's login passcode: hand it to the running bridge only.
+        try:
+            fd = os.open(player.remote_control_path(), os.O_WRONLY | os.O_NONBLOCK)
+            os.write(fd, ("pin %s\n" % args[1]).encode())
+            os.close(fd)
+            return 0
+        except OSError:
+            return 1
     if what == "_play" and kind == "ps":
         ok = remote.play_ps(args[2], s["fullscreen"])
         if not ok:
@@ -228,13 +254,14 @@ def remote_cmd(args):
     return 2
 
 
-def start_detached():
+def start_detached(remote_nick=None):
     if running() and not player.closing():
         player.focus()
         return
     # The player's own errors go to player.log next to mpv.log, for bug reports.
+    extra = ["--remote", remote_nick] if remote_nick else []
     with open(os.path.join(player.state_dir(), "player.log"), "w") as log:
-        subprocess.Popen([os.path.realpath(__file__), "play"], start_new_session=True,
+        subprocess.Popen([os.path.realpath(__file__), "play"] + extra, start_new_session=True,
                          stdin=subprocess.DEVNULL, stdout=log, stderr=log)
 
 
@@ -370,9 +397,11 @@ def main(argv):
             try:
                 os.execvp("systemd-run", ["systemd-run", "--user", "--scope", "--quiet", "--collect",
                                           "-p", "CPUWeight=10000", "-p", "IOWeight=1000",
-                                          os.path.realpath(__file__), "play"])
+                                          os.path.realpath(__file__), "play"] + argv[2:])
             except OSError:
                 pass  # no systemd user session: play without it
+        if len(argv) > 3 and argv[2] == "--remote":
+            return player.play(remote_nick=argv[3])
         return player.play()
     if cmd == "open":
         start_detached()

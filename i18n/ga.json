@@ -232,5 +232,11 @@
   "remote.turnOnDetail": "gan sruth fós",
   "remote.offHint": "As go hiomlán? Chun é a chur air as seo, ceadaigh é uair amháin ar an PS5: Socruithe, Córas, Sábháil Cumhachta, Gnéithe atá ar fáil sa Mhodh Scíthe, agus cuir Fan Ceangailte leis an Idirlíon agus Cumasaigh PS5 a Chur Air ón Líonra air. Cuir i modh scíthe é in ionad é a mhúchadh.",
   "remote.wokeUp": "Tá an PlayStation air",
-  "remote.wakeFailed": "Níor chuir an PlayStation air. An bhfuil cead é a chur air ón líonra ina shocruithe modh scíthe?"
+  "remote.wakeFailed": "Níor chuir an PlayStation air. An bhfuil cead é a chur air ón líonra ina shocruithe modh scíthe?",
+  "remote.pinTitle": "Clóscríobh paschód do PS5",
+  "remote.pinBody": "4 dhigit an úsáideora ar an gconsól. Téann siad chuig an PS5 amháin.",
+  "remote.connecting": "Ag nascadh le %1",
+  "remote.waking": "Ag cur an PS5 air, 10 go 30 soicind",
+  "remote.connectingBody": "Beidh an pictiúr le feiceáil i gceann nóiméid",
+  "remote.sessionEnded": "Chríochnaigh Remote Play ar thaobh an chonsóil"
 }

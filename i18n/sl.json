@@ -231,5 +231,11 @@
   "remote.turnOnDetail": "še brez pretoka",
   "remote.offHint": "Popolnoma izklopljena? Da jo lahko vklopiš od tu, to enkrat dovoli na PS5: Nastavitve, Sistem, Varčevanje z energijo, Funkcije, na voljo v načinu mirovanja, in vklopi Ostani povezan z internetom in Omogoči vklop PS5 iz omrežja. Namesto izklopa jo daj v način mirovanja.",
   "remote.wokeUp": "PlayStation je vklopljena",
-  "remote.wakeFailed": "PlayStation se ni vklopila. Ali je vklop iz omrežja dovoljen v nastavitvah načina mirovanja?"
+  "remote.wakeFailed": "PlayStation se ni vklopila. Ali je vklop iz omrežja dovoljen v nastavitvah načina mirovanja?",
+  "remote.pinTitle": "Vnesi geslo za PS5",
+  "remote.pinBody": "4 števke uporabnika na konzoli. Gredo samo na PS5.",
+  "remote.connecting": "Povezovanje z %1",
+  "remote.waking": "Vklapljanje PS5, 10 do 30 sekund",
+  "remote.connectingBody": "Slika se bo kmalu prikazala",
+  "remote.sessionEnded": "Remote Play se je končal na strani konzole"
 }

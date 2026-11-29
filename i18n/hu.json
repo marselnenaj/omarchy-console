@@ -229,5 +229,11 @@
   "remote.turnOnDetail": "még nincs közvetítés",
   "remote.offHint": "Teljesen ki van kapcsolva? Hogy innen be lehessen kapcsolni, engedélyezd egyszer a PS5-ön: Beállítások, Rendszer, Energiatakarékosság, Pihenő módban elérhető funkciók, majd kapcsold be az Internetkapcsolat megtartása és a PS5 bekapcsolásának engedélyezése hálózatról opciót. Kikapcsolás helyett tedd pihenő módba.",
   "remote.wokeUp": "A PlayStation be van kapcsolva",
-  "remote.wakeFailed": "A PlayStation nem kapcsolt be. Engedélyezve van a hálózatról történő bekapcsolás a pihenő mód beállításaiban?"
+  "remote.wakeFailed": "A PlayStation nem kapcsolt be. Engedélyezve van a hálózatról történő bekapcsolás a pihenő mód beállításaiban?",
+  "remote.pinTitle": "Írd be a PS5 jelkódját",
+  "remote.pinBody": "A konzolon lévő felhasználó 4 számjegye. Csak a PS5-nek mennek el.",
+  "remote.connecting": "Csatlakozás: %1",
+  "remote.waking": "A PS5 bekapcsol, 10–30 másodperc",
+  "remote.connectingBody": "A kép mindjárt megjelenik",
+  "remote.sessionEnded": "A Remote Play a konzol oldalán véget ért"
 }

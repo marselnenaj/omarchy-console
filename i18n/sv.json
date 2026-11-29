@@ -229,5 +229,11 @@
   "remote.turnOnDetail": "ingen ström ännu",
   "remote.offHint": "Helt avstängd? För att kunna slå på den härifrån, tillåt det en gång på PS5: Inställningar, System, Strömsparläge, Funktioner tillgängliga i vänteläge, och slå på Förbli ansluten till internet och Aktivera start av PS5 från nätverk. Ställ den i vänteläge i stället för att stänga av den.",
   "remote.wokeUp": "PlayStation är på",
-  "remote.wakeFailed": "PlayStation startade inte. Är start från nätverket tillåten i inställningarna för vänteläge?"
+  "remote.wakeFailed": "PlayStation startade inte. Är start från nätverket tillåten i inställningarna för vänteläge?",
+  "remote.pinTitle": "Skriv in lösenkoden till din PS5",
+  "remote.pinBody": "De 4 siffrorna för användaren på konsolen. De skickas bara till PS5.",
+  "remote.connecting": "Ansluter till %1",
+  "remote.waking": "PS5 slås på, 10 till 30 sekunder",
+  "remote.connectingBody": "Bilden visas om ett ögonblick",
+  "remote.sessionEnded": "Remote Play avslutades från konsolens sida"
 }

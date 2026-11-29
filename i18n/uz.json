@@ -229,5 +229,11 @@
   "remote.turnOnDetail": "hali translyatsiya yoʻq",
   "remote.offHint": "Butunlay oʻchiqmi? Uni bu yerdan yoqish uchun PS5 da bir marta ruxsat bering: Sozlamalar, Tizim, Quvvat tejash, Dam olish rejimida mavjud funksiyalar, soʻng Internetga ulangan holda qolish va PS5 ni tarmoqdan yoqishga ruxsat berish ni yoqing. Oʻchirish oʻrniga uni dam olish rejimiga qoʻying.",
   "remote.wokeUp": "PlayStation yoqilgan",
-  "remote.wakeFailed": "PlayStation yoqilmadi. Dam olish rejimi sozlamalarida tarmoqdan yoqishga ruxsat berilganmi?"
+  "remote.wakeFailed": "PlayStation yoqilmadi. Dam olish rejimi sozlamalarida tarmoqdan yoqishga ruxsat berilganmi?",
+  "remote.pinTitle": "PS5 parolini yozing",
+  "remote.pinBody": "Konsoldagi foydalanuvchining 4 raqami. Ular faqat PS5 ga boradi.",
+  "remote.connecting": "%1 ga ulanmoqda",
+  "remote.waking": "PS5 yoqilmoqda, 10 dan 30 soniyagacha",
+  "remote.connectingBody": "Tasvir bir zumda paydo boʻladi",
+  "remote.sessionEnded": "Remote Play konsol tomonidan tugatildi"
 }

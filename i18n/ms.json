@@ -228,5 +228,11 @@
   "remote.turnOnDetail": "belum ada strim",
   "remote.offHint": "Mati sepenuhnya? Untuk menghidupkannya dari sini, benarkan sekali pada PS5: Tetapan, Sistem, Penjimatan Kuasa, Ciri Tersedia dalam Mod Rehat, kemudian hidupkan Kekal Bersambung ke Internet dan Dayakan Menghidupkan PS5 daripada Rangkaian. Letakkan dalam mod rehat dan bukannya mematikannya.",
   "remote.wokeUp": "PlayStation sudah hidup",
-  "remote.wakeFailed": "PlayStation tidak hidup. Adakah menghidupkan daripada rangkaian dibenarkan dalam tetapan mod rehatnya?"
+  "remote.wakeFailed": "PlayStation tidak hidup. Adakah menghidupkan daripada rangkaian dibenarkan dalam tetapan mod rehatnya?",
+  "remote.pinTitle": "Taip kod laluan PS5 anda",
+  "remote.pinBody": "4 digit pengguna pada konsol. Ia hanya dihantar ke PS5.",
+  "remote.connecting": "Menyambung ke %1",
+  "remote.waking": "Menghidupkan PS5, 10 hingga 30 saat",
+  "remote.connectingBody": "Gambar akan muncul sebentar lagi",
+  "remote.sessionEnded": "Remote Play ditamatkan di pihak konsol"
 }

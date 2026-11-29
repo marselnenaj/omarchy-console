@@ -230,5 +230,11 @@
   "remote.turnOnDetail": "vēl nav straumes",
   "remote.offHint": "Pilnībā izslēgta? Lai to varētu ieslēgt no šejienes, vienreiz atļauj to PS5: Iestatījumi, Sistēma, Enerģijas taupīšana, Funkcijas, kas pieejamas atpūtas režīmā, un ieslēdz Palikt savienotam ar internetu un Iespējot PS5 ieslēgšanu no tīkla. Izslēgšanas vietā pārslēdz to atpūtas režīmā.",
   "remote.wokeUp": "PlayStation ir ieslēgta",
-  "remote.wakeFailed": "PlayStation neieslēdzās. Vai atpūtas režīma iestatījumos ir atļauta ieslēgšana no tīkla?"
+  "remote.wakeFailed": "PlayStation neieslēdzās. Vai atpūtas režīma iestatījumos ir atļauta ieslēgšana no tīkla?",
+  "remote.pinTitle": "Ievadi PS5 piekļuves kodu",
+  "remote.pinBody": "4 cipari lietotājam konsolē. Tie tiek sūtīti tikai uz PS5.",
+  "remote.connecting": "Savienojas ar %1",
+  "remote.waking": "PS5 tiek ieslēgta, 10 līdz 30 sekundes",
+  "remote.connectingBody": "Attēls parādīsies pēc brīža",
+  "remote.sessionEnded": "Remote Play beidzās konsoles pusē"
 }

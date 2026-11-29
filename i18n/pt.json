@@ -230,5 +230,11 @@
   "remote.turnOnDetail": "ainda sem transmissão",
   "remote.offHint": "Completamente desligada? Para a ligar a partir daqui, permite isso uma vez na PS5: Definições, Sistema, Poupança de Energia, Funcionalidades Disponíveis em Modo de Repouso, e ativa Manter Ligação à Internet e Ativar Ligar a PS5 a partir da Rede. Coloca-a em modo de repouso em vez de a desligar.",
   "remote.wokeUp": "A PlayStation está ligada",
-  "remote.wakeFailed": "A PlayStation não ligou. Ligar a partir da rede está permitido nas definições do modo de repouso?"
+  "remote.wakeFailed": "A PlayStation não ligou. Ligar a partir da rede está permitido nas definições do modo de repouso?",
+  "remote.pinTitle": "Escreve o código de acesso da tua PS5",
+  "remote.pinBody": "Os 4 dígitos do utilizador na consola. Vão só para a PS5.",
+  "remote.connecting": "A ligar a %1",
+  "remote.waking": "A ligar a PS5, 10 a 30 segundos",
+  "remote.connectingBody": "A imagem aparece daqui a pouco",
+  "remote.sessionEnded": "O Remote Play foi terminado pela consola"
 }

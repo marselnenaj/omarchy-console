@@ -228,5 +228,11 @@
   "remote.turnOnDetail": "chưa có luồng",
   "remote.offHint": "Tắt hẳn rồi? Để bật nó từ đây, hãy cho phép một lần trên PS5: Cài đặt, Hệ thống, Tiết kiệm điện, Các tính năng khả dụng ở chế độ nghỉ, rồi bật Duy trì kết nối Internet và Bật cho phép bật PS5 từ mạng. Hãy đặt nó vào chế độ nghỉ thay vì tắt hẳn.",
   "remote.wokeUp": "PlayStation đã bật",
-  "remote.wakeFailed": "PlayStation không bật. Cài đặt chế độ nghỉ có cho phép bật từ mạng không?"
+  "remote.wakeFailed": "PlayStation không bật. Cài đặt chế độ nghỉ có cho phép bật từ mạng không?",
+  "remote.pinTitle": "Nhập mật mã PS5 của bạn",
+  "remote.pinBody": "4 chữ số của người dùng trên máy console. Chúng chỉ được gửi tới PS5.",
+  "remote.connecting": "Đang kết nối với %1",
+  "remote.waking": "Đang bật PS5, 10 đến 30 giây",
+  "remote.connectingBody": "Hình ảnh sẽ hiện ra trong giây lát",
+  "remote.sessionEnded": "Remote Play đã kết thúc từ phía máy console"
 }

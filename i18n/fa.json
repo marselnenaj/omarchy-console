@@ -229,5 +229,11 @@
   "remote.turnOnDetail": "هنوز پخشی نیست",
   "remote.offHint": "کاملاً خاموش است؟ برای روشن کردن از اینجا، یک بار روی PS5 اجازه بده: Settings, System, Power Saving, Features Available in Rest Mode، سپس Stay Connected to the Internet و Enable Turning On PS5 from Network را روشن کن. به‌جای خاموش کردن، آن را در حالت استراحت بگذار.",
   "remote.wokeUp": "PlayStation روشن است",
-  "remote.wakeFailed": "PlayStation روشن نشد. آیا روشن شدن از شبکه در تنظیمات حالت استراحتش مجاز است؟"
+  "remote.wakeFailed": "PlayStation روشن نشد. آیا روشن شدن از شبکه در تنظیمات حالت استراحتش مجاز است؟",
+  "remote.pinTitle": "رمز عبور PS5 خود را بنویس",
+  "remote.pinBody": "۴ رقم کاربر روی کنسول. فقط به PS5 فرستاده می‌شوند.",
+  "remote.connecting": "در حال اتصال به %1",
+  "remote.waking": "PS5 در حال روشن شدن است، ۱۰ تا ۳۰ ثانیه",
+  "remote.connectingBody": "تصویر چند لحظه دیگر ظاهر می‌شود",
+  "remote.sessionEnded": "Remote Play از سمت کنسول پایان یافت"
 }
