@@ -1,0 +1,18 @@
+diff --git i/lib/src/streamconnection.c w/lib/src/streamconnection.c
+index afa1a60..deecb60 100644
+--- i/lib/src/streamconnection.c
++++ w/lib/src/streamconnection.c
+@@ -1226,6 +1226,13 @@ static ChiakiErrorCode stream_connection_send_disconnect(ChiakiStreamConnection
+ 
+ 	buf_size = stream.bytes_written;
+ 	ChiakiErrorCode err = chiaki_takion_send_message_data(&stream_connection->takion, 1, 1, buf, buf_size, NULL);
++	// Console: one datagram, no retry. Lost on Wi-Fi, the console holds the session for a
++	// minute and the next start finds it busy; two more copies cost nothing.
++	for(int i = 0; i < 2; i++)
++	{
++		usleep(10000);
++		chiaki_takion_send_message_data(&stream_connection->takion, 1, 1, buf, buf_size, NULL);
++	}
+ 
+ 	return err;
+ }

@@ -420,7 +420,10 @@ def mpv_command(card, mode, s, session_path, use_framegen):
         else:
             cmd += LIVE_TIMING
     else:
-        if features["live"]:
+        # vf live drops frames older than the freshest it has seen: right for a capture card,
+        # whose frames all arrive equally fresh, but on a network stream the normal Wi-Fi jitter
+        # made it throw away most frames (2480 of 2924 on a MacBook) and the picture stood still.
+        if features["live"] and not remote_stream:
             cmd.append("--vf=@live:live")
         cmd += LIVE_TIMING
     if hdr_in:
