@@ -58,6 +58,7 @@ static struct
 {
 	const char *host, *nickname, *conf, *status_path, *format, *passcode_file, *selftest_hold;
 	int width, height, fps, bitrate;
+	double loss_report_max;   // the highest packet loss told to the console (it lowers its bitrate on loss)
 	ChiakiCodec codec;
 	bool no_audio, no_pads, verbose, sleep_on_exit, no_wake, motion, probe, no_haptics, list_pads;
 	const char *selftest_effects;
@@ -1573,6 +1574,8 @@ static void usage(void)
 		"                       (libchiaki sends any size; the status file shows what the console sends)\n"
 		"  --fps N              60 (default) or 30\n"
 		"  --codec NAME         hevc (default on a PS5), h264, hevc-hdr\n"
+		"  --loss-report PCT    highest packet loss reported to the console, 1 to 100 (default 5).\n"
+		"                       Higher lets the console lower its bitrate on a lossy link (Wi-Fi).\n"
 		"  --bitrate MBIT       2 to 100; default 15 at 1080p (10, 6, 2 below), 30 above 1080p\n"
 		"  --format NAME        nut (default), matroska or mpegts\n"
 		"  --status FILE        a line of JSON about the session, rewritten every second\n"
@@ -1592,7 +1595,7 @@ int main(int argc, char **argv)
 {
 	static const struct option longopts[] = {
 		{ "host", 1, 0, 'h' }, { "nickname", 1, 0, 'n' }, { "conf", 1, 0, 'c' }, { "resolution", 1, 0, 'r' }, { "fps", 1, 0, 'f' },
-		{ "codec", 1, 0, 'C' }, { "bitrate", 1, 0, 'b' }, { "format", 1, 0, 'F' }, { "status", 1, 0, 's' }, { "passcode-file", 1, 0, 'p' },
+		{ "codec", 1, 0, 'C' }, { "loss-report", 1, 0, 'L' }, { "bitrate", 1, 0, 'b' }, { "format", 1, 0, 'F' }, { "status", 1, 0, 's' }, { "passcode-file", 1, 0, 'p' },
 		{ "no-audio", 0, 0, 1 }, { "no-controllers", 0, 0, 2 }, { "verbose", 0, 0, 3 }, { "sleep-on-exit", 0, 0, 4 }, { "no-wake", 0, 0, 5 },
 		{ "wake-timeout", 1, 0, 6 }, { "no-motion", 0, 0, 7 }, { "help", 0, 0, 8 }, { "probe", 0, 0, 9 }, { "selftest-video", 1, 0, 10 }, { "selftest-audio", 1, 0, 11 }, { "audio", 1, 0, 12 }, { "selftest-hold", 1, 0, 13 }, { "no-haptics", 0, 0, 14 }, { "selftest-effects", 1, 0, 15 }, { "list-controllers", 0, 0, 16 }, { 0, 0, 0, 0 } };
 	bool codec_given = false;
@@ -1608,6 +1611,7 @@ int main(int argc, char **argv)
 			case 'C': codec_given = true;
 				opt.codec = !strcmp(optarg, "h264") ? CHIAKI_CODEC_H264 : !strcmp(optarg, "hevc-hdr") ? CHIAKI_CODEC_H265_HDR : CHIAKI_CODEC_H265; break;
 			case 'b': opt.bitrate = atoi(optarg); break;
+			case 'L': opt.loss_report_max = atof(optarg) / 100.0; break;
 			case 'F': opt.format = optarg; break;
 			case 's': opt.status_path = optarg; break;
 			case 'p': opt.passcode_file = optarg; break;
@@ -1650,6 +1654,11 @@ int main(int argc, char **argv)
 	if(strcmp(opt.format, "nut") && strcmp(opt.format, "matroska") && strcmp(opt.format, "mpegts"))
 	{
 		usage();
+		return EXIT_USAGE;
+	}
+	if(opt.loss_report_max && (opt.loss_report_max < 0.01 || opt.loss_report_max > 1.0))
+	{
+		say("--loss-report is a percentage, 1 to 100");
 		return EXIT_USAGE;
 	}
 	if(opt.bitrate && (opt.bitrate < 2 || opt.bitrate > 100))
@@ -1948,7 +1957,7 @@ int main(int argc, char **argv)
 	}
 	info.enable_dualsense = dualsense_mode;
 	info.enable_idr_on_fec_failure = true;
-	info.packet_loss_max = 0.05;
+	info.packet_loss_max = opt.loss_report_max > 0 ? opt.loss_report_max : 0.05;
 
 	// A restart right after the last stream finds the console still holding it ("Remote Play is
 	// already in use"); it lets go within about a minute, so wait and ask again.

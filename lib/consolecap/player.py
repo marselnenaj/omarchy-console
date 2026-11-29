@@ -477,6 +477,20 @@ def _ping_p95(host, count=40):
     return times[min(len(times) - 1, int(len(times) * 0.95))]
 
 
+def _is_cable(host):
+    dev = _route_device(host)
+    return bool(dev) and not dev.startswith("tailscale") and not os.path.exists("/sys/class/net/%s/wireless" % dev)
+
+
+def _lost_most_frames():
+    try:
+        with open(remote_status_path(), encoding="utf-8") as handle:
+            st = json.load(handle)
+    except (OSError, ValueError):
+        return False
+    return st.get("frames_lost", 0) > max(30, st.get("frames", 0) // 4)
+
+
 def auto_bitrate(host):
     """Pick the Remote Play bitrate from the path to the console (the PS5 keeps it for the
     whole session): cable 100 (the bridge maximum), Tailscale 30, Wi-Fi by its jitter.
@@ -498,7 +512,7 @@ def auto_bitrate(host):
     return 10, "wifi %.0f ms" % p95
 
 
-def _start_bridge(host, nickname, bitrate=100):
+def _start_bridge(host, nickname, bitrate=100, loss_report=5):
     """Start the bridge for one session. Its stdout carries the stream to mpv; its stdin is a
     FIFO the helper writes to (`pin DIGITS` when the console asks for the login passcode)."""
     control = remote_control_path()
@@ -518,7 +532,7 @@ def _start_bridge(host, nickname, bitrate=100):
     except OSError:
         pass
     args = [remote_bridge(), "--host", host, "--nickname", nickname, "--status", remote_status_path(),
-            "--resolution", "1080", "--bitrate", str(bitrate)]
+            "--resolution", "1080", "--bitrate", str(bitrate), "--loss-report", str(loss_report)]
     if os.path.exists(passcode_path()):
         args += ["--passcode-file", passcode_path()]
     bridge = subprocess.Popen(args,
@@ -591,6 +605,7 @@ def play(remote_nick=None):
 
     shader_fallback = False
     first_start = True
+    rate_cap, drops, bridge_started, rate = 0, 0, 0.0, None  # Remote Play: bitrate after a drop
     try:
         while True:
             s = settings_mod.load()
@@ -620,11 +635,18 @@ def play(remote_nick=None):
             with open(os.path.join(state_dir(), "mpv.log"), "w") as log:
                 if remote_nick:
                     rate = s.get("remoteBitrate", "auto")
+                    path = "cable" if _is_cable(host) else "air"
                     if rate == "auto":
                         rate, why = auto_bitrate(host)
+                        if rate_cap:
+                            rate, why = min(rate, rate_cap), why + ", lowered after a drop"
                         with open(os.path.join(state_dir(), "remote-bitrate.txt"), "w") as note:
                             note.write("%d Mbit/s, %s\n" % (rate, why))
-                    bridge = _start_bridge(host, remote_nick, rate)
+                    # Over Wi-Fi or the internet, tell the console the real loss (up to 25%) so it
+                    # lowers its bitrate while the link is bad and raises it again afterwards;
+                    # on a cable keep reporting at most 5%, so it never drops quality for a hiccup.
+                    bridge = _start_bridge(host, remote_nick, rate, 5 if path == "cable" else 25)
+                    bridge_started = time.monotonic()
                 proc = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=log, env=env,
                                         stdin=bridge.stdout if bridge else None)
                 if bridge:
@@ -645,6 +667,13 @@ def play(remote_nick=None):
                         bridge.kill()
                 bridge_rc, bridge = bridge.returncode, None
                 if rc not in (10, 11, 12) and bridge_rc not in (0, None, -15):
+                    # Lost early on a lossy link at a bitrate the link could not carry: start
+                    # again at half (twice at most, not below 10 Mbit/s).
+                    if (s.get("remoteBitrate", "auto") == "auto" and isinstance(rate, int) and rate > 10
+                            and drops < 2 and time.monotonic() - bridge_started < 60 and _lost_most_frames()):
+                        drops += 1
+                        rate_cap = max(10, rate // 2)
+                        continue
                     # The session ended on the console's side (it went to sleep, someone else
                     # took it over, the network dropped): say so and stop.
                     notify(strings.t("remote.sessionEnded"))
