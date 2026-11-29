@@ -175,9 +175,11 @@ panel shows **Remote Play**; with a card, open it from **Play over your network*
   **Play** opens it on your consoles; the first time, sign in with your Microsoft account.
 - **Xbox Cloud Gaming**: Game Pass games with no console at all, from the same app.
 
-The stream is 1080p at 60 fps (the PS5's own Remote Play maximum; it refuses 1440p and 2160p)
-at 100 Mbit/s, set with `remoteBitrate` (lower it, say to 30, over a slow connection away from
-home). When the PS5 asks for its user's login passcode, type it into the window; with
+The stream is 1080p at 60 fps (the PS5's own Remote Play maximum; it refuses 1440p and 2160p).
+The bitrate is picked before each start from the path to the console: 100 Mbit/s over a cable,
+10 to 30 over Wi-Fi depending on how even it is, 30 through Tailscale. Set `remoteBitrate` to a
+number to fix it. When the link drops, the window connects again by itself, and a PS5 still
+busy with the last stream is retried until it is free. When the PS5 asks for its user's login passcode, type it into the window; with
 `R` it is remembered for this user only (`~/.config/console-capture/ps5-passcode`, readable by
 nobody else), and Settings can forget it.
 
@@ -222,7 +224,11 @@ network, and only its Remote Play ports:
    ```
 
    Leave it off on computers that stay at home: Linux would send the stream the long way
-   through the device at home.
+   through the device at home. For a laptop that is sometimes at home and sometimes away, set
+   `"autoRoutes": true` in Console's settings: before each start Console asks the console over
+   the local network and turns "accept routes" off at home and on away (this needs
+   `sudo tailscale set --operator=$USER` once). Leave it off if you reach other networks
+   through Tailscale routes from home.
 
 Console then reaches the console by its home address (it remembers it from home), wakes it and
 streams it; the panel shows "via Tailscale". Expect more delay than at home, and look for a direct
@@ -262,6 +268,9 @@ The panel covers the everyday ones. All of them live in `~/.config/console-captu
 | `lagGuard` | `true`, `false` | clear backed-up frames by itself |
 | `replay` | `true`, `false` | keep the last 30 seconds while playing |
 | `hdr` | `true`, `false` | HDR10 from the card, or SDR expanded to HDR |
+| `captureCard` | `auto`, `on`, `off` | `off` hides the capture card parts for Remote Play only; `auto` hides them until a card has been plugged in once |
+| `remoteBitrate` | `"auto"`, or `2` to `100` | Remote Play bitrate in Mbit/s |
+| `autoRoutes` | `true`, `false` | switch Tailscale "accept routes" by itself, see [Away from home](#away-from-home-with-tailscale) |
 
 ## When something is off
 

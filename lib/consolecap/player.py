@@ -284,8 +284,9 @@ def performance_prefix():
             cores = handle.read().strip()
     except OSError:
         pass
-    if not cores:
+    if not cores and os.uname().machine in ("aarch64", "arm64"):
         # ARM big.LITTLE (Apple M1 under Asahi): the cpufreq policies with the highest top speed.
+        # Not on x86: AMD's preferred cores differ by a few MHz and would pin it to one or two.
         try:
             base = "/sys/devices/system/cpu/cpufreq"
             pol = {}
@@ -660,7 +661,8 @@ def play(remote_nick=None):
             with open(os.path.join(state_dir(), "mpv.log"), "w") as log:
                 if remote_nick:
                     from . import remote as remote_mod
-                    remote_mod.prefer_direct(host)   # at home directly, away through Tailscale
+                    if s.get("autoRoutes"):
+                        remote_mod.prefer_direct(host)   # at home directly, away through Tailscale
                     rate = s.get("remoteBitrate", "auto")
                     if rate == "auto":
                         rate, why = auto_bitrate(host)

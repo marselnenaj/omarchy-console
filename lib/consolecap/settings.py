@@ -36,6 +36,10 @@ DEFAULTS = {
     # Mbit/s for PlayStation Remote Play at 1080p60, or "auto": measured before each start
     # (cable 100, the bridge maximum; Wi-Fi 10 to 30 by its jitter; Tailscale 30).
     "remoteBitrate": "auto",
+    # Switch this computer's Tailscale "accept routes" before each Remote Play start: off when
+    # the console answers on the local network, on when it does not. Opt-in, since it is a
+    # setting for the whole computer.
+    "autoRoutes": False,
 }
 
 
@@ -59,7 +63,7 @@ def clean(raw):
         s["consoles"] = {str(k)[:200]: v for k, v in raw["consoles"].items() if v in CONSOLES}
     if raw.get("upscaler") in UPSCALERS:
         s["upscaler"] = raw["upscaler"]
-    for key in ("framegen", "fullscreen", "autoOpen", "lagGuard", "replay", "hdr"):
+    for key in ("framegen", "fullscreen", "autoOpen", "lagGuard", "replay", "hdr", "autoRoutes"):
         if isinstance(raw.get(key), bool):
             s[key] = raw[key]
     aa = raw.get("antialias")

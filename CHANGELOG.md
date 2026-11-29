@@ -1,12 +1,23 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 (2026-11-29)
 
 - PlayStation Remote Play in the Console window (a bridge on chiaki-ng's library,
   AGPL, built by Install): the window's overlay, keys, upscaling, frame generation
-  and recording work as with a capture card; 1080p60 at 100 Mbit/s; the login
-  passcode is typed into the window and can be remembered; clips record only the
-  game's sound.
+  and recording work as with a capture card; 1080p60; the login passcode is typed
+  into the window and can be remembered; clips record only the game's sound.
+- Remote Play over Wi-Fi and Tailscale holds up: the bitrate is picked from the
+  path to the console (cable 100, Wi-Fi 10 to 30 by its jitter, Tailscale 30), a
+  4 MB stream socket buffer and a memory queue to the player stop packet loss, a
+  latency guard drops a backlog until the next key frame instead of falling
+  behind, the window reconnects by itself after a drop, and a PS5 still busy with
+  the last stream is retried until it is free.
+- Remote only mode: without a capture card the panel shows the PS5 as its picture
+  and hides the card parts (`captureCard` auto, on or off). The panel fits smaller
+  laptop screens and closes when the game window opens.
+- Laptops with ARM big.LITTLE CPUs (Apple Silicon under Asahi): the player runs on
+  the performance cores with two decoder threads.
+- Optional `autoRoutes`: a laptop takes the direct way at home and Tailscale away.
 - Remote Play without a capture card: PlayStation 5 and 4 through chiaki-ng, Xbox
   and Xbox Cloud Gaming through Greenlight, installed by Console (pinned releases,
   SHA-256 checked), with a guided link in the panel and wake from rest mode.
