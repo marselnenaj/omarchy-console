@@ -493,6 +493,10 @@ static void player_start(const ChiakiAudioHeader *h)
 		int null = open("/dev/null", O_WRONLY);
 		if(null >= 0) dup2(null, STDOUT_FILENO);   // never into the video stream
 		close(fds[0]); close(fds[1]);
+		// Nothing else of ours: the stream's sockets would stay open in pacat after a
+		// reconnect and fill up with the console's leftover packets.
+		for(int fd = 3; fd < 1024; fd++)
+			close(fd);
 		const char *custom = getenv("CONSOLE_REMOTE_AUDIO_CMD");   // for tests: a shell command that reads s16le PCM
 		if(custom && *custom)
 			execl("/bin/sh", "sh", "-c", custom, (char *)NULL);

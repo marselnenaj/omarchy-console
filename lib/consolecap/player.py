@@ -477,11 +477,6 @@ def _ping_p95(host, count=40):
     return times[min(len(times) - 1, int(len(times) * 0.95))]
 
 
-def _is_cable(host):
-    dev = _route_device(host)
-    return bool(dev) and not dev.startswith("tailscale") and not os.path.exists("/sys/class/net/%s/wireless" % dev)
-
-
 def _lost_most_frames():
     try:
         with open(remote_status_path(), encoding="utf-8") as handle:
@@ -505,12 +500,10 @@ def auto_bitrate(host):
         return 10, "wifi-bad"
     # Not more than 30 on Wi-Fi: a link that pings 6 ms when idle still lost two thirds of
     # the frames at 50 once the stream ran (MacBook Air M1, 2026-11-29).
-    # The console lowers its bitrate on reported loss, but the first seconds at 30 overran this
-    # Wi-Fi before it did; 15 starts clean and the console raises it while the link allows.
     if p95 < 25:
-        return 15, "wifi %.0f ms" % p95
+        return 30, "wifi %.0f ms" % p95
     if p95 < 50:
-        return 12, "wifi %.0f ms" % p95
+        return 15, "wifi %.0f ms" % p95
     return 10, "wifi %.0f ms" % p95
 
 
@@ -637,17 +630,16 @@ def play(remote_nick=None):
             with open(os.path.join(state_dir(), "mpv.log"), "w") as log:
                 if remote_nick:
                     rate = s.get("remoteBitrate", "auto")
-                    path = "cable" if _is_cable(host) else "air"
                     if rate == "auto":
                         rate, why = auto_bitrate(host)
                         if rate_cap:
                             rate, why = min(rate, rate_cap), why + ", lowered after a drop"
                         with open(os.path.join(state_dir(), "remote-bitrate.txt"), "w") as note:
                             note.write("%d Mbit/s, %s\n" % (rate, why))
-                    # Over Wi-Fi or the internet, tell the console the real loss (up to 25%) so it
-                    # lowers its bitrate while the link is bad and raises it again afterwards;
-                    # on a cable keep reporting at most 5%, so it never drops quality for a hiccup.
-                    bridge = _start_bridge(host, remote_nick, rate, 5 if path == "cable" else 25)
+                    # Report at most 5% loss to the console everywhere. Reporting the real loss on
+                    # Wi-Fi (up to 25%) made the PS5 drop the stream after a few seconds instead of
+                    # lowering its bitrate (MacBook Air, 2026-11-29); the bridge reconnects instead.
+                    bridge = _start_bridge(host, remote_nick, rate, 5)
                     bridge_started = time.monotonic()
                 proc = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=log, env=env,
                                         stdin=bridge.stdout if bridge else None)
