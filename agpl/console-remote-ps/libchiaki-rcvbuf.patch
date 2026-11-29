@@ -1,0 +1,24 @@
+diff --git i/lib/src/takion.c w/lib/src/takion.c
+index 9916009..e52a14a 100644
+--- i/lib/src/takion.c
++++ w/lib/src/takion.c
+@@ -261,7 +261,8 @@ CHIAKI_EXPORT ChiakiErrorCode chiaki_takion_connect(ChiakiTakion *takion, Chiaki
+ 			CHIAKI_LOGE(takion->log, "Takion had problem reading extra messages from socket using PSN Connection with error: " CHIAKI_SOCKET_ERROR_FMT, CHIAKI_SOCKET_ERROR_VALUE);
+ 			goto error_sock;
+ 		}
+-		const int rcvbuf_val = takion->a_rwnd;
++		// Console: Wi-Fi delivers the stream in bursts; 100 KB overflowed on a laptop (RcvbufErrors).
++		const int rcvbuf_val = 4 * 1024 * 1024;
+ 		int r = setsockopt(takion->sock, SOL_SOCKET, SO_RCVBUF, (const CHIAKI_SOCKET_BUF_TYPE)&rcvbuf_val, sizeof(rcvbuf_val));
+ 		if(r < 0)
+ 		{
+@@ -349,7 +350,8 @@ CHIAKI_EXPORT ChiakiErrorCode chiaki_takion_connect(ChiakiTakion *takion, Chiaki
+ 			ret = CHIAKI_ERR_NETWORK;
+ 			goto error_pipe;
+ 		}
+-		const int rcvbuf_val = takion->a_rwnd;
++		// Console: Wi-Fi delivers the stream in bursts; 100 KB overflowed on a laptop (RcvbufErrors).
++		const int rcvbuf_val = 4 * 1024 * 1024;
+ 		int r = setsockopt(takion->sock, SOL_SOCKET, SO_RCVBUF, (const CHIAKI_SOCKET_BUF_TYPE)&rcvbuf_val, sizeof(rcvbuf_val));
+ 		if(r < 0)
+ 		{

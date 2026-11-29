@@ -19,6 +19,12 @@ if [ ! -d "$WORK/chiaki-ng/.git" ]; then
   [ "$(git -C "$WORK/chiaki-ng" rev-parse HEAD)" = "$COMMIT" ] || { echo "chiaki-ng is not at the pinned commit"; exit 1; }
   git -C "$WORK/chiaki-ng" submodule update -q --init --depth 1 third-party/nanopb third-party/jerasure third-party/gf-complete
 fi
+# Our changes to libchiaki (AGPL, as the rest): a larger stream socket buffer.
+for p in "$HERE"/libchiaki-*.patch; do
+  [ -e "$p" ] || continue
+  if git -C "$WORK/chiaki-ng" apply --check "$p" 2>/dev/null; then git -C "$WORK/chiaki-ng" apply "$p"
+  elif ! git -C "$WORK/chiaki-ng" apply --reverse --check "$p" 2>/dev/null; then echo "$(basename "$p") does not apply"; exit 1; fi
+done
 cmake -Wno-dev -G Ninja -S "$WORK/chiaki-ng" -B "$WORK/build-chiaki" -DCMAKE_BUILD_TYPE=Release -DCMAKE_POSITION_INDEPENDENT_CODE=ON \
   -DCHIAKI_ENABLE_TESTS=OFF -DCHIAKI_ENABLE_CLI=OFF -DCHIAKI_ENABLE_GUI=OFF -DCHIAKI_ENABLE_SETSU=OFF \
   -DCHIAKI_ENABLE_STEAMDECK_NATIVE=OFF -DCHIAKI_ENABLE_FFMPEG_DECODER=OFF -DCHIAKI_ENABLE_PI_DECODER=OFF \
