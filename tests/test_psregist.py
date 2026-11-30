@@ -11,7 +11,7 @@ Three kinds of reference:
     (ref/qtref.cpp); with the ref/qtref program present, Qt also reads back what this module wrote.
 No test talks to a real console or to Sony.
 """
-import base64, io, json, os, re, shutil, socket, subprocess, tempfile, threading, unittest, urllib.parse
+import base64, contextlib, io, json, os, re, shutil, socket, subprocess, tempfile, threading, unittest, urllib.parse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 import sys
@@ -154,6 +154,29 @@ class Ini(unittest.TestCase):
         without = re.sub(r"\[registered_hosts\]\n(.*\n)*?\n", "", read(self.conf))
         self.assertEqual(without, SAMPLE)                               # all else byte for byte
         self.assertEqual(P.chiaki_account_id(self.conf), "ASNFZ4mrze8=")
+
+    def test_files_with_keys_are_private(self):
+        """Chiaki.conf and its backup end up 0600 even when the old file was 0644 and the umask 022."""
+        with open(self.conf, "w") as f:
+            f.write(SAMPLE)
+        os.chmod(self.conf, 0o644)
+        old = os.umask(0o022)
+        try:
+            P.save_to_chiaki(HOST_B, self.conf)
+            self.assertEqual(os.stat(self.conf).st_mode & 0o777, 0o600)
+            self.assertEqual(os.stat(self.conf + ".bak-psregist").st_mode & 0o777, 0o600)
+            os.chmod(self.conf, 0o644)
+            P.set_chiaki_value(self.conf, "settings", "psn_account_id", "ASNFZ4mrze8=")
+            self.assertEqual(os.stat(self.conf).st_mode & 0o777, 0o600)
+        finally:
+            os.umask(old)
+        self.assertEqual([n for n in os.listdir(self.dir) if n.endswith(".tmp")], [])
+
+    def test_secrets_never_on_the_command_line(self):
+        """The console's code and the sign-in address are not arguments any more."""
+        for argv in (["register", "127.0.0.1", "12345678"], ["redirect", "https://x/?code=abc"]):
+            with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()):
+                P.main(argv)
 
     def test_new_file_and_account_id(self):
         self.assertIsNone(P.chiaki_account_id(self.conf))

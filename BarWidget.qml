@@ -46,9 +46,15 @@ BarWidget {
 
   function refresh() { if (!statusProcess.running) statusProcess.running = true }
 
-  function act(args) {
+  function act(args) { actSecret(args, "") }
+  // A code or passcode goes to the helper over stdin, never as an argument: every account on
+  // the computer can read a process's arguments.
+  property string pendingSecret: ""
+  function actSecret(args, secret) {
     if (actionProcess.running) return
     root.busy = args.join(" ")
+    root.pendingSecret = secret
+    actionProcess.stdinEnabled = secret !== ""
     actionProcess.command = [root.helper].concat(args)
     actionProcess.running = true
   }
@@ -77,7 +83,13 @@ BarWidget {
 
   Process {
     id: actionProcess
-    onExited: { root.busy = ""; followUp.restart() }
+    onStarted: {
+      if (root.pendingSecret === "") return
+      write(root.pendingSecret + "\n")
+      root.pendingSecret = ""
+      stdinEnabled = false   // closes stdin: the helper reads one line
+    }
+    onExited: { root.busy = ""; root.pendingSecret = ""; followUp.restart() }
   }
 
   // The live picture for the panel, only while it is open and the player runs.

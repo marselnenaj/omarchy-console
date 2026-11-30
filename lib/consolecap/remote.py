@@ -10,13 +10,15 @@ import json
 import os
 import re
 import shutil
+import signal
 import socket
+import stat
 import subprocess
 import tempfile
 import time
 import urllib.request
 
-from . import paths
+from . import paths, procs
 
 APPS = {
     "ps": {
@@ -323,7 +325,33 @@ def prefer_direct(host):
     return "tailscale" if accepting and _covered(host, tailscale()["routes"]) else ""
 
 
+def keep_chiaki_private():
+    """chiaki-ng writes Chiaki.conf (Remote Play keys, account id) with the umask, often 0644:
+    Console narrows it and the copies next to it to the user alone. Symlinks are left alone."""
+    directory = os.path.dirname(_chiaki_conf())
+    try:
+        names = os.listdir(directory)
+    except OSError:
+        return
+    for name in names:
+        if not name.startswith("Chiaki.conf"):
+            continue
+        path = os.path.join(directory, name)
+        try:
+            st = os.lstat(path)
+            if not (stat.S_ISREG(st.st_mode) and st.st_uid == os.getuid() and st.st_mode & 0o077):
+                continue
+            fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+            try:
+                os.fchmod(fd, 0o600)
+            finally:
+                os.close(fd)
+        except OSError:
+            pass
+
+
 def status(discover=True):
+    keep_chiaki_private()
     discover = discover or _wanted() or bool(ps_linked())  # a linked console is worth a look
     nearby = _discover_cached() if discover else _last_discovery()
     linked = ps_linked()
@@ -344,19 +372,50 @@ def status(discover=True):
     }
 
 
+# The programs of each client, as /proc/PID/exe names them: the program inside the AppImage
+# (chiaki-ng's is usr/bin/chiaki, Greenlight's greenlight-desktop) or a distribution package.
+# Not the AppImage file itself: that process only serves the mount the client runs from.
+CLIENT_PROGRAMS = {"ps": ("chiaki", "chiaki-ng"),
+                   "xbox": ("greenlight-desktop", "greenlight")}
+
+
+def _launched_path(name):
+    return os.path.join(_runtime(), "remote-%s.json" % name)
+
+
 def _launch(args, name):
+    """Start a client in a session of its own and remember exactly which process that is
+    (PID, start time, executable), so that stop() can only ever end this one."""
     log = open(os.path.join(_runtime(), "remote-%s.log" % name), "w")
-    subprocess.Popen(args, start_new_session=True, stdin=subprocess.DEVNULL, stdout=log, stderr=log)
+    proc = subprocess.Popen(args, start_new_session=True, stdin=subprocess.DEVNULL, stdout=log, stderr=log)
+    ident = procs.identity(proc.pid)
+    if ident:
+        with open(_launched_path(name), "w", encoding="utf-8") as handle:
+            json.dump({k: ident[k] for k in ("pid", "start", "path")}, handle)
+
+
+def _launched(name):
+    """The client Console started for `name`, while that very process still runs."""
+    try:
+        with open(_launched_path(name), encoding="utf-8") as handle:
+            ident = json.load(handle)
+        ident["pid"] = int(ident["pid"])
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+    if procs.same(ident, program=False):   # it execs its AppRun and then the client
+        return ident
+    try:
+        os.remove(_launched_path(name))
+    except OSError:
+        pass
+    return None
 
 
 def running():
     """Which remote client is streaming or open now: 'ps', 'xbox' or ''."""
-    out = subprocess.run(["pgrep", "-af", "chiaki|Greenlight|greenlight"], capture_output=True,
-                         text=True, check=False).stdout
-    if re.search(r"chiaki", out, re.I):
-        return "ps"
-    if re.search(r"greenlight", out, re.I):
-        return "xbox"
+    for kind in ("ps", "xbox"):
+        if _launched(kind) or procs.find(CLIENT_PROGRAMS[kind]):
+            return kind
     return ""
 
 
@@ -369,9 +428,12 @@ def _chiaki_conf():
 PSREGIST = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "agpl", "psregist.py")
 
 
-def _psregist(*args, timeout=30):
+def _psregist(*args, timeout=30, secret=None):
+    """Run agpl/psregist.py; a secret (code, sign-in address) goes over stdin, never into the
+    arguments, which every account on the computer can read."""
     try:
-        out = subprocess.run(["python3", PSREGIST] + list(args), capture_output=True, text=True, timeout=timeout)
+        out = subprocess.run(["python3", PSREGIST] + list(args), capture_output=True, text=True, timeout=timeout,
+                             input=(secret or "") + "\n")
         data = json.loads(out.stdout or "{}")
     except (OSError, ValueError, subprocess.TimeoutExpired):
         data = {"ok": False, "error": "timeout"}
@@ -418,7 +480,7 @@ def psn_paste():
         _link_result({"step": "account", "ok": False, "error": "no_address"})
         return False
     _stop_chiaki_window()
-    data = _psregist("redirect", text, "--save", _chiaki_conf())
+    data = _psregist("redirect", "--save", _chiaki_conf(), secret=text)
     _link_result(dict(step="account", ok=bool(data.get("ok")), error=data.get("error", "")))
     return bool(data.get("ok"))
 
@@ -426,22 +488,19 @@ def psn_paste():
 def _stop_chiaki_window():
     """chiaki-ng writes its settings back when it quits, so its window must not be open while
     Console stores a link (a running stream is left alone)."""
-    out = subprocess.run(["pgrep", "-af", "chiaki-ng"], capture_output=True, text=True, check=False).stdout
-    for line in out.splitlines():
-        pid, _, cmd = line.partition(" ")
-        if "stream" not in cmd and pid.isdigit():
-            try:
-                os.kill(int(pid), 15)
-            except OSError:
-                pass
-    time.sleep(0.5)
+    stopped = False
+    for ident in procs.find(CLIENT_PROGRAMS["ps"]):
+        if "stream" not in ident["argv"][1:]:
+            stopped = procs.send(ident, signal.SIGTERM) or stopped
+    if stopped:
+        time.sleep(0.5)
 
 
 def register_ps(host, pin):
     """Link this computer with the PlayStation at host, using the code it shows."""
     _link_result({"step": "code", "ok": False, "busy": True})
     _stop_chiaki_window()
-    data = _psregist("register", host, pin, "--conf", _chiaki_conf(), "--save", _chiaki_conf(), timeout=40)
+    data = _psregist("register", host, "--conf", _chiaki_conf(), "--save", _chiaki_conf(), timeout=40, secret=pin)
     _link_result(dict(step="code", ok=bool(data.get("ok")), error=data.get("error", ""),
                       nickname=data.get("server_nickname", "")))
     return bool(data.get("ok"))
@@ -532,9 +591,12 @@ def fullscreen():
 
 
 def stop():
-    """End the Remote Play stream (chiaki-ng's or Greenlight's window)."""
-    for pattern in ("chiaki-ng.*stream", "[Gg]reenlight"):
-        subprocess.run(["pkill", "-f", pattern], capture_output=True, check=False)
+    """End the Remote Play stream (chiaki-ng's or Greenlight's window) that Console started:
+    the process group of exactly that process, checked again right before."""
+    for kind in ("ps", "xbox"):
+        ident = _launched(kind)
+        if ident:
+            procs.send(ident, signal.SIGTERM, group=True, program=False)
     return True
 
 

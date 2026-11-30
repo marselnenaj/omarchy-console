@@ -204,14 +204,37 @@ def switch_in_place(s):
     return True
 
 
+def read_secret(pattern):
+    """A code or passcode from stdin (the panel writes it there), or None when it does not
+    match. Secrets never travel as arguments: every account on the computer can read those."""
+    if sys.stdin is None:
+        return None
+    if sys.stdin.isatty():
+        import getpass
+        text = getpass.getpass("Code: ")
+    else:
+        text = sys.stdin.readline()
+    text = text.strip()
+    return text if re.fullmatch(pattern, text) else None
+
+
+def spawn(argv, secret=None):
+    """Start a step in the background; a secret goes to it over a pipe, not in argv."""
+    proc = subprocess.Popen(argv, start_new_session=True,
+                            stdin=subprocess.PIPE if secret is not None else subprocess.DEVNULL,
+                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    if secret is not None:
+        proc.stdin.write((secret + "\n").encode())
+        proc.stdin.close()
+    return proc
+
+
 def remote_cmd(args):
     """remote install ps|xbox, remote link ps|xbox, remote play ps NICKNAME, remote play xbox [TARGET],
     remote cloud. Long steps (a download, waking a console) run in the background."""
     what, kind = args[0], (args[1] if len(args) > 1 else "")
     me = os.path.realpath(__file__)
-    background = lambda *rest: subprocess.Popen([me, "remote"] + list(rest), start_new_session=True,
-                                                stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
-                                                stderr=subprocess.DEVNULL)
+    background = lambda *rest, secret=None: spawn([me, "remote"] + list(rest), secret)
     s = settings_mod.load()
     strings = Strings()
     if what == "login":
@@ -221,11 +244,15 @@ def remote_cmd(args):
         return 0
     if what == "_paste":
         return 0 if remote.psn_paste() else 1
-    if what == "register" and len(args) > 2 and re.fullmatch(r"\d{8}", args[2]):
-        background("_register", args[1], args[2])
+    if what == "register" and len(args) == 2:   # the code the console shows comes on stdin
+        pin = read_secret(r"\d{8}")
+        if not pin:
+            return 2
+        background("_register", args[1], secret=pin)
         return 0
-    if what == "_register" and len(args) > 2:
-        return 0 if remote.register_ps(args[1], args[2]) else 1
+    if what == "_register" and len(args) == 2:
+        pin = read_secret(r"\d{8}")
+        return 0 if pin and remote.register_ps(args[1], pin) else 1
     if what == "fullscreen":
         return 0 if remote.fullscreen() else 1
     if what == "stop":
@@ -264,16 +291,27 @@ def remote_cmd(args):
         return 0
     if what == "setup":
         return run_in_terminal(os.path.join(ROOT, "bin", "console-capture-remote-setup"))
-    if what == "pin" and len(args) > 1 and re.fullmatch(r"\d{4,8}", args[1]):
+    if what == "pin":   # the login passcode comes on stdin: remote pin [--remember]
+        passcode = read_secret(r"\d{4,8}")
+        if not passcode:
+            return 2
         if "--remember" in args:
-            os.makedirs(os.path.dirname(player.passcode_path()), exist_ok=True)
-            fd = os.open(player.passcode_path(), os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
-            os.write(fd, args[1].encode())
+            path = player.passcode_path()
+            os.makedirs(os.path.dirname(path), mode=0o700, exist_ok=True)
+            tmp = "%s.%d.tmp" % (path, os.getpid())
+            try:
+                os.unlink(tmp)   # a leftover from a crash
+            except OSError:
+                pass
+            fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+            os.fchmod(fd, 0o600)
+            os.write(fd, passcode.encode())
             os.close(fd)
+            os.replace(tmp, path)
         # The console asks for the user's login passcode: hand it to the running bridge only.
         try:
             fd = os.open(player.remote_control_path(), os.O_WRONLY | os.O_NONBLOCK)
-            os.write(fd, ("pin %s\n" % args[1]).encode())
+            os.write(fd, ("pin %s\n" % passcode).encode())
             os.close(fd)
             return 0
         except OSError:

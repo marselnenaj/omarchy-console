@@ -725,20 +725,11 @@ def save_to_chiaki(result, conf_path, backup=True):
     if not data.endswith(newline):
         data += newline
 
-    directory = os.path.dirname(os.path.abspath(conf_path))
-    os.makedirs(directory, exist_ok=True)
+    # The file holds Remote Play keys and the account id: the copy and the new file are for the
+    # user only (0600), whatever mode chiaki-ng or the umask gave the old one.
     if backup and text:
-        with open(conf_path + ".bak-psregist", "w", encoding="utf-8", newline="") as handle:
-            handle.write(text)
-        os.chmod(conf_path + ".bak-psregist", 0o600)
-    tmp = conf_path + ".psregist-tmp"
-    with open(tmp, "w", encoding="utf-8", newline="") as handle:
-        handle.write(data)
-    try:
-        os.chmod(tmp, os.stat(conf_path).st_mode & 0o777)
-    except OSError:
-        pass
-    os.replace(tmp, conf_path)
+        _write_private(conf_path + ".bak-psregist", text.encode("utf-8"))
+    _write_private(conf_path, data.encode("utf-8"))
     return len(kept)
 
 
@@ -780,11 +771,7 @@ def set_chiaki_value(conf_path, section, key, value):
     data = newline.join(out)
     if not data.endswith(newline):
         data += newline
-    tmp = conf_path + ".psregist-tmp"
-    os.makedirs(os.path.dirname(os.path.abspath(conf_path)), exist_ok=True)
-    with open(tmp, "w", encoding="utf-8", newline="") as handle:
-        handle.write(data)
-    os.replace(tmp, conf_path)
+    _write_private(conf_path, data.encode("utf-8"))
 
 
 def chiaki_account_id(conf_path):
@@ -871,25 +858,62 @@ def _jsonable(host):
     return {key: (value.hex() if isinstance(value, (bytes, bytearray)) else value) for key, value in host.items()}
 
 
+def _write_private(path, data):
+    """Replace path in one step with a file only the user can read or write (0600).
+
+    The new content goes to a fresh temporary file next to it, created 0600 with O_EXCL (never
+    an existing file or a symlink), so neither the umask nor the old file's mode can make it
+    readable by others, not even for a moment."""
+    import tempfile
+    directory = os.path.dirname(os.path.abspath(path))
+    os.makedirs(directory, mode=0o700, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(dir=directory, prefix="." + os.path.basename(path) + ".", suffix=".tmp")
+    try:
+        os.fchmod(fd, 0o600)
+        with os.fdopen(fd, "wb") as handle:
+            handle.write(data)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(tmp, path)
+    except BaseException:
+        try:
+            os.unlink(tmp)
+        except OSError:
+            pass
+        raise
+
+
+def _read_secret(label):
+    """A secret (a code, an address with a sign-in code) from stdin, never from the command
+    line: other accounts on the computer can read every process's arguments."""
+    if sys.stdin is None:
+        return ""
+    if sys.stdin.isatty():
+        import getpass
+        return getpass.getpass(label + ": ").strip()
+    return sys.stdin.readline().strip()
+
+
 def main(argv=None):
     import argparse
     parser = argparse.ArgumentParser(description="Link a PlayStation for Remote Play (JSON on stdout).")
     sub = parser.add_subparsers(dest="command", required=True)
     reg = sub.add_parser("register")
-    reg.add_argument("host"); reg.add_argument("pin")
+    reg.add_argument("host")   # the code the console shows is read from stdin
     reg.add_argument("--account-id"); reg.add_argument("--conf", help="take the account id from this Chiaki.conf")
     reg.add_argument("--ps4", action="store_true"); reg.add_argument("--timeout", type=float, default=10)
     reg.add_argument("--save", help="Chiaki.conf to store the result in")
     acc = sub.add_parser("account-id"); acc.add_argument("--conf", required=True)
     sub.add_parser("login-url")
-    red = sub.add_parser("redirect"); red.add_argument("url"); red.add_argument("--save", help="Chiaki.conf to store the account id in")
+    red = sub.add_parser("redirect"); red.add_argument("--save", help="Chiaki.conf to store the account id in")
     args = parser.parse_args(argv)
     try:
         if args.command == "register":
             account = args.account_id or (chiaki_account_id(args.conf) if args.conf else None)
             if not account:
                 raise RegistError("unsupported", "no PSN account id")
-            host = register(args.host, args.pin, account, ps5=not args.ps4, timeout=args.timeout)
+            pin = _read_secret("Code shown on the console")
+            host = register(args.host, pin, account, ps5=not args.ps4, timeout=args.timeout)
             if args.save:
                 save_to_chiaki(host, args.save)
             # the keys are secrets: only what a caller needs is printed
@@ -900,7 +924,7 @@ def main(argv=None):
         elif args.command == "login-url":
             print(json.dumps({"ok": True, "url": login_url()}))
         elif args.command == "redirect":
-            account = account_id_from_redirect(args.url)
+            account = account_id_from_redirect(_read_secret("Address the sign-in ended on"))
             if args.save:
                 set_chiaki_value(args.save, "settings", "psn_account_id", account)
             print(json.dumps({"ok": True, "account_id": account, "saved": bool(args.save)}))

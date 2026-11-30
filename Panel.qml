@@ -112,7 +112,7 @@ Panel {
   function submitPin() {
     if (root.pin.length !== 8 || root.linkHost === "" || root.linkBusy) return
     root.linkStartedAt = Date.now() / 1000 - 0.5
-    root.act(["remote", "register", root.linkHost, root.pin])
+    root.actSecret(["remote", "register", root.linkHost], root.pin)
   }
   Timer { id: pinFocus; interval: 60; onTriggered: pinInput.forceActiveFocus() }
 
@@ -133,6 +133,7 @@ Panel {
   function t(key) { return hostWidget ? hostWidget.t(key) : "" }
   function tn(key, n) { return hostWidget ? hostWidget.tn(key, n) : "" }
   function act(args) { if (hostWidget) hostWidget.act(args) }
+  function actSecret(args, secret) { if (hostWidget) hostWidget.actSecret(args, secret) }
 
   readonly property var consoleIds: ["playstation-5", "playstation-4", "xbox-series", "xbox-one", "switch-2", "switch",
     "steam-deck", "pc", "camera", "other"]

@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.2 (2026-11-30)
+
+- Chiaki.conf, its backup and every file with Remote Play keys are written 0600 through a
+  fresh temporary file, whatever mode the old file or the umask had; Console also narrows an
+  existing Chiaki.conf that an earlier version left readable by others.
+- The PS5's link code, the login passcode and the PSN sign-in address travel over stdin,
+  never as process arguments.
+- Remote Play and the recorder find processes by their executable and signal only after
+  checking owner, executable and start time again; Stop ends only the client Console started.
+
 ## 0.2.1 (2026-11-29)
 
 - Runtime files (sockets, locks, logs, small state) stay in a private directory:

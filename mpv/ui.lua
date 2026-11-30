@@ -88,12 +88,14 @@ local function wrap(s, size, maxw)
 end
 
 -- ---------- data ----------
-local function helper(args, done)
+-- secret: a passcode for the helper's stdin, never an argument (other accounts can read those).
+local function helper(args, done, secret)
   if not session.helper then return end
   local full = { session.helper }
   for _, a in ipairs(args) do full[#full + 1] = a end
-  mp.command_native_async({ name = "subprocess", args = full, playback_only = false, capture_stdout = true },
-    function(_, result) if done then done(result and result.stdout or "") end end)
+  local cmd = { name = "subprocess", args = full, playback_only = false, capture_stdout = true }
+  if secret then cmd.stdin_data = secret .. "\n" end
+  mp.command_native_async(cmd, function(_, result) if done then done(result and result.stdout or "") end end)
 end
 local render
 local setMenuKeys
@@ -623,7 +625,7 @@ st.remember = false
 local pinKeys = false
 local function sendPin()
   if #st.pin < 4 then return end
-  helper(st.remember and { "remote", "pin", st.pin, "--remember" } or { "remote", "pin", st.pin })
+  helper(st.remember and { "remote", "pin", "--remember" } or { "remote", "pin" }, nil, st.pin)
   st.pin = ""
 end
 local function setPinKeys(on)

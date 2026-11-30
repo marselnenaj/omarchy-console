@@ -13,7 +13,7 @@ import signal
 import subprocess
 import time
 
-from . import audio, paths
+from . import audio, paths, procs
 
 APP_ID = "console-capture"
 
@@ -184,20 +184,29 @@ class _Lock:
 
 
 def _stray_replays():
-    """gpu-screen-recorder replay processes this plugin started but no longer tracks."""
+    """gpu-screen-recorder replay processes this plugin started but no longer tracks: that very
+    program, run by this user, with Console's replay arguments (-r 30 into Console's folder)."""
     known = (_alive("replay") or {}).get("pid")
-    out = subprocess.run(["pgrep", "-f", "^gpu-screen-recorder .*-r 30 .*Videos/Console"],
-                         capture_output=True, text=True, check=False).stdout.split()
-    return [int(p) for p in out if p.isdigit() and int(p) != known]
+    folder = videos_dir()
+    stray = []
+    for ident in procs.find(["gpu-screen-recorder"]):
+        argv = ident["argv"]
+        if ident["pid"] == known:
+            continue
+        if "-r" in argv and argv[argv.index("-r") + 1:argv.index("-r") + 2] == ["30"] \
+                and "-o" in argv and argv[argv.index("-o") + 1:argv.index("-o") + 2] == [folder]:
+            stray.append(ident)
+    return stray
+
+
+def _end_strays():
+    for ident in _stray_replays():
+        procs.send(ident, signal.SIGINT)
 
 
 def replay_start(card):
     with _Lock():
-        for pid in _stray_replays():
-            try:
-                os.kill(pid, signal.SIGINT)
-            except OSError:
-                pass
+        _end_strays()
         return _replay_start(card)
 
 
@@ -213,11 +222,7 @@ def _replay_start(card):
 
 def replay_stop():
     with _Lock():
-        for pid in _stray_replays():
-            try:
-                os.kill(pid, signal.SIGINT)
-            except OSError:
-                pass
+        _end_strays()
         return _stop("replay")
 
 
