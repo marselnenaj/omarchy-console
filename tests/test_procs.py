@@ -91,7 +91,8 @@ class LaunchedClient(unittest.TestCase):
             self.assertIsNotNone(remote._launched("xbox"))
             remote.stop()
             for _ in range(50):
-                if procs.identity(ident["pid"]) is None or procs.identity(ident["pid"])["exe"] != "sleep":
+                now = procs.identity(ident["pid"])   # once: it can end between two reads
+                if now is None or now["exe"] != "sleep":
                     break
                 time.sleep(0.05)
             gone = procs.identity(ident["pid"])
