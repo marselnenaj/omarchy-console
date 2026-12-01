@@ -5,9 +5,9 @@ capture card, press **Play** in the bar and play next to your other windows, wit
 about 20 ms behind the console. No more switching the monitor's input.
 
 <p align="center">
-  <img src="preview.png" width="380" alt="The Console panel in the Omarchy bar before playing: the PS5 drawn next to the Cam Link and the screen, upscaling and frame generation, what is plugged in, switches and every key">
+  <img src="preview.png" width="380" alt="The Console panel in the Omarchy bar before playing: the PS5 drawn next to the Cam Link and a 4K screen, Play, upscaling, anti-aliasing and frame generation, and links to Settings, Remote Play and Keys">
   &nbsp;
-  <img src="screenshots/panel-playing.png" width="380" alt="The panel while playing: the live picture with 14 ms delay and 59.94 fps, upscaling and frame generation, recording with the last 30 seconds kept">
+  <img src="screenshots/panel-playing.png" width="380" alt="The panel while playing: the live picture with 14 ms delay and 59.94 fps, Show window, Record, Save 30 s and Quit, then upscaling, anti-aliasing and frame generation">
 </p>
 
 - **Plug in and play.** Console finds the card, its best mode and its sound by itself.
@@ -160,7 +160,14 @@ generation) are the equivalents that run everywhere.
 ## Remote Play, without a capture card
 
 No card? Console plays your console over the network instead. With no card plugged in, the
-panel shows **Remote Play**; with a card, open it from **Play over your network**.
+panel shows your linked console with **Play**; with a card, open **Remote Play** at the bottom of
+the panel.
+
+<p align="center">
+  <img src="screenshots/panel-remote.png" width="380" alt="The panel without a capture card: the linked PS5 drawn large, on and ready, a Play button, and Xbox below with Install">
+  &nbsp;
+  <img src="screenshots/remote-play.png" width="380" alt="The Remote Play page: a PS5 found on this network but not linked yet, with three steps and a Link button, and an Xbox ready to play or to open Cloud Gaming">
+</p>
 
 - **PlayStation 5 and 4**, in the same Console window as a capture card: overlay, keys, full
   screen, upscaling, anti-aliasing, frame generation and recording all work. Press **Install**
@@ -274,8 +281,6 @@ The panel covers the everyday ones. All of them live in `~/.config/console-captu
 
 ## When something is off
 
-<img src="screenshots/panel-no-card.png" width="320" align="right" alt="The panel when no capture card is found: what to check, with a button to look again">
-
 - **Black picture or NO SIGNAL:** HDCP is on, see [Your console](#your-console-and-card).
 - **The card is gone after replugging:** unplug USB and HDMI for 30 seconds and plug the card into a
   port on the computer, not a hub.
@@ -311,7 +316,8 @@ own frame rate; frame generation makes motion smoother on your screen and adds d
 inventing or repeating a frame every 17 seconds. On a 60 Hz screen this shows as one repeated frame
 in about 1000; a screen with variable refresh (VRR) avoids even that.
 
-**Does it work without a capture card, over Remote Play?** No, Console reads a capture card.
+**Does it work without a capture card, over Remote Play?** Yes, see
+[Remote Play](#remote-play-without-a-capture-card). It is about 40 to 80 ms behind instead of 20.
 
 **Why mpv?** It reads the card directly, has a low-latency mode, runs shaders on the GPU and can
 run VapourSynth filters, which is everything this needs.
