@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.3 (2026-12-05)
+
+- Remote Play setup builds from a fresh checkout every time: the chiaki-ng source and build
+  directories from an earlier run are deleted first, the pinned commit is fetched and checked,
+  and each submodule must be at the commit that revision records. A cached tree that differs
+  from the pins is never compiled.
+
 ## 0.2.2 (2026-11-30)
 
 - Chiaki.conf, its backup and every file with Remote Play keys are written 0600 through a

@@ -5,25 +5,39 @@
 # Needs: git cmake ninja cc pkg-config python-protobuf protobuf, and the libraries
 #   ffmpeg sdl2 (or sdl2-compat) opus openssl json-c miniupnpc curl libevent
 # Only libchiaki is built (no GUI, no CLI, no tests): about 70 files, well under a minute.
-set -e
+set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 WORK=${1:-$HERE}; DEST=${2:-$WORK}
 COMMIT=43728af2e639fecb8a7af1cd68c29820a40de973
+SUBMODULES=(third-party/nanopb third-party/jerasure third-party/gf-complete)
+fail() { echo "$*" >&2; exit 1; }
+[[ "$COMMIT" =~ ^[0-9a-f]{40}$ ]] || fail "not a full commit SHA: $COMMIT"
+[ -n "$WORK" ] || fail "no work directory"
 mkdir -p "$WORK" "$DEST"
-if [ ! -d "$WORK/chiaki-ng/.git" ]; then
-  git init -q "$WORK/chiaki-ng"
-  git -C "$WORK/chiaki-ng" remote add origin https://github.com/streetpea/chiaki-ng
-  [[ "$COMMIT" =~ ^[0-9a-f]{40}$ ]] || { echo "not a full commit SHA: $COMMIT"; exit 1; }
-  git -C "$WORK/chiaki-ng" fetch -q --depth 1 origin "$COMMIT"
-  git -C "$WORK/chiaki-ng" checkout -q --detach "$COMMIT"
-  [ "$(git -C "$WORK/chiaki-ng" rev-parse HEAD)" = "$COMMIT" ] || { echo "chiaki-ng is not at the pinned commit"; exit 1; }
-  git -C "$WORK/chiaki-ng" submodule update -q --init --depth 1 third-party/nanopb third-party/jerasure third-party/gf-complete
-fi
+# Every build starts from a fresh checkout of the pinned commit. A source tree or build
+# directory left from an earlier run is never reused, so nothing but the pinned revision
+# and its pinned submodules is ever compiled.
+rm -rf -- "$WORK/chiaki-ng" "$WORK/build-chiaki"
+src="$WORK/chiaki-ng"
+git init -q "$src"
+git -C "$src" remote add origin https://github.com/streetpea/chiaki-ng
+git -C "$src" fetch -q --depth 1 origin "$COMMIT"
+git -C "$src" checkout -q --detach "$COMMIT"
+[ "$(git -C "$src" rev-parse HEAD)" = "$COMMIT" ] || fail "chiaki-ng is not at the pinned commit"
+git -C "$src" submodule update -q --init --depth 1 "${SUBMODULES[@]}"
+for sub in "${SUBMODULES[@]}"; do
+  # The commit the pinned chiaki-ng revision records for this submodule.
+  want=$(git -C "$src" ls-tree "$COMMIT" -- "$sub" | awk '$2 == "commit" { print $3 }')
+  have=$(git -C "$src/$sub" rev-parse HEAD 2>/dev/null || true)
+  [[ "$want" =~ ^[0-9a-f]{40}$ ]] && [ "$have" = "$want" ] || fail "$sub is not at the commit chiaki-ng $COMMIT pins"
+  [ -z "$(git -C "$src/$sub" status --porcelain)" ] || fail "$sub has changes"
+done
+[ -z "$(git -C "$src" status --porcelain --ignore-submodules=none)" ] || fail "chiaki-ng has changes"
 # Our changes to libchiaki (AGPL, as the rest): a larger stream socket buffer.
 for p in "$HERE"/libchiaki-*.patch; do
   [ -e "$p" ] || continue
-  if git -C "$WORK/chiaki-ng" apply --check "$p" 2>/dev/null; then git -C "$WORK/chiaki-ng" apply "$p"
-  elif ! git -C "$WORK/chiaki-ng" apply --reverse --check "$p" 2>/dev/null; then echo "$(basename "$p") does not apply"; exit 1; fi
+  git -C "$src" apply --check "$p" 2>/dev/null || fail "$(basename "$p") does not apply"
+  git -C "$src" apply "$p"
 done
 cmake -Wno-dev -G Ninja -S "$WORK/chiaki-ng" -B "$WORK/build-chiaki" -DCMAKE_BUILD_TYPE=Release -DCMAKE_POSITION_INDEPENDENT_CODE=ON \
   -DCHIAKI_ENABLE_TESTS=OFF -DCHIAKI_ENABLE_CLI=OFF -DCHIAKI_ENABLE_GUI=OFF -DCHIAKI_ENABLE_SETSU=OFF \

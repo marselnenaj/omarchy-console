@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "io.github.marselnenaj.console-capture",
   "name": "Console",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "author": "marselnenaj",
   "license": "MIT",
   "description": "Play a console or any HDMI device through a capture card, in a low-latency window with sharpening and frame generation",
