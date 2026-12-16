@@ -785,6 +785,7 @@ Panel {
               sound: (root.s.audio || "") !== ""
               soundLabel: root.t((root.s.audio || "") !== "" ? "scene.sound" : "scene.noSound")
               animate: root.opened && !root.playing
+              pulseDuration: Style.duration(1100)
             }
             Caption {
               visible: root.playing
@@ -963,15 +964,17 @@ Panel {
                 anchors.centerIn: parent
                 spacing: Style.space(6)
                 Rectangle {
+                  id: recDot
                   visible: playBtn.modelData === "record"
                   anchors.verticalCenter: parent.verticalCenter
                   width: Style.space(8); height: width; radius: width / 2
                   color: Commons.Color.urgent
                   SequentialAnimation on opacity {
-                    running: playBtn.recording && root.opened
+                    running: playBtn.recording && root.opened && Style.duration(700) > 0
                     loops: Animation.Infinite
-                    NumberAnimation { from: 1; to: 0.3; duration: 700 }
-                    NumberAnimation { from: 0.3; to: 1; duration: 700 }
+                    NumberAnimation { from: 1; to: 0.3; duration: Style.duration(700) }
+                    NumberAnimation { from: 0.3; to: 1; duration: Style.duration(700) }
+                    onRunningChanged: if (!running) recDot.opacity = 1
                   }
                 }
                 Label {
@@ -1517,7 +1520,7 @@ Panel {
           name: root.psNearby.length > 0 ? root.psNearby[0].name : root.t("remote.ps")
           line: !root.psInstalled ? root.t("remote.psInstallLine")
             : root.psNearby.length > 0 ? root.t("remote.foundNotLinked") : root.t("remote.notLinked")
-          dot: root.psInstalled ? Commons.Color.warn : root.dim
+          dot: root.psInstalled ? Commons.Color.warning : root.dim
           note: root.psInstalled ? "" : root.t("remote.psInstallNote")
           primaryTarget: root.psInstalled ? "rp:ps-link" : "rp:ps-setup"
           primaryLabel: root.psInstalled ? root.t("remote.link") : root.t("remote.install")
@@ -1558,7 +1561,7 @@ Panel {
         }
         Caption {
           // Away from home: Tailscale runs, but no device shares the home network yet.
-          visible: root.showRemote && !root.psHero && root.rp.tailscale && root.rp.tailscale.running && (root.rp.tailscale.routes || []).length === 0
+          visible: Boolean(root.showRemote && !root.psHero && root.rp.tailscale && root.rp.tailscale.running && (root.rp.tailscale.routes || []).length === 0)
           width: parent.width
           leftPadding: Style.space(4)
           color: root.fg
@@ -1609,7 +1612,7 @@ Panel {
             checked: root.conf.replay === true
           }
           SettingRow {
-            visible: root.s.remoteSetup && root.s.remoteSetup.passcodeSaved === true
+            visible: Boolean(root.s.remoteSetup && root.s.remoteSetup.passcodeSaved === true)
             target: "rp:forget-pin"
             label: root.t("remote.pinSaved")
             detail: root.t("remote.pinSavedDetail")

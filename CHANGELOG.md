@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.4 (2026-12-16)
+
+- Qualify all remaining `Commons.Color` references in `BarWidget.qml` for Qt 6.12 / Omarchy 4.5+ compatibility and fix `Commons.Color.warning` and boolean `visible` bindings in `Panel.qml`.
+- Adapt the bar widget's playing indicator to vertical bars (`root.vertical`, `root.barSize`) and set `barWidget.defaultSection` explicitly to `centerEnd`.
+- Force `Text.PlainText` on dynamic display labels in `ConnectionScene.qml` and respect `Style.duration()` in pulsing animations when animations are disabled.
+
 ## 0.2.3 (2026-12-05)
 
 - Remote Play setup builds from a fresh checkout every time: the chiaki-ng source and build

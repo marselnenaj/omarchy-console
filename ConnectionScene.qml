@@ -24,6 +24,7 @@ Item {
   property bool sound: false
   property string soundLabel: ""
   property bool animate: false
+  property int pulseDuration: 1100
 
   readonly property real u: width / 374  // drawn on a 374 wide grid, scaled to fit
   readonly property bool usb2: usbSpeed > 0 && usbSpeed < 5000
@@ -101,10 +102,10 @@ Item {
       width: 6 * scene.u; height: width; radius: width / 2
       color: scene.good
       SequentialAnimation on opacity {
-        running: scene.animate
+        running: scene.animate && scene.pulseDuration > 0
         loops: Animation.Infinite
-        NumberAnimation { from: 1; to: 0.35; duration: 1100; easing.type: Easing.InOutSine }
-        NumberAnimation { from: 0.35; to: 1; duration: 1100; easing.type: Easing.InOutSine }
+        NumberAnimation { from: 1; to: 0.35; duration: scene.pulseDuration; easing.type: Easing.InOutSine }
+        NumberAnimation { from: 0.35; to: 1; duration: scene.pulseDuration; easing.type: Easing.InOutSine }
         onRunningChanged: if (!running) light.opacity = 1
       }
     }
@@ -146,6 +147,7 @@ Item {
         anchors.centerIn: parent
         Text {
           anchors.horizontalCenter: parent.horizontalCenter
+          textFormat: Text.PlainText
           text: scene.modeTop
           font.family: scene.family; font.bold: true
           font.pixelSize: Math.max(11, Math.round(13 * scene.u))
@@ -153,6 +155,7 @@ Item {
         }
         Text {
           anchors.horizontalCenter: parent.horizontalCenter
+          textFormat: Text.PlainText
           text: scene.modeBottom
           font.family: scene.family
           font.pixelSize: Math.max(10, Math.round(10.5 * scene.u))

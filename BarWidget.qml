@@ -146,16 +146,16 @@ BarWidget {
     onLoaded: { root.injectPanel(); Qt.callLater(root.injectPanel) }
   }
 
-  implicitWidth: button.implicitWidth
-  implicitHeight: button.implicitHeight
+  implicitWidth: root.vertical ? root.barSize : button.implicitWidth
+  implicitHeight: root.vertical ? button.implicitHeight : root.barSize
 
   // Playing: the glyph sits on an accent pill.
   Rectangle {
     anchors.centerIn: parent
-    width: button.width - 4
-    height: 24
-    radius: height / 2
-    color: root.playing ? Color.accent : "transparent"
+    width: root.vertical ? Math.min(24, Math.max(16, root.width - 4)) : Math.max(24, button.width - 4)
+    height: root.vertical ? Math.max(24, button.height - 4) : Math.min(24, Math.max(16, root.height - 4))
+    radius: Math.min(width, height) / 2
+    color: root.playing ? Commons.Color.accent : "transparent"
     Behavior on color { ColorAnimation { duration: Style.duration(160); easing.type: Easing.OutCubic } }
   }
 
@@ -166,9 +166,9 @@ BarWidget {
     text: "󰊴"
     active: root.playing
     useActiveColor: false
-    foreground: root.playing ? Color.background
-      : root.hasCard ? (root.bar ? root.bar.barForeground : Color.foreground)
-      : Util.alpha(Color.muted, 0.8)
+    foreground: root.playing ? Commons.Color.background
+      : root.hasCard ? (root.bar ? root.bar.barForeground : Commons.Color.foreground)
+      : Util.alpha(Commons.Color.muted, 0.8)
     slotSize: 38
     opticalSize: 19
     fontSize: 17
@@ -190,6 +190,6 @@ BarWidget {
     radius: 3
     x: root.width / 2 + 5
     y: root.height / 2 - 10
-    color: root.playing ? Color.background : Color.accent
+    color: root.playing ? Commons.Color.background : Commons.Color.accent
   }
 }
