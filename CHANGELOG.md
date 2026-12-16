@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.5 (2026-12-16)
+
+- Harden `bin/console-capture-framegen-setup` to match `agpl/console-remote-ps/build-all.sh`: always start from a fresh checkout (never reuse a cached source tree), verify clean working trees and recursive submodule pins against `git ls-tree`, check patches with `git apply --check`, and quote package arrays with `--` terminators.
+- Enforce HTTPS and hard response-size limits in `lib/consolecap/remote.py` (512 MiB cap, cleanup of partial downloads on any error, close log FD in parent) and `agpl/psregist.py` (1 MiB JSON cap, proper URL encoding for OAuth token exchange and token-info lookups).
+- Scrub the 8-digit PlayStation link PIN from `Panel.qml` on submit, navigation away, and panel close.
+- Improve Omarchy 4.6 bar & theme fidelity: adapt idle bar icon to `bar.barForeground` for transparent bars, use `Style.bar.*` / `Style.space()` tokens and RTL-aware dot placement in `BarWidget.qml`, throttle/pause polling while `underFullscreen`, and use `Commons.Color.popups.text` + alpha-dimmed captions in `Panel.qml` for light and dark themes.
+- Add regression tests for setup pinning, bounded HTTPS downloads, PIN scrubbing, and QML static safety, and lint all three shell scripts in CI.
+
 ## 0.2.4 (2026-12-16)
 
 - Qualify all remaining `Commons.Color` references in `BarWidget.qml` for Qt 6.12 / Omarchy 4.5+ compatibility and fix `Commons.Color.warning` and boolean `visible` bindings in `Panel.qml`.

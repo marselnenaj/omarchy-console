@@ -802,14 +802,22 @@ def login_url():
     return PSN_AUTHORIZE_URL + "?" + urllib.parse.urlencode(query, quote_via=urllib.parse.quote, safe=":/")
 
 
+MAX_JSON_BYTES = 1024 * 1024  # 1 MiB cap on OAuth/token JSON responses
+
+
 def _http_json(url, data=None, timeout=15, opener=None):
+    if not str(url).startswith("https://"):
+        raise RegistError("network", "refusing non-HTTPS PSN endpoint")
     auth = base64.b64encode(("%s:%s" % (PSN_CLIENT_ID, PSN_CLIENT_SECRET)).encode()).decode()
     headers = {"Authorization": "Basic " + auth,
                "Content-Type": "application/x-www-form-urlencoded" if data is not None else "application/json"}
     request = urllib.request.Request(url, data=data, headers=headers)
     try:
         with (opener or urllib.request.urlopen)(request, timeout=timeout) as response:
-            return json.loads(response.read().decode("utf-8"))
+            raw = response.read(MAX_JSON_BYTES + 1)
+            if len(raw) > MAX_JSON_BYTES:
+                raise RegistError("network", "Sony's answer exceeded the size limit")
+            return json.loads(raw.decode("utf-8"))
     except urllib.error.HTTPError as exc:
         raise RegistError("wrong_account", "Sony refused the login code (HTTP %d); codes are valid once and for a short time" % exc.code)
     except (urllib.error.URLError, OSError) as exc:
@@ -832,12 +840,13 @@ def exchange_redirect(url, timeout=15, opener=None):
     code = redirect_code(url)
     if not code:
         raise RegistError("unsupported", "no code in the address; paste the whole address of the redirect page")
-    body = ("grant_type=authorization_code&code=%s&scope=%s&redirect_uri=%s&" % (code, PSN_SCOPE, PSN_REDIRECT)).encode()
+    body = ("grant_type=authorization_code&code=%s&scope=%s&redirect_uri=%s&"
+            % (urllib.parse.quote(str(code), safe=""), PSN_SCOPE, PSN_REDIRECT)).encode("utf-8")
     token = _http_json(PSN_TOKEN_URL, data=body, timeout=timeout, opener=opener)
     access = token.get("access_token")
     if not access:
         raise RegistError("wrong_account", "Sony sent no access token")
-    info = _http_json("%s/%s" % (PSN_TOKEN_URL, access), timeout=timeout, opener=opener)
+    info = _http_json("%s/%s" % (PSN_TOKEN_URL, urllib.parse.quote(str(access), safe="")), timeout=timeout, opener=opener)
     try:
         user_id = int(info["user_id"])
     except (KeyError, ValueError, TypeError):

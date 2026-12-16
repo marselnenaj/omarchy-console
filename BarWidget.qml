@@ -113,8 +113,8 @@ BarWidget {
 
   Timer { id: followUp; interval: 900; onTriggered: root.refresh() }
   Timer {
-    interval: root.opened ? 1500 : 4000
-    running: true
+    interval: root.opened ? 1500 : root.playing ? 3000 : 6000
+    running: !root.underFullscreen || root.opened || root.playing
     repeat: true
     triggeredOnStart: true
     onTriggered: root.refresh()
@@ -152,8 +152,8 @@ BarWidget {
   // Playing: the glyph sits on an accent pill.
   Rectangle {
     anchors.centerIn: parent
-    width: root.vertical ? Math.min(24, Math.max(16, root.width - 4)) : Math.max(24, button.width - 4)
-    height: root.vertical ? Math.max(24, button.height - 4) : Math.min(24, Math.max(16, root.height - 4))
+    width: root.vertical ? Math.min(Style.space(24), Math.max(Style.space(16), root.width - Style.space(4))) : Math.max(Style.space(24), button.width - Style.space(4))
+    height: root.vertical ? Math.max(Style.space(24), button.height - Style.space(4)) : Math.min(Style.space(24), Math.max(Style.space(16), root.height - Style.space(4)))
     radius: Math.min(width, height) / 2
     color: root.playing ? Commons.Color.accent : "transparent"
     Behavior on color { ColorAnimation { duration: Style.duration(160); easing.type: Easing.OutCubic } }
@@ -168,10 +168,10 @@ BarWidget {
     useActiveColor: false
     foreground: root.playing ? Commons.Color.background
       : root.hasCard ? (root.bar ? root.bar.barForeground : Commons.Color.foreground)
-      : Util.alpha(Commons.Color.muted, 0.8)
-    slotSize: 38
-    opticalSize: 19
-    fontSize: 17
+      : Util.alpha(root.bar ? root.bar.barForeground : Commons.Color.muted, 0.55)
+    slotSize: Style.bar.iconSlot
+    opticalSize: Style.bar.iconCanvas
+    fontSize: Style.bar.iconFont
     tooltipText: root.opened ? "" : root.t(root.playing ? "tooltip.playing" : root.hasCard ? "tooltip.idle" : "tooltip.nocard")
     onPressed: function(mouseButton) {
       // Click: the panel, like Omarchy's own widgets. Middle click: play, or
@@ -185,11 +185,11 @@ BarWidget {
   // Frame generation on: a small dot.
   Rectangle {
     visible: root.framegenOn
-    width: 6
-    height: 6
-    radius: 3
-    x: root.width / 2 + 5
-    y: root.height / 2 - 10
+    width: Style.space(6)
+    height: Style.space(6)
+    radius: width / 2
+    x: LayoutMirroring.enabled ? root.width / 2 - Style.space(5) - width : root.width / 2 + Style.space(5)
+    y: root.height / 2 - Style.space(10)
     color: root.playing ? Commons.Color.background : Commons.Color.accent
   }
 }

@@ -79,32 +79,47 @@ def installing(kind):
         return False
 
 
+MAX_APP_BYTES = 512 * 1024 * 1024  # 512 MiB hard cap on downloaded AppImages
+
+
 def install(kind):
     """Download the pinned release, check its SHA-256 and make it executable. Returns an error
     text or ''. Runs in the helper, which the panel starts in the background."""
     app = APPS[kind]
+    if not str(app["url"]).startswith("https://"):
+        return "refusing non-HTTPS download URL for %s" % app["name"]
     os.makedirs(app_dir(), exist_ok=True)
     with open(_installing_path(kind), "w", encoding="utf-8") as handle:
         handle.write(str(os.getpid()))
+    tmp = None
     try:
         fd, tmp = tempfile.mkstemp(dir=app_dir(), prefix=".download-")
         digest = hashlib.sha256()
+        total = 0
         with os.fdopen(fd, "wb") as out, urllib.request.urlopen(app["url"], timeout=60) as response:
             while True:
                 chunk = response.read(1 << 20)
                 if not chunk:
                     break
+                total += len(chunk)
+                if total > MAX_APP_BYTES:
+                    return "download exceeded %d MiB limit for %s" % (MAX_APP_BYTES >> 20, app["name"])
                 digest.update(chunk)
                 out.write(chunk)
         if digest.hexdigest() != app["sha256"]:
-            os.remove(tmp)
             return "checksum mismatch for %s %s" % (app["name"], app["version"])
         os.chmod(tmp, 0o755)
         os.replace(tmp, os.path.join(app_dir(), app["file"]))
+        tmp = None
         return ""
     except OSError as error:
         return str(error)
     finally:
+        if tmp is not None:
+            try:
+                os.remove(tmp)
+            except OSError:
+                pass
         try:
             os.remove(_installing_path(kind))
         except OSError:
@@ -386,12 +401,13 @@ def _launched_path(name):
 def _launch(args, name):
     """Start a client in a session of its own and remember exactly which process that is
     (PID, start time, executable), so that stop() can only ever end this one."""
-    log = open(os.path.join(_runtime(), "remote-%s.log" % name), "w")
-    proc = subprocess.Popen(args, start_new_session=True, stdin=subprocess.DEVNULL, stdout=log, stderr=log)
+    with open(os.path.join(_runtime(), "remote-%s.log" % name), "w", encoding="utf-8") as log:
+        proc = subprocess.Popen(args, start_new_session=True, stdin=subprocess.DEVNULL, stdout=log, stderr=log)
     ident = procs.identity(proc.pid)
     if ident:
         with open(_launched_path(name), "w", encoding="utf-8") as handle:
             json.dump({k: ident[k] for k in ("pid", "start", "path")}, handle)
+    return proc
 
 
 def _launched(name):

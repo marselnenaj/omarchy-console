@@ -26,7 +26,7 @@ if ((${#need[@]})); then
   say "Missing packages: ${need[*]}"
   read -r -p "Install them with pacman now? [y/N] " answer
   [[ "$answer" =~ ^[Yy]$ ]] || { echo "Nothing changed."; exit 1; }
-  sudo pacman -S --needed "${need[@]}"
+  sudo pacman -S --needed -- "${need[@]}"
 fi
 
 say "Building (a few minutes)"

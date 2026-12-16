@@ -82,8 +82,9 @@ class LaunchedClient(unittest.TestCase):
         real = remote._runtime
         remote._runtime = lambda: run
         decoy = subprocess.Popen(["sh", "-c", "sleep 30", "chiaki-ng", "stream"])
+        launched = None
         try:
-            remote._launch(["sh", "-c", "sleep 0.3; exec sleep 30"], "xbox")
+            launched = remote._launch(["sh", "-c", "sleep 0.3; exec sleep 30"], "xbox")
             ident = remote._launched("xbox")
             self.assertIsNotNone(ident)
             time.sleep(0.8)                                   # now it runs sleep, not sh
@@ -100,6 +101,10 @@ class LaunchedClient(unittest.TestCase):
             self.assertIsNone(decoy.poll())
         finally:
             remote._runtime = real
+            if launched is not None:
+                if launched.poll() is None:
+                    launched.kill()
+                launched.wait(timeout=5)
             decoy.kill()
             decoy.wait()
             shutil.rmtree(run, ignore_errors=True)

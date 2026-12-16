@@ -18,8 +18,9 @@ Panel {
   property var hostWidget: null
   readonly property var barIdentity: hostWidget || root
 
-  function open() { root.cursor = -1; root.devicesOpen = false; root.modesOpen = false; root.page = "home"; root.tile = ""; root.controller.show() }
-  function close() { root.controller.hide() }
+  function open() { root.cursor = -1; root.devicesOpen = false; root.modesOpen = false; root.page = "home"; root.tile = ""; root.clearPin(); root.controller.show() }
+  function close() { root.clearPin(); root.controller.hide() }
+  onOpenedChanged: if (!opened) root.clearPin()
   function toggle() { if (root.opened) close(); else open() }
   function closeForPopoutSwitch() { close() }
   function switchPanel(direction) {
@@ -103,26 +104,33 @@ Panel {
   onLinkDoneChanged: if (linkDone) linkStep = 4
   onAccountKnownChanged: if (accountKnown && linkStep === 2) linkStep = 3
   onLinkStepChanged: if (linkStep === 3) pinFocus.start()
+  function clearPin() {
+    root.pin = ""
+    if (pinInput.text !== "") pinInput.text = ""
+  }
   function startLink() {
     root.linkHost = psNearby.length > 0 ? psNearby[0].host : ""
     root.linkName = psNearby.length > 0 ? psNearby[0].name : t("remote.ps")
-    root.linkStep = 1; root.pin = ""; root.linkStartedAt = Date.now() / 1000
+    root.linkStep = 1; root.clearPin(); root.linkStartedAt = Date.now() / 1000
     root.go("link")
   }
   function submitPin() {
     if (root.pin.length !== 8 || root.linkHost === "" || root.linkBusy) return
+    var code = root.pin
+    root.clearPin()
     root.linkStartedAt = Date.now() / 1000 - 0.5
-    root.actSecret(["remote", "register", root.linkHost], root.pin)
+    root.actSecret(["remote", "register", root.linkHost], code)
   }
   Timer { id: pinFocus; interval: 60; onTriggered: pinInput.forceActiveFocus() }
 
   function go(where) {
+    if (where !== "link") root.clearPin()
     root.page = where; root.tile = ""; root.cursor = -1
     if (where === "remote") root.act(["remote", "scan"])  // look for consoles on the network while it is open
   }
 
-  readonly property color fg: root.bar ? root.bar.foreground : Commons.Color.foreground
-  readonly property color dim: Qt.darker(fg, 1.25)  // captions stay readable on the cards
+  readonly property color fg: Commons.Color.popups.text
+  readonly property color dim: Util.alpha(fg, 0.65)  // captions stay readable on both dark and light themes
   readonly property string family: root.bar ? root.bar.fontFamily : Style.font.family
   readonly property color bg: Commons.Color.popups.background
   readonly property color well: Qt.rgba(fg.r, fg.g, fg.b, 0.06)
