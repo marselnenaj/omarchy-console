@@ -14,7 +14,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "lib"))
 sys.path.insert(0, os.path.join(ROOT, "agpl"))
 
-from consolecap import remote
+from consolecap import player, remote, screenhdr
 import psregist
 
 
@@ -219,6 +219,106 @@ class QmlGuidelinesRegressionTests(unittest.TestCase):
         self.assertIn("root.bar.barForeground", bar)
         self.assertIn("LayoutMirroring.enabled", bar)
 
+
+
+class NativeBridgeHardeningTests(unittest.TestCase):
+    c_path = os.path.join(ROOT, "agpl", "console-remote-ps", "console-remote-ps.c")
+    build_path = os.path.join(ROOT, "agpl", "console-remote-ps", "build-all.sh")
+
+    def test_audio_cmd_hook_is_test_gated(self):
+        with open(self.c_path, encoding="utf-8") as handle:
+            src = handle.read()
+        self.assertIn("#ifdef CONSOLE_REMOTE_TEST_AUDIO_CMD", src)
+        idx_ifdef = src.index("#ifdef CONSOLE_REMOTE_TEST_AUDIO_CMD")
+        idx_env = src.index('getenv("CONSOLE_REMOTE_AUDIO_CMD")')
+        idx_endif = src.index("#endif", idx_env)
+        self.assertLess(idx_ifdef, idx_env)
+        self.assertLess(idx_env, idx_endif)
+
+    def test_build_script_uses_c_hardening_flags(self):
+        with open(self.build_path, encoding="utf-8") as handle:
+            script = handle.read()
+        for flag in (
+            "-fstack-protector-strong",
+            "-D_FORTIFY_SOURCE=3",
+            "-fPIE",
+            "-pie",
+            "-Wl,-z,relro,-z,now,-z,noexecstack",
+        ):
+            self.assertIn(flag, script, f"Missing C hardening flag: {flag}")
+
+    def test_secrets_wiped_with_explicit_bzero(self):
+        with open(self.c_path, encoding="utf-8") as handle:
+            src = handle.read()
+        self.assertIn("explicit_bzero(passcode", src)
+        self.assertIn("explicit_bzero(hosts", src)
+        self.assertIn("explicit_bzero(&linked", src)
+        self.assertIn("explicit_bzero(&info_keep", src)
+        self.assertIsNone(re.search(r"\bmemset\s*\(\s*(?:passcode|hosts|&info_keep)\b", src))
+
+
+class AtomicPrivateConfigAndEscapingTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp(prefix="console-sec-test-")
+        self.addCleanup(shutil.rmtree, self.tmp, ignore_errors=True)
+
+    def test_add_manual_hosts_atomic_0600_even_with_permissive_umask(self):
+        conf = os.path.join(self.tmp, "Chiaki", "Chiaki.conf")
+        os.makedirs(os.path.dirname(conf), mode=0o755)
+        with open(conf, "w", encoding="utf-8") as handle:
+            handle.write("[registered_hosts]\n1\\rp_key=@ByteArray(secret)\nsize=1\n")
+        os.chmod(conf, 0o644)
+        orig_conf = remote._chiaki_conf
+        old_umask = os.umask(0o022)
+        try:
+            remote._chiaki_conf = lambda: conf
+            added = remote.add_manual_hosts(["192.0.2.10"])
+            self.assertEqual(added, 1)
+            mode = os.stat(conf).st_mode & 0o777
+            self.assertEqual(mode, 0o600)
+            with open(conf, encoding="utf-8") as handle:
+                content = handle.read()
+            self.assertIn("rp_key=@ByteArray(secret)", content)
+            self.assertIn("1\\host=192.0.2.10", content)
+            self.assertEqual(os.listdir(os.path.dirname(conf)), ["Chiaki.conf"])
+        finally:
+            os.umask(old_umask)
+            remote._chiaki_conf = orig_conf
+
+    def test_screenhdr_lua_rule_escapes_backslashes_quotes_and_newlines(self):
+        evil = {
+            "description": 'Evil \\ "Monitor"\nos.execute("id")\r\x00\x1b',
+            "width": 1920,
+            "height": 1080,
+            "refreshRate": 60.0,
+        }
+        rule = screenhdr.lua_rule(evil, 'hdr"\n', 10)
+        self.assertNotIn("\n", rule)
+        self.assertNotIn("\r", rule)
+        self.assertNotIn("\x00", rule)
+        self.assertIn(r'output = "desc:Evil \\ \"Monitor\"\nos.execute(\"id\")\r\000\027"', rule)
+        self.assertIn(r'cm = "hdr\"\n"', rule)
+
+    def test_player_route_and_ping_reject_flag_and_non_ip_hosts(self):
+        called = []
+        orig_run = player.subprocess.run
+        try:
+            def fake_run(cmd, **kwargs):
+                called.append(cmd)
+                return subprocess.CompletedProcess(cmd, 0, stdout="dev eth0\ntime=5.0 ms\n", stderr="")
+            player.subprocess.run = fake_run
+            self.assertEqual(player._route_device("-f"), "")
+            self.assertIsNone(player._ping_p95("--preload"))
+            self.assertEqual(player._route_device("not-an-ip"), "")
+            self.assertEqual(called, [])
+
+            self.assertEqual(player._route_device("192.0.2.1"), "eth0")
+            self.assertIn("--", called[-1])
+            player._ping_p95("192.0.2.1", count=2)
+            self.assertIn("--", called[-1])
+            self.assertEqual(called[-1][-2:], ["--", "192.0.2.1"])
+        finally:
+            player.subprocess.run = orig_run
 
 if __name__ == "__main__":
     unittest.main()

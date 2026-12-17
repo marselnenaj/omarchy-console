@@ -2,9 +2,11 @@
 import json
 import os
 import re
+import sys
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "lib"))
 DIR = os.path.join(ROOT, "i18n")
 PLACEHOLDER = re.compile(r"%\d")
 # Characters phones and some fonts draw as colour emoji.
@@ -54,6 +56,13 @@ class Catalogs(unittest.TestCase):
             for key, value in load(code).items():
                 if isinstance(value, dict):
                     self.assertLessEqual(set(value), allowed, (code, key))
+
+    def test_player_ui_strings_exist_in_english(self):
+        from consolecap import player
+        missing = [k for k in player.UI_STRINGS if k not in self.en]
+        self.assertEqual(missing, [], f"Missing UI_STRINGS keys in en.json: {missing}")
+        self.assertIn("tip.hdcp.other", player.UI_STRINGS)
+        self.assertIn("remote.waitingBody", player.UI_STRINGS)
 
 
 if __name__ == "__main__":

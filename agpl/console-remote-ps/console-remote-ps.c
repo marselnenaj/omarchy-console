@@ -42,11 +42,13 @@
 #include <errno.h>
 #include <fcntl.h>
 #include <getopt.h>
+#include <limits.h>
 #include <netdb.h>
 #include <pthread.h>
 #include <signal.h>
 #include <stdarg.h>
 #include <stdbool.h>
+#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -215,8 +217,7 @@ static bool load_linked_host(const char *path, const char *want_nickname, Linked
 	FILE *f = fopen(path, "r");
 	if(!f)
 		return false;
-	LinkedHost hosts[16];
-	memset(hosts, 0, sizeof(hosts));
+	LinkedHost hosts[16] = { 0 };
 	char *line = NULL; size_t cap = 0; bool in_section = false; int count = 0;
 	while(getline(&line, &cap, f) >= 0)
 	{
@@ -254,10 +255,10 @@ static bool load_linked_host(const char *path, const char *want_nickname, Linked
 		if(want_nickname && strcmp(want_nickname, hosts[i].nickname))
 			continue;
 		*found = hosts[i];
-		memset(hosts, 0, sizeof(hosts));
+		explicit_bzero(hosts, sizeof(hosts));
 		return true;
 	}
-	memset(hosts, 0, sizeof(hosts));
+	explicit_bzero(hosts, sizeof(hosts));
 	return false;
 }
 
@@ -315,13 +316,22 @@ static void *outq_writer(void *arg)
 static int stdout_write(void *opaque, const uint8_t *buf, int size)
 {
 	(void)opaque;
+	if(size <= 0)
+		return size;
 	pthread_mutex_lock(&outq.m);
 	if(!outq.started)
 	{
 		outq.cap = 8 << 20;
 		outq.buf = malloc(outq.cap);
-		outq.started = outq.buf && pthread_create(&outq.thread, NULL, outq_writer, NULL) == 0;
-		if(!outq.started) { pthread_mutex_unlock(&outq.m); return AVERROR(ENOMEM); }
+		if(!outq.buf) { pthread_mutex_unlock(&outq.m); return AVERROR(ENOMEM); }
+		if(pthread_create(&outq.thread, NULL, outq_writer, NULL) != 0)
+		{
+			free(outq.buf);
+			outq.buf = NULL;
+			pthread_mutex_unlock(&outq.m);
+			return AVERROR(ENOMEM);
+		}
+		outq.started = true;
 	}
 	if(outq.failed) { int e = outq.err; pthread_mutex_unlock(&outq.m); return AVERROR(e ? e : EPIPE); }
 	size_t need = outq.len + (size_t)size;
@@ -383,20 +393,31 @@ static bool mux_open(void)
 	if(avformat_alloc_output_context2(&mux.ctx, NULL, opt.format, NULL) < 0 || !mux.ctx)
 		goto fail;
 	uint8_t *iobuf = av_malloc(1 << 16);
+	if(!iobuf)
+		goto fail;
 	mux.ctx->pb = avio_alloc_context(iobuf, 1 << 16, 1, NULL, NULL, stdout_write, NULL);
 	if(!mux.ctx->pb)
+	{
+		av_free(iobuf);
 		goto fail;
+	}
 	mux.ctx->pb->seekable = 0;
 	mux.ctx->flags |= AVFMT_FLAG_FLUSH_PACKETS | AVFMT_FLAG_CUSTOM_IO;
 	mux.ctx->max_interleave_delta = 0;
 
 	mux.video = avformat_new_stream(mux.ctx, NULL);
+	if(!mux.video)
+		goto fail;
 	AVCodecParameters *vp = mux.video->codecpar;
 	vp->codec_type = AVMEDIA_TYPE_VIDEO;
 	vp->codec_id = chiaki_codec_is_h265(opt.codec) ? AV_CODEC_ID_HEVC : AV_CODEC_ID_H264;
 	vp->width = opt.width;
 	vp->height = opt.height;
+	if(mux.params_size > (size_t)INT_MAX - AV_INPUT_BUFFER_PADDING_SIZE)
+		goto fail;
 	vp->extradata = av_mallocz(mux.params_size + AV_INPUT_BUFFER_PADDING_SIZE);
+	if(!vp->extradata)
+		goto fail;
 	memcpy(vp->extradata, mux.params, mux.params_size);
 	vp->extradata_size = (int)mux.params_size;
 	mux.video->time_base = (AVRational){ 1, 1000000 };
@@ -405,6 +426,8 @@ static bool mux_open(void)
 	if(mux.have_audio)
 	{
 		mux.audio = avformat_new_stream(mux.ctx, NULL);
+		if(!mux.audio)
+			goto fail;
 		AVCodecParameters *ap = mux.audio->codecpar;
 		ap->codec_type = AVMEDIA_TYPE_AUDIO;
 		ap->codec_id = AV_CODEC_ID_OPUS;
@@ -414,6 +437,8 @@ static bool mux_open(void)
 		uint8_t head[19] = { 'O', 'p', 'u', 's', 'H', 'e', 'a', 'd', 1, mux.audio_header.channels, 0, 0,
 			(uint8_t)(mux.audio_header.rate), (uint8_t)(mux.audio_header.rate >> 8), (uint8_t)(mux.audio_header.rate >> 16), (uint8_t)(mux.audio_header.rate >> 24), 0, 0, 0 };
 		ap->extradata = av_mallocz(sizeof(head) + AV_INPUT_BUFFER_PADDING_SIZE);
+		if(!ap->extradata)
+			goto fail;
 		memcpy(ap->extradata, head, sizeof(head));
 		ap->extradata_size = sizeof(head);
 		mux.audio->time_base = (AVRational){ 1, 1000000 };
@@ -439,6 +464,8 @@ fail:
 
 static void mux_packet(AVStream *st, const uint8_t *data, size_t size, int64_t pts_us, int64_t duration_us, bool key)
 {
+	if(size > (size_t)INT_MAX)
+		return;
 	AVPacket *pkt = av_packet_alloc();
 	if(!pkt || av_new_packet(pkt, (int)size) < 0)
 	{
@@ -526,8 +553,21 @@ static bool video_cb(uint8_t *buf, size_t size, int32_t frames_lost, bool recove
 	if(params && !key)
 	{
 		// the header of a (new) profile: keep it for the stream header and for the next frame
+		if(!size)
+		{
+			pthread_mutex_unlock(&lock);
+			return true;
+		}
+		uint8_t *p = malloc(size);
+		if(!p)
+		{
+			mux.failed = true;
+			set_end_locked("out of memory", true);
+			pthread_mutex_unlock(&lock);
+			return false;
+		}
 		free(mux.params);
-		mux.params = malloc(size);
+		mux.params = p;
 		memcpy(mux.params, buf, size);
 		mux.params_size = size;
 		mux.params_pending = true;
@@ -540,7 +580,15 @@ static bool video_cb(uint8_t *buf, size_t size, int32_t frames_lost, bool recove
 		size_t cut = first_slice(buf, size, hevc);
 		if(cut)
 		{
-			mux.params = malloc(cut);
+			uint8_t *p = malloc(cut);
+			if(!p)
+			{
+				mux.failed = true;
+				set_end_locked("out of memory", true);
+				pthread_mutex_unlock(&lock);
+				return false;
+			}
+			mux.params = p;
 			memcpy(mux.params, buf, cut);
 			mux.params_size = cut;
 		}
@@ -578,7 +626,21 @@ static bool video_cb(uint8_t *buf, size_t size, int32_t frames_lost, bool recove
 	{
 		if(mux.params_pending && key && !params)
 		{
+			if(size > SIZE_MAX - mux.params_size || mux.params_size + size > (size_t)INT_MAX)
+			{
+				mux.failed = true;
+				set_end_locked("video frame too large", true);
+				pthread_mutex_unlock(&lock);
+				return false;
+			}
 			uint8_t *joined = malloc(mux.params_size + size);
+			if(!joined)
+			{
+				mux.failed = true;
+				set_end_locked("out of memory", true);
+				pthread_mutex_unlock(&lock);
+				return false;
+			}
 			memcpy(joined, mux.params, mux.params_size);
 			memcpy(joined + mux.params_size, buf, size);
 			mux_packet(mux.video, joined, mux.params_size + size, t, 1000000 / opt.fps, true);
@@ -616,9 +678,11 @@ static void player_start(const ChiakiAudioHeader *h)
 		// reconnect and fill up with the console's leftover packets.
 		for(int fd = 3; fd < 1024; fd++)
 			close(fd);
-		const char *custom = getenv("CONSOLE_REMOTE_AUDIO_CMD");   // for tests: a shell command that reads s16le PCM
+#ifdef CONSOLE_REMOTE_TEST_AUDIO_CMD
+		const char *custom = getenv("CONSOLE_REMOTE_AUDIO_CMD");   // test-only build hook: a shell command that reads s16le PCM
 		if(custom && *custom)
 			execl("/bin/sh", "sh", "-c", custom, (char *)NULL);
+#endif
 		char rate[24], channels[24];
 		snprintf(rate, sizeof(rate), "--rate=%u", h->rate);
 		snprintf(channels, sizeof(channels), "--channels=%u", h->channels);
@@ -1283,7 +1347,7 @@ static void *send_stored_pin(void *arg)
 {
 	char *pin = arg;
 	chiaki_session_set_login_pin(&session, (const uint8_t *)pin, strlen(pin));
-	memset(pin, 0, strlen(pin));
+	explicit_bzero(pin, strlen(pin));
 	free(pin);
 	return NULL;
 }
@@ -1315,7 +1379,7 @@ static void event_cb(ChiakiEvent *event, void *user)
 				}
 				else
 				{
-					if(copy) { memset(copy, 0, strlen(copy)); free(copy); }
+					if(copy) { explicit_bzero(copy, strlen(copy)); free(copy); }
 					pthread_mutex_lock(&lock);
 					pin_requested = true;
 					phase = "login_pin";
@@ -1324,7 +1388,7 @@ static void event_cb(ChiakiEvent *event, void *user)
 			}
 			else
 			{
-				memset(passcode, 0, sizeof(passcode));
+				explicit_bzero(passcode, sizeof(passcode));
 				pthread_mutex_lock(&lock);
 				pin_requested = true;
 				pin_wrong = event->login_pin_request.pin_incorrect;
@@ -1465,7 +1529,7 @@ static bool wake_console(ChiakiLog *log, const LinkedHost *linked, bool ps5)
 	memcpy(key, linked->regist_key, 16);
 	key[16] = 0;
 	uint64_t credential = strtoull(key, NULL, 16);
-	memset(key, 0, sizeof(key));
+	explicit_bzero(key, sizeof(key));
 	int64_t deadline = now_us() + (int64_t)opt.wake_timeout * 1000000;
 	bool woke = false;
 	int silent = 0;
@@ -1593,7 +1657,7 @@ static void *stdin_thread(void *user)
 		if(r != 1 && !n)
 			break;
 		line[strcspn(line, "\r\n")] = 0;
-		if(!strcmp(line, "quit")) { want_quit = 1; return NULL; }
+		if(!strcmp(line, "quit")) { explicit_bzero(line, sizeof(line)); want_quit = 1; return NULL; }
 		pthread_mutex_lock(&lock);
 		bool ok = session_running;
 		pthread_mutex_unlock(&lock);
@@ -1602,9 +1666,9 @@ static void *stdin_thread(void *user)
 			pthread_mutex_lock(&lock); pin_requested = pin_wrong = false; phase = "connecting"; pthread_mutex_unlock(&lock);
 			chiaki_session_set_login_pin(&session, (const uint8_t *)line + 4, strlen(line + 4));
 		}
-		else if(ok && !strcmp(line, "sleep")) { chiaki_session_goto_bed(&session); want_quit = 1; memset(line, 0, sizeof(line)); return NULL; }
+		else if(ok && !strcmp(line, "sleep")) { chiaki_session_goto_bed(&session); want_quit = 1; explicit_bzero(line, sizeof(line)); return NULL; }
 		else if(ok && !strcmp(line, "home")) chiaki_session_go_home(&session);
-		memset(line, 0, sizeof(line));
+		explicit_bzero(line, sizeof(line));
 		if(r != 1)
 			break;
 	}
@@ -1980,7 +2044,7 @@ int main(int argc, char **argv)
 		{
 			passcode[strcspn(passcode, "\r\n \t")] = 0;
 			for(char *c = passcode; *c; c++)
-				if(!isdigit((unsigned char)*c)) { memset(passcode, 0, sizeof(passcode)); say("the passcode file does not hold digits; not using it"); break; }
+				if(!isdigit((unsigned char)*c)) { explicit_bzero(passcode, sizeof(passcode)); say("the passcode file does not hold digits; not using it"); break; }
 		}
 		if(pf) fclose(pf);
 	}
@@ -1989,6 +2053,8 @@ int main(int argc, char **argv)
 	chiaki_log_init(&log, opt.verbose ? (CHIAKI_LOG_ALL & ~CHIAKI_LOG_VERBOSE) : (CHIAKI_LOG_ERROR | CHIAKI_LOG_WARNING), log_cb, NULL);
 	if(chiaki_lib_init() != CHIAKI_ERR_SUCCESS)
 	{
+		explicit_bzero(&linked, sizeof(linked));
+		explicit_bzero(passcode, sizeof(passcode));
 		say("libchiaki did not start");
 		return EXIT_SESSION;
 	}
@@ -2013,7 +2079,8 @@ int main(int argc, char **argv)
 	status_write();
 	if(!opt.no_wake && !wake_console(&log, &linked, ps5))
 	{
-		memset(&linked, 0, sizeof(linked));
+		explicit_bzero(&linked, sizeof(linked));
+		explicit_bzero(passcode, sizeof(passcode));
 		if(want_quit)
 			return EXIT_OK;
 		set_end("the console does not answer", true);
@@ -2027,7 +2094,7 @@ int main(int argc, char **argv)
 	info.host = opt.host;
 	memcpy(info.regist_key, linked.regist_key, sizeof(info.regist_key));
 	memcpy(info.morning, linked.rp_key, sizeof(info.morning));
-	memset(&linked, 0, sizeof(linked));
+	explicit_bzero(&linked, sizeof(linked));
 	chiaki_connect_video_profile_preset(&info.video_profile, preset, opt.fps >= 60 ? CHIAKI_VIDEO_FPS_PRESET_60 : CHIAKI_VIDEO_FPS_PRESET_30);
 	info.video_profile.codec = opt.codec;
 	if(want_height > 1080)
@@ -2092,9 +2159,11 @@ start_session:
 	pthread_mutex_lock(&lock); phase = "connecting"; pthread_mutex_unlock(&lock);
 	status_write();
 	ChiakiErrorCode err = chiaki_session_init(&session, &info, &log);
-	memset(&info, 0, sizeof(info));
+	explicit_bzero(&info, sizeof(info));
 	if(err != CHIAKI_ERR_SUCCESS)
 	{
+		explicit_bzero(&info_keep, sizeof(info_keep));
+		explicit_bzero(passcode, sizeof(passcode));
 		say("session init failed: %s", chiaki_error_string(err));
 		set_end("session init failed", true);
 		status_write();
@@ -2115,6 +2184,8 @@ start_session:
 	err = chiaki_session_start(&session);
 	if(err != CHIAKI_ERR_SUCCESS)
 	{
+		explicit_bzero(&info_keep, sizeof(info_keep));
+		explicit_bzero(passcode, sizeof(passcode));
 		say("session start failed: %s", chiaki_error_string(err));
 		chiaki_session_fini(&session);
 		set_end("session start failed", true);
@@ -2214,8 +2285,8 @@ start_session:
 			goto start_session;
 		session_done = true;
 	}
-	memset(&info_keep, 0, sizeof(info_keep));
-	memset(passcode, 0, sizeof(passcode));
+	explicit_bzero(&info_keep, sizeof(info_keep));
+	explicit_bzero(passcode, sizeof(passcode));
 
 	exit_code_hint = pin_requested ? EXIT_PIN : (session_ended && end_is_error) ? EXIT_SESSION : EXIT_OK;
 	status_write();

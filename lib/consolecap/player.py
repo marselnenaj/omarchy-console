@@ -6,6 +6,7 @@ mpv exit codes used by the bundled scripts:
   12 restart with the current settings (framegen or target changed)
 """
 import fcntl
+import ipaddress
 import json
 import os
 import re
@@ -228,7 +229,7 @@ UI_STRINGS = (
     "antialias", "framegen.title", "framegen.for30", "framegen.off", "framegen.fps",
     "framegen.method.mvtools", "framegen.method.rife", "record.title", "record.start", "record.stop",
     "record.save", "replay.title", "latency.value", "live.fps", "tip.hdcp.playstation-5",
-    "tip.hdcp.playstation-4", "tip.hdcp.other"
+    "tip.hdcp.playstation-4", "tip.hdcp.other",
     "remote.waitingBody",
     "remote.reconnectingBody",
     "remote.stalledTitle",
@@ -485,9 +486,21 @@ def remote_status_path():
     return os.path.join(runtime_dir(), "remote-session.json")
 
 
-def _route_device(host):
+def _parse_ip(host):
+    if not isinstance(host, str) or not host or host.startswith("-"):
+        return None
     try:
-        out = subprocess.run(["ip", "route", "get", host], capture_output=True, text=True, timeout=2).stdout
+        return str(ipaddress.ip_address(host))
+    except ValueError:
+        return None
+
+
+def _route_device(host):
+    addr = _parse_ip(host)
+    if not addr:
+        return ""
+    try:
+        out = subprocess.run(["ip", "--", "route", "get", "to", addr], capture_output=True, text=True, timeout=2).stdout
     except (OSError, subprocess.TimeoutExpired):
         return ""
     m = re.search(r"\bdev (\S+)", out)
@@ -496,8 +509,11 @@ def _route_device(host):
 
 def _ping_p95(host, count=40):
     """95th percentile round trip in ms over about a second, or None."""
+    addr = _parse_ip(host)
+    if not addr:
+        return None
     try:
-        out = subprocess.run(["ping", "-n", "-c", str(count), "-i", "0.025", "-W", "1", host],
+        out = subprocess.run(["ping", "-n", "-c", str(count), "-i", "0.025", "-W", "1", "--", addr],
                              capture_output=True, text=True, timeout=count * 0.025 + 4).stdout
     except (OSError, subprocess.TimeoutExpired):
         return None

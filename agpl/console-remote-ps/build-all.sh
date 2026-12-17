@@ -40,13 +40,17 @@ for p in "$HERE"/libchiaki-*.patch; do
   git -C "$src" apply "$p"
 done
 cmake -Wno-dev -G Ninja -S "$WORK/chiaki-ng" -B "$WORK/build-chiaki" -DCMAKE_BUILD_TYPE=Release -DCMAKE_POSITION_INDEPENDENT_CODE=ON \
+  -DCMAKE_C_FLAGS="-fstack-protector-strong -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3" \
   -DCHIAKI_ENABLE_TESTS=OFF -DCHIAKI_ENABLE_CLI=OFF -DCHIAKI_ENABLE_GUI=OFF -DCHIAKI_ENABLE_SETSU=OFF \
   -DCHIAKI_ENABLE_STEAMDECK_NATIVE=OFF -DCHIAKI_ENABLE_FFMPEG_DECODER=OFF -DCHIAKI_ENABLE_PI_DECODER=OFF \
   -DCHIAKI_ENABLE_SPEEX=OFF -DCHIAKI_ENABLE_STEAM_SHORTCUT=OFF -DCHIAKI_USE_SYSTEM_CURL=ON > "$WORK/cmake.log" 2>&1
 ninja -C "$WORK/build-chiaki" > "$WORK/ninja.log" 2>&1
 B="$WORK/build-chiaki"
 read -ra pkg_flags <<<"$(pkg-config --cflags --libs libavformat libavcodec libavutil sdl2 opus openssl json-c miniupnpc libcurl libevent libevent_pthreads)"
-cc -O2 -Wall -Wextra -Wno-unused-parameter -o "$DEST/console-remote-ps" "$HERE/console-remote-ps.c" \
+cc -O2 -Wall -Wextra -Wno-unused-parameter \
+  -fstack-protector-strong -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fPIE -pie \
+  -Wl,-z,relro,-z,now,-z,noexecstack \
+  -o "$DEST/console-remote-ps" "$HERE/console-remote-ps.c" \
   -I"$WORK/chiaki-ng/lib/include" -I"$B/lib/include" \
   "$B/lib/libchiaki.a" "$B/third-party/libjerasure.a" "$B/third-party/libgf_complete.a" "$B/third-party/nanopb/libprotobuf-nanopb.a" \
   "${pkg_flags[@]}" -lpthread -lm

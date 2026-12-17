@@ -44,17 +44,44 @@ def _ten_bit(m):
     return "2101010" in str(m.get("currentFormat", ""))
 
 
+def _lua_quote(value):
+    """Encode value safely as a Lua double-quoted string literal."""
+    out = []
+    for ch in str(value):
+        code = ord(ch)
+        if ch == "\\":
+            out.append("\\\\")
+        elif ch == '"':
+            out.append('\\"')
+        elif ch == "\n":
+            out.append("\\n")
+        elif ch == "\r":
+            out.append("\\r")
+        elif ch == "\t":
+            out.append("\\t")
+        elif code < 0x20 or code == 0x7F:
+            out.append(f"\\{code:03d}")
+        else:
+            out.append(ch)
+    return '"' + "".join(out) + '"'
+
+
+def _legacy_clean(value):
+    """Strip characters that would break comma/newline-delimited hyprctl keyword syntax."""
+    return "".join(ch for ch in str(value) if ch not in ",\r\n" and ord(ch) >= 0x20 and ord(ch) != 0x7F)
+
+
 def lua_rule(m, cm, bitdepth):
     """The monitor as an hl.monitor() rule for Hyprland's Lua config, with cm and bit depth."""
     fields = [
-        'output = "desc:%s"' % m.get("description", "").replace('"', ""),
+        "output = %s" % _lua_quote("desc:" + str(m.get("description", ""))),
         'mode = "%dx%d@%.2f"' % (m["width"], m["height"], m.get("refreshRate", 60)),
         'position = "%dx%d"' % (m.get("x", 0), m.get("y", 0)),
         "scale = %g" % m.get("scale", 1),
         "transform = %d" % m.get("transform", 0),
         "vrr = %d" % (1 if m.get("vrr") else 0),
         "bitdepth = %d" % bitdepth,
-        'cm = "%s"' % cm,
+        "cm = %s" % _lua_quote(cm),
     ]
     if m.get("sdrMinLuminance") is not None:
         fields.append("sdr_min_luminance = %g" % m["sdrMinLuminance"])
@@ -66,9 +93,9 @@ def lua_rule(m, cm, bitdepth):
 def legacy_rule(m, cm, bitdepth):
     """The same for the classic hyprland.conf `monitor =` syntax."""
     return "desc:%s,%dx%d@%.2f,%dx%d,%g,transform,%d,vrr,%d,bitdepth,%d,cm,%s" % (
-        m.get("description", ""), m["width"], m["height"], m.get("refreshRate", 60),
+        _legacy_clean(m.get("description", "")), m["width"], m["height"], m.get("refreshRate", 60),
         m.get("x", 0), m.get("y", 0), m.get("scale", 1), m.get("transform", 0),
-        1 if m.get("vrr") else 0, bitdepth, cm)
+        1 if m.get("vrr") else 0, bitdepth, _legacy_clean(cm))
 
 
 def _apply(m, cm, bitdepth):

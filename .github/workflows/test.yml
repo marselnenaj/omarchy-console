@@ -5,6 +5,7 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
@@ -12,8 +13,8 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
         with:
           python-version: "3.14"
-      - name: Test dependency for the PlayStation linking tests
-        run: python3 -m pip install --quiet "cryptography==50.0.2"
+      - name: Test and lint dependencies
+        run: python3 -m pip install --quiet "cryptography==50.0.2" "ruff==0.11.6"
       - name: Unit and catalog tests
         run: python3 -I -m unittest discover -s tests -v
       - name: Shell scripts
@@ -24,7 +25,28 @@ jobs:
           done
       - name: Lua scripts parse
         run: sudo apt-get install -y -qq lua5.4 >/dev/null && for f in mpv/*.lua; do luac5.4 -p "$f"; done
-      - name: Python compiles
-        run: python3 -m py_compile bin/console-capture lib/consolecap/*.py agpl/psregist.py
+      - name: QML syntax check
+        run: |
+          sudo apt-get install -y -qq qt6-declarative-dev-tools >/dev/null
+          (/usr/lib/qt6/bin/qmllint --bare --json - *.qml || true) | python3 -c '
+          import json, sys
+          data = json.load(sys.stdin)
+          files = data.get("files", [])
+          assert files, "qmllint returned no files"
+          bad = [
+              (f["filename"], w)
+              for f in files
+              for w in f.get("warnings", [])
+              if w.get("type") in ("error", "critical") or w.get("id") == "syntax"
+          ]
+          if bad:
+              for fname, w in bad:
+                  print(f"{fname}:{w.get(\"line\")}: {w.get(\"message\")}", file=sys.stderr)
+              sys.exit(1)
+          '
+      - name: Python compiles and lint
+        run: |
+          python3 -m py_compile bin/console-capture lib/consolecap/*.py agpl/psregist.py tests/*.py
+          ruff check --select E9,F63,F7,F82 bin/console-capture lib/ agpl/psregist.py tests/
       - name: Manifest is valid JSON
         run: python3 -c "import json; json.load(open('manifest.json'))"

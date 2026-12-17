@@ -7,8 +7,10 @@ A client the person installed themselves (chiaki-ng or greenlight on PATH) is us
 import configparser
 import hashlib
 import json
+import ipaddress
 import os
 import re
+import secrets
 import shutil
 import signal
 import socket
@@ -522,6 +524,48 @@ def register_ps(host, pin):
     return bool(data.get("ok"))
 
 
+def _write_private(path, data):
+    """Atomically write data to path with mode 0600 (O_EXCL | O_NOFOLLOW, fsync, os.replace)."""
+    raw = data.encode("utf-8") if isinstance(data, str) else data
+    directory = os.path.dirname(os.path.abspath(path))
+    os.makedirs(directory, mode=0o700, exist_ok=True)
+    flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL
+    if hasattr(os, "O_NOFOLLOW"):
+        flags |= os.O_NOFOLLOW
+    base = os.path.basename(path)
+    fd = None
+    tmp = None
+    for _ in range(32):
+        candidate = os.path.join(directory, f".{base}.{secrets.token_hex(8)}.tmp")
+        try:
+            fd = os.open(candidate, flags, 0o600)
+            tmp = candidate
+            break
+        except FileExistsError:
+            continue
+    if fd is None:
+        raise OSError("could not create temporary file for private write")
+    try:
+        os.fchmod(fd, 0o600)
+        with os.fdopen(fd, "wb") as handle:
+            fd = None
+            handle.write(raw)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(tmp, path)
+    except BaseException:
+        if fd is not None:
+            try:
+                os.close(fd)
+            except OSError:
+                pass
+        try:
+            os.unlink(tmp)
+        except OSError:
+            pass
+        raise
+
+
 def add_manual_hosts(hosts):
     """Write PlayStations Console found into chiaki-ng's manual host list, so they show up in
     its window even where a firewall drops answers to chiaki-ng's own broadcast search.
@@ -557,9 +601,7 @@ def add_manual_hosts(hosts):
         lines = lines + [""] + block
     else:
         lines = lines[:start] + block + lines[end:]
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, "w", encoding="utf-8") as handle:
-        handle.write("\n".join(lines) + "\n")
+    _write_private(path, "\n".join(lines) + "\n")
     return added
 
 
@@ -623,12 +665,24 @@ def _focus(kind):
             return
 
 
+def _safe_cli_target(nickname, host):
+    if not nickname or nickname.startswith("-") or not host or host.startswith("-"):
+        return False
+    try:
+        ipaddress.ip_address(host)
+    except ValueError:
+        return False
+    return True
+
+
 def wake_ps(nickname):
     """Turn a linked PlayStation on from rest mode (it must allow that: Settings, System, Power
     Saving, Features Available in Rest Mode). Returns True once it answers as on."""
     app = find_app("ps")
     host = next((h for h in status()["ps"]["linked"] if h["nickname"] == nickname), None)
     if not app or not host or not host["host"]:
+        return False
+    if not _safe_cli_target(nickname, host["host"]):
         return False
     if host["state"] == "on":
         return True
@@ -645,6 +699,8 @@ def play_ps(nickname, fullscreen=False):
     app = find_app("ps")
     host = next((h for h in status()["ps"]["linked"] if h["nickname"] == nickname), None)
     if not app or not host or not host["host"]:
+        return False
+    if not _safe_cli_target(nickname, host["host"]):
         return False
     if host["state"] == "standby":
         subprocess.run([app, "wakeup", nickname, host["host"]], capture_output=True, timeout=20, check=False)
