@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.6 — 2026-12-17
+
+- Gate `CONSOLE_REMOTE_AUDIO_CMD` behind test-only compile flag and harden `console-remote-ps` C build (`-fstack-protector-strong`, `_FORTIFY_SOURCE=3`, PIE, RELRO, `explicit_bzero`, allocation checks).
+- Make `Chiaki.conf` writes atomic with mode `0600`, fix `player.py` i18n formatting and `screenhdr.py` Lua escaping.
+- Harden invite host validation, Bluetooth HID verification, PIN scrubbing, and CI checks.
+
 ## 0.2.5 (2026-12-16)
 
 - Harden `bin/console-capture-framegen-setup` to match `agpl/console-remote-ps/build-all.sh`: always start from a fresh checkout (never reuse a cached source tree), verify clean working trees and recursive submodule pins against `git ls-tree`, check patches with `git apply --check`, and quote package arrays with `--` terminators.
