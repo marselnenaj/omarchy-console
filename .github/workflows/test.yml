@@ -41,7 +41,7 @@ jobs:
           ]
           if bad:
               for fname, w in bad:
-                  print(f"{fname}:{w.get(\"line\")}: {w.get(\"message\")}", file=sys.stderr)
+                  line = w.get("line"); msg = w.get("message"); print(f"{fname}:{line}: {msg}", file=sys.stderr)
               sys.exit(1)
           '
       - name: Python compiles and lint
